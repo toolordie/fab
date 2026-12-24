@@ -11,6 +11,7 @@ Architecture:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import ipaddress
 import json
@@ -42,6 +43,7 @@ MAX_CAPABILITY_BYTES = 65_536
 MAX_SERVER_INFO_BYTES = 2_048
 MAX_TOOL_NAME = 64
 MAX_TOOL_DESC = 2_000
+MAX_TOOL_PAGES = 5
 SHOP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 
 TABLE_START = "<!-- SHOPS_TABLE:START -->"
@@ -115,10 +117,14 @@ def validate_public_https_url(url: str) -> None:
             raise ValueError(f"Blocked non-global resolved IP {ip} for host {host}")
 
 
-def probe_web_url(url: str, timeout: float = 10.0) -> tuple[bool, int | None, str | None]:
-    """Lightweight SSRF-safe HTTPS reachability probe for web-only quote_url checks on PRs."""
+def probe_web_url(
+    url: str,
+    timeout: float = 10.0,
+    url_validator: Callable[[str], None] = validate_public_https_url,
+) -> tuple[bool, int | None, str | None]:
+    """Lightweight SSRF-safe HTTPS reachability probe for web-only quote_url and llms_txt checks."""
     try:
-        validate_public_https_url(url)
+        url_validator(url)
     except Exception as exc:
         return False, None, str(exc)
 
@@ -130,17 +136,22 @@ def probe_web_url(url: str, timeout: float = 10.0) -> tuple[bool, int | None, st
                 return True, resp.status, None
         except urllib.error.HTTPError as exc:
             if exc.code in (301, 302, 303, 307, 308):
-                loc = exc.headers.get("Location") if exc.headers else None
-                if loc and loc.startswith("https://"):
-                    return True, exc.code, None
-                return False, exc.code, f"Non-HTTPS redirect -> {loc}"
+                raw_loc = exc.headers.get("Location") if exc.headers else None
+                if raw_loc:
+                    resolved = urllib.parse.urljoin(url, raw_loc)
+                    try:
+                        url_validator(resolved)
+                        return True, exc.code, None
+                    except Exception as val_exc:
+                        return False, exc.code, f"Unsafe redirect -> {resolved} ({val_exc})"
+                return False, exc.code, f"HTTP {exc.code} without Location header"
             if exc.code == 405 and method == "HEAD":
                 continue
             if exc.code in (401, 403):
                 # Bot-protected storefronts (Cloudflare/WAF) still resolve and answer HTTPS
                 return True, exc.code, None
             return False, exc.code, f"HTTP {exc.code}"
-        except Exception as exc:
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
             return False, None, f"Network error: {exc}"
     return False, None, "Probe failed"
 
@@ -194,9 +205,10 @@ def post_jsonrpc(
     payload: dict[str, Any],
     session_id: str | None = None,
     timeout: float = 15.0,
+    url_validator: Callable[[str], None] = validate_public_https_url,
 ) -> tuple[int, dict[str, str], dict[str, Any] | None, float]:
-    """Send a bounded, non-redirecting JSON-RPC POST to a public Streamable HTTP MCP endpoint."""
-    validate_public_https_url(url)
+    """Send a bounded, non-redirecting JSON-RPC POST to a Streamable HTTP MCP endpoint."""
+    url_validator(url)
     expected_id = payload.get("id") if isinstance(payload.get("id"), int) else None
     body = json.dumps(payload).encode("utf-8")
     headers = {
@@ -225,8 +237,8 @@ def post_jsonrpc(
         raw = ""
         try:
             raw = exc.read(MAX_HTTP_BYTES).decode("utf-8", errors="replace")
-        except Exception:
-            pass
+        except (OSError, ValueError):
+            raw = ""
         parsed = parse_mcp_body(raw, resp_headers.get("content-type", ""), expected_id=expected_id)
         return exc.code, resp_headers, parsed, elapsed_ms
 
@@ -250,28 +262,37 @@ def post_with_retry(
     session_id: str | None = None,
     timeout: float = 15.0,
     retries: int = 1,
+    backoff_s: float = 1.5,
+    url_validator: Callable[[str], None] = validate_public_https_url,
 ) -> tuple[int, dict[str, str], dict[str, Any] | None, float]:
-    """Retry once on transient network errors or 5xx responses."""
+    """Retry on transient network errors or 5xx responses."""
     last_exc: Exception | None = None
     for attempt in range(retries + 1):
         try:
             status, headers, parsed, latency_ms = post_jsonrpc(
-                url, payload, session_id=session_id, timeout=timeout
+                url,
+                payload,
+                session_id=session_id,
+                timeout=timeout,
+                url_validator=url_validator,
             )
             if status >= 500 and attempt < retries:
-                time.sleep(1.5)
+                if backoff_s > 0:
+                    time.sleep(backoff_s)
                 continue
             return status, headers, parsed, latency_ms
         except ValueError:
             raise
-        except Exception as exc:
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last_exc = exc
             if attempt < retries:
-                time.sleep(1.5)
+                if backoff_s > 0:
+                    time.sleep(backoff_s)
                 continue
             raise
-    assert last_exc is not None
-    raise last_exc
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("post_with_retry exhausted attempts without result")
 
 
 def poll_shop(
@@ -279,8 +300,10 @@ def poll_shop(
     timeout: float = 15.0,
     retries: int = 1,
     poll_capabilities: bool = True,
+    backoff_s: float = 1.5,
+    url_validator: Callable[[str], None] = validate_public_https_url,
 ) -> dict[str, Any]:
-    """Probe one MCP-enabled shop for liveness, server info, tools, and optional capability calls."""
+    """Probe one MCP-enabled shop for liveness, server info, paginated tools, and optional capabilities."""
     mcp = shop.get("mcp") or {}
     transport = mcp.get("transport")
     url = mcp.get("url")
@@ -322,7 +345,12 @@ def poll_shop(
 
     try:
         status, headers, parsed, latency_ms = post_with_retry(
-            url, init_payload, timeout=timeout, retries=retries
+            url,
+            init_payload,
+            timeout=timeout,
+            retries=retries,
+            backoff_s=backoff_s,
+            url_validator=url_validator,
         )
     except Exception as exc:
         result["error"] = f"Network error: {exc}"
@@ -363,45 +391,63 @@ def poll_shop(
         result["error"] = "Unparseable MCP initialize response"
         return result
 
+    # Best-effort MCP lifecycle notification (some servers return 202/204; older servers may ignore)
     try:
         post_jsonrpc(
             url,
             {"jsonrpc": "2.0", "method": "notifications/initialized"},
             session_id=session_id,
             timeout=min(timeout, 8.0),
+            url_validator=url_validator,
         )
-    except Exception:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
         pass
 
+    # Discover all tools via tools/list with MCP cursor pagination
     try:
-        t_status, _, t_parsed, _ = post_with_retry(
-            url,
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
-            session_id=session_id,
-            timeout=timeout,
-            retries=retries,
-        )
-        if 200 <= t_status < 300 and t_parsed and isinstance(t_parsed.get("result"), dict):
-            raw_tools = t_parsed["result"].get("tools") or []
-            cleaned_tools = []
-            for tool in raw_tools:
+        cleaned_tools: list[dict[str, Any]] = []
+        seen_names: set[str] = set()
+        cursor: str | None = None
+        for page in range(MAX_TOOL_PAGES):
+            params: dict[str, Any] = {"cursor": cursor} if cursor else {}
+            t_status, _, t_parsed, _ = post_with_retry(
+                url,
+                {"jsonrpc": "2.0", "id": 2 + page, "method": "tools/list", "params": params},
+                session_id=session_id,
+                timeout=timeout,
+                retries=retries,
+                backoff_s=backoff_s,
+                url_validator=url_validator,
+            )
+            if not (200 <= t_status < 300 and t_parsed and isinstance(t_parsed.get("result"), dict)):
+                break
+            page_result = t_parsed["result"]
+            for tool in page_result.get("tools") or []:
                 if not isinstance(tool, dict) or not tool.get("name"):
                     continue
+                name = sanitize_text(str(tool["name"]), max_len=MAX_TOOL_NAME)
+                if name in seen_names:
+                    continue
+                seen_names.add(name)
                 cleaned_tools.append(
                     {
-                        "name": sanitize_text(str(tool["name"]), max_len=MAX_TOOL_NAME),
+                        "name": name,
                         "description": sanitize_text(str(tool.get("description") or ""), max_len=MAX_TOOL_DESC),
                         "inputSchema": tool.get("inputSchema") or {},
                     }
                 )
-            result["tools"] = cleaned_tools
+            next_cursor = page_result.get("nextCursor")
+            if not isinstance(next_cursor, str) or not next_cursor or next_cursor == cursor:
+                break
+            cursor = next_cursor
+        result["tools"] = cleaned_tools
     except Exception as exc:
         result["error"] = f"tools/list failed: {exc}"
 
     if poll_capabilities:
         cap_tools = mcp.get("poll_capability_tools") or []
         discovered_names = {t["name"] for t in result["tools"]}
-        for idx, tool_name in enumerate(cap_tools, start=10):
+        for idx, tool_name in enumerate(cap_tools, start=20):
             if discovered_names and tool_name not in discovered_names:
                 continue
             try:
@@ -415,16 +461,29 @@ def poll_shop(
                     },
                     session_id=session_id,
                     timeout=timeout,
+                    url_validator=url_validator,
                 )
                 if 200 <= c_status < 300 and c_parsed and isinstance(c_parsed.get("result"), dict):
                     tool_res = c_parsed["result"]
                     if tool_res.get("isError"):
                         continue
                     result["capabilities"][tool_name] = cap_payload(tool_res)
-            except Exception:
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError):
                 continue
 
     return result
+
+
+def load_json_or_default(path: Path, default: dict[str, Any]) -> dict[str, Any]:
+    """Load an existing JSON document, logging a clear warning if the file is unreadable or corrupt."""
+    if not path.exists():
+        return default
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+        return parsed if isinstance(parsed, dict) else default
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Warning: could not parse {path}: {exc}", file=sys.stderr)
+        return default
 
 
 def build_lean_status(
@@ -483,7 +542,7 @@ def has_meaningful_change(existing_path: Path, new_status: dict[str, Any]) -> bo
         return True
     try:
         old_status = json.loads(existing_path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, json.JSONDecodeError):
         return True
     return build_meaningful_snapshot(old_status) != build_meaningful_snapshot(new_status)
 
@@ -749,16 +808,12 @@ def main() -> int:
     all_shops = shops_doc["shops"]
 
     if args.render_offline:
-        existing_status_doc: dict[str, Any] = {
+        default_status = {
             "schema_version": shops_doc["schema_version"],
             "generated_at": None,
             "shops": {},
         }
-        if args.status_out.exists():
-            try:
-                existing_status_doc = json.loads(args.status_out.read_text(encoding="utf-8"))
-            except Exception:
-                pass
+        existing_status_doc = load_json_or_default(args.status_out, default_status)
         merged = build_merged_directory(shops_doc, existing_status_doc)
         args.directory_out.write_text(format_compact_directory(merged), encoding="utf-8")
         table_md = render_readme_table(all_shops, existing_status_doc.get("shops") or {})
@@ -807,6 +862,16 @@ def main() -> int:
             print(f"[{state:7s}] {shop['id']:28s} http={http_st} url={qurl}" + (f" err={err}" if err else ""))
             if not ok:
                 failures += 1
+            llms_url = shop.get("llms_txt")
+            if llms_url:
+                llms_ok, llms_st, llms_err = probe_web_url(llms_url, timeout=min(args.timeout, 10.0))
+                lstate = "LLMS-OK" if llms_ok else "LLMS-ER"
+                print(
+                    f"[{lstate:7s}] {shop['id']:28s} http={llms_st} llms_txt={llms_url}"
+                    + (f" err={llms_err}" if llms_err else "")
+                )
+                if not llms_ok:
+                    failures += 1
         else:
             print(f"[WEB    ] {shop['id']:28s} quote_url={qurl}")
 
@@ -820,15 +885,11 @@ def main() -> int:
         cache_changed = write_shop_caches(args.cache_dir, full_results, active_mcp_ids=active_mcp_ids)
         status_changed = has_meaningful_change(args.status_out, lean_status_doc)
 
-        # Preserve prior timestamp if only shops.yaml metadata changed without a live status change
         effective_status_doc = lean_status_doc
         if not status_changed and not args.force_write and args.status_out.exists():
-            try:
-                old_doc = json.loads(args.status_out.read_text(encoding="utf-8"))
-                effective_status_doc = dict(lean_status_doc)
-                effective_status_doc["generated_at"] = old_doc.get("generated_at")
-            except Exception:
-                pass
+            old_doc = load_json_or_default(args.status_out, lean_status_doc)
+            effective_status_doc = dict(lean_status_doc)
+            effective_status_doc["generated_at"] = old_doc.get("generated_at")
 
         merged = build_merged_directory(shops_doc, effective_status_doc)
         new_dir_text = format_compact_directory(merged)

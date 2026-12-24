@@ -35,35 +35,4 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          python - <<'PY'
-          import os, subprocess, sys, yaml
-
-          base_sha = os.environ["BASE_SHA"]
-          proc = subprocess.run(
-              ["git", "show", f"{base_sha}:shops.yaml"],
-              capture_output=True,
-              text=True,
-          )
-          if proc.returncode == 0:
-              old_shops = {s["id"]: s for s in yaml.safe_load(proc.stdout).get("shops", [])}
-          elif "exists on disk, but not in" in proc.stderr or "does not exist" in proc.stderr:
-              old_shops = {}
-          else:
-              print("Failed to read base shops.yaml:", proc.stderr, file=sys.stderr)
-              sys.exit(1)
-
-          with open("shops.yaml", "r", encoding="utf-8") as fh:
-              new_shops = {s["id"]: s for s in yaml.safe_load(fh).get("shops", [])}
-
-          changed = [sid for sid, data in new_shops.items() if old_shops.get(sid) != data]
-          if not changed:
-              print("No shop entries added or modified.")
-              sys.exit(0)
-
-          cmd = [sys.executable, "scripts/poll.py", "--check-only"]
-          for sid in changed:
-              cmd.extend(["--shop", sid])
-          print("Probing changed shops:", changed)
-          sys.exit(subprocess.call(cmd))
-          PY
+        run: python scripts/check_pr_shops.py --base-sha "$BASE_SHA"

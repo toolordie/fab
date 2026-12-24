@@ -55,8 +55,8 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git config user.name "toolordie-bot"
-          git config user.email "bot@toolordie.org"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status.json directory.json README.md cache
           git commit -m "chore: refresh live MCP status, tools, and cache"
           git push
