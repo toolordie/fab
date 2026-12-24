@@ -338,5 +338,288 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_service_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "BrallyWorks, Orlando, Florida, USA. Ships to: United States only.\nPrinter: Bambu Lab P2S (FDM), build volume 256 × 256 × 256 mm.\nIn stock: ASA (Black, Grey); PETG (Black, Grey, Klein Blue, Red, White); PLA+ (Beige, Black, Bone White, Coffee Brown, Green, Grey, Klein Blue, Olive Green, Orange, Red, White, Yellow).\nPricing: Every quote comes from actually slicing your file, so the price reflects your part's print time and material, plus a small handling fee. The minimum is $4 per printed plate (one or more parts printed together).\nShipping: Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it."
+        }
+      ],
+      "structuredContent": {
+        "business": {
+          "name": "BrallyWorks",
+          "location": "Orlando, Florida, USA",
+          "shipsTo": "United States only",
+          "contact": "support@brallyworks.com",
+          "website": "https://www.brallyworks.com"
+        },
+        "printer": {
+          "model": "Bambu Lab P2S (FDM)",
+          "buildVolumeMm": {
+            "x": 256,
+            "y": 256,
+            "z": 256
+          },
+          "nozzleMm": 0.4,
+          "process": "FDM, 0.2 mm layers by default; settings in a Bambu Studio 3MF are kept when they're within limits."
+        },
+        "fileFormats": {
+          "orderable": [
+            "3MF",
+            "STL",
+            "STEP"
+          ],
+          "notes": [
+            "OBJ gets a price estimate only.",
+            "STL files have no units: 1 unit = 1 mm unless you say they're in inches.",
+            "OpenSCAD code can be sent to quote_print and is rendered on our server."
+          ]
+        },
+        "materials": [
+          {
+            "material": "ASA",
+            "colors": [
+              {
+                "name": "Black",
+                "hex": "#000000"
+              },
+              {
+                "name": "Grey",
+                "hex": "#75787b"
+              }
+            ]
+          },
+          {
+            "material": "PETG",
+            "colors": [
+              {
+                "name": "Black",
+                "hex": "#000000"
+              },
+              {
+                "name": "Grey",
+                "hex": "#75787b"
+              },
+              {
+                "name": "Klein Blue",
+                "hex": "#1729ab"
+              },
+              {
+                "name": "Red",
+                "hex": "#bc2726"
+              },
+              {
+                "name": "White",
+                "hex": "#ffffff"
+              }
+            ]
+          },
+          {
+            "material": "PLA+",
+            "colors": [
+              {
+                "name": "Beige",
+                "hex": "#f0e0d6"
+              },
+              {
+                "name": "Black",
+                "hex": "#26282a"
+              },
+              {
+                "name": "Bone White",
+                "hex": "#eee7d4"
+              },
+              {
+                "name": "Coffee Brown",
+                "hex": "#362111"
+              },
+              {
+                "name": "Green",
+                "hex": "#1daa27"
+              },
+              {
+                "name": "Grey",
+                "hex": "#54565a"
+              },
+              {
+                "name": "Klein Blue",
+                "hex": "#1729ab"
+              },
+              {
+                "name": "Olive Green",
+                "hex": "#5a6d3d"
+              },
+              {
+                "name": "Orange",
+                "hex": "#ef8646"
+              },
+              {
+                "name": "Red",
+                "hex": "#bc2726"
+              },
+              {
+                "name": "White",
+                "hex": "#ffffff"
+              },
+              {
+                "name": "Yellow",
+                "hex": "#fff13f"
+              }
+            ]
+          }
+        ],
+        "pricing": {
+          "minimumPerPlate": "$4",
+          "howPriced": "Every quote comes from actually slicing your file, so the price reflects your part's print time and material, plus a small handling fee. The minimum is $4 per printed plate (one or more parts printed together).",
+          "examples": [
+            "Small spacer clip (26 × 14 × 15 mm, PLA+, 1.3 g): $4",
+            "Desiccant box with lid (110 × 39 × 53 mm, PETG, 29 g): $10.23",
+            "Valve part (78 × 78 × 40 mm, PETG, 47 g): $8.39"
+          ]
+        },
+        "shipping": "Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it.",
+        "howToOrder": [
+          "Get a quote with quote_print. It returns an order link.",
+          "The person opens the link, checks the part, picks colours and options, signs in with a one-time code and pays on brallyworks.com.",
+          "BrallyWorks prints it in Orlando, Florida, inspects it and ships it. The buyer can watch it print on a live camera."
+        ],
+        "links": {
+          "uploadQuote": "https://www.brallyworks.com/upload-quote",
+          "designGuidelines": "https://www.brallyworks.com/3d-printing/design-guidelines",
+          "aiGuide": "https://www.brallyworks.com/ai",
+          "terms": "https://www.brallyworks.com/terms",
+          "privacy": "https://www.brallyworks.com/privacy"
+        },
+        "next_step": "To price a part, call check_printability (rough) or quote_print (exact) with the model.",
+        "upload_page_url": "https://www.brallyworks.com/upload-quote?utm_source=mcp&utm_medium=toolordie-fab-poller&utm_campaign=get_service_info"
+      }
+    },
+    "get_design_guidelines": {
+      "content": [
+        {
+          "type": "text",
+          "text": "## Units and size\n\n- Model in millimetres. STL files carry no units, so 1 unit is read as 1 mm.\n- The part must fit 256 × 256 × 256 mm. Split bigger parts into pieces that join.\n- If the largest side is under 3 mm, the file is probably in centimetres, inches or metres. Rescale it.\n\n## Walls\n\n- Make walls at least 1.2 mm thick (three printed lines). 0.8 mm is the minimum for a wall that holds together.\n- Walls thinner than 0.42 mm (one nozzle line) are dropped by the slicer: they print as gaps or holes, or not at all.\n- Prefer wall thicknesses that are multiples of the line width (0.84, 1.26, 1.68 mm) for clean, gap-free walls.\n- Thin pins and posts under 2 mm across are fragile. Make load-bearing features thicker.\n\n## Holes, clearances and fits\n\n- Small holes print slightly undersized. Add about 0.2 mm to the diameter of holes that take a screw, pin or shaft.\n- Leave 0.3 mm of gap per side between parts that slide or snap together, more for long joints.\n- Holes that run sideways (horizontal) print best as a teardrop or diamond shape, which needs no support.\n\n## Overhangs, bridges and supports\n\n- Surfaces leaning more than 45° from vertical need support. We add supports to STL files automatically, but they leave marks.\n- Flat spans between two supports (bridges) up to about 10 mm print without support.\n- Chamfer the bottom edges instead of rounding them: a 45° chamfer prints cleanly, a fillet on the bottom edge needs support.\n\n## Orientation and the bed\n\n- Give the part a flat face to sit on. A tall, narrow part with a small base may tip over or break off the bed.\n- Layers are weakest when pulled apart. Orient the part so the main load runs along the layers, not across them.\n\n## Text and fine detail\n\n- Raised or engraved text needs strokes at least 0.6 mm wide and 0.6 mm deep.\n- Detail finer than the 0.2 mm layer height won't show on vertical surfaces.\n\n## A clean, printable file\n\n- Export one closed (watertight) solid per part: every edge shared by exactly two faces, normals facing out.\n- Bodies that are meant to be one part should overlap slightly before they are unioned, not just touch. Touching faces leave zero-thickness gaps.\n- Remove stray tiny bodies and construction geometry before exporting.\n- STL, 3MF and STEP can be ordered. A 3MF from Bambu Studio keeps its plates, colours and print settings.\n\n## OpenSCAD tips\n\n- Set $fn = 64 (or $fa = 6; $fs = 0.4) for round parts so curves aren't faceted.\n- When cutting with difference(), make the cutting body 0.01–0.1 mm larger than the part on each open side so no paper-thin skin is left.\n- When joining with union(), overlap bodies by at least 0.01 mm. Coincident faces cause non-manifold edges.\n- Don't use include, use, import or surface: BrallyWorks renders only self-contained code. Put everything in one file.\n- Send the OpenSCAD code itself to quote_print (openscad_source). It is rendered on our server, no export needed.\n\n## CadQuery and build123d tips\n\n- Export STEP or STL in millimetres (cq.exporters.export(part, \"part.stl\", tolerance=0.01, angularTolerance=0.1)).\n- Use .shell() with a thickness of at least 1.2 mm for enclosures.\n- Run part.val().isValid() before exporting; invalid solids slice badly.\n\n## Exporting from other tools\n\n- Export as STL (binary) or 3MF in millimetres, at a fine resolution (0.01 mm deviation).\n- Mesh generators (text-to-3D, scans) often produce open or self-intersecting meshes: check the file with check_printability first.\n\n## Print settings (quote_print `settings`)\nOptional quote_print `settings`; anything left out uses our standard process (0.2 mm layers, 2 walls, 15% grid infill, automatic tree supports, auto-orient). Out-of-range values are refused, never changed.\n- layer_height_mm: 0.08–0.32\n- infill_percent: 0–100 (100 needs infill_pattern set to a solid one: zig-zag, rectilinear, alignedrectilinear, concentric, hilbertcurve, archimedeanchords, octagramspiral)\n- infill_pattern: grid, gyroid, honeycomb, 3dhoneycomb, cubic, adaptivecubic, supportcubic, lightning, triangles, tri-hexagon, line, rectilinear, alignedrectilinear, zig-zag, crosshatch, concentric, hilbertcurve, archimedeanchords, octagramspiral, lockedzag\n- wall_loops: 1–10\n- supports: auto, off\n- seam_position: aligned, nearest, back, random\n- brim_type: auto_brim, brim_ears, outer_only, inner_only, outer_and_inner, no_brim\n- brim_width_mm: 0–20\n- auto_orient: true (default) or false to print as designed"
+        }
+      ],
+      "structuredContent": {
+        "sections": [
+          {
+            "heading": "Units and size",
+            "rules": [
+              "Model in millimetres. STL files carry no units, so 1 unit is read as 1 mm.",
+              "The part must fit 256 × 256 × 256 mm. Split bigger parts into pieces that join.",
+              "If the largest side is under 3 mm, the file is probably in centimetres, inches or metres. Rescale it."
+            ]
+          },
+          {
+            "heading": "Walls",
+            "rules": [
+              "Make walls at least 1.2 mm thick (three printed lines). 0.8 mm is the minimum for a wall that holds together.",
+              "Walls thinner than 0.42 mm (one nozzle line) are dropped by the slicer: they print as gaps or holes, or not at all.",
+              "Prefer wall thicknesses that are multiples of the line width (0.84, 1.26, 1.68 mm) for clean, gap-free walls.",
+              "Thin pins and posts under 2 mm across are fragile. Make load-bearing features thicker."
+            ]
+          },
+          {
+            "heading": "Holes, clearances and fits",
+            "rules": [
+              "Small holes print slightly undersized. Add about 0.2 mm to the diameter of holes that take a screw, pin or shaft.",
+              "Leave 0.3 mm of gap per side between parts that slide or snap together, more for long joints.",
+              "Holes that run sideways (horizontal) print best as a teardrop or diamond shape, which needs no support."
+            ]
+          },
+          {
+            "heading": "Overhangs, bridges and supports",
+            "rules": [
+              "Surfaces leaning more than 45° from vertical need support. We add supports to STL files automatically, but they leave marks.",
+              "Flat spans between two supports (bridges) up to about 10 mm print without support.",
+              "Chamfer the bottom edges instead of rounding them: a 45° chamfer prints cleanly, a fillet on the bottom edge needs support."
+            ]
+          },
+          {
+            "heading": "Orientation and the bed",
+            "rules": [
+              "Give the part a flat face to sit on. A tall, narrow part with a small base may tip over or break off the bed.",
+              "Layers are weakest when pulled apart. Orient the part so the main load runs along the layers, not across them."
+            ]
+          },
+          {
+            "heading": "Text and fine detail",
+            "rules": [
+              "Raised or engraved text needs strokes at least 0.6 mm wide and 0.6 mm deep.",
+              "Detail finer than the 0.2 mm layer height won't show on vertical surfaces."
+            ]
+          },
+          {
+            "heading": "A clean, printable file",
+            "rules": [
+              "Export one closed (watertight) solid per part: every edge shared by exactly two faces, normals facing out.",
+              "Bodies that are meant to be one part should overlap slightly before they are unioned, not just touch. Touching faces leave zero-thickness gaps.",
+              "Remove stray tiny bodies and construction geometry before exporting.",
+              "STL, 3MF and STEP can be ordered. A 3MF from Bambu Studio keeps its plates, colours and print settings."
+            ]
+          },
+          {
+            "heading": "OpenSCAD tips",
+            "rules": [
+              "Set $fn = 64 (or $fa = 6; $fs = 0.4) for round parts so curves aren't faceted.",
+              "When cutting with difference(), make the cutting body 0.01–0.1 mm larger than the part on each open side so no paper-thin skin is left.",
+              "When joining with union(), overlap bodies by at least 0.01 mm. Coincident faces cause non-manifold edges.",
+              "Don't use include, use, import or surface: BrallyWorks renders only self-contained code. Put everything in one file.",
+              "Send the OpenSCAD code itself to quote_print (openscad_source). It is rendered on our server, no export needed."
+            ]
+          },
+          {
+            "heading": "CadQuery and build123d tips",
+            "rules": [
+              "Export STEP or STL in millimetres (cq.exporters.export(part, \"part.stl\", tolerance=0.01, angularTolerance=0.1)).",
+              "Use .shell() with a thickness of at least 1.2 mm for enclosures.",
+              "Run part.val().isValid() before exporting; invalid solids slice badly."
+            ]
+          },
+          {
+            "heading": "Exporting from other tools",
+            "rules": [
+              "Export as STL (binary) or 3MF in millimetres, at a fine resolution (0.01 mm deviation).",
+              "Mesh generators (text-to-3D, scans) often produce open or self-intersecting meshes: check the file with check_printability first."
+            ]
+          }
+        ],
+        "limits": {
+          "nozzleMm": 0.4,
+          "lineWidthMm": 0.42,
+          "minPrintableWallMm": 0.42,
+          "minWallMm": 0.8,
+          "recommendedWallMm": 1.2,
+          "layerHeightMm": 0.2,
+          "maxOverhangDeg": 45,
+          "maxBridgeMm": 10,
+          "holeClearanceMm": 0.2,
+          "slidingFitClearanceMm": 0.3,
+          "minEmbossMm": 0.6,
+          "suspiciouslySmallMm": 3,
+          "buildVolumeMm": {
+            "x": 256,
+            "y": 256,
+            "z": 256
+          }
+        },
+        "print_settings": {
+          "note": "Optional quote_print `settings`; anything left out uses our standard process (0.2 mm layers, 2 walls, 15% grid infill, automatic tree supports, auto-orient). Out-of-range values are refused, never changed.",
+          "layer_height_mm": "0.08–0.32",
+          "infill_percent": "0–100 (100 needs infill_pattern set to a solid one: zig-zag, rectilinear, alignedrectilinear, concentric, hilbertcurve, archimedeanchords, octagramspiral)",
+          "infill_pattern": "grid, gyroid, honeycomb, 3dhoneycomb, cubic, adaptivecubic, supportcubic, lightning, triangles, tri-hexagon, line, rectilinear, alignedrectilinear, zig-zag, crosshatch, concentric, hilbertcurve, archimedeanchords, octagramspiral, lockedzag",
+          "wall_loops": "1–10",
+          "supports": "auto, off",
+          "seam_position": "aligned, nearest, back, random",
+          "brim_type": "auto_brim, brim_ears, outer_only, inner_only, outer_and_inner, no_brim",
+          "brim_width_mm": "0–20",
+          "auto_orient": "true (default) or false to print as designed"
+        },
+        "next_step": "When the model is ready, call check_printability or quote_print with it.",
+        "upload_page_url": "https://www.brallyworks.com/upload-quote?utm_source=mcp&utm_medium=toolordie-fab-poller&utm_campaign=get_design_guidelines"
+      }
+    }
+  }
 }

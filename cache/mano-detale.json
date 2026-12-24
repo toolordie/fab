@@ -89,5 +89,309 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_print_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"currency\":\"EUR\",\"materials\":[{\"id\":\"pla-basic\",\"name\":\"PLA Basic\",\"family\":\"PLA\",\"description\":{\"en\":\"All-rounder: rigid, precise, great surface. Ideal for prototypes, décor, brackets. Not for >55 °C environments.\",\"lt\":\"Universalus, tvirtas ir tikslus. Puikiai tinka prototipams, dekorui, laikikliams. Netinka >55 °C temperatūrai.\"},\"multiColor\":true,\"supportsAllowed\":true,\"colors\":[{\"id\":\"white\",\"name\":{\"en\":\"White\",\"lt\":\"Balta\"},\"hex\":\"#F4F4F2\",\"inStock\":true},{\"id\":\"black\",\"name\":{\"en\":\"Black\",\"lt\":\"Juoda\"},\"hex\":\"#111111\",\"inStock\":true},{\"id\":\"grey\",\"name\":{\"en\":\"Grey\",\"lt\":\"Pilka\"},\"hex\":\"#8E9196\",\"inStock\":true},{\"id\":\"red\",\"name\":{\"en\":\"Red\",\"lt\":\"Raudona\"},\"hex\":\"#D7263D\",\"inStock\":true},{\"id\":\"orange\",\"name\":{\"en\":\"Orange\",\"lt\":\"Oranžinė\"},\"hex\":\"#FF6A13\",\"inStock\":true},{\"id\":\"yellow\",\"name\":{\"en\":\"Yellow\",\"lt\":\"Geltona\"},\"hex\":\"#F4EE2A\",\"inStock\":true},{\"id\":\"brown\",\"name\":{\"en\":\"Brown\",\"lt\":\"Ruda\"},\"hex\":\"#9D432C\",\"inStock\":true},{\"id\":\"cocoa-brown\",\"name\":{\"en\":\"Cocoa Brown\",\"lt\":\"Kakavos ruda\"},\"hex\":\"#6F5034\",\"inStock\":true},{\"id\":\"green\",\"name\":{\"en\":\"Green\",\"lt\":\"Žalia\"},\"hex\":\"#2E9E5B\",\"inStock\":true},{\"id\":\"blue\",\"name\":{\"en\":\"Blue\",\"lt\":\"Mėlyna\"},\"hex\":\"#1F5FBF\",\"inStock\":true},{\"id\":\"purple\",\"name\":{\"en\":\"Purple\",\"lt\":\"Violetinė\"},\"hex\":\"#6E3CBC\",\"inStock\":true},{\"id\":\"pink\",\"name\":{\"en\":\"Pink\",\"lt\":\"Rožinė\"},\"hex\":\"#F26BB0\",\"inStock\":true}]},{\"id\":\"pla-matte\",\"name\":\"PLA Matte\",\"family\":\"PLA\",\"description\":{\"en\":\"Matte finish that hides layer lines. Best for décor and products that need a premium look.\",\"lt\":\"Matinis, be blizgesio paviršius – sluoksniai beveik nematomi. Dekorui ir gaminiams, kurie turi atrodyti brangiai.\"},\"multiColor\":true,\"supportsAllowed\":true,\"colors\":[{\"id\":\"ivory\",\"name\":{\"en\":\"Ivory White\",\"lt\":\"Dramblio kaulo\"},\"hex\":\"#EFEAE0\",\"inStock\":true},{\"id\":\"charcoal\",\"name\":{\"en\":\"Charcoal\",\"lt\":\"Anglies juoda\"},\"hex\":\"#2B2B2B\",\"inStock\":true},{\"id\":\"ash\",\"name\":{\"en\":\"Ash Grey\",\"lt\":\"Pelenų pilka\"},\"hex\":\"#9A9A94\",\"inStock\":true},{\"id\":\"sage\",\"name\":{\"en\":\"Sage Green\",\"lt\":\"Šalavijo žalia\"},\"hex\":\"#8FA98F\",\"inStock\":true},{\"id\":\"terracotta\",\"name\":{\"en\":\"Terracotta\",\"lt\":\"Terakota\"},\"hex\":\"#C8623E\",\"inStock\":true},{\"id\":\"sky\",\"name\":{\"en\":\"Sky Blue\",\"lt\":\"Dangaus mėlyna\"},\"hex\":\"#7FB3D5\",\"inStock\":true}]},{\"id\":\"petg-hf\",\"name\":\"PETG\",\"family\":\"PETG\",\"description\":{\"en\":\"Heat (~70 °C), impact and moisture resistant. For functional parts, outdoor, automotive, kitchen use.\",\"lt\":\"Atsparus temperatūrai (~70 °C), smūgiams ir drėgmei. Funkcinėms detalėms lauke, automobiliui, virtuvei.\"},\"multiColor\":true,\"supportsAllowed\":true,\"colors\":[{\"id\":\"white\",\"name\":{\"en\":\"White\",\"lt\":\"Balta\"},\"hex\":\"#F2F2F0\",\"inStock\":true},{\"id\":\"black\",\"name\":{\"en\":\"Black\",\"lt\":\"Juoda\"},\"hex\":\"#141414\",\"inStock\":true},{\"id\":\"clear\",\"name\":{\"en\":\"Translucent\",\"lt\":\"Permatoma\"},\"hex\":\"#DDE7EE\",\"inStock\":true},{\"id\":\"blue\",\"name\":{\"en\":\"Blue\",\"lt\":\"Mėlyna\"},\"hex\":\"#2C63C9\",\"inStock\":true},{\"id\":\"orange\",\"name\":{\"en\":\"Orange\",\"lt\":\"Oranžinė\"},\"hex\":\"#F26A1B\",\"inStock\":true}]}],\"layerHeights\":[0.12,0.16,0.2,0.28],\"defaultLayerHeight\":0.2,\"infillOptions\":[10,15,20,30,50,100],\"defaultInfillPercent\":15,\"buildVolumeMm\":{\"x\":256,\"y\":256,\"z\":256},\"quantity\":{\"min\":1,\"max\":999,\"default\":1},\"scalePercent\":{\"min\":1,\"max\":2540,\"default\":100},\"maxExtraColors\":3,\"supportsDefault\":false,\"formats\":[\"stl\",\"3mf\",\"obj\"],\"maxInlineFileBytes\":3145728,\"browserUpload\":{\"url\":\"https://www.manodetale.lt/en/print\",\"maxBytes\":62914560}}"
+        }
+      ],
+      "structuredContent": {
+        "currency": "EUR",
+        "materials": [
+          {
+            "id": "pla-basic",
+            "name": "PLA Basic",
+            "family": "PLA",
+            "description": {
+              "en": "All-rounder: rigid, precise, great surface. Ideal for prototypes, décor, brackets. Not for >55 °C environments.",
+              "lt": "Universalus, tvirtas ir tikslus. Puikiai tinka prototipams, dekorui, laikikliams. Netinka >55 °C temperatūrai."
+            },
+            "multiColor": true,
+            "supportsAllowed": true,
+            "colors": [
+              {
+                "id": "white",
+                "name": {
+                  "en": "White",
+                  "lt": "Balta"
+                },
+                "hex": "#F4F4F2",
+                "inStock": true
+              },
+              {
+                "id": "black",
+                "name": {
+                  "en": "Black",
+                  "lt": "Juoda"
+                },
+                "hex": "#111111",
+                "inStock": true
+              },
+              {
+                "id": "grey",
+                "name": {
+                  "en": "Grey",
+                  "lt": "Pilka"
+                },
+                "hex": "#8E9196",
+                "inStock": true
+              },
+              {
+                "id": "red",
+                "name": {
+                  "en": "Red",
+                  "lt": "Raudona"
+                },
+                "hex": "#D7263D",
+                "inStock": true
+              },
+              {
+                "id": "orange",
+                "name": {
+                  "en": "Orange",
+                  "lt": "Oranžinė"
+                },
+                "hex": "#FF6A13",
+                "inStock": true
+              },
+              {
+                "id": "yellow",
+                "name": {
+                  "en": "Yellow",
+                  "lt": "Geltona"
+                },
+                "hex": "#F4EE2A",
+                "inStock": true
+              },
+              {
+                "id": "brown",
+                "name": {
+                  "en": "Brown",
+                  "lt": "Ruda"
+                },
+                "hex": "#9D432C",
+                "inStock": true
+              },
+              {
+                "id": "cocoa-brown",
+                "name": {
+                  "en": "Cocoa Brown",
+                  "lt": "Kakavos ruda"
+                },
+                "hex": "#6F5034",
+                "inStock": true
+              },
+              {
+                "id": "green",
+                "name": {
+                  "en": "Green",
+                  "lt": "Žalia"
+                },
+                "hex": "#2E9E5B",
+                "inStock": true
+              },
+              {
+                "id": "blue",
+                "name": {
+                  "en": "Blue",
+                  "lt": "Mėlyna"
+                },
+                "hex": "#1F5FBF",
+                "inStock": true
+              },
+              {
+                "id": "purple",
+                "name": {
+                  "en": "Purple",
+                  "lt": "Violetinė"
+                },
+                "hex": "#6E3CBC",
+                "inStock": true
+              },
+              {
+                "id": "pink",
+                "name": {
+                  "en": "Pink",
+                  "lt": "Rožinė"
+                },
+                "hex": "#F26BB0",
+                "inStock": true
+              }
+            ]
+          },
+          {
+            "id": "pla-matte",
+            "name": "PLA Matte",
+            "family": "PLA",
+            "description": {
+              "en": "Matte finish that hides layer lines. Best for décor and products that need a premium look.",
+              "lt": "Matinis, be blizgesio paviršius – sluoksniai beveik nematomi. Dekorui ir gaminiams, kurie turi atrodyti brangiai."
+            },
+            "multiColor": true,
+            "supportsAllowed": true,
+            "colors": [
+              {
+                "id": "ivory",
+                "name": {
+                  "en": "Ivory White",
+                  "lt": "Dramblio kaulo"
+                },
+                "hex": "#EFEAE0",
+                "inStock": true
+              },
+              {
+                "id": "charcoal",
+                "name": {
+                  "en": "Charcoal",
+                  "lt": "Anglies juoda"
+                },
+                "hex": "#2B2B2B",
+                "inStock": true
+              },
+              {
+                "id": "ash",
+                "name": {
+                  "en": "Ash Grey",
+                  "lt": "Pelenų pilka"
+                },
+                "hex": "#9A9A94",
+                "inStock": true
+              },
+              {
+                "id": "sage",
+                "name": {
+                  "en": "Sage Green",
+                  "lt": "Šalavijo žalia"
+                },
+                "hex": "#8FA98F",
+                "inStock": true
+              },
+              {
+                "id": "terracotta",
+                "name": {
+                  "en": "Terracotta",
+                  "lt": "Terakota"
+                },
+                "hex": "#C8623E",
+                "inStock": true
+              },
+              {
+                "id": "sky",
+                "name": {
+                  "en": "Sky Blue",
+                  "lt": "Dangaus mėlyna"
+                },
+                "hex": "#7FB3D5",
+                "inStock": true
+              }
+            ]
+          },
+          {
+            "id": "petg-hf",
+            "name": "PETG",
+            "family": "PETG",
+            "description": {
+              "en": "Heat (~70 °C), impact and moisture resistant. For functional parts, outdoor, automotive, kitchen use.",
+              "lt": "Atsparus temperatūrai (~70 °C), smūgiams ir drėgmei. Funkcinėms detalėms lauke, automobiliui, virtuvei."
+            },
+            "multiColor": true,
+            "supportsAllowed": true,
+            "colors": [
+              {
+                "id": "white",
+                "name": {
+                  "en": "White",
+                  "lt": "Balta"
+                },
+                "hex": "#F2F2F0",
+                "inStock": true
+              },
+              {
+                "id": "black",
+                "name": {
+                  "en": "Black",
+                  "lt": "Juoda"
+                },
+                "hex": "#141414",
+                "inStock": true
+              },
+              {
+                "id": "clear",
+                "name": {
+                  "en": "Translucent",
+                  "lt": "Permatoma"
+                },
+                "hex": "#DDE7EE",
+                "inStock": true
+              },
+              {
+                "id": "blue",
+                "name": {
+                  "en": "Blue",
+                  "lt": "Mėlyna"
+                },
+                "hex": "#2C63C9",
+                "inStock": true
+              },
+              {
+                "id": "orange",
+                "name": {
+                  "en": "Orange",
+                  "lt": "Oranžinė"
+                },
+                "hex": "#F26A1B",
+                "inStock": true
+              }
+            ]
+          }
+        ],
+        "layerHeights": [
+          0.12,
+          0.16,
+          0.2,
+          0.28
+        ],
+        "defaultLayerHeight": 0.2,
+        "infillOptions": [
+          10,
+          15,
+          20,
+          30,
+          50,
+          100
+        ],
+        "defaultInfillPercent": 15,
+        "buildVolumeMm": {
+          "x": 256,
+          "y": 256,
+          "z": 256
+        },
+        "quantity": {
+          "min": 1,
+          "max": 999,
+          "default": 1
+        },
+        "scalePercent": {
+          "min": 1,
+          "max": 2540,
+          "default": 100
+        },
+        "maxExtraColors": 3,
+        "supportsDefault": false,
+        "formats": [
+          "stl",
+          "3mf",
+          "obj"
+        ],
+        "maxInlineFileBytes": 3145728,
+        "browserUpload": {
+          "url": "https://www.manodetale.lt/en/print",
+          "maxBytes": 62914560
+        }
+      },
+      "isError": false
+    }
+  }
 }

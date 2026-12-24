@@ -25,21 +25,25 @@ shops:
       registry_id: com.oshcut/mcp
       auth: none
       checkout: cart-url
-      poll_capability_tools: [get_capabilities, list_materials, list_hardware, list_powder_colors, list_taps]
+      poll_capability_tools: [get_capabilities, list_powder_colors, list_taps]
     processes:
       sheet-metal:
         file_formats: [STEP, IGES, DXF, SVG, AI, SLDPRT]
-        materials: [5052-H32, 6061-T6, "304", "316", A36, "1008", C260, C110]
+        materials: [5052-H32, 6061-T6, "304", "316", A36, "1008", C260, C110, Brass, Bronze, Nickel]
         tolerance_mm: 0.127
         max_thickness_mm: 25.4
-        notes: Fiber laser cutting, press-brake bending, PEM hardware, tapping, countersinking, powder coat.
+        max_file_mb: 100
+        notes: Fiber laser cutting, press-brake bending, PEM hardware, tapping, countersinking, engraving, deburring, powder coat (max sheet 3022.6 x 1498.6 mm).
       tube-laser:
-        file_formats: [STEP]
-        materials: [6061-T6, "304", A500]
+        file_formats: [STEP, IGES, SLDPRT, spec-only]
+        materials: [6061-T6, "304", A500, Copper]
+        max_file_mb: 100
       tube-bending:
-        file_formats: [STEP]
+        file_formats: [STEP, IGES, SLDPRT, spec-only]
         max_od_mm: 50.8
-    notes: Keyless DFM, quoting, and cart building across 500+ sheet/plate/tube stock options.
+        max_file_mb: 100
+        notes: Round tube bending only (no square/rectangular tube or pipe bending).
+    notes: Keyless DFM, quoting, and cart building across 500+ sheet/plate/tube stock options (MCP defaults to inches).
 
   - id: fabworks
     name: Fabworks
@@ -92,16 +96,19 @@ shops:
       url: https://api.rmfg.com/mcp
       transport: streamable-http
       auth: tiered
-      auth_note: No auth required to start quoting (begin_project issues temp project_key); OAuth/API key optional.
+      auth_note: Keyless quoting & cart-url via begin_project (temp project_key); optional OAuth via connect_account for order tracking.
       checkout: cart-url
+      poll_capability_tools: [get_agent_guidance]
     processes:
       sheet-metal:
         file_formats: [STEP]
         materials: [Aluminum, Mild Steel, Stainless Steel]
-        notes: Laser cutting, press-brake bending, PEM hardware, tapping, countersinking, welding, powder coat.
+        max_file_mb: 50
+        notes: Laser cutting, press-brake bending, PEM hardware, tapping, countersinking, welding, powder coat (presigned STEP upload only; no base64).
       tube-laser:
         file_formats: [STEP]
         materials: [Aluminum, Mild Steel, Stainless Steel]
+        max_file_mb: 50
     notes: Quote-before-signup workflow returning a cart URL for human checkout.
 
   - id: kerf-au
@@ -134,40 +141,18 @@ shops:
         notes: Metal waterjet cutting only (no stone, glass, rubber, or foam).
     notes: Melbourne metal fiber-laser and waterjet cutting shop.
 
-  - id: metal-fabrication-quotes-uk
-    name: Metal Fabrication Quotes
-    website: https://metalfabricationquotes.co.uk
-    official: true
-    type: broker
-    category: sheet-metal
-    manufactured_in:
-      sheet-metal: [GB]
-    ships_to: [GB]
-    mcp:
-      url: https://metalfabricationquotes.co.uk/mcp
-      transport: streamable-http
-      registry_id: uk-co-metalfabricationquotes-site
-      auth: none
-      checkout: rfq
-    processes:
-      sheet-metal:
-        file_formats: [spec-only]
-        notes: Consent-first RFQ routed to up to 3 vetted UK metal fabricators (laser, plasma, waterjet, welding).
-    notes: UK enquiry-routing broker rather than instant CAD pricing.
-
   # ===========================================================================
   # CNC MACHINING
   # ===========================================================================
   - id: kineticad
     name: KinetiCAD
     website: https://kineticad.ai
-    docs_url: https://kineticad.ai/agents.md
+    docs_url: https://get.kineticad.ai/agents
     official: true
     type: broker
     category: cnc
     manufactured_in:
-      cnc-milling: [US]
-      cnc-turning: [US]
+      cnc: [US]
     locations: [US-CA]
     ships_to: [US]
     mcp:
@@ -177,43 +162,11 @@ shops:
       auth: none
       checkout: human-quote
     processes:
-      cnc-milling:
-        file_formats: [STEP, CadQuery, build123d]
-        materials: [6061-T6, 7075-T6, "1045", "304", POM-C]
-        notes: AI CAM toolpath planner routing production to partner US CNC machine shops; up to 1000 mm length.
-      cnc-turning:
-        file_formats: [STEP, CadQuery, build123d]
-        materials: [6061-T6, 7075-T6, "1045", "304", POM-C]
-    notes: Accepts STEP or raw CadQuery/build123d Python code; price_part returns estimates before confirmed email quote.
-
-  - id: cimtech-manufacturing
-    name: Cimtech Manufacturing
-    website: https://cimtechmanufacturing.com
-    official: true
-    type: direct
-    category: cnc
-    incorporated_in: US
-    manufactured_in:
-      cnc-milling: [US]
-      metal-fab: [US]
-    locations: [US-UT]
-    certifications: [ISO-9001]
-    mcp:
-      url: https://mcp.cimtechmanufacturing.com/mcp
-      transport: streamable-http
-      registry_id: com-cimtechmanufacturing-manufacturing
-      auth: none
-      checkout: rfq
-      poll_capability_tools: [get_company_info, list_capabilities]
-    processes:
-      cnc-milling:
-        file_formats: [spec-only]
-        tolerance_mm: 0.00254
-        notes: Multi-axis CNC machining with CMM inspection; RFQ/capabilities workflow (no instant CAD checkout).
-      metal-fab:
-        file_formats: [spec-only]
-        notes: Custom cutting, forming, and welding via RFQ.
-    notes: Provo, UT precision machine shop exposing capabilities and quote-request tools.
+      cnc:
+        file_formats: [CadQuery]
+        materials: ["6061", "7075", "1045", "304", Acetal]
+        notes: AI CAM toolpath planner routing to partner US CNC shops (up to 1000 mm); MCP build_part runs CadQuery + math only (STEP upload is web UI only).
+    notes: Instant CNC price_part estimates from CadQuery code; order confirmation sent by email within 1 business day.
 
   # ===========================================================================
   # METAL CASTING
@@ -221,6 +174,7 @@ shops:
   - id: digital-metal
     name: Digital Metal
     website: https://www.digitalmetal.io
+    docs_url: https://www.digitalmetal.io/resources/mcp
     official: true
     type: direct
     category: casting
@@ -228,20 +182,21 @@ shops:
     manufactured_in:
       investment-casting: [US]
     locations: [US-CA, US-TX]
-    ships_to: [US]
+    ships_to: [US, CA, MX, GB, IE, DE, FR, NL, BE, LU, AT, CH, IT, ES, PT, DK, SE, "NO", FI, PL, CZ, AU, NZ, JP, KR, SG, IL, AE, IN, BR]
     mcp:
       url: https://www.digitalmetal.io/api/v1/mcp
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [list_materials, casting_design_rules, get_agent_guidance]
     processes:
       investment-casting:
-        file_formats: [STEP, GLB]
-        materials: [A356, 316L]
+        file_formats: [STEP, IGES, STL, OBJ, 3MF, PLY, GLB]
+        materials: [A356, "304", 17-4PH, "4140"]
         max_build_mm: [300, 195, 290]
         max_file_mb: 25
-        notes: Lost-wax digital investment casting; 2-8 mm walls, ~0.1 mm/cm as-cast tolerance, Ra 3.2 um.
-    notes: Keyless CAD DFM, quoting, and Stripe checkout link generation for cast metal parts.
+        notes: Lost-wax digital investment casting; 2-8 mm walls, ~0.1 mm/cm as-cast tolerance, Ra 3.2 um (base64 cap ~3 MB; presigned PUT up to 25 MB).
+    notes: Keyless CAD DFM, quoting, and Stripe checkout link generation for cast metal parts; ships to 30 countries.
 
   # ===========================================================================
   # MULTI-PROCESS FACTORIES & BROKERS
@@ -268,6 +223,7 @@ shops:
       auth: tiered
       auth_note: Keyless catalog/quoting; self-serve API key (mpn_agent_...) or OAuth for ordering.
       checkout: direct-order
+      poll_capability_tools: [get_capabilities]
     processes:
       cnc:
         file_formats: [STEP]
@@ -284,7 +240,7 @@ shops:
         materials: [PLA, PETG, ABS, ASA, TPU-95A, PA-CF, PETG-CF]
         tolerance_mm: 0.5
         max_file_mb: 95
-    notes: In-house Las Vegas factory; supports both Stripe checkout links and autonomous USDC payment.
+    notes: In-house Las Vegas factory; base64 upload cap ~3 MB (URL/PUT up to 95 MB); requires no_controlled_data attestation; Stripe link or USDC.
 
   - id: maglev
     name: Maglev
@@ -292,7 +248,7 @@ shops:
     docs_url: https://trymaglev.com/docs
     official: true
     type: broker
-    category: multi-process
+    category: cots-components
     incorporated_in: US
     locations: [US-CA]
     ships_to: [US]
@@ -300,20 +256,14 @@ shops:
       url: https://trymaglev.com/mcp
       transport: streamable-http
       auth: tiered
-      auth_note: Keyless catalog & manufacturer search; Bearer API key (mgl_...) for CAD quoting.
+      auth_note: Keyless robotics COTS search & US landed-cost lookup; optional Bearer API key (mgl_...) for RFQ submission.
       checkout: rfq
+      poll_capability_tools: [list_categories]
     processes:
-      cnc:
-        file_formats: [STEP]
-      sheet-metal:
-        file_formats: [STEP]
-      injection-molding:
-        file_formats: [STEP]
-      casting:
-        file_formats: [STEP]
-      wire-harness:
+      mechanical-hardware:
         file_formats: [spec-only]
-    notes: Multi-process manufacturing network plus robotics/hardware COTS catalog with landed-cost quotes.
+        notes: Robotics/drone COTS parts catalog (actuators, motors, compute modules, reducers) with instant US landed-cost lookup.
+    notes: Instant US landed-cost quoting for catalog robotics/drone hardware (also offers partner-shop RFQ discovery).
 
   - id: summonmade
     name: Summonmade
@@ -324,36 +274,58 @@ shops:
     ships_to: [US, GB, EU]
     mcp:
       url: https://summonmade.com/mcp
-      package: summonmade mcp
       transport: streamable-http
       auth: tiered
       auth_note: Keyless catalog & parts search; account sign-in/passkey for draft orders & uploads.
       checkout: cart-url
+      poll_capability_tools: [get_catalog]
     processes:
       pcb:
-        file_formats: [KiCad, Gerber, BOM]
+        file_formats: [KiCad, Gerber, ZIP, BOM]
+        max_file_mb: 50
+        notes: Upload Gerbers as ZIP or send KiCad text via set_board.
       pcba:
-        file_formats: [KiCad, Gerber, BOM]
+        file_formats: [KiCad, Gerber, ZIP, BOM, CSV]
+        max_file_mb: 50
+      stencil:
+        file_formats: [Gerber, ZIP]
+        max_file_mb: 50
+      flex-heater:
+        file_formats: [Gerber, ZIP, STEP, DXF]
+        max_file_mb: 50
       cnc:
         file_formats: [STEP]
+        max_file_mb: 50
       sheet-metal:
         file_formats: [STEP, DXF]
+        max_file_mb: 50
+      fdm:
+        file_formats: [STEP, STL, 3MF, OBJ]
+        materials: [PLA, ABS, ASA, PA12-CF, TPU, PEBA, PEEK, ABS-ESD, PPA-CF, PC-ABS, PEKK]
+        max_file_mb: 50
       sls:
-        file_formats: [STEP, STL, 3MF]
-        materials: [PA12]
+        file_formats: [STEP, STL, 3MF, OBJ]
+        materials: [PA12, PA12-GF]
+        max_file_mb: 50
       mjf:
-        file_formats: [STEP, STL, 3MF]
-        materials: [PA12]
+        file_formats: [STEP, STL, 3MF, OBJ]
+        materials: [PA12, PA11, PAC, PA12S]
+        max_file_mb: 50
       sla:
-        file_formats: [STEP, STL, 3MF]
+        file_formats: [STEP, STL, 3MF, OBJ]
         materials: [Resin]
+        max_file_mb: 50
       dmls:
-        file_formats: [STEP, STL, 3MF]
+        file_formats: [STEP, STL, 3MF, OBJ]
         materials: [Aluminum, Stainless Steel, Titanium]
+        max_file_mb: 50
       mechanical-hardware:
-        file_formats: [BOM, spec-only]
+        file_formats: [BOM, CSV, spec-only]
         notes: COTS mechanical parts catalog (screws, shafts, bearings, profiles).
-    notes: Consolidated hardware manufacturing workbench with DDP (duties/taxes prepaid) shipping to US, GB, and EU.
+      electronic-components:
+        file_formats: [BOM, CSV, spec-only]
+        notes: Electronic component search, loose parts BOM check, and alternatives.
+    notes: Consolidated hardware workbench shipping to US, GB, and EU (orders may undergo review before payment).
 
   - id: everymkr
     name: EveryMkr
@@ -363,23 +335,30 @@ shops:
     type: broker
     category: multi-process
     incorporated_in: US
+    ordering_status: quote-only
+    ordering_status_note: Instant landed-price comparator returning direct supplier links (no checkout in MCP).
     mcp:
       url: https://mcp.everymkr.com/mcp
       transport: streamable-http
       auth: none
-      checkout: cart-url
+      checkout: catalog-only
     processes:
       cnc:
         file_formats: [STEP]
+        max_file_mb: 12
       sheet-metal:
         file_formats: [STEP, DXF]
+        max_file_mb: 12
       3d-printing:
-        file_formats: [STL, STEP, 3MF]
-      pcb:
-        file_formats: [Gerber]
-      packaging:
-        file_formats: [PDF, SVG]
-    notes: Neutral multi-process preflight and landed-price comparator across partner factories.
+        file_formats: [STL, STEP, 3MF, OBJ, spec-only]
+        max_file_mb: 12
+      custom-packaging:
+        file_formats: [PDF, SVG, PNG, JPG, spec-only]
+        max_file_mb: 12
+      stickers-labels:
+        file_formats: [PDF, SVG, PNG, JPG]
+        max_file_mb: 12
+    notes: Multi-process design preflight (via public HTTPS URL, max 12 MB) and floor-price comparator returning direct supplier links.
 
   - id: partpacket
     name: PartPacket
@@ -392,22 +371,25 @@ shops:
       url: https://partpacket.com/mcp
       transport: streamable-http
       auth: tiered
-      auth_note: Keyless quoting; optional Bearer API key (pp_...).
-      checkout: human-quote
+      auth_note: Keyless quoting; optional Bearer API key (pp_test_*/pp_...).
+      checkout: cart-url
+      poll_capability_tools: [list_providers]
     processes:
       fdm:
-        file_formats: [STL]
+        file_formats: [STL, ZIP]
+        materials: [PLA, PETG, ABS, ASA, OPM]
         max_file_mb: 8
-        notes: Routes 3D printing quotes via Slant 3D and Craftcloud.
+        notes: Live instant quoting via Slant 3D and Craftcloud (create_quote supports FDM STL in mm; quote_project accepts ZIP up to 12 MiB).
       sheet-metal:
-        file_formats: [DXF, STEP]
-        notes: Routes sheet metal quotes via OSH Cut.
-      cnc:
-        file_formats: [STEP]
+        file_formats: [DXF, STEP, ZIP]
+        materials: [5052-H32, 6061-T6, "304", A36]
+        max_file_mb: 12
+        notes: Routes sheet metal quotes via OSH Cut and RMFG in quote_project.
       pcb:
         file_formats: [Gerber, ZIP]
-        notes: Estimates PCB costs via OSH Park published pricing.
-    notes: Multi-part project quote router across Slant 3D, Craftcloud, OSH Cut, and OSH Park estimates.
+        max_file_mb: 12
+        notes: Routes PCB quotes via NextPCB and OSH Park published pricing in quote_project.
+    notes: Multi-part project quote router across Slant 3D, Craftcloud, OSH Cut, RMFG, NextPCB, and OSH Park returning direct shop buy links.
 
   - id: afn
     name: Agentic Fabrication Network
@@ -422,21 +404,33 @@ shops:
       url: https://agenticfabricationnetwork.ai/mcp
       transport: streamable-http
       registry_id: ai.agenticfabricationnetwork/ufp
-      auth: api-key
-      auth_note: Self-serve Bearer key (ufp_sk_...) via POST /v1/agents.
+      auth: tiered
+      auth_note: Open MCP discovery; self-serve Bearer key (ufp_sk_...) via POST /v1/agents for quoting/orders.
       checkout: direct-order
     processes:
       cnc:
-        file_formats: [STEP]
+        file_formats: [STEP, IGES]
       sheet-metal:
-        file_formats: [STEP, DXF]
+        file_formats: [STEP, IGES, DXF]
+        max_thickness_mm: 25.4
+      laser-cutting:
+        file_formats: [DXF, STEP, SVG]
       fdm:
-        file_formats: [STL, STEP]
+        file_formats: [STL, STEP, IGES, OBJ, PLY, 3MF]
       sla:
-        file_formats: [STL, STEP]
-      decals:
+        file_formats: [STL, STEP, IGES, OBJ, PLY, 3MF]
+      sls:
+        file_formats: [STL, STEP, IGES, OBJ, PLY, 3MF]
+        materials: [PA12, PA11, PA12-GF, PA12-ESD, TPU]
+      dmls:
+        file_formats: [STL, STEP, IGES, OBJ, PLY, 3MF]
+        materials: [316L, 17-4PH, Ti64, AlSi10Mg, Inconel 718, Copper]
+      elastomer-printing:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [TEPU-30A, TEPU-50A]
+      stickers-labels:
         file_formats: [SVG, PDF, PNG]
-    notes: Universal Fabrication Protocol (UFP) procurement broker; supports Stripe checkout links or capped autonomous pay.
+    notes: Universal Fabrication Protocol (UFP) multi-process broker with hosted payment checkout or saved-card key pay.
 
   - id: cliff
     name: Cliff
@@ -458,69 +452,6 @@ shops:
         file_formats: [STEP, BOM]
     notes: Assembly decomposition, custom CNC shop quoting, and COTS STEP sourcing with unified human checkout.
 
-  - id: hands-for-agents
-    name: Hands for Agents
-    website: https://handsforagents.com
-    llms_txt: https://handsforagents.com/llms.txt
-    official: true
-    type: broker
-    category: multi-process
-    incorporated_in: CZ
-    manufactured_in:
-      fdm: [CZ]
-      cnc: [CZ]
-      sheet-metal: [CZ]
-      assembly-inspection: [CZ]
-    locations: [CZ]
-    ships_to: [GLOBAL]
-    mcp:
-      url: https://mcp.handsforagents.com/mcp
-      package: npx -y handsforagents-mcp
-      transport: streamable-http
-      auth: none
-      checkout: human-quote
-    processes:
-      fdm:
-        file_formats: [STL, STEP, 3MF]
-        notes: In-house Prague FDM printing.
-      cnc:
-        file_formats: [STEP, spec-only]
-        notes: Subcontracted to Czech partner machine shops.
-      sheet-metal:
-        file_formats: [STEP, DXF, spec-only]
-      assembly-inspection:
-        file_formats: [spec-only]
-        notes: Physical assembly, dimensional inspection, functional testing, and repack/ship with photo evidence.
-    notes: EU human-in-the-loop fab and inspection service; fixed-price quotes returned within 24h.
-
-  - id: ce-net
-    name: ce-net
-    website: https://ce-net.com
-    official: true
-    type: broker
-    category: multi-process
-    incorporated_in: SE
-    locations: [SE]
-    ships_to: [GLOBAL]
-    mcp:
-      url: https://ce-net.com/mcp
-      transport: streamable-http
-      auth: tiered
-      auth_note: Keyless public factory discovery at /mcp; OAuth 2.1/passkey at /mcp/account for live orders.
-      checkout: rfq
-    processes:
-      cnc:
-        file_formats: [STEP, BOM, spec-only]
-      3d-printing:
-        file_formats: [STL, STEP, spec-only]
-      injection-molding:
-        file_formats: [STEP, spec-only]
-      sheet-metal:
-        file_formats: [STEP, DXF, spec-only]
-      pcba:
-        file_formats: [Gerber, BOM, spec-only]
-    notes: Global manufacturing network indexing 240,000+ factories across 165 countries plus connected hardware cells.
-
   # ===========================================================================
   # 3D PRINTING — DIRECT US PRINT FARMS & BUREAUS
   # ===========================================================================
@@ -540,14 +471,15 @@ shops:
       url: https://www.slant3d.com/mcp
       transport: streamable-http
       auth: none
-      checkout: direct-order
-      poll_capability_tools: [list_materials]
+      checkout: cart-url
+      poll_capability_tools: [list_materials, get_service_info]
     processes:
       fdm:
         file_formats: [STL]
-        materials: [PLA, PETG, CF-PETG, OPM]
+        materials: [PLA, PETG, PETG-CF, OPM]
         max_file_mb: 40
-    notes: High-volume Boise/Nampa, ID print farm; quotes 1 / 100 / 1000+ tiers with no API key required.
+        notes: CF-PETG is selected via material=PETG + color='cf black' (or filament_id); file_url supports GitHub/Dropbox/Drive/Printables/Thingiverse/MakerWorld or base64.
+    notes: High-volume Boise/Nampa, ID print farm; keyless 1 / 100 / 1000+ quotes returning Stripe checkout links.
 
   - id: ply
     name: ply 3D Printing
@@ -567,18 +499,19 @@ shops:
       registry_id: com-plyparts-ply
       auth: none
       checkout: cart-url
+      poll_capability_tools: [list_materials]
     processes:
       fdm:
-        file_formats: [STL, STEP, IGES, OBJ, 3MF, PLY, GLB]
+        file_formats: [STL, STEP, OBJ, 3MF, spec-only]
         materials: [PLA, PETG, ABS, ASA, TPU, PA-CF]
         max_build_mm: [325, 320, 325]
         max_file_mb: 500
       sla:
-        file_formats: [STL, STEP, IGES, OBJ, 3MF, PLY, GLB]
+        file_formats: [STL, STEP, OBJ, 3MF, spec-only]
         materials: [Standard Resin, Clear Resin, Tough Resin, Elastic Resin]
         max_build_mm: [230, 144, 350]
         max_file_mb: 500
-    notes: Sparks Glencoe, MD facility offering 35 FDM/SLA materials and multi-color 3MF project files.
+    notes: Sparks Glencoe, MD facility (35 FDM/SLA materials + parametric spec-only parts); note MCP price_file requires ChatGPT file attachments (no base64/URL upload).
 
   - id: 3d-services-usa
     name: 3D Services USA
@@ -596,24 +529,26 @@ shops:
       assistant_url: https://3dservicesusa.com/mcp/account
       transport: streamable-http
       auth: tiered
-      auth_note: Public /mcp is keyless for estimates/materials; /mcp/account uses user sign-in for file quotes & orders.
+      auth_note: Public /mcp is keyless for bounding-box estimates & materials; /mcp/account requires sign-in for file quotes & orders.
       checkout: cart-url
+      poll_capability_tools: [list_printing_options]
     processes:
       fdm:
-        file_formats: [STL, STEP, 3MF, OBJ]
-        materials: [PLA, PETG, ABS, PA-CF, PPS-CF]
+        file_formats: [STL, STEP, 3MF, OBJ, spec-only]
+        materials: [PLA, PETG, ABS, ASA, PA6-CF, PPS-CF]
         tolerance_mm: 0.2
         max_build_mm: [350, 320, 325]
       sla:
-        file_formats: [STL, STEP, 3MF, OBJ]
+        file_formats: [STL, STEP, 3MF, OBJ, spec-only]
         materials: [Standard Resin, Tough Resin, Biocompatible Resin]
         tolerance_mm: 0.1
         max_build_mm: [353.2, 198.7, 400]
-    notes: Family-owned Florida facility with 51+ FDM filaments and 21 SLA resins; files remain strictly in the US.
+    notes: Family-owned Florida facility (51+ FDM, 21 SLA resins, files stay in US); public /mcp quotes bounding-box dimensions (spec-only) and links to upload.
 
   - id: aiurion
     name: Aiurion
     website: https://aiurion.com
+    docs_url: https://aiurion.com/mcp-3d-printing
     official: true
     type: direct
     category: 3d-printing
@@ -626,49 +561,17 @@ shops:
       url: https://aiurion.com/api/agent/v1/mcp
       transport: streamable-http
       auth: guest-token
-      auth_note: 24-hour guest token issued via workflow (includes 3 free quotes).
+      auth_note: Open MCP discovery; call printing.sessions.start for a free 24-hour guest token (3 free quotes).
       checkout: cart-url
+      poll_capability_tools: [printing.capabilities.get, get_workbench_capabilities]
     processes:
       fdm:
-        file_formats: [STL, OBJ, STEP, 3MF]
+        file_formats: [STL, OBJ, STEP, 3MF, KiCad, spec-only]
         materials: [PLA, PETG, ASA, PET-CF, PPA-CF, TPU-85A, TPU-95A]
         max_build_mm: [300, 320, 325]
         max_file_mb: 5
+        notes: Also includes parametric workbenches for KiCad PCB enclosures, workholding, TPU grippers, and stamping dies.
     notes: San Francisco engineering FDM bureau (including PPA-CF) with human technician review before payment capture.
-
-  - id: 3d-print-everything
-    name: 3D Print Everything
-    website: https://3dprinteverything.org
-    llms_txt: https://3dprinteverything.org/llms.txt
-    official: true
-    type: direct
-    category: 3d-printing
-    manufactured_in:
-      fdm: [US]
-      sla: [US]
-    locations: [US-TX]
-    ships_to: [US]
-    mcp:
-      url: https://3dprinteverything.org/mcp
-      transport: streamable-http
-      registry_id: org-3dprinteverything-print-shop
-      auth: none
-      checkout: human-quote
-      poll_capability_tools: [get_capabilities]
-    processes:
-      fdm:
-        file_formats: [STL, OBJ, STEP, 3MF, PDF]
-        materials: [PLA, PETG, ABS, ASA, TPU, PA-CF]
-      sla:
-        file_formats: [STL, OBJ, STEP, 3MF]
-        materials: [Resin]
-      sls:
-        file_formats: [STL, OBJ, STEP, 3MF]
-        notes: Fulfilled via production partners.
-      dmls:
-        file_formats: [STL, OBJ, STEP, 3MF]
-        notes: Fulfilled via production partners.
-    notes: Frisco, TX print shop; human estimator confirms quotes and emails customer checkout links.
 
   - id: foundri-labs
     name: Foundri Labs
@@ -676,30 +579,36 @@ shops:
     official: true
     type: direct
     category: 3d-printing
+    incorporated_in: US
     manufactured_in:
       fdm: [US]
       sla: [US]
     locations: [US-CA]
-    ships_to: [US-CA, US-OR, US-WA]
+    ships_to: [US]
     mcp:
       url: https://www.foundrilabs.com/mcp
       transport: streamable-http
       auth: none
-      checkout: human-quote
+      checkout: cart-url
       poll_capability_tools: [get_capabilities]
     processes:
       fdm:
-        file_formats: [STL, OBJ, 3MF]
+        file_formats: [STL, OBJ, 3MF, spec-only]
+        materials: [PLA, PETG, ASA, TPU-95A]
         max_build_mm: [256, 256, 256]
+        max_file_mb: 50
       sla:
-        file_formats: [STL, OBJ, 3MF]
+        file_formats: [STL, OBJ, 3MF, spec-only]
+        materials: [Standard Resin, Clear Resin, Tough Resin, Flexible 80A Resin]
         max_build_mm: [200, 125, 210]
+        max_file_mb: 50
         notes: Formlabs SLA resin printing.
-    notes: Chico, CA shop shipping to CA/OR/WA + local pickup; human confirms quote within 24h.
+    notes: Butte County, CA shop shipping nationwide across the US (+ free local pickup); instant USD quotes via public HTTPS model_url or dimensions.
 
   - id: brallyworks
     name: BrallyWorks
     website: https://brallyworks.com
+    docs_url: https://www.brallyworks.com/ai
     official: true
     type: direct
     category: 3d-printing
@@ -711,14 +620,17 @@ shops:
     mcp:
       url: https://www.brallyworks.com/mcp
       transport: streamable-http
+      registry_id: com.brallyworks/print
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_service_info, get_design_guidelines]
     processes:
       fdm:
         file_formats: [STL, 3MF, STEP, OBJ, OpenSCAD]
-        materials: [PLA, PLA+, PETG, ASA]
+        materials: [PLA+, PETG, ASA]
         max_build_mm: [256, 256, 256]
-    notes: Orlando, FL shop with live Bambu Studio slicing, OpenSCAD preview rendering, and live printer cameras.
+        max_file_mb: 50
+    notes: Orlando, FL shop with live Bambu Studio slicing, OpenSCAD preview rendering, and live printer cameras (base64 max 3 MB; presigned PUT up to 50 MB).
 
   - id: hardcopy-labs
     name: HardCopy Labs
@@ -762,9 +674,11 @@ shops:
       poll_capability_tools: [get_service_info]
     processes:
       fdm:
-        file_formats: [STL, 3MF, STEP, USDZ]
+        file_formats: [STL, 3MF, STEP, USDZ, spec-only]
         materials: [PLA, PETG]
+        max_build_mm: [320, 320, 320]
         max_file_mb: 100
+        notes: 100 MB limit via file_url; 20 MB limit via base64; also offers spec-only parametric catalog items.
     notes: Jacksonville, FL shop shipping nationwide via USPS Ground Advantage.
 
   - id: 3d-printer-on-demand
@@ -784,12 +698,13 @@ shops:
       registry_id: io-github-afontana77-3d-printer-on-demand
       auth: none
       checkout: cart-url
+      poll_capability_tools: [list_materials, get_service_details]
     processes:
       fdm:
         file_formats: [STL, 3MF, STEP, OBJ]
-        materials: [PLA, PETG, PETG-CF, OPM, ABS, PA-CF, TPU]
+        materials: [PLA, PETG, PETG-CF, OPM, ABS, PA-CF]
         max_build_mm: [256, 256, 256]
-    notes: New Jersey US production shop; up to 256 mm instant quote, larger via manual review.
+    notes: New Jersey US production shop (up to 256 mm instant quote, larger via manual review; non-ChatGPT MCP clients pass public HTTPS URLs via quote_from_link).
 
   - id: x3d-studios
     name: X3D Studios
@@ -799,19 +714,27 @@ shops:
     category: 3d-printing
     manufactured_in:
       fdm: [US]
+      sla: [US]
     locations: [US-TX]
-    ships_to: [US, CA, IN]
+    ships_to: [GLOBAL]
     mcp:
       url: https://x3dstudios.com/api/mcp
       transport: streamable-http
-      auth: none
-      checkout: cart-url
+      auth: tiered
+      auth_note: Keyless browsing & rough weight estimates; free X3D API key (Bearer x3d_live_...) required for file quotes & orders.
+      checkout: direct-order
+      poll_capability_tools: [list_materials]
     processes:
       fdm:
-        file_formats: [STL, 3MF, STEP, OBJ]
-        materials: [PLA, PETG, ABS, ASA, TPU-95A]
+        file_formats: [STL, 3MF, GLB]
+        materials: [PLA, PETG, PETG-CF, ABS, ABS-CF, ASA, TPU-95A, TPU-85A, TPU-75A]
         max_build_mm: [340, 320, 340]
-    notes: Austin, TX print farm with 340 x 320 x 340 mm envelope.
+        max_file_mb: 30
+      sla:
+        file_formats: [STL, 3MF, GLB]
+        materials: [Resin]
+        max_file_mb: 30
+    notes: Austin, TX print farm shipping worldwide (India domestic orders use separate x3dstudios.com/in/print portal, not this MCP); supports card-on-file or payment links.
 
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
@@ -826,23 +749,40 @@ shops:
     manufactured_in:
       fdm: [AU]
     locations: [AU-VIC]
-    ships_to: [AU]
+    ships_to: [GLOBAL]
     mcp:
       url: https://mcp.formada3d.com/
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [quote_options, list_categories]
     processes:
       fdm:
-        file_formats: [STL, 3MF, OBJ, STEP]
-        materials: [PLA, PETG, ASA, ABS, TPU, PA-CF]
+        file_formats: [STL, 3MF, OBJ, spec-only]
+        materials: [PLA, PETG, PETG-CF, ASA, ABS, TPU, PA-CF, PC, PEEK, PEKK]
+        max_file_mb: 25
+        notes: 25 MB via URL / 8 MB via base64; STEP/IGES must be uploaded on web quote page.
       sla:
-        file_formats: [STL, 3MF, OBJ, STEP]
+        file_formats: [STL, 3MF, OBJ, spec-only]
+        materials: [Resin]
+        max_file_mb: 25
         notes: Fulfilled via partner network.
       sls:
-        file_formats: [STL, 3MF, OBJ, STEP]
+        file_formats: [STL, 3MF, OBJ, spec-only]
+        materials: [PA12, PA12-GB]
+        max_file_mb: 25
         notes: Fulfilled via partner network.
-    notes: Melbourne in-house FDM shop; resin/nylon/metal routed via partner network.
+      mjf:
+        file_formats: [STL, 3MF, OBJ, spec-only]
+        materials: [PA12]
+        max_file_mb: 25
+        notes: Fulfilled via partner network.
+      dmls:
+        file_formats: [STL, 3MF, OBJ, spec-only]
+        materials: [316L, Ti64]
+        max_file_mb: 25
+        notes: Fulfilled via partner network.
+    notes: Melbourne in-house FDM shop with AUD quoting and international shipping; resin/nylon/metal routed via partner network.
 
   - id: formnord
     name: FormNord
@@ -860,11 +800,14 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_print_service_info]
     processes:
       fdm:
-        file_formats: [STL, 3MF, STEP]
+        file_formats: [STL, 3MF, ZIP]
         materials: [PETG, ABS]
-    notes: Drammen, Norway shop supporting Stripe and Vipps checkout links.
+        max_file_mb: 500
+        notes: Max 300 mm on longest side; 500 MB via URL / 30 MB via base64.
+    notes: Norwegian FDM shop supporting Vipps and card checkout links.
 
   - id: 3d-farmen
     name: 3D Farmen
@@ -882,10 +825,13 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_print_options]
     processes:
       fdm:
-        file_formats: [STL, 3MF, OBJ, STEP]
+        file_formats: [STL, 3MF, OBJ, STEP, spec-only]
         materials: [PLA, PETG, PETG-CF]
+        max_file_mb: 95
+        notes: Also supports parametric spec-only templates/recipes; 95 MB URL / 5 MB base64 cap.
     notes: Kristiansand, Norway single- and multi-color FDM farm shipping via Posten/Bring.
 
   - id: phoenix-additive
@@ -904,12 +850,13 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [list_materials, get_service_info]
     processes:
       fdm:
         file_formats: [STL, STEP, 3MF]
-        materials: [ABS-CF, PA-CF]
+        materials: [PLA, PLA+, PETG, PETG-CF, PET-CF, ABS, ABS-GF, ASA, ASA-CF, PC, Nylon, PA6-CF, PAHT-CF, PPA-CF, PPS-CF, TPU]
         max_file_mb: 250
-    notes: North Wales UK industrial dual-nozzle engineering-polymer FDM bureau.
+    notes: North Wales UK industrial dual-nozzle engineering-polymer FDM bureau (25 filaments; base64 cap 8 MiB).
 
   - id: creative-parrot
     name: The Creative Parrot
@@ -926,10 +873,13 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [list_materials, get_service_info]
     processes:
       fdm:
         file_formats: [STL, STEP, 3MF]
-    notes: North Wales UK multi-color FDM shop.
+        materials: [PLA, PETG, ASA-CF, TPU-75A, TPU-85A, TPU-98A]
+        max_file_mb: 250
+    notes: North Wales UK multi-color FDM shop (250 MiB URL / 8 MiB base64).
 
   - id: 3dnow-uk
     name: 3DNow
@@ -968,11 +918,12 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_service_info, get_upload_page]
     processes:
       fdm:
         file_formats: [STL, 3MF, STEP]
         materials: [PLA, PETG, PETG-CF, TPU, ABS, ASA, PC, Nylon, PA-CF]
-    notes: Basingstoke, UK shop that slices shared cloud file URLs server-side and returns a pre-loaded basket.
+    notes: Basingstoke, UK shop slicing shared Drive/OneDrive/Dropbox/GitHub/Discord URLs server-side and returning a pre-loaded basket.
 
   - id: 3descu
     name: 3Descu
@@ -985,23 +936,26 @@ shops:
       fdm: [RO]
       sla: [RO]
     locations: [RO]
-    ships_to: [EU]
+    ships_to: [EU, GB, CH, "NO"]
     certifications: [ISO-9001]
+    ordering_status: quote-only
+    ordering_status_note: Instant price calculator and model analysis via MCP; place orders on 3descu.com.
     mcp:
       url: https://zzamnvhadwibvafqcfpd.supabase.co/functions/v1/mcp
       transport: streamable-http
       registry_id: io-github-cadi27tech-3descu-quote
       auth: none
-      checkout: cart-url
+      checkout: catalog-only
+      poll_capability_tools: [get_capabilities, list_materials]
     processes:
       fdm:
-        file_formats: [STL, OBJ]
+        file_formats: [STL, OBJ, spec-only]
         materials: [PLA, PETG, ABS, ASA, TPU, PA12, PC, PC-ABS]
         max_build_mm: [500, 500, 500]
       sla:
-        file_formats: [STL, OBJ]
+        file_formats: [STL, OBJ, spec-only]
         materials: [Resin]
-    notes: ISO 9001 Romanian 200+ printer factory with 500 mm single-piece build volume.
+    notes: ISO 9001 Romanian 200+ printer factory with 500 mm single-piece build volume; ships across EU + GB, CH, and NO.
 
   - id: mano-detale
     name: Mano detale
@@ -1014,18 +968,21 @@ shops:
       fdm: [LT]
     locations: [LT]
     ships_to: [LT]
+    ordering_status: quote-only
+    ordering_status_note: Instant preliminary EUR print pricing via MCP (uploaded file deleted after quoting); no MCP checkout.
     mcp:
       url: https://www.manodetale.lt/api/mcp
       transport: streamable-http
       auth: none
-      checkout: cart-url
+      checkout: catalog-only
+      poll_capability_tools: [get_print_options]
     processes:
       fdm:
         file_formats: [STL, OBJ, 3MF]
         materials: [PLA, PETG]
         max_build_mm: [256, 256, 256]
         max_file_mb: 3
-    notes: Klaipeda, Lithuania multi-color FDM shop (up to 4 colors per part).
+    notes: Klaipeda, Lithuania multi-color FDM shop (up to 4 colors per part); MCP provides instant EUR estimates.
 
   - id: ido-3d-printing
     name: IDO 3D Printing
@@ -1092,18 +1049,20 @@ shops:
     mcp:
       url: https://agentprintdesk.com/mcp
       transport: streamable-http
-      auth: api-key
-      auth_note: Verified owner account + agent API key with human-configured spend caps.
+      auth: tiered
+      auth_note: Open MCP discovery; verified owner account + agent API key with spend caps for quoting/orders.
       checkout: direct-order
+      poll_capability_tools: [list_materials]
     processes:
       fdm:
         file_formats: [STL, 3MF]
         materials: [PLA, PETG, ABS, ASA, TPU, PA, PC, PA-CF]
       sla:
         file_formats: [STL, 3MF]
+        materials: [Standard Resin, Tough Resin, 8K Resin, Flexible Resin, Clear Resin, Engineering Resin]
       sls:
         file_formats: [STL, 3MF]
-        materials: [PA12]
+        materials: [PA12, TPU]
       mjf:
         file_formats: [STL, 3MF]
         materials: [PA12]
@@ -1126,43 +1085,20 @@ shops:
     mcp:
       url: https://api.printlooper.com/mcp
       transport: streamable-http
-      auth: oauth
+      auth: tiered
+      auth_note: Keyless URL staging & checkout link creation; OAuth required for local PUT upload or seller tools.
       checkout: cart-url
+      poll_capability_tools: [list_materials, how_to_order_a_print]
     processes:
       fdm:
         file_formats: [STL, 3MF]
-        materials: [PLA, PETG, ABS, TPU]
+        materials: [PLA, PETG, ABS, ASA, TPU, Nylon]
+        max_file_mb: 50
       sla:
         file_formats: [STL, 3MF]
         materials: [Resin]
-    notes: US print shop marketplace quoting by ZIP code.
-
-  - id: printyourduck
-    name: PrintYourDuck
-    website: https://printyourduck.com
-    docs_url: https://github.com/PrintYourDuck/printyourduck-mcp
-    official: true
-    type: broker
-    category: 3d-printing
-    incorporated_in: US
-    ships_to: [US, CA, EU]
-    mcp:
-      url: https://printyourduck.com/api/mcp
-      package: npx -y @printyourduck/mcp
-      transport: streamable-http
-      registry_id: com.printyourduck/quote
-      auth: none
-      checkout: human-quote
-    processes:
-      fdm:
-        file_formats: [STL, STEP, 3MF, OBJ, ZIP]
-        materials: [PLA, PETG, TPU]
-        max_file_mb: 100
-      sla:
-        file_formats: [STL, STEP, 3MF, OBJ, ZIP]
-        materials: [Resin]
-        max_file_mb: 100
-    notes: Manual human quote review service returning hosted payment links after approval.
+        max_file_mb: 50
+    notes: US print shop marketplace filtered by state; stages models via URL and returns a one-time link where buyers see live pricing and pay.
 
   # ===========================================================================
   # PCB FABRICATION & PCBA
@@ -1282,20 +1218,20 @@ shops:
       pcb: [IN]
       3d-printing: [IN]
     locations: [IN]
-    ships_to: [IN]
     mcp:
       url: https://cucircuits.com/mcp
       transport: streamable-http
-      auth: oauth
+      auth: tiered
+      auth_note: Keyless 3D-print uploads & quoting; OAuth sign-in required for PCB uploads and orders.
       checkout: cart-url
     processes:
       pcb:
         file_formats: [Gerber, ZIP]
         materials: [FR-4, MCPCB, Flex, Rigid-Flex]
-        notes: 1-14 layer IPC Class 2/3 PCBs fabricated in Chennai, India.
+        notes: 1-14 layer IPC Class 2/3 PCBs fabricated in Chennai, India (MOQ 5 in steps of 5).
       3d-printing:
-        file_formats: [STL, 3MF, STEP, ZIP]
-    notes: Chennai-based PCB and 3D printing fab with DFM checks and web checkout.
+        file_formats: [STL, 3MF, STEP]
+    notes: Chennai-based PCB and 3D printing fab supporting 8 currencies (INR/USD/EUR/GBP/JPY/KRW/AUD/CAD); verify destination shipping live.
 
   - id: pcb-dog
     name: pcb.dog
@@ -1311,12 +1247,15 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_capabilities]
     processes:
       pcb:
         file_formats: [Gerber, ZIP]
         materials: [FR-4, HASL, ENIG]
-        notes: 2/4/6-layer bare rigid PCBs (0.6-2.0 mm); DDP shipping to US and EU in USD.
-    notes: Keyless Gerber analysis, DFM, and 24-hour draft order links (also accessible at pcb.express).
+        max_build_mm: [400, 500, 2]
+        max_file_mb: 25
+        notes: 2/4/6-layer bare rigid PCBs (0.6-2.0 mm, qty 1-1000); DDP shipping to US and EU in USD.
+    notes: Keyless Gerber analysis (cached 24h), DFM, and draft order links (also accessible at pcb.express).
 
   # ===========================================================================
   # WIRE HARNESSES & CABLE ASSEMBLIES
@@ -1339,10 +1278,11 @@ shops:
       auth: tiered
       auth_note: Keyless catalog, validation, and pricing; optional OAuth 2.1 for saved account orders.
       checkout: cart-url
+      poll_capability_tools: [list_connector_families, list_wires, get_lead_times, get_capabilities]
     processes:
       wire-harness:
         file_formats: [spec-only]
-        notes: Custom wire harnesses & cable assemblies with no MOQ; 7-day saved design checkout links.
+        notes: Custom wire harnesses & cable assemblies with no MOQ (up to 1000 qty, 10 m length); 7-day saved design checkout links.
     notes: Kingston, NY direct wire harness fab validating housing MPNs, wire gauges, pinouts, and lengths.
 
   - id: acorn-harness
@@ -1356,7 +1296,9 @@ shops:
     manufactured_in:
       wire-harness: [US]
     locations: [US-CA]
-    ships_to: [US]
+    ships_to: [US, CA, MX, EU, GB, CH, "NO", IS, LI, AU, NZ, JP, KR, SG, HK, TW, IN, MY, PH, TH, IL, AE, QA, SA, TR, BR, CL, CO, CR, ZA]
+    ordering_status: paused
+    ordering_status_note: Live ordering (create_order) is temporarily closed; list_options and quote_harness remain live for design and pricing.
     mcp:
       url: https://acornharness.com/mcp
       transport: streamable-http
@@ -1366,8 +1308,8 @@ shops:
     processes:
       wire-harness:
         file_formats: [spec-only]
-        notes: Robotics/power wire harnesses & pigtails (XT30, XT30 2+2, JST GH); 100% continuity tested.
-    notes: San Francisco in-house wire harness shop (Almond Robotics); keyless quoting to Stripe checkout.
+        notes: Robotics/power wire harnesses & pigtails (XT30, XT30 2+2, JST GH; 30-3000 mm); 100% continuity and insulation tested.
+    notes: San Francisco in-house wire harness shop (Almond Robotics); ships to 56 countries; quoting is live while ordering is temporarily paused.
 
   - id: loombotic
     name: Loombotic
@@ -1432,19 +1374,21 @@ shops:
     category: enclosures
     incorporated_in: RU
     manufactured_in:
-      plastic-enclosures: [RU, CN]
+      plastic-enclosures: [RU]
     locations: [RU]
     ships_to: [RU]
+    ordering_status: quote-only
+    ordering_status_note: Read-only enclosure cost and lead-time estimator via MCP (no checkout).
     mcp:
       url: https://formlab.ru/mcp
       transport: streamable-http
       auth: none
-      checkout: human-quote
+      checkout: catalog-only
     processes:
       plastic-enclosures:
         file_formats: [spec-only]
-        notes: Cost & lead-time estimator for 3DP/CNC prototyping, vacuum casting, and injection-molded enclosures (1-200k qty).
-    notes: Read-only enclosure estimator backed by OOO FORMLAB's Russia/China production network.
+        notes: Cost & lead-time estimator for mockup/prototyping, vacuum casting, and injection-molded enclosures in Russia (1-200k qty).
+    notes: Read-only plastic enclosure cost & lead-time estimator via MCP.
 
   # ===========================================================================
   # NON-METAL LASER CUTTING & ENGRAVING
@@ -1466,16 +1410,19 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_catalog]
     processes:
       laser-cutting:
-        file_formats: [DXF, SVG, PDF]
+        file_formats: [DXF, SVG, spec-only]
         materials: [Acrylic, Baltic Birch, MDF, Delrin]
         max_build_mm: [904, 447, 12.7]
-        notes: CO2 laser cutting & engraving for non-metals only (no raw sheet metal cutting).
+        max_file_mb: 10
+        notes: Instant CO2 laser quoting for DXF/SVG + parametric templates (PDF via hand-quote $25 min; no raw sheet metal).
       laser-marking:
-        file_formats: [DXF, SVG, PDF, PNG]
+        file_formats: [DXF, SVG, PNG]
         materials: [Stainless Steel, Anodized Aluminum, Brass]
-    notes: Metro Atlanta CO2 laser & marking shop returning Stripe checkout links ($25 min).
+        max_file_mb: 10
+    notes: Metro Atlanta CO2 laser, marking, and UV printing shop returning Stripe checkout links (no customer-supplied items for laser work except Bibles).
 
   # ===========================================================================
   # COTS HARDWARE & ELECTRONIC COMPONENT SUPPLY
@@ -1484,11 +1431,13 @@ shops:
     name: Microchip Technology
     website: https://www.microchip.com
     official: true
-    type: distributor
+    type: direct
     category: cots-components
     incorporated_in: US
     locations: [US-AZ]
     ships_to: [GLOBAL]
+    ordering_status: quote-only
+    ordering_status_note: Live OEM parametric specs, stock, and pricing via MCP; purchase on microchipDIRECT.
     mcp:
       url: https://api.microchip.com/mcp/resources
       transport: streamable-http
@@ -1560,6 +1509,8 @@ shops:
       custom-packaging: [US, CN, AE, PK]
     locations: [US-IL]
     ships_to: [US, CA, GB, AU, EU]
+    ordering_status: quote-only
+    ordering_status_note: Live US pricing on 81 shop SKUs via get_shop_price (online checkout is quote-only); custom packaging uses request_quote.
     mcp:
       url: https://tealpackaging.com/mcp
       transport: streamable-http
@@ -1567,31 +1518,9 @@ shops:
       checkout: human-quote
     processes:
       custom-packaging:
-        file_formats: [PDF, AI, EPS, PSD, PNG, JPG]
-        notes: Corrugated mailers, folding cartons, rigid boxes, bags, pouches, tins, and sample kits (MOQ 50).
-    notes: Keyless packaging quoting MCP; manufacturing routed across US/CN/AE/PK depending on spec.
-
-  - id: fold-bury
-    name: Fold Bury
-    website: https://foldbury.com
-    official: true
-    type: direct
-    category: packaging
-    incorporated_in: US
-    manufactured_in:
-      custom-packaging: [US, CN]
-    locations: [US-AZ]
-    ships_to: [US]
-    mcp:
-      url: https://foldbury.com/mcp
-      transport: streamable-http
-      auth: none
-      checkout: human-quote
-    processes:
-      custom-packaging:
-        file_formats: [PDF, AI, EPS]
-        notes: Corrugated boxes, mailers, rigid boxes, folding cartons, and bags (MOQ 50).
-    notes: Keyless catalog, base pricing, sample kits, and pre-filled quote form generation.
+        file_formats: [PDF, AI, EPS, PSD, PNG, JPG, spec-only]
+        notes: Corrugated mailers, folding cartons, rigid boxes (no MOQ), bags, pouches, labels, and 81 shop SKUs (from 5+ units).
+    notes: Keyless live US shop pricing + custom packaging quote MCP; manufacturing routed across US/CN/AE/PK depending on spec.
 
   - id: packpat
     name: Packpat
@@ -1612,30 +1541,7 @@ shops:
       custom-packaging:
         file_formats: [PDF, AI, PNG, JPG]
         notes: Custom printed corrugated mailers & folding cartons (100-1000 qty) with 3D previews and DDP pricing.
-    notes: Japanese platform fulfilling through vetted external partners to 36 countries.
-
-  - id: pouch-me
-    name: Pouch.me
-    website: https://pouch.me
-    official: true
-    type: direct
-    category: packaging
-    incorporated_in: TW
-    manufactured_in:
-      flexible-packaging: [TW]
-    locations: [TW]
-    ships_to: [GLOBAL]
-    mcp:
-      url: https://agents.pouch.me/mcp
-      transport: streamable-http
-      auth: none
-      checkout: human-quote
-      poll_capability_tools: [list_bag_formats, how_we_work]
-    processes:
-      flexible-packaging:
-        file_formats: [AI, EPS, PSD, PDF]
-        notes: Custom stand-up, flat, and pillow pouches plus labels, tissue paper, tape, and boxes.
-    notes: Taichung, Taiwan direct flexible packaging manufacturer with keyless quote workflow.
+    notes: Japanese platform fulfilling custom packaging through vetted external partners across North America, Europe, and APAC.
 
   - id: inkable-label
     name: Inkable Label Co.
@@ -1657,8 +1563,8 @@ shops:
     processes:
       labels-packaging:
         file_formats: [AI, EPS, PSD, PDF]
-        notes: Custom roll/sheet labels, tissue paper, packing tape, pouches, and bags.
-    notes: Corporate sibling of Pouch.me in Taiwan; free US shipping on standard catalog orders.
+        notes: Custom roll/sheet labels (instant priced); tissue paper, packing tape, pouches, and specialty finishes are email-quoted.
+    notes: Taiwan direct label/packaging printer; free US shipping (contact before international orders; proof sent after payment).
 
   - id: packrift
     name: Packrift
@@ -1668,7 +1574,7 @@ shops:
     type: distributor
     category: packaging
     incorporated_in: US
-    locations: [US-IL, US-PA, US-TX, US-GA, US-CA]
+    locations: [US-IL, US-NJ, US-TX, US-GA, US-CA]
     ships_to: [US]
     mcp:
       url: https://mcp.packrift.com/mcp
@@ -1678,8 +1584,8 @@ shops:
     processes:
       stock-packaging:
         file_formats: [spec-only]
-        notes: 14,000+ wholesale SKUs of stock corrugated boxes, mailers, tape, labels, stretch film, and void fill.
-    notes: Keyless stock box sizing, inventory check, and ZIP-delivered freight quoting from 5 US hubs.
+        notes: Wholesale stock corrugated boxes, mailers, tape, labels, stretch film, and void fill (1,000+ Uline crossrefs).
+    notes: Keyless stock box sizing, inventory check, and ZIP-delivered freight quoting from 5 US hubs (Chicago, Philly/NJ, Dallas, Atlanta, LA).
 
   # ===========================================================================
   # CUSTOM STICKERS, LABELS & MAGNETS
@@ -1700,11 +1606,12 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_product_options]
     processes:
       stickers-labels:
-        file_formats: [PDF, PNG, JPG, AI, EPS, SVG]
-        notes: Die-cut/bumper/holographic vinyl stickers and roll labels; human designer proof before print.
-    notes: South Portland, ME print shop; keyless quoting to pre-authorized Stripe checkout link.
+        file_formats: [PDF, PNG, JPG, WebP, GIF, AI, EPS, PSD, SVG]
+        notes: Die-cut/bumper stickers, decals, and roll labels; designer proof auto-prints after 7 days with no response.
+    notes: South Portland, ME print shop; keyless quoting to pre-authorized Stripe checkout link ($12 US shipping under $100).
 
   - id: bottle-your-brand
     name: Bottle Your Brand
@@ -1723,11 +1630,12 @@ shops:
       transport: streamable-http
       auth: none
       checkout: cart-url
+      poll_capability_tools: [get_sticker_guidance]
     processes:
       stickers-labels:
-        file_formats: [AI, PDF, EPS, SVG, PNG, JPG, WebP]
-        notes: Waterproof bottle/jar/dropper labels and die-cut vinyl stickers with auto-bleed & bottle mockups.
-    notes: Bothell, WA HP Indigo print shop; ships stickers and labels worldwide.
+        file_formats: [PNG, JPG, PDF, WebP]
+        notes: Waterproof bottle/jar/dropper labels (PNG/JPG/WebP) and die-cut vinyl stickers (PNG/JPG/PDF) with cut-line/bleed previews.
+    notes: Bothell, WA HP Indigo print shop; returns pre-loaded order page links (pricing shown on order page); ships worldwide.
 
   - id: printedsimply
     name: PrintedSimply
@@ -1740,22 +1648,24 @@ shops:
       stickers-labels: [US]
       posters-magnets: [US]
     locations: [US-WA]
-    ships_to: [US, EU]
+    ships_to: [US]
     mcp:
       url: https://printedsimply.com/api/mcp
       assistant_url: https://printedsimply.com/api/mcp?profile=visitor
       transport: streamable-http
       auth: tiered
-      auth_note: Keyless visitor profile for browsing; OAuth or x-api-key (ps_test_*/ps_live_*) for quoting & orders.
+      auth_note: Keyless visitor profile for browsing; OAuth or x-api-key header (ps_test_*/ps_live_*) for quoting & orders.
       checkout: direct-order
     processes:
       stickers-labels:
-        file_formats: [PNG, PDF, SVG]
-        notes: Die-cut/kiss-cut/sheet/roll stickers & wall decals; automated artwork preflight.
+        file_formats: [PNG, JPG, PDF, SVG]
+        max_file_mb: 50
+        notes: Die-cut/kiss-cut stickers & wall decals; automated artwork preflight.
       posters-magnets:
-        file_formats: [PNG, PDF, SVG]
+        file_formats: [PNG, JPG, PDF, SVG]
+        max_file_mb: 50
         notes: Custom magnets, posters, and art prints.
-    notes: In-house Redmond, WA plant with free sandbox test keys and 2-3 business day turnaround.
+    notes: In-house Redmond, WA plant shipping to US addresses only (non-US refused 422); free sandbox test keys.
 
   # ===========================================================================
   # COMMERCIAL PRINT, SIGNAGE, DISPLAYS & DIRECT MAIL
@@ -1777,11 +1687,12 @@ shops:
       url: https://mcp.smartpress.com/mcp
       transport: streamable-http
       registry_id: com-smartpress-mcp
-      auth: none
+      auth: tiered
+      auth_note: Keyless catalog, quoting & anonymous cartLink; signed-in Smartpress account required for account/PO ordering.
       checkout: cart-url
     processes:
       commercial-print:
-        file_formats: [PDF, PNG, JPG, CSV]
+        file_formats: [PDF, PNG, JPG]
         notes: Booklets, books, brochures, cards, direct mail, and kitting.
       signage-banners:
         file_formats: [PDF, PNG, JPG]
@@ -1808,8 +1719,8 @@ shops:
       heat-treating:
         file_formats: [spec-only]
         materials: [Tool Steel, Alloy Steel, Stainless Steel, Aluminum]
-        notes: 25+ vacuum, atmosphere, salt-bath, nitriding, carburizing, annealing, and aluminum heat-treat processes.
-    notes: Phoenix, AZ heat treater with keyless online Quick Quote Engine (no official MCP yet).
+        notes: 25+ vacuum, atmosphere, salt-bath, nitriding, carburizing, annealing, and aluminum heat-treat processes (mail-in physical parts).
+    notes: Phoenix, AZ mail-in heat treater with keyless online Quick Quote Engine (no official MCP yet).
 
   - id: sendcutsend
     name: SendCutSend
@@ -1978,18 +1889,23 @@ shops:
         file_formats: [Gerber, BOM, CSV, ZIP]
       cnc:
         file_formats: [STEP]
+        quote_url: https://jlccnc.com/
       sla:
         file_formats: [STL, STEP, OBJ, 3MF]
+        quote_url: https://jlc3dp.com/
       sls:
         file_formats: [STL, STEP, OBJ, 3MF]
         materials: [PA12]
+        quote_url: https://jlc3dp.com/
       mjf:
         file_formats: [STL, STEP, OBJ, 3MF]
         materials: [PA12]
+        quote_url: https://jlc3dp.com/
       dmls:
         file_formats: [STL, STEP, OBJ, 3MF]
         materials: [316L, AlSi10Mg, Ti64]
-    notes: Instant web quoting for PCBs, PCBA, stencils, CNC, and JLC3DP additive manufacturing (community MCPs exist; no official MCP yet).
+        quote_url: https://jlc3dp.com/
+    notes: Instant web quoting for PCBs, PCBA, stencils, CNC (jlccnc.com), and 3D printing (jlc3dp.com); no official MCP yet.
 
   - id: pcbway
     name: PCBWay
@@ -2017,21 +1933,28 @@ shops:
         file_formats: [Gerber, BOM, ZIP]
       cnc:
         file_formats: [STEP]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       sheet-metal:
         file_formats: [STEP, DXF]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       fdm:
         file_formats: [STL, STEP, OBJ, 3MF]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       sla:
         file_formats: [STL, STEP, OBJ, 3MF]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       sls:
         file_formats: [STL, STEP, OBJ, 3MF]
         materials: [PA12]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       mjf:
         file_formats: [STL, STEP, OBJ, 3MF]
         materials: [PA12]
+        quote_url: https://www.pcbway.com/rapid-prototyping/
       dmls:
         file_formats: [STL, STEP, OBJ, 3MF]
-    notes: Instant web quoting for PCBs, SMT assembly, CNC, sheet metal, and 3D printing (community Partner API MCP exists; no official MCP yet).
+        quote_url: https://www.pcbway.com/rapid-prototyping/
+    notes: Instant web quoting for PCBs, SMT assembly, CNC, sheet metal, and 3D printing (rapid-prototyping portal); no official MCP yet.
 
   - id: jawstec
     name: JawsTec

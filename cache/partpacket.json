@@ -227,5 +227,130 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_providers": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"providers\":[{\"id\":\"slant3d\",\"name\":\"Slant 3D\",\"status\":\"live\",\"processes\":[\"fdm\"],\"fileFormats\":[\"stl\"],\"materials\":[\"PLA\",\"PETG\",\"OPM\"],\"connection\":\"Public MCP\",\"note\":\"Exact material and color required. Estimates exclude shipping and tax.\"},{\"id\":\"fabworks\",\"name\":\"Fabworks\",\"status\":\"not_connected\",\"processes\":[\"sheet-metal\",\"tube\"],\"fileFormats\":[\"step\",\"stp\",\"dxf\"],\"note\":\"Not connected: Fabworks' terms bar brokerage and resale without written permission.\"},{\"id\":\"oshcut\",\"name\":\"OSH Cut\",\"status\":\"live\",\"processes\":[\"sheet-metal\"],\"fileFormats\":[\"dxf\",\"step\",\"stp\"],\"note\":\"Each sheet part goes into its own anonymous OSH Cut draft cart, which is priced at every lead time and checked for manufacturability. Shipping and tax are added at OSH Cut checkout. The buyer signs in at the shop to check out.\"},{\"id\":\"rmfg\",\"name\":\"RMFG\",\"status\":\"live\",\"processes\":[\"sheet-metal\"],\"fileFormats\":[\"dxf\",\"step\",\"stp\"],\"note\":\"Continental US only. Matching stock required. Rectangular DXF plates with optional round holes are converted to STEP. Check the draft cart and shipping at RMFG.\"},{\"id\":\"nextpcb\",\"name\":\"NextPCB\",\"status\":\"live\",\"processes\":[\"pcb\"],\"fileFormats\":[\"gerber\",\"excellon\"],\"note\":\"2 or 4-layer estimates from board specifications only. Upload at NextPCB to buy directly. Freight, tax and import duty excluded.\"},{\"id\":\"oshpark\",\"name\":\"OSH Park\",\"status\":\"published-prices\",\"processes\":[\"pcb\"],\"fileFormats\":[\"gerber\",\"excellon\"],\"note\":\"Bare 2, 4 and 6-layer boards, estimated from OSH Park's published per-square-inch prices. OSH Park is not contacted.\"},{\"id\":\"craftcloud\",\"name\":\"Craftcloud\",\"status\":\"live\",\"processes\":[\"fdm\"],\"fileFormats\":[\"stl\"],\"materials\":[\"PLA\",\"PETG\",\"ABS\",\"ASA\"],\"plannedProcesses\":[\"3d-print\",\"cnc\"],\"note\":\"Guest pricing with up to three shops, exact color and standard finish. Minimum charges and country shipping are confirmed in the provider cart.\"}],\"fileLimitBytes\":8388608,\"pricing\":\"USD, before shipping and tax\",\"ordering\":\"Buy directly at the shop. Give the person each private buy.url and its instructions. Never open links for them or share board files without their permission. Check shipping and tax at the shop.\"}"
+        }
+      ],
+      "structuredContent": {
+        "providers": [
+          {
+            "id": "slant3d",
+            "name": "Slant 3D",
+            "status": "live",
+            "processes": [
+              "fdm"
+            ],
+            "fileFormats": [
+              "stl"
+            ],
+            "materials": [
+              "PLA",
+              "PETG",
+              "OPM"
+            ],
+            "connection": "Public MCP",
+            "note": "Exact material and color required. Estimates exclude shipping and tax."
+          },
+          {
+            "id": "fabworks",
+            "name": "Fabworks",
+            "status": "not_connected",
+            "processes": [
+              "sheet-metal",
+              "tube"
+            ],
+            "fileFormats": [
+              "step",
+              "stp",
+              "dxf"
+            ],
+            "note": "Not connected: Fabworks' terms bar brokerage and resale without written permission."
+          },
+          {
+            "id": "oshcut",
+            "name": "OSH Cut",
+            "status": "live",
+            "processes": [
+              "sheet-metal"
+            ],
+            "fileFormats": [
+              "dxf",
+              "step",
+              "stp"
+            ],
+            "note": "Each sheet part goes into its own anonymous OSH Cut draft cart, which is priced at every lead time and checked for manufacturability. Shipping and tax are added at OSH Cut checkout. The buyer signs in at the shop to check out."
+          },
+          {
+            "id": "rmfg",
+            "name": "RMFG",
+            "status": "live",
+            "processes": [
+              "sheet-metal"
+            ],
+            "fileFormats": [
+              "dxf",
+              "step",
+              "stp"
+            ],
+            "note": "Continental US only. Matching stock required. Rectangular DXF plates with optional round holes are converted to STEP. Check the draft cart and shipping at RMFG."
+          },
+          {
+            "id": "nextpcb",
+            "name": "NextPCB",
+            "status": "live",
+            "processes": [
+              "pcb"
+            ],
+            "fileFormats": [
+              "gerber",
+              "excellon"
+            ],
+            "note": "2 or 4-layer estimates from board specifications only. Upload at NextPCB to buy directly. Freight, tax and import duty excluded."
+          },
+          {
+            "id": "oshpark",
+            "name": "OSH Park",
+            "status": "published-prices",
+            "processes": [
+              "pcb"
+            ],
+            "fileFormats": [
+              "gerber",
+              "excellon"
+            ],
+            "note": "Bare 2, 4 and 6-layer boards, estimated from OSH Park's published per-square-inch prices. OSH Park is not contacted."
+          },
+          {
+            "id": "craftcloud",
+            "name": "Craftcloud",
+            "status": "live",
+            "processes": [
+              "fdm"
+            ],
+            "fileFormats": [
+              "stl"
+            ],
+            "materials": [
+              "PLA",
+              "PETG",
+              "ABS",
+              "ASA"
+            ],
+            "plannedProcesses": [
+              "3d-print",
+              "cnc"
+            ],
+            "note": "Guest pricing with up to three shops, exact color and standard finish. Minimum charges and country shipping are confirmed in the provider cart."
+          }
+        ],
+        "fileLimitBytes": 8388608,
+        "pricing": "USD, before shipping and tax",
+        "ordering": "Buy directly at the shop. Give the person each private buy.url and its instructions. Never open links for them or share board files without their permission. Check shipping and tax at the shop."
+      }
+    }
+  }
 }

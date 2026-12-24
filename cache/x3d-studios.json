@@ -1376,5 +1376,709 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "X3D Studios prints 5 stock materials, TPU in three hardnesses (ids tpu, tpu-85a, tpu-75a), priced all-in per gram (filament and machine time together): PLA $0.12/g, PETG $0.13/g, ABS $0.15/g, ASA $0.15/g, TPU 95A $0.25/g, TPU 85A $0.35/g, TPU 75A $0.50/g. Each plastic is kept in its own colours: PLA in White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG in White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS in White, Black, Red and Desert Sand CF; ASA in White, Black, Silver, Red, Yellow and Teal Green; TPU 95A in White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A in White and Black. Any other colour prints at the material's own rate, and a filament you name for us to buy in is $0.25/g; either adds $20 once for the spool we buy. A print in several colours costs more per gram: +$0.03/g at two colours, +$0.02/g for the third and the fourth and +$0.03/g for each colour from the fifth (PLA $0.15, $0.17 and $0.19 for two, three and four, $0.31 at eight). Layer height and nozzle multiply the rate together: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x. Quantity discounts: 5% from 5, 10% from 10. Minimum $1.00 per part. US postage goes by the order's weight (the items' own grams, every copy): Standard is $7 up to 500 g, $10 up to 2 kg and $25 up to 5 kg, then $3 for each kg or part over 5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $15, $25 or $50, then $6 for each kg or part over 5 kg, 2 to 3 business days; Overnight is $50, $80 or $100, then $12 for each kg or part over 5 kg, 1 to 2 business days; international is $30.00 to 23 countries. On the website a custom print ships in 4 to 5 business days, or 1 to 2 with Priority print ($15, or 10% of the items when that is more, at checkout; offered on orders that need up to 44 hours of printing in all); get_lead_time adds how busy the printers are now. The largest plate in the fleet is 340×320×340mm. quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours. The website's cart, and quote_cart, have rules of their own that quote_print and estimate_price do not: An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both. 5% off everything in your cart until December 31, on top of any other discount. These rates with estimate_price give an arithmetic estimate without an account; a measured quote of a real file, and anything orderable, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print."
+        }
+      ],
+      "structuredContent": {
+        "currency": "USD",
+        "materials": [
+          {
+            "id": "pla",
+            "label": "PLA",
+            "pricePerGram": 0.12,
+            "densityGramsPerCm3": 1.26,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              },
+              {
+                "name": "Matte Black",
+                "hex": "#2B2B2B"
+              },
+              {
+                "name": "Gray",
+                "hex": "#8A8D91"
+              },
+              {
+                "name": "Matte Dark Gray",
+                "hex": "#4A4D50"
+              },
+              {
+                "name": "Silver",
+                "hex": "#C0C0C0"
+              },
+              {
+                "name": "Silk Silver",
+                "hex": "#D9DBE0"
+              },
+              {
+                "name": "Red",
+                "hex": "#B03024"
+              },
+              {
+                "name": "Sunny Orange",
+                "hex": "#E2703A"
+              },
+              {
+                "name": "Yellow",
+                "hex": "#F6E05E"
+              },
+              {
+                "name": "Lemon Yellow",
+                "hex": "#FFF35C"
+              },
+              {
+                "name": "Sakura Pink",
+                "hex": "#F4B6C2"
+              },
+              {
+                "name": "Lavender",
+                "hex": "#5D50D0"
+              },
+              {
+                "name": "Blue",
+                "hex": "#1565C0"
+              },
+              {
+                "name": "Cyan",
+                "hex": "#3498DB"
+              },
+              {
+                "name": "Green",
+                "hex": "#3B9E3B"
+              },
+              {
+                "name": "Mint Green",
+                "hex": "#84E2A8"
+              },
+              {
+                "name": "Teal Green",
+                "hex": "#1F7A6C"
+              },
+              {
+                "name": "Olive Green",
+                "hex": "#6B8E23"
+              },
+              {
+                "name": "Beige",
+                "hex": "#D7C4A3"
+              },
+              {
+                "name": "Oak",
+                "hex": "#B98A5A"
+              },
+              {
+                "name": "Wood",
+                "hex": "#9C6B3C"
+              },
+              {
+                "name": "Coffee Brown",
+                "hex": "#6F4E37"
+              },
+              {
+                "name": "Chocolate Brown",
+                "hex": "#5D4037"
+              },
+              {
+                "name": "Silk Gold",
+                "hex": "#D4AF37"
+              },
+              {
+                "name": "Silk Brass",
+                "hex": "#B5A642"
+              },
+              {
+                "name": "Translucent Clear",
+                "hex": "#D6E6EA"
+              },
+              {
+                "name": "Translucent Blue",
+                "hex": "#7FB3E0"
+              }
+            ]
+          },
+          {
+            "id": "petg",
+            "label": "PETG",
+            "pricePerGram": 0.13,
+            "densityGramsPerCm3": 1.27,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              },
+              {
+                "name": "Black Carbon Fiber",
+                "hex": "#36373B"
+              },
+              {
+                "name": "Gray",
+                "hex": "#8A8D91"
+              },
+              {
+                "name": "Red",
+                "hex": "#B03024"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F57C00"
+              },
+              {
+                "name": "Translucent Orange",
+                "hex": "#F7A04B"
+              },
+              {
+                "name": "UV Reactive Orange",
+                "hex": "#FF5F1F"
+              },
+              {
+                "name": "Lavender",
+                "hex": "#5D50D0"
+              },
+              {
+                "name": "Cyan",
+                "hex": "#3498DB"
+              },
+              {
+                "name": "Translucent Neon Green",
+                "hex": "#9EF01A"
+              },
+              {
+                "name": "Beige",
+                "hex": "#D7C4A3"
+              }
+            ]
+          },
+          {
+            "id": "abs",
+            "label": "ABS",
+            "pricePerGram": 0.15,
+            "densityGramsPerCm3": 1.04,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              },
+              {
+                "name": "Red",
+                "hex": "#B03024"
+              },
+              {
+                "name": "Desert Sand CF",
+                "hex": "#C8A97E"
+              }
+            ]
+          },
+          {
+            "id": "asa",
+            "label": "ASA",
+            "pricePerGram": 0.15,
+            "densityGramsPerCm3": 1.07,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              },
+              {
+                "name": "Silver",
+                "hex": "#C0C0C0"
+              },
+              {
+                "name": "Red",
+                "hex": "#B03024"
+              },
+              {
+                "name": "Yellow",
+                "hex": "#F6E05E"
+              },
+              {
+                "name": "Teal Green",
+                "hex": "#1F7A6C"
+              }
+            ]
+          },
+          {
+            "id": "tpu",
+            "label": "TPU 95A",
+            "pricePerGram": 0.25,
+            "densityGramsPerCm3": 1.24,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              },
+              {
+                "name": "Gray",
+                "hex": "#8A8D91"
+              },
+              {
+                "name": "Silver",
+                "hex": "#C0C0C0"
+              },
+              {
+                "name": "Red",
+                "hex": "#B03024"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F57C00"
+              },
+              {
+                "name": "Pink",
+                "hex": "#E91E63"
+              },
+              {
+                "name": "Clear Yellow",
+                "hex": "#F3E58A"
+              },
+              {
+                "name": "Clear Purple",
+                "hex": "#A98BD6"
+              },
+              {
+                "name": "Blue",
+                "hex": "#1565C0"
+              },
+              {
+                "name": "Cyan",
+                "hex": "#3498DB"
+              },
+              {
+                "name": "Green",
+                "hex": "#3B9E3B"
+              },
+              {
+                "name": "Olive Green",
+                "hex": "#6B8E23"
+              }
+            ]
+          },
+          {
+            "id": "tpu-85a",
+            "label": "TPU 85A",
+            "pricePerGram": 0.35,
+            "densityGramsPerCm3": 1.24,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              }
+            ]
+          },
+          {
+            "id": "tpu-75a",
+            "label": "TPU 75A",
+            "pricePerGram": 0.5,
+            "densityGramsPerCm3": 1.24,
+            "stockColors": [
+              {
+                "name": "White",
+                "hex": "#F5F5F5"
+              },
+              {
+                "name": "Black",
+                "hex": "#1F1F1D"
+              }
+            ]
+          }
+        ],
+        "stockColors": [
+          {
+            "name": "White",
+            "hex": "#F5F5F5"
+          },
+          {
+            "name": "Black",
+            "hex": "#1F1F1D"
+          },
+          {
+            "name": "Matte Black",
+            "hex": "#2B2B2B"
+          },
+          {
+            "name": "Gray",
+            "hex": "#8A8D91"
+          },
+          {
+            "name": "Matte Dark Gray",
+            "hex": "#4A4D50"
+          },
+          {
+            "name": "Silver",
+            "hex": "#C0C0C0"
+          },
+          {
+            "name": "Silk Silver",
+            "hex": "#D9DBE0"
+          },
+          {
+            "name": "Red",
+            "hex": "#B03024"
+          },
+          {
+            "name": "Sunny Orange",
+            "hex": "#E2703A"
+          },
+          {
+            "name": "Yellow",
+            "hex": "#F6E05E"
+          },
+          {
+            "name": "Lemon Yellow",
+            "hex": "#FFF35C"
+          },
+          {
+            "name": "Sakura Pink",
+            "hex": "#F4B6C2"
+          },
+          {
+            "name": "Lavender",
+            "hex": "#5D50D0"
+          },
+          {
+            "name": "Blue",
+            "hex": "#1565C0"
+          },
+          {
+            "name": "Cyan",
+            "hex": "#3498DB"
+          },
+          {
+            "name": "Green",
+            "hex": "#3B9E3B"
+          },
+          {
+            "name": "Mint Green",
+            "hex": "#84E2A8"
+          },
+          {
+            "name": "Teal Green",
+            "hex": "#1F7A6C"
+          },
+          {
+            "name": "Olive Green",
+            "hex": "#6B8E23"
+          },
+          {
+            "name": "Beige",
+            "hex": "#D7C4A3"
+          },
+          {
+            "name": "Oak",
+            "hex": "#B98A5A"
+          },
+          {
+            "name": "Wood",
+            "hex": "#9C6B3C"
+          },
+          {
+            "name": "Coffee Brown",
+            "hex": "#6F4E37"
+          },
+          {
+            "name": "Chocolate Brown",
+            "hex": "#5D4037"
+          },
+          {
+            "name": "Silk Gold",
+            "hex": "#D4AF37"
+          },
+          {
+            "name": "Silk Brass",
+            "hex": "#B5A642"
+          },
+          {
+            "name": "Translucent Clear",
+            "hex": "#D6E6EA"
+          },
+          {
+            "name": "Translucent Blue",
+            "hex": "#7FB3E0"
+          },
+          {
+            "name": "Black Carbon Fiber",
+            "hex": "#36373B"
+          },
+          {
+            "name": "Orange",
+            "hex": "#F57C00"
+          },
+          {
+            "name": "Translucent Orange",
+            "hex": "#F7A04B"
+          },
+          {
+            "name": "UV Reactive Orange",
+            "hex": "#FF5F1F"
+          },
+          {
+            "name": "Translucent Neon Green",
+            "hex": "#9EF01A"
+          },
+          {
+            "name": "Desert Sand CF",
+            "hex": "#C8A97E"
+          },
+          {
+            "name": "Pink",
+            "hex": "#E91E63"
+          },
+          {
+            "name": "Clear Yellow",
+            "hex": "#F3E58A"
+          },
+          {
+            "name": "Clear Purple",
+            "hex": "#A98BD6"
+          }
+        ],
+        "newColourFee": 20,
+        "customFilamentPricePerGram": 0.25,
+        "qualities": [
+          {
+            "id": "standard",
+            "label": "Standard · 0.2mm",
+            "layerHeightMm": 0.2,
+            "priceMultiplier": 1
+          },
+          {
+            "id": "premium",
+            "label": "Premium · 0.1mm",
+            "layerHeightMm": 0.1,
+            "priceMultiplier": 1.8
+          }
+        ],
+        "nozzles": [
+          {
+            "id": "standard",
+            "label": "Standard · 0.4mm",
+            "diameterMm": 0.4
+          },
+          {
+            "id": "premium",
+            "label": "Premium · 0.2mm",
+            "diameterMm": 0.2
+          }
+        ],
+        "finishMultipliers": [
+          {
+            "quality": "standard",
+            "nozzle": "standard",
+            "layerHeightMm": 0.2,
+            "nozzleMm": 0.4,
+            "priceMultiplier": 1
+          },
+          {
+            "quality": "standard",
+            "nozzle": "premium",
+            "layerHeightMm": 0.2,
+            "nozzleMm": 0.2,
+            "priceMultiplier": 4.5
+          },
+          {
+            "quality": "premium",
+            "nozzle": "standard",
+            "layerHeightMm": 0.1,
+            "nozzleMm": 0.4,
+            "priceMultiplier": 1.8
+          },
+          {
+            "quality": "premium",
+            "nozzle": "premium",
+            "layerHeightMm": 0.1,
+            "nozzleMm": 0.2,
+            "priceMultiplier": 5
+          }
+        ],
+        "bulkBreaks": [
+          {
+            "minQuantity": 5,
+            "multiplier": 0.95,
+            "discountPercent": 5
+          },
+          {
+            "minQuantity": 10,
+            "multiplier": 0.9,
+            "discountPercent": 10
+          }
+        ],
+        "minimumPerPart": 1,
+        "shipping": {
+          "domestic": [
+            {
+              "speed": "standard",
+              "label": "Standard",
+              "rate": 7,
+              "ratesByWeight": [
+                {
+                  "upToGrams": 500,
+                  "rate": 7
+                },
+                {
+                  "upToGrams": 2000,
+                  "rate": 10
+                },
+                {
+                  "upToGrams": null,
+                  "rate": 25
+                }
+              ],
+              "transitBusinessDays": "4 to 5 business days",
+              "freeOver": 150,
+              "freeUpToGrams": 2000
+            },
+            {
+              "speed": "express",
+              "label": "Express",
+              "rate": 15,
+              "ratesByWeight": [
+                {
+                  "upToGrams": 500,
+                  "rate": 15
+                },
+                {
+                  "upToGrams": 2000,
+                  "rate": 25
+                },
+                {
+                  "upToGrams": null,
+                  "rate": 50
+                }
+              ],
+              "transitBusinessDays": "2 to 3 business days",
+              "freeOver": null,
+              "freeUpToGrams": null
+            },
+            {
+              "speed": "overnight",
+              "label": "Overnight",
+              "rate": 50,
+              "ratesByWeight": [
+                {
+                  "upToGrams": 500,
+                  "rate": 50
+                },
+                {
+                  "upToGrams": 2000,
+                  "rate": 80
+                },
+                {
+                  "upToGrams": null,
+                  "rate": 100
+                }
+              ],
+              "transitBusinessDays": "1 to 2 business days",
+              "freeOver": null,
+              "freeUpToGrams": null
+            }
+          ],
+          "international": {
+            "label": "International",
+            "rate": 30,
+            "freeOver": 500,
+            "countries": [
+              "AE",
+              "AT",
+              "AU",
+              "BE",
+              "CA",
+              "CH",
+              "DE",
+              "DK",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "IE",
+              "IN",
+              "IT",
+              "JP",
+              "MX",
+              "NL",
+              "NO",
+              "NZ",
+              "PT",
+              "SE",
+              "SG"
+            ]
+          },
+          "handlingDaysBeforeDispatch": {
+            "min": 4,
+            "max": 5
+          },
+          "printSpeeds": {
+            "normal": {
+              "fee": 0,
+              "shipsInBusinessDays": {
+                "min": 4,
+                "max": 5
+              }
+            },
+            "priority": {
+              "fee": 15,
+              "percentOfItems": 10,
+              "feeRule": "$15, or 10% of the items when that is more",
+              "shipsInBusinessDays": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          }
+        },
+        "largestBuildPlate": {
+          "label": "340×320×340mm",
+          "maxDimensionsMm": [
+            340,
+            340,
+            320
+          ]
+        },
+        "multiColour": {
+          "extraPerGramAtTwoColours": 0.03,
+          "extraPerGramEachColourAfter": 0.02,
+          "extraPerGramEachColourFrom": {
+            "colour": 5,
+            "extraPerGram": 0.03
+          },
+          "available": true,
+          "note": "quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours."
+        },
+        "cartRules": {
+          "smallCartFee": "An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it.",
+          "bulkOrderDiscount": "Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both.",
+          "sale": "5% off everything in your cart until December 31, on top of any other discount."
+        }
+      }
+    }
+  }
 }

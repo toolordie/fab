@@ -134,7 +134,7 @@
     },
     {
       "name": "design_from_recipe",
-      "description": "Designs a part no template covers (a spare part from a photo, a knob, a cap, a clip, a bracket) as a recipe: JSON data, millimetres, Z up, the build plate at z = 0. Answers a design_id, the real size, volume, thinnest wall, overhangs, separate pieces and one PNG with four views (isometric, front, right, top; 10 mm grid): look at it and fix mistakes with revise_design before quote_design. Nodes: {\"type\": \"box\", \"size\": [x,y,z], \"center\": false, \"r\": vertical edge radius, \"round\": all edges radius, \"chamfer\": all edges 45°}; {\"type\": \"cylinder\", \"d\": 20, \"h\": 10, \"d2\": top diameter (cone), \"chamfer\" or \"round\": top and bottom edge, \"edges\": \"top\"|\"bottom\", \"sides\": 6 (a hexagon)}; {\"type\": \"sphere\", \"d\": 10}; {\"type\": \"extrude\", \"h\": 5, and a profile: \"points\": [[x,y],…] or \"rect\": [w,h] (centred) or \"circle\": d or \"ngon\": [n, d] or \"slot\": [length, width], \"holes\": [profile with \"at\": [x,y]], \"round\": corner radius, \"twist\": degrees, \"scale\": top scale}; {\"type\": \"revolve\", \"points\": [[r,z],…] (r ≥ 0, a profile turned around Z), \"angle\": 360}; {\"type\": \"hole\", \"m\": 3, \"fit\": \"clearance\"|\"tap\"|\"insert\", \"depth\": 10, \"head\": \"countersunk\"|\"counterbore\"} or {\"type\": \"hole\", \"d\": 4.5, \"depth\": 10} (a cutter from z = 0 up, its head at the top: use it in a difference, rotate [180,0,0] for a head at the bottom); {\"type\": \"union\"|\"difference\"|\"intersection\"|\"hull\", \"children\": [...]} (difference: the first child minus the others); {\"type\": \"array\", \"child\": node, \"n\": 4, \"step\": [x,y,z]}; {\"type\": \"polar\", \"child\": node, \"n\": 6, \"angle\": 360} (copies around Z); {\"type\": \"mirror\", \"child\": node, \"plane\": \"x\"|\"y\"|\"z\"}. Every node may have \"move\": [x,y,z], \"rotate\": [rx,ry,rz] (degrees, applied before move) and \"id\" (to change it later). Like OpenSCAD: a box starts at the origin, a cylinder stands on z = 0 centred on the Z axis. Let cutters go 0.5 mm past the faces they cut. Design for FDM printing: walls 1.6 mm or more, holes 0.2–0.3 mm larger than the pin, a press fit 0.1 mm…",
+      "description": "Designs a part no template covers (a spare part from a photo, a knob, a cap, a clip, a bracket) as a recipe: JSON data, millimetres, Z up, the build plate at z = 0. Answers a design_id, the real size, volume, thinnest wall, overhangs, separate pieces and one PNG with four views (isometric, front, right, top; 10 mm grid): look at it and fix mistakes with revise_design before quote_design. Nodes: {\"type\": \"box\", \"size\": [x,y,z], \"center\": false, \"r\": vertical edge radius, \"round\": all edges radius, \"chamfer\": all edges 45°}; {\"type\": \"cylinder\", \"d\": 20, \"h\": 10, \"d2\": top diameter (cone), \"chamfer\" or \"round\": top and bottom edge, \"edges\": \"top\"|\"bottom\", \"sides\": 6 (a hexagon)}; {\"type\": \"sphere\", \"d\": 10}; {\"type\": \"extrude\", \"h\": 5, and a profile: \"points\": [[x,y],…] or \"rect\": [w,h] (centred) or \"circle\": d or \"ngon\": [n, d] or \"slot\": [length, width], \"holes\": [profile with \"at\": [x,y]], \"round\": corner radius, \"twist\": degrees, \"scale\": top scale}; {\"type\": \"revolve\", \"points\": [[r,z],…] (r ≥ 0, a profile turned around Z), \"angle\": 360}; {\"type\": \"hole\", \"m\": 3, \"fit\": \"clearance\"|\"tap\"|\"insert\", \"depth\": 10, \"head\": \"countersunk\"|\"counterbore\"} or {\"type\": \"hole\", \"d\": 4.5, \"depth\": 10} (a cutter from z = 0 up, its head at the top: use it in a difference, rotate [180,0,0] for a head at the bottom); {\"type\": \"union\"|\"difference\"|\"intersection\"|\"hull\", \"children\": [...]} (difference: the first child minus the others); {\"type\": \"array\", \"child\": node, \"n\": 4, \"step\": [x,y,z]}; {\"type\": \"polar\", \"child\": node, \"n\": 6, \"angle\": 360} (copies around Z); {\"type\": \"mirror\", \"child\": node, \"plane\": \"x\"|\"y\"|\"z\"}. Every node may have \"move\": [x,y,z], \"rotate\": [rx,ry,rz] (degrees, applied before move) and \"id\" (to change it later). Like OpenSCAD: a box starts at the origin, a cylinder stands on z = 0 centred on the Z axis. Let cutters go 0.5 mm past the faces they cut. Design for FDM printing: walls 1.6 mm or more, holes 0.2–0.3 mm larger than the pin, a press fit 0.1 mm, a sliding fit 0.3 mm, overhangs at most 45° (chamfer instead of a flat ceiling), the largest flat face on the plate. Example (a 40 × 20 × 6 mm plate with two M4 countersunk holes): {\"parts\": [{\"type\": \"difference\", \"children\": [{\"type\": \"box\", \"size\": [40,20,6], \"r\": 3, \"id\": \"plate\"}, {\"type\": \"hole\", \"m\": 4, \"depth\": 6, \"head\": \"countersunk\", \"move\": [8,10,0]}, {\"type\": \"hole\", \"m\": 4, \"depth\": 6, \"head\": \"countersunk\", \"move\": [32,10,0]}]}]}. A part that must fit something you have not measured yourself (a shaft, a hole, a clip): say which dimensions you used, add small chamfers on the edges that go in, and offer a cheap fit test first (revise_design with fit_test: a thin slice with only the fit). We do not print weapons or parts of weapons (also replicas that look real), lock keys or bump keys, counterfeit branded goods, or anything for a 230 V installation.",
       "inputSchema": {
         "type": "object",
         "required": [
@@ -351,5 +351,692 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_print_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "3D Farmen prints in Kristiansand and ships with Bring in Norway only. Prices in NOK including 25 % MVA.\nQualities: Rask (0,24 mm) [draft], Standard (0,20 mm) [standard], Fin (0,12 mm) [fine].\nColour availability: I en skriver nå (+0 kr, +0 days); På lager – materialbytte (+39 kr, +1 days); Bestillingsvare (+0 kr, +10 days).\nVolume discount on a quote: 5+ pcs −5 %, 10+ pcs −10 %, 25+ pcs −15 %.\nLargest file: 95 MB.\nMaterials:\n- PLA Basic [pla-basic] (standard): Standardvalget – presis, stiv og rimelig. In a printer now: Svart, Jadehvit, Grå, Rød, Gul, Sukkerspinnsky; on the shelf: Bambu-grønn, Oransje, Cyan, Beige, Gull, Sølv, Mørkegrå, Blå\n- PLA Matte [pla-matte] (standard): Matt, eksklusiv overflate der laglinjene synes mindre. In a printer now: Elfenbenshvit, Marineblå, Gressgrønn; on the shelf: Kullsvart, Mørkegrønn, Askegrå, Mørkebrun, Skarlagensrød, Ørkenbeige\n- PLA Silk+ [pla-silk] (estetikk): Silkeglans med metallisk effekt. In a printer now: Godtegrønn, Lilla; on the shelf: Sølv, Hvit\n- PLA-CF [pla-cf] (teknisk): Karbonfiberforsterket PLA – stiv og lett. In a printer now: none; on the shelf: Irislilla\n- PLA Marble [pla-marble] (estetikk): Steinaktig overflate med marmorårer eller granittprikker. In a printer now: Hvit marmor\n- PETG HF [petg-hf] (standard): Seig og værbestandig allrounder. In a printer now: none; on the shelf: Svart\n- PETG-CF [petg-cf] (teknisk): PETG med karbonfiber – stiv og slagfast. In a printer now: Teglrød\n- ABS [abs] (teknisk): Varmebestandig og slagfast klassiker. In a printer now: Sølv; on the shelf: Svart\n- ASA [asa] (teknisk): UV-bestandig – for deler som skal stå ute. In a printer now: none; on the shelf: Svart, Grå\n- PC [pc] (teknisk): Polykarbonat – svært sterkt og varmebestandig. In a printer now: Transparent, Svart\n- TPU for AMS [tpu] (teknisk): Seig og slagfast, nesten stiv (68D). In a printer now: Svart; on the shelf: Hvit, Grå, Neongrønn, Rød\n- PAHT-CF [paht-cf] (teknisk): Nylon med karbonfiber – industriell styrke. In a printer now: none\n- PETG Translucent [petg-translucent] (estetikk): Seig, fuktbestandig og allsidig. In a printer now: Klar\n- PLA Wood [pla-wood] (estetikk): Tre-look – PLA med trefiber og matt, naturlig overflate. In a printer now: Palisander, Hvit eik; on the shelf: Bjørk, Okergul\n- PETG Basic [petg-basic] (standard): Rimelig og seig PETG for hverdagsdeler. In a printer now: none; on the shelf: Hvit, Tåkeblå, Rød, Gul, Mørkebeige, Reflexblå, Mørkebrun, Svart\n- PLA Translucent [pla-translucent] (estetikk): Gjennomskinnelig PLA som slipper lyset gjennom. In a printer now: Gjennomsiktig isblå; on the shelf: Gjennomsiktig rød\n- PLA Sparkle [pla-sparkle] (estetikk): Glitrende overflate med små, skinnende flak. In a printer now: Onyxsvart glitter; on the shelf: Skifergrå glitter, Karmosinrød glitter, Alpegrønn glitter\n- PLA Glow [pla-glow] (estetikk): Selvlysende PLA som lyser i mørket. In a printer now: Selvlysende grønn; on the shelf: Selvlysende gul, Selvlysende blå\n- ABS-GF [abs-gf] (teknisk): ABS med glassfiber – stiv, formstabil og varmebestandig. In a printer now: Grå; on the shelf: Hvit\n- PA6-GF [pa6-gf] (teknisk): Nylon med glassfiber – sterk, seig og varmebestandig. In a printer now: Hvit, Svart\n- FiberWood [fiberwood] (estetikk): Trefylt PLA som kan slipes og beises. In a printer now: none; on the shelf: Natur\n- PLA Tough+ [pla-tough-plus] (standard): Seigere PLA som tåler støt og belastning. In a printer now: none; on the shelf: Svart, Grå\n- PLA Silk flerfarget [pla-silk-multi] (estetikk): Silkeglans med to eller tre farger i samme tråd. In a printer now: none\n- TPU 90A [tpu-90a] (teknisk): Bøyelig og slitesterk TPU. In a printer now: Svart, Hvit, Kvikksølv, Krystallblå\n- PLA Aero [pla-aero] (teknisk): Skummende PLA for lette fly, droner og modeller. In a printer now: none; on the shelf: Hvit, Grå\n- TPU 95A HF [tpu-95a-hf] (teknisk): Fleksibel TPU som printes raskere. In a printer now: Svart; on the shelf: Gul\n- ASA Aero [asa-aero] (teknisk): Lett, skummende ASA som tåler sol og vær. In a printer now: none; on the shelf: Hvit\n- TPU 85A [tpu-85a] (teknisk): Myk og gummiaktig, demper godt. In a printer now: Limegrønn; on the shelf: Lysecyan, Svart\n- TPU 75A (2.85mm) [tpu-75a-2-85mm] (teknisk): Myk som gummi og svært bøyelig. In a printer now: none; on the shelf: Cyan\nCall again with `material` for every colour of one material."
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "materials": [
+          {
+            "key": "pla-basic",
+            "label": "PLA Basic",
+            "group": "standard",
+            "description": "Standardvalget – presis, stiv og rimelig",
+            "properties": [
+              "enkel"
+            ],
+            "colours": {
+              "printer": [
+                "Svart",
+                "Jadehvit",
+                "Grå",
+                "Rød",
+                "Gul",
+                "Sukkerspinnsky"
+              ],
+              "shelf": [
+                "Bambu-grønn",
+                "Oransje",
+                "Cyan",
+                "Beige",
+                "Gull",
+                "Sølv",
+                "Mørkegrå",
+                "Blå"
+              ],
+              "order": [
+                "Koboltblå",
+                "Solsikkegul",
+                "Magenta",
+                "Lilla",
+                "Lysegrå",
+                "Mistelteingrønn",
+                "Blågrå",
+                "Turkis",
+                "Indigolilla",
+                "Brun",
+                "Bronse",
+                "Kakaobrun",
+                "Arktisk bris",
+                "Solbris",
+                "Hav og eng",
+                "Rosa sitrus",
+                "Mint og lime",
+                "Blåbærtyggis"
+              ]
+            }
+          },
+          {
+            "key": "pla-matte",
+            "label": "PLA Matte",
+            "group": "standard",
+            "description": "Matt, eksklusiv overflate der laglinjene synes mindre",
+            "properties": [
+              "enkel"
+            ],
+            "colours": {
+              "printer": [
+                "Elfenbenshvit",
+                "Marineblå",
+                "Gressgrønn"
+              ],
+              "shelf": [
+                "Kullsvart",
+                "Mørkegrønn",
+                "Askegrå",
+                "Mørkebrun",
+                "Skarlagensrød",
+                "Ørkenbeige"
+              ],
+              "order": [
+                "Lattebrun",
+                "Kirsebærrosa",
+                "Mandarin",
+                "Sitrongul",
+                "Syrinlilla",
+                "Nardogrå",
+                "Terrakotta",
+                "Eplegrønn",
+                "Isblå",
+                "Mørkeblå",
+                "Karamell"
+              ]
+            }
+          },
+          {
+            "key": "pla-silk",
+            "label": "PLA Silk+",
+            "group": "estetikk",
+            "description": "Silkeglans med metallisk effekt",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [
+                "Godtegrønn",
+                "Lilla"
+              ],
+              "shelf": [
+                "Sølv",
+                "Hvit"
+              ],
+              "order": [
+                "Gull",
+                "Godterød",
+                "Titangrå",
+                "Rosa",
+                "Blå",
+                "Champagne",
+                "Mint"
+              ]
+            }
+          },
+          {
+            "key": "pla-cf",
+            "label": "PLA-CF",
+            "group": "teknisk",
+            "description": "Karbonfiberforsterket PLA – stiv og lett",
+            "properties": [
+              "fiber"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Irislilla"
+              ],
+              "order": [
+                "Svart",
+                "Burgunderrød",
+                "Matchagrønn",
+                "Jeansblå"
+              ]
+            }
+          },
+          {
+            "key": "pla-marble",
+            "label": "PLA Marble",
+            "group": "estetikk",
+            "description": "Steinaktig overflate med marmorårer eller granittprikker",
+            "properties": [
+              "struktur"
+            ],
+            "colours": {
+              "printer": [
+                "Hvit marmor"
+              ],
+              "shelf": [],
+              "order": [
+                "Rød granitt"
+              ]
+            }
+          },
+          {
+            "key": "petg-hf",
+            "label": "PETG HF",
+            "group": "standard",
+            "description": "Seig og værbestandig allrounder",
+            "properties": [
+              "enkel",
+              "sterk"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Svart"
+              ],
+              "order": []
+            }
+          },
+          {
+            "key": "petg-cf",
+            "label": "PETG-CF",
+            "group": "teknisk",
+            "description": "PETG med karbonfiber – stiv og slagfast",
+            "properties": [
+              "sterk",
+              "fiber"
+            ],
+            "colours": {
+              "printer": [
+                "Teglrød"
+              ],
+              "shelf": [],
+              "order": [
+                "Svart"
+              ]
+            }
+          },
+          {
+            "key": "abs",
+            "label": "ABS",
+            "group": "teknisk",
+            "description": "Varmebestandig og slagfast klassiker",
+            "properties": [
+              "varme"
+            ],
+            "colours": {
+              "printer": [
+                "Sølv"
+              ],
+              "shelf": [
+                "Svart"
+              ],
+              "order": [
+                "Hvit",
+                "Rød",
+                "Mandaringul",
+                "Bambu-grønn",
+                "Blå",
+                "Oliven"
+              ]
+            }
+          },
+          {
+            "key": "asa",
+            "label": "ASA",
+            "group": "teknisk",
+            "description": "UV-bestandig – for deler som skal stå ute",
+            "properties": [
+              "sterk",
+              "uv",
+              "varme"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Svart",
+                "Grå"
+              ],
+              "order": [
+                "Hvit"
+              ]
+            }
+          },
+          {
+            "key": "pc",
+            "label": "PC",
+            "group": "teknisk",
+            "description": "Polykarbonat – svært sterkt og varmebestandig",
+            "properties": [
+              "sterk",
+              "varme"
+            ],
+            "colours": {
+              "printer": [
+                "Transparent",
+                "Svart"
+              ],
+              "shelf": [],
+              "order": [
+                "Hvit",
+                "Gjennomsiktig svart"
+              ]
+            }
+          },
+          {
+            "key": "tpu",
+            "label": "TPU for AMS",
+            "group": "teknisk",
+            "description": "Seig og slagfast, nesten stiv (68D)",
+            "properties": [
+              "myk"
+            ],
+            "colours": {
+              "printer": [
+                "Svart"
+              ],
+              "shelf": [
+                "Hvit",
+                "Grå",
+                "Neongrønn",
+                "Rød"
+              ],
+              "order": [
+                "Gul",
+                "Blå"
+              ]
+            }
+          },
+          {
+            "key": "paht-cf",
+            "label": "PAHT-CF",
+            "group": "teknisk",
+            "description": "Nylon med karbonfiber – industriell styrke",
+            "properties": [
+              "sterk",
+              "fiber",
+              "varme"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [],
+              "order": [
+                "Svart"
+              ]
+            }
+          },
+          {
+            "key": "petg-translucent",
+            "label": "PETG Translucent",
+            "group": "estetikk",
+            "description": "Seig, fuktbestandig og allsidig",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [
+                "Klar"
+              ],
+              "shelf": [],
+              "order": [
+                "Gjennomsiktig oransje",
+                "Gjennomsiktig lyseblå",
+                "Gjennomsiktig grå",
+                "Gjennomsiktig oliven",
+                "Gjennomsiktig blågrønn",
+                "Gjennomsiktig brun",
+                "Gjennomsiktig lilla",
+                "Gjennomsiktig rosa"
+              ]
+            }
+          },
+          {
+            "key": "pla-wood",
+            "label": "PLA Wood",
+            "group": "estetikk",
+            "description": "Tre-look – PLA med trefiber og matt, naturlig overflate",
+            "properties": [
+              "struktur",
+              "tre"
+            ],
+            "colours": {
+              "printer": [
+                "Palisander",
+                "Hvit eik"
+              ],
+              "shelf": [
+                "Bjørk",
+                "Okergul"
+              ],
+              "order": [
+                "Valnøtt"
+              ]
+            }
+          },
+          {
+            "key": "petg-basic",
+            "label": "PETG Basic",
+            "group": "standard",
+            "description": "Rimelig og seig PETG for hverdagsdeler",
+            "properties": [
+              "enkel",
+              "sterk"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Hvit",
+                "Tåkeblå",
+                "Rød",
+                "Gul",
+                "Mørkebeige",
+                "Reflexblå",
+                "Mørkebrun",
+                "Svart"
+              ],
+              "order": [
+                "Grå",
+                "Oransje",
+                "Grønn",
+                "Marineblå"
+              ]
+            }
+          },
+          {
+            "key": "pla-translucent",
+            "label": "PLA Translucent",
+            "group": "estetikk",
+            "description": "Gjennomskinnelig PLA som slipper lyset gjennom",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [
+                "Gjennomsiktig isblå"
+              ],
+              "shelf": [
+                "Gjennomsiktig rød"
+              ],
+              "order": [
+                "Gjennomsiktig gul",
+                "Gjennomsiktig jadegrønn",
+                "Gjennomsiktig blå",
+                "Gjennomsiktig blågrønn"
+              ]
+            }
+          },
+          {
+            "key": "pla-sparkle",
+            "label": "PLA Sparkle",
+            "group": "estetikk",
+            "description": "Glitrende overflate med små, skinnende flak",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [
+                "Onyxsvart glitter"
+              ],
+              "shelf": [
+                "Skifergrå glitter",
+                "Karmosinrød glitter",
+                "Alpegrønn glitter"
+              ],
+              "order": [
+                "Kongelilla glitter"
+              ]
+            }
+          },
+          {
+            "key": "pla-glow",
+            "label": "PLA Glow",
+            "group": "estetikk",
+            "description": "Selvlysende PLA som lyser i mørket",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [
+                "Selvlysende grønn"
+              ],
+              "shelf": [
+                "Selvlysende gul",
+                "Selvlysende blå"
+              ],
+              "order": []
+            }
+          },
+          {
+            "key": "abs-gf",
+            "label": "ABS-GF",
+            "group": "teknisk",
+            "description": "ABS med glassfiber – stiv, formstabil og varmebestandig",
+            "properties": [
+              "fiber",
+              "varme"
+            ],
+            "colours": {
+              "printer": [
+                "Grå"
+              ],
+              "shelf": [
+                "Hvit"
+              ],
+              "order": [
+                "Svart",
+                "Rød",
+                "Oransje",
+                "Blå"
+              ]
+            }
+          },
+          {
+            "key": "pa6-gf",
+            "label": "PA6-GF",
+            "group": "teknisk",
+            "description": "Nylon med glassfiber – sterk, seig og varmebestandig",
+            "properties": [
+              "fiber",
+              "varme"
+            ],
+            "colours": {
+              "printer": [
+                "Hvit",
+                "Svart"
+              ],
+              "shelf": [],
+              "order": [
+                "Grå",
+                "Oransje",
+                "Blå"
+              ]
+            }
+          },
+          {
+            "key": "fiberwood",
+            "label": "FiberWood",
+            "group": "estetikk",
+            "description": "Trefylt PLA som kan slipes og beises",
+            "properties": [
+              "struktur",
+              "tre"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Natur"
+              ],
+              "order": []
+            }
+          },
+          {
+            "key": "pla-tough-plus",
+            "label": "PLA Tough+",
+            "group": "standard",
+            "description": "Seigere PLA som tåler støt og belastning",
+            "properties": [
+              "enkel"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Svart",
+                "Grå"
+              ],
+              "order": [
+                "Sølv",
+                "Hvit",
+                "Oransje",
+                "Gul",
+                "Cyan"
+              ]
+            }
+          },
+          {
+            "key": "pla-silk-multi",
+            "label": "PLA Silk flerfarget",
+            "group": "estetikk",
+            "description": "Silkeglans med to eller tre farger i samme tråd",
+            "properties": [
+              "effekt"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [],
+              "order": [
+                "Forgylt rose",
+                "Midnattsglød",
+                "Neonby",
+                "Blå Hawaii",
+                "Sørstrand",
+                "Mystisk magenta",
+                "Fantomblå"
+              ]
+            }
+          },
+          {
+            "key": "tpu-90a",
+            "label": "TPU 90A",
+            "group": "teknisk",
+            "description": "Bøyelig og slitesterk TPU",
+            "properties": [
+              "myk"
+            ],
+            "colours": {
+              "printer": [
+                "Svart",
+                "Hvit",
+                "Kvikksølv",
+                "Krystallblå"
+              ],
+              "shelf": [],
+              "order": [
+                "Druegelé",
+                "Kakaobrun",
+                "Frost",
+                "Flammerød"
+              ]
+            }
+          },
+          {
+            "key": "pla-aero",
+            "label": "PLA Aero",
+            "group": "teknisk",
+            "description": "Skummende PLA for lette fly, droner og modeller",
+            "properties": [
+              "lett"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Hvit",
+                "Grå"
+              ],
+              "order": []
+            }
+          },
+          {
+            "key": "tpu-95a-hf",
+            "label": "TPU 95A HF",
+            "group": "teknisk",
+            "description": "Fleksibel TPU som printes raskere",
+            "properties": [
+              "myk"
+            ],
+            "colours": {
+              "printer": [
+                "Svart"
+              ],
+              "shelf": [
+                "Gul"
+              ],
+              "order": [
+                "Grå",
+                "Hvit",
+                "Rød",
+                "Blå"
+              ]
+            }
+          },
+          {
+            "key": "asa-aero",
+            "label": "ASA Aero",
+            "group": "teknisk",
+            "description": "Lett, skummende ASA som tåler sol og vær",
+            "properties": [
+              "uv",
+              "lett"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Hvit"
+              ],
+              "order": []
+            }
+          },
+          {
+            "key": "tpu-85a",
+            "label": "TPU 85A",
+            "group": "teknisk",
+            "description": "Myk og gummiaktig, demper godt",
+            "properties": [
+              "myk"
+            ],
+            "colours": {
+              "printer": [
+                "Limegrønn"
+              ],
+              "shelf": [
+                "Lysecyan",
+                "Svart"
+              ],
+              "order": [
+                "Rosebeige",
+                "Neonoransje"
+              ]
+            }
+          },
+          {
+            "key": "tpu-75a-2-85mm",
+            "label": "TPU 75A (2.85mm)",
+            "group": "teknisk",
+            "description": "Myk som gummi og svært bøyelig",
+            "properties": [
+              "myk"
+            ],
+            "colours": {
+              "printer": [],
+              "shelf": [
+                "Cyan"
+              ],
+              "order": []
+            }
+          }
+        ],
+        "qualities": {
+          "draft": "Rask (0,24 mm)",
+          "standard": "Standard (0,20 mm)",
+          "fine": "Fin (0,12 mm)"
+        },
+        "currency": "NOK",
+        "country": "NO"
+      }
+    }
+  }
 }

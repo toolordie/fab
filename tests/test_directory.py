@@ -156,6 +156,7 @@ class _LocalMCPHandler(http.server.BaseHTTPRequestHandler):
                         "result": {
                             "tools": [
                                 {"name": "broken_cap", "description": "Returns isError"},
+                                {"name": "soft_err_cap", "description": "Returns oversized stub"},
                                 {"name": "quote_part", "description": "Quote a part"},
                             ]
                         },
@@ -175,6 +176,19 @@ class _LocalMCPHandler(http.server.BaseHTTPRequestHandler):
                     self._send_json(
                         200,
                         {"jsonrpc": "2.0", "id": req_id, "result": {"isError": True, "content": [{"type": "text", "text": "err"}]}},
+                    )
+                    return
+                if tool_name == "soft_err_cap":
+                    self._send_json(
+                        200,
+                        {
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "result": {
+                                "isError": False,
+                                "content": [{"type": "text", "text": "The response is 624603 characters, too large to return."}],
+                            },
+                        },
                     )
                     return
 
@@ -328,6 +342,31 @@ shops:
         new_doc = {"shops": [{"id": "a", "name": "A"}, {"id": "b", "name": "B2"}, {"id": "c", "name": "C"}]}
         self.assertEqual(check_pr_shops.find_changed_shop_ids(old_doc, new_doc), ["b", "c"])
 
+    def test_rejects_unknown_process_slug_and_orphan_ordering_note(self) -> None:
+        bad_yaml = """
+schema_version: 1
+units: mm
+shops:
+  - id: bad-proc-shop
+    name: Bad Proc Shop
+    website: https://example.com
+    quote_url: https://example.com/quote
+    type: direct
+    category: cnc
+    ordering_status_note: Missing ordering_status parent
+    processes:
+      laser-nonmetal:
+        file_formats: [DXF]
+        quote_url: http://insecure.example.com/quote
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "shops.yaml"
+            p.write_text(bad_yaml, encoding="utf-8")
+            errors = validate.validate_catalog(p, ROOT / "schema" / "shops.schema.json")
+            self.assertTrue(any("laser-nonmetal" in e or "processSlug" in e or "enum" in e for e in errors))
+            self.assertTrue(any("ordering_status" in e for e in errors))
+            self.assertTrue(any("quote_url" in e for e in errors))
+
 
 class TestPollerIntegration(unittest.TestCase):
     server: http.server.ThreadingHTTPServer
@@ -356,7 +395,7 @@ class TestPollerIntegration(unittest.TestCase):
                 "url": f"{self.base_url}/mcp",
                 "transport": "streamable-http",
                 "auth": "none",
-                "poll_capability_tools": ["list_materials", "broken_cap"],
+                "poll_capability_tools": ["list_materials", "broken_cap", "soft_err_cap"],
             },
         }
         res = poll.poll_shop(shop, backoff_s=0.0, url_validator=_allow_local_test_url)
@@ -364,11 +403,15 @@ class TestPollerIntegration(unittest.TestCase):
         self.assertTrue(_LocalMCPHandler.state.get("initialized_seen"))
         self.assertEqual(res["server_info"], {"name": "LiveTestFab"})
         # Verified SSE page 1 + JSON page 2 pagination + BiDi char stripping
-        self.assertEqual([t["name"] for t in res["tools"]], ["list_materials", "broken_cap", "quote_part"])
+        self.assertEqual(
+            [t["name"] for t in res["tools"]],
+            ["list_materials", "broken_cap", "soft_err_cap", "quote_part"],
+        )
         self.assertNotIn("\u202e", res["tools"][0]["description"])
-        # Verified valid capability cached and isError capability skipped
+        # Verified valid capability cached and both isError and soft-error stubs skipped
         self.assertIn("list_materials", res["capabilities"])
         self.assertNotIn("broken_cap", res["capabilities"])
+        self.assertNotIn("soft_err_cap", res["capabilities"])
 
     def test_live_http_auth_gated_marks_online(self) -> None:
         shop = {
@@ -494,7 +537,18 @@ class TestPollerIntegration(unittest.TestCase):
                 "website": "https://example.com",
                 "type": "direct",
                 "category": "cnc",
-                "mcp": {"url": "https://example.com/mcp", "auth": "none", "checkout": "cart-url"},
+                "incorporated_in": "US",
+                "ordering_status": "paused",
+                "mcp": {"url": "https://example.com/mcp", "transport": "streamable-http", "auth": "none", "checkout": "cart-url"},
+                "processes": {"cnc": {"file_formats": ["STEP"]}},
+            },
+            {
+                "id": "stdio-demo",
+                "name": "Stdio Demo",
+                "website": "https://example.org",
+                "type": "broker",
+                "category": "cnc",
+                "mcp": {"package": "npx -y demo-mcp", "transport": "stdio", "auth": "none", "checkout": "cart-url"},
                 "processes": {"cnc": {"file_formats": ["STEP"]}},
             },
             {
@@ -508,13 +562,27 @@ class TestPollerIntegration(unittest.TestCase):
                 "processes": {"sheet-metal": {"file_formats": ["DXF"]}},
             },
         ]
-        status_map = {"demo": {"online": True, "tool_count": 1, "auth_gated": False, "transport": "streamable-http"}}
+        status_map = {
+            "demo": {"online": True, "tool_count": 1, "auth_gated": False, "transport": "streamable-http"},
+            "stdio-demo": {"online": None, "tool_count": 0, "auth_gated": False, "transport": "stdio"},
+        }
         md = poll.render_readme_table(shops, status_map)
-        self.assertIn("Online (1 tool)", md)
+        self.assertIn("Online (1 tool) (ordering paused)", md)
+        self.assertIn("US / ?", md)
         self.assertIn("Demo\\|Shop", md)
+        self.assertIn("1 HTTP online + 1 local/stdio", md)
         self.assertIn("Web quote ([`llms.txt`](https://example.com/llms.txt))", md)
         self.assertIn("[Quote page](https://example.com/quote)", md)
         self.assertIn("### Sheet Metal, Tube & Waterjet (1)", md)
+
+        merged = poll.build_merged_directory(
+            {"schema_version": 1, "units": "mm", "shops": shops},
+            {"generated_at": "2026-12-24T00:00:00Z", "shops": status_map},
+        )
+        stdio_entry = next(s for s in merged["shops"] if s["id"] == "stdio-demo")
+        self.assertIsNone(stdio_entry["live"]["online"])
+        self.assertEqual(stdio_entry["live"]["unpolled_transport"], "stdio")
+        self.assertIn("not the final source of truth", merged["_guide"]["rules"])
 
     def test_cap_payload_truncates_oversized_response(self) -> None:
         big = {"text": "x" * 2048}

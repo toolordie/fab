@@ -374,5 +374,14 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_product_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"products\": {\n    \"stickers\": {\n      \"min_quantity\": 50,\n      \"shapes\": [\n        \"die-cut\",\n        \"circle\",\n        \"square\",\n        \"rectangle\",\n        \"oval\"\n      ],\n      \"materials\": [\n        \"glossy\",\n        \"clear\",\n        \"metallic\",\n        \"glitter\"\n      ],\n      \"note\": \"Individually cut stickers. Die-cut follows the artwork outline.\"\n    },\n    \"labels\": {\n      \"min_quantity\": 50,\n      \"shapes\": [\n        \"die-cut\",\n        \"circle\",\n        \"square\",\n        \"rectangle\",\n        \"oval\"\n      ],\n      \"materials\": [\n        \"glossy\",\n        \"clear\",\n        \"metallic\",\n        \"glitter\"\n      ],\n      \"note\": \"Sheet labels for products and packaging.\"\n    },\n    \"decals\": {\n      \"min_quantity\": 1,\n      \"shapes\": [\n        \"die-cut\",\n        \"circle\",\n        \"square\",\n        \"rectangle\",\n        \"oval\"\n      ],\n      \"materials\": [\n        \"glossy\",\n        \"clear\",\n        \"metallic\",\n        \"glitter\"\n      ],\n      \"note\": \"Larger vinyl decals. No add-ons.\"\n    },\n    \"bumper-stickers\": {\n      \"min_quantity\": 10,\n      \"shapes\": [\n        \"rectangle\"\n      ],\n      \"materials\": [\n        \"glossy\",\n        \"clear\",\n        \"metallic\",\n        \"glitter\"\n      ],\n      \"common_sizes_in\": [\n        \"7.5 x 3.75\",\n        \"11.5 x 3\",\n        \"15 x 3.75\"\n      ]\n    }\n  },\n  \"materials\": {\n    \"glossy\": \"Glossy vinyl (default)\",\n    \"clear\": \"Clear vinyl\",\n    \"metallic\": \"Metallic vinyl\",\n    \"glitter\": \"Glitter vinyl\"\n  },\n  \"add_ons\": {\n    \"rounded_corners\": \"Square and rectangle stickers or labels only\"\n  },\n  \"size_limits_in\": {\n    \"min_side\": 0.5,\n    \"max_width\": 52,\n    \"max_height\": 110\n  },\n  \"quantity_price_steps\": [\n    50,\n    75,\n    100,\n    150,\n    200,\n    250,\n    300,\n    400,\n    500,\n    600,\n    750,\n    1000,\n    1250,\n    1500,\n    2000,\n    2500,\n    3000,\n    4000,\n    5000,\n    6000,\n    7500,\n    10000\n  ],\n  \"quantity_pricing\": \"Stickers and labels get a lower per-unit price at each quantity step above; ordering more never costs less in total. Use get_quote for exact prices.\",\n  \"shipping\": \"$12 flat under $100 subtotal, free at $100+, or free local pickup\",\n  \"tax\": \"5.5% (Maine sales tax) of subtotal plus shipping\",\n  \"turnaround\": \"A designer emails a proof to approve before printing; production starts after approval. Proofs not approved or sent back for changes within 7 days are printed as shown and shipped\",\n  \"payment\": \"Card is pre-authorized at checkout and charged when the order goes to print (after proof approval, or when an unanswered proof is printed)\"\n}"
+        }
+      ]
+    }
+  }
 }

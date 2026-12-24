@@ -270,5 +270,70 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_sticker_guidance": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Custom Die-Cut Stickers — https://www.bottleyourbrand.com/custom-stickers\n\nCustom die-cut vinyl stickers printed from your own artwork and cut to any shape. Low minimums, fast turnaround, proof emailed before printing.\n\nMATERIAL\n- 7 mil durable vinyl with permanent adhesive backing\n- UV coated, high gloss\n- Rated to withstand direct sunlight for up to 5 years without fading\n- Waterproof and dishwasher safe\n- Scratch-resistant\n- Permanent adhesive, sticks to almost any surface\n- Photo-quality printing\n- Good for: Car and bumper stickers, safety and warning stickers, water bottles, laptops, gear, packaging\n\nSIZES, MINIMUMS AND PRICING\n- Sizes: From 2\"x2\" up to 6\"x6\"\n- Minimum order: 20 per design. 20 stickers per design, at every size. Many competitors require 50 to 100.\n- Pricing: Price per sticker depends on size and quantity, and ranges from $1.90 down to $0.22. Larger quantities and smaller sizes cost less per sticker. Current pricing for a specific size and quantity is shown on the product page.\n\nWHAT SIZE TO ORDER\n- Sizes are measured at the widest points of the artwork. Irregular die-cut shapes are priced by the size box they fit inside.\n- Water bottle or travel mug: 2\" to 3\"\n- Laptop lid: 3\" to 4\"\n- Hard hat or helmet: 2\" to 3\", so it sits flat on the curve\n- Car or truck window: 4\" to 6\"\n- Bumper: 6\" wide (the largest size)\n- Packaging or mailer seals: 2\"\n- Guitar case, cooler, toolbox: 3\" to 4\"\n- When between two sizes, go larger. Undersized stickers look accidental, and fine detail disappears as the sticker shrinks.\n- If the surface is an odd shape or the fit is tight, the Measure by Photo tool gives real dimensions from a photo.\n\nARTWORK REQUIREMENTS\n- Accepted files: PNG, JPG, JPEG, PDF\n- Resolution: 300 DPI at the final sticker size gives a clean print. DPI is relative to print size, so a large low-DPI file can still work: a 15\"x15\" file at 72 DPI scaled down to a 2\"x2\" sticker gains effective resolution as it shrinks. When in doubt, run the file through the resolution tester or email us.\n- Bleed and cut path: Customers do not need to add bleed or a cut path. Our design team sets the file up after the order is placed, and the proof shows the die line for approval. Customers who want to handle it themselves can run the artwork through ImageClip, which adds bleed at whatever size they need along with an image trace / cut path.\n- A PNG with a transparent background works best for die-cut shapes, because the cut follows the edge of the artwork.\n\nDESIGN TIPS\n- Contrast carries the print. Light artwork on a white sticker loses its edges, and a die cut follows the artwork's outline, so pale edges look unfinished.\n- A white or colored offset border (a 'sticker outline') around the artwork makes a die-cut shape read clearly and hides tiny cutting variances.\n- Keep important detail and text away from the very edge. Cutting has a small tolerance, so anything tight to the edge risks being clipped.\n- Thin lines and small text are the first things to disappear. Check them at the actual print size, not zoomed in on screen.\n- Solid shapes and bold outlines cut and read better than fine, wispy edges like fur, smoke, or hair.\n- Transparent PNG backgrounds define the cut shape. A white background on a PNG becomes part of the sticker, so remove it first if the shape should follow the art.\n\nCOMMON MISTAKES\n- Sending a screenshot or a social media download. These are usually far too low resolution to print, even when they look fine on a phone.\n- Leaving a white box behind the artwork when a cut-out shape was wanted.\n- Designing at a size much smaller than the sticker will print, then scaling up.\n- Light grey or pastel artwork on white, which nearly disappears in print.\n- Text running to the outer edge of the shape.\n\nTERMINOLOGY\n- die cut: The sticker is cut to the shape of the artwork, so the backing follows the outline. This is what the Custom Stickers product produces.\n- kiss cut: The vinyl is cut but the backing stays a larger rectangle, which makes peeling easier and is common for sticker packs.\n- cutline: Also called a cut path or die line. It is the line the cutter follows. Our proof shows it in red so you can check the shape before printing.\n- bleed: Extra artwork past the cut line so no white edge appears if the cut shifts slightly. We add it for you.\n\nPRODUCTION\n- Turnaround: Orders ship within 3 days of ordering. This is production time only — transit time is on top of it, and depends on the shipping method chosen at checkout.\n- Proof: A PDF proof with a red die line is emailed within a few hours on business days, and always within 24 hours. Printing starts once you approve it.\n- Delivery: Do not quote a delivery or arrival date. Production is 'ships within 3 days'; the delivery estimator gives arrival dates once a destination and shipping method are known.\n- Delivery estimator: https://www.bottleyourbrand.com/production-and-shipping-time-estimator\n\nAPPLYING AND CARE\n- Apply to a clean, dry surface. Wipe away dust and oils first, since adhesive does not bond well to a dirty or oily surface.\n- The adhesive is permanent, so position before pressing down.\n- Dishwasher safe and waterproof, so bottles, tumblers, and gear are fine.\n- UV coated and rated for up to 5 years of direct sunlight without fading.\n\nFOR BUSINESSES\n- 20 per design means a business can test several designs at once instead of committing to one in bulk.\n- A print-on-demand partner program is available for resellers: https://www.bottleyourbrand.com/print-on-demand\n- Past designs are saved to the account and can be reordered: https://www.bottleyourbrand.com/customer/designs\n\nFREE TOOLS (suggest only when they fit the customer situation; show one with the show_print_tool tool)\n- background-remover: Background Remover + Bleed and Cutline (ImageClip) — https://imageclip.app/ — The artwork is a photo or has a background that needs to come off, or the customer wants bleed and a cut path added at a specific sticker size before ordering.\n- cutline-generator: Image Trace / Cutline Generator — https://www.bottleyourbrand.com/cutline-generator — Someone wants to see or create the cut path around their artwork, or wants a custom shape without design software.\n- resolution-tester: Resolution Tester — https://www.bottleyourbrand.com/low-quality-image-test — Someone is unsure whether their file is high enough resolution to print at the size they want.\n- contrast-check: Print Contrast Matters (interactive) — https://www.bottleyourbrand.com/print-contrast-matters — The artwork has light text on a light background, thin strokes, or low contrast that may not hold up in print.\n- measure-by-photo: Measure by Photo — https://www.bottleyourbrand.com/blog/measure-by-photo/ — The customer is unsure what sticker size they need relative to a real object — a laptop, a bottle, a hard hat, a car window. They measure from a photo instead of guessing.\n- size-guide: Sticker and Label Size Guide — https://www.bottleyourbrand.com/answers/customize-your-design/sticker-and-label-size-guide — Someone is unsure what size to order.\n- design-online: Design Online — https://www.bottleyourbrand.com/custom-stickers — Someone has no artwork yet and wants to build a sticker from text, photos, and graphics on the product page.\n\nGETTING THE ARTWORK TO US\n- If the artwork is at a public URL, use the order_custom_stickers tool for a link that opens the order page with the file attached.\n- If the artwork is a file on the customer's device (including one shared in this conversation, which cannot be passed to a tool), call upload_sticker_artwork to show an upload panel right in the chat. If this host cannot show it, send them to https://mcp.bottleyourbrand.com/upload instead."
+        }
+      ],
+      "structuredContent": {
+        "product": "Custom Die-Cut Stickers",
+        "product_url": "https://www.bottleyourbrand.com/custom-stickers",
+        "sizes": "From 2\"x2\" up to 6\"x6\"",
+        "minimum_quantity": 20,
+        "pricing": "Price per sticker depends on size and quantity, and ranges from $1.90 down to $0.22. Larger quantities and smaller sizes cost less per sticker. Current pricing for a specific size and quantity is shown on the product page.",
+        "material": "7 mil durable vinyl with permanent adhesive backing",
+        "outdoor_life": "Rated to withstand direct sunlight for up to 5 years without fading",
+        "turnaround": "Orders ship within 3 days of ordering. This is production time only — transit time is on top of it, and depends on the shipping method chosen at checkout.",
+        "accepted_file_types": [
+          "PNG",
+          "JPG",
+          "JPEG",
+          "PDF"
+        ],
+        "resolution": "300 DPI at the final sticker size gives a clean print. DPI is relative to print size, so a large low-DPI file can still work: a 15\"x15\" file at 72 DPI scaled down to a 2\"x2\" sticker gains effective resolution as it shrinks. When in doubt, run the file through the resolution tester or email us.",
+        "bleed_required": false,
+        "upload_url": "https://mcp.bottleyourbrand.com/upload",
+        "free_tools": [
+          {
+            "name": "Background Remover + Bleed and Cutline (ImageClip)",
+            "url": "https://imageclip.app/",
+            "when_to_use": "The artwork is a photo or has a background that needs to come off, or the customer wants bleed and a cut path added at a specific sticker size before ordering."
+          },
+          {
+            "name": "Image Trace / Cutline Generator",
+            "url": "https://www.bottleyourbrand.com/cutline-generator",
+            "when_to_use": "Someone wants to see or create the cut path around their artwork, or wants a custom shape without design software."
+          },
+          {
+            "name": "Resolution Tester",
+            "url": "https://www.bottleyourbrand.com/low-quality-image-test",
+            "when_to_use": "Someone is unsure whether their file is high enough resolution to print at the size they want."
+          },
+          {
+            "name": "Print Contrast Matters (interactive)",
+            "url": "https://www.bottleyourbrand.com/print-contrast-matters",
+            "when_to_use": "The artwork has light text on a light background, thin strokes, or low contrast that may not hold up in print."
+          },
+          {
+            "name": "Measure by Photo",
+            "url": "https://www.bottleyourbrand.com/blog/measure-by-photo/",
+            "when_to_use": "The customer is unsure what sticker size they need relative to a real object — a laptop, a bottle, a hard hat, a car window. They measure from a photo instead of guessing."
+          },
+          {
+            "name": "Sticker and Label Size Guide",
+            "url": "https://www.bottleyourbrand.com/answers/customize-your-design/sticker-and-label-size-guide",
+            "when_to_use": "Someone is unsure what size to order."
+          },
+          {
+            "name": "Design Online",
+            "url": "https://www.bottleyourbrand.com/custom-stickers",
+            "when_to_use": "Someone has no artwork yet and wants to build a sticker from text, photos, and graphics on the product page."
+          }
+        ]
+      }
+    }
+  }
 }

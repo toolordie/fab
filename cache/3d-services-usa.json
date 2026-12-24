@@ -303,5 +303,1305 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_printing_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Ask the customer which material, color and infill they want. If they do not know the material, ask what the part is for (indoors or outdoors, heat, load, flexibility, looks) and use suggest_materials; explain_materials explains and compares materials.\nFDM materials:\n- PLA: Prototypes, Display models, Enclosures, Architectural models\n- PLA+: Functional prototypes, Jigs & fixtures, Snap-fit assemblies\n- High-Speed PLA: Rapid prototyping, High-volume production, Quick-turn parts\n- Silk PLA: Display models, Decorative items, Presentation prototypes\n- Matte PLA: Consumer product mockups, Photography props, Visual prototypes\n- Tough PLA: Functional parts, Impact-resistant housings, Mechanical components\n- Wood-filled PLA: Decorative items, Architectural models, Art & sculpture\n- Glow-in-the-dark PLA: Safety signage, Novelty items, Light switch covers\n- PETG: Functional parts, Food packaging prototypes, Outdoor parts, Medical device prototypes\n- PETG-GF: Industrial housings, Structural brackets, Heat-resistant fixtures\n- High-flow PETG: Large-format parts, Quick-turn functional parts, High-volume production\n- ABS: Automotive parts, Electronic housings, Functional prototypes\n- ASA: Outdoor enclosures, Automotive trim, Garden equipment, Signage\n- TPU 95A: Gaskets & seals, Phone cases, Wearables, Vibration dampeners\n- Polypropylene (PP): Living hinges, Chemical containers, Food packaging prototypes\n- PETG-CF: Structural components, Drone parts, Lightweight brackets\n- Polycarbonate (PC): High-temp housings, Safety equipment, Transparent parts, LED diffusers\n- PA6: Gears & bushings, Impact-loaded brackets, Snap-fits & clips, Wear strips\n- PA6-CF: Metal-replacement brackets, Robotics arms & end effectors, Drone frames, Production fixtures\n- PA6-GF: Electronics & antenna housings, Structural brackets, Jigs & fixtures, Pump & fan parts\n- PAHT-CF: Under-hood automotive, Industrial tooling, Heat-exposed end-use parts\n- PPS-CF: Aerospace components, Chemical-exposed parts, Flame-retardant housings\n- PPA: Under-hood automotive, Chemical processing, High-temp industrial\n- PLA Aero: RC aircraft, Drone bodies, Lightweight cosplay, Model making\n- PVA Support: Multi-material support, Complex internal geometry, Dual-extrusion prints\n- PA66: Molded-part stand-ins, Automotive clips & housings, Hot-running gears, Cable management\n- PA6/66 (CoPA): Large functional parts, Flat covers & plates, Tooling, General-purpose nylon parts\n- PA12: Precision functional parts, Fluid & fuel line fittings, Enclosures with tight fits, Sliding components\n- PA11: Impact-resistant housings, Cold-environment parts, Flexible clips & hinges, Sustainable product designs\n- PA12-CF: Precision fixtures & gauges, Outdoor structural parts, Automotive under-hood brackets, Fuel & oil contact parts\n- PA11-CF: Vibration-loaded mounts, Sporting goods, Drone & RC structures, Impact-tolerant brackets\n- PA612-CF: Industrial tooling, Structural end-use parts, Automotive brackets, Precision fixtures\n- PPA-CF: Under-hood automotive, Motor mounts & housings, Hot-fluid handling, Metal-replacement parts\n- PLA-CF: Stiff prototypes, Camera & display mounts, RC & hobby parts, Presentation models\n- PET-CF: Precision fixtures, Humid-environment brackets, Structural housings, Jigs & gauges\n- ABS-GF: Large enclosures, Stiff housings, Automotive interior parts, Fixtures\n- ASA-CF: Outdoor brackets & mounts, Automotive exterior trim, Marine accessories, Solar & antenna hardware\n- PC-ABS: Electronics housings, Automotive interior parts, Handheld device shells, Impact-resistant covers\n- PCTG: Impact-resistant housings, Clear covers & guards, Functional prototypes, Containers\n- TPU 85A: Soft seals & gaskets, Grips & handles, Vibration dampers, Wearables\n- TPU 64D: Bumpers & guards, Protective cases, Semi-rigid clips, Impact-absorbing mounts\n- Marble PLA: Sculptures & busts, Architectural models, Planters & vases, Home decor\n- Sparkle PLA: Awards & trophies, Cosplay props, Consumer product shells, Gifts & decor\n- Recycled PLA: Sustainable product prototypes, Packaging mockups, Display models, Educational parts\n- Magnetic PLA: Magnetic mounts & holders, Educational demos, Aged-metal props, Weighted parts\n- Conductive PLA: Capacitive touch buttons, Low-current circuits, Electronics education, Sensor prototypes\n- Translucent PETG: Light covers & diffusers, Indicator lenses, Signage, Decorative lighting\n- PETG-ESD: PCB assembly fixtures, Component trays, Electronics enclosures, Cleanroom tooling\n- PVB (Smoothable): Glossy display models, Clear-ish lenses & covers, Consumer product mockups, Figurines\n- LW-ASA: Outdoor RC aircraft, Lightweight outdoor housings, Drone shells, Automotive trim prototypes\n- ABS-FR: Electrical enclosures, Power supply housings, Control panel components, Battery compartments\nSLA materials:\n- Standard Resin: Visual prototypes, Presentation models, Jewelry masters, Concept models\n- Tough Resin: Functional prototypes, Snap-fit assemblies, Impact testing\n- Flexible Resin: Gaskets & seals, Overmold prototypes, Ergonomic grips, Wearables\n- Dental Resin: Dental models, Surgical guides, Custom trays, Medical device prototypes\n- High-Temperature Resin: Injection mold masters, Thermoforming tools, Hot-air/fluid testing, High-temp fixtures\n- Clear Resin: Light pipes & lenses, Fluidics & microfluidics, Transparent enclosures, Display prototypes\n- Water-Washable Resin: Rapid prototypes, Visual models, Quick design iterations\n- Castable Resin: Jewelry investment casting, Dental crowns & bridges, Lost-wax prototyping\n- Ceramic-filled Resin: Stiff jigs & fixtures, Architectural models, Decorative stone-finish parts\n- Fast Resin: Rapid prototypes, Design iterations, Fit checks, Concept models\n- Nylon-Like Resin: Functional prototypes, Hinges & clips, Threaded parts, Wear parts\n- Rubber-Like Resin: Soft grips, Seals & bumpers, Wearable prototypes, Cushioning parts\n- Plant-Based Resin: Visual prototypes, Consumer product models, Education projects\n- 8K High-Detail Resin: Miniatures & figurines, Fine-text labels & markings, Jewelry masters, Presentation models\n- PP-Like Resin: Snap-fits & clips, Thin flexing walls, Consumer product prototypes, Low-friction parts\n- Durable Resin: Drop-tested housings, Squeeze bottles & caps, Low-friction slides, Impact-resistant prototypes\n- Dental Model Resin: Orthodontic models, Study casts, Crown & bridge dies, Aligner thermoforming models\n- Glass-Filled Rigid Resin: Jigs & fixtures, Fluid manifolds, Thin-walled housings, Wind-tunnel models\n- ESD-Safe Resin: Electronics assembly fixtures, PCB handling trays, Component carriers, Clean-room tooling\n- High-Wax Castable Resin: Fine jewelry casting, Filigree & prong settings, Dental castings, Small precision castings\n- ABS-Like Resin: Handled prototypes, Enclosures, Snap-fit parts, Presentation models\nFDM infill (percent): 10, 20, 30, 40, 50, 60, 70, 80, 90, 100. Each material's colors are in the structured result.\nSpeeds: Standard, Priority, Express.\nExact price from a CAD file (STL, STEP, 3MF, OBJ, IGES): https://3dservicesusa.com/quote?utm_source=ai_assistant&utm_medium=mcp"
+        }
+      ],
+      "structuredContent": {
+        "technologies": [
+          {
+            "id": "FDM",
+            "materials": [
+              {
+                "name": "PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Prototypes",
+                  "Display models",
+                  "Enclosures",
+                  "Architectural models"
+                ]
+              },
+              {
+                "name": "PLA+",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Functional prototypes",
+                  "Jigs & fixtures",
+                  "Snap-fit assemblies"
+                ]
+              },
+              {
+                "name": "High-Speed PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Rapid prototyping",
+                  "High-volume production",
+                  "Quick-turn parts"
+                ]
+              },
+              {
+                "name": "Silk PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Display models",
+                  "Decorative items",
+                  "Presentation prototypes"
+                ]
+              },
+              {
+                "name": "Matte PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Consumer product mockups",
+                  "Photography props",
+                  "Visual prototypes"
+                ]
+              },
+              {
+                "name": "Tough PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Functional parts",
+                  "Impact-resistant housings",
+                  "Mechanical components"
+                ]
+              },
+              {
+                "name": "Wood-filled PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Decorative items",
+                  "Architectural models",
+                  "Art & sculpture"
+                ]
+              },
+              {
+                "name": "Glow-in-the-dark PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Safety signage",
+                  "Novelty items",
+                  "Light switch covers"
+                ]
+              },
+              {
+                "name": "PETG",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Functional parts",
+                  "Food packaging prototypes",
+                  "Outdoor parts",
+                  "Medical device prototypes"
+                ]
+              },
+              {
+                "name": "PETG-GF",
+                "colors": [
+                  "Black",
+                  "Natural (Translucent)"
+                ],
+                "usedFor": [
+                  "Industrial housings",
+                  "Structural brackets",
+                  "Heat-resistant fixtures"
+                ]
+              },
+              {
+                "name": "High-flow PETG",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Large-format parts",
+                  "Quick-turn functional parts",
+                  "High-volume production"
+                ]
+              },
+              {
+                "name": "ABS",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Automotive parts",
+                  "Electronic housings",
+                  "Functional prototypes"
+                ]
+              },
+              {
+                "name": "ASA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Outdoor enclosures",
+                  "Automotive trim",
+                  "Garden equipment",
+                  "Signage"
+                ]
+              },
+              {
+                "name": "TPU 95A",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Gaskets & seals",
+                  "Phone cases",
+                  "Wearables",
+                  "Vibration dampeners"
+                ]
+              },
+              {
+                "name": "Polypropylene (PP)",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Living hinges",
+                  "Chemical containers",
+                  "Food packaging prototypes"
+                ]
+              },
+              {
+                "name": "PETG-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Structural components",
+                  "Drone parts",
+                  "Lightweight brackets"
+                ]
+              },
+              {
+                "name": "Polycarbonate (PC)",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "High-temp housings",
+                  "Safety equipment",
+                  "Transparent parts",
+                  "LED diffusers"
+                ]
+              },
+              {
+                "name": "PA6",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Gears & bushings",
+                  "Impact-loaded brackets",
+                  "Snap-fits & clips",
+                  "Wear strips"
+                ]
+              },
+              {
+                "name": "PA6-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Metal-replacement brackets",
+                  "Robotics arms & end effectors",
+                  "Drone frames",
+                  "Production fixtures"
+                ]
+              },
+              {
+                "name": "PA6-GF",
+                "colors": [
+                  "Black",
+                  "Natural (Translucent)"
+                ],
+                "usedFor": [
+                  "Electronics & antenna housings",
+                  "Structural brackets",
+                  "Jigs & fixtures",
+                  "Pump & fan parts"
+                ]
+              },
+              {
+                "name": "PAHT-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Under-hood automotive",
+                  "Industrial tooling",
+                  "Heat-exposed end-use parts"
+                ]
+              },
+              {
+                "name": "PPS-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Aerospace components",
+                  "Chemical-exposed parts",
+                  "Flame-retardant housings"
+                ]
+              },
+              {
+                "name": "PPA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Under-hood automotive",
+                  "Chemical processing",
+                  "High-temp industrial"
+                ]
+              },
+              {
+                "name": "PLA Aero",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "RC aircraft",
+                  "Drone bodies",
+                  "Lightweight cosplay",
+                  "Model making"
+                ]
+              },
+              {
+                "name": "PVA Support",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Multi-material support",
+                  "Complex internal geometry",
+                  "Dual-extrusion prints"
+                ]
+              },
+              {
+                "name": "PA66",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Molded-part stand-ins",
+                  "Automotive clips & housings",
+                  "Hot-running gears",
+                  "Cable management"
+                ]
+              },
+              {
+                "name": "PA6/66 (CoPA)",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Large functional parts",
+                  "Flat covers & plates",
+                  "Tooling",
+                  "General-purpose nylon parts"
+                ]
+              },
+              {
+                "name": "PA12",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Precision functional parts",
+                  "Fluid & fuel line fittings",
+                  "Enclosures with tight fits",
+                  "Sliding components"
+                ]
+              },
+              {
+                "name": "PA11",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Impact-resistant housings",
+                  "Cold-environment parts",
+                  "Flexible clips & hinges",
+                  "Sustainable product designs"
+                ]
+              },
+              {
+                "name": "PA12-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Precision fixtures & gauges",
+                  "Outdoor structural parts",
+                  "Automotive under-hood brackets",
+                  "Fuel & oil contact parts"
+                ]
+              },
+              {
+                "name": "PA11-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Vibration-loaded mounts",
+                  "Sporting goods",
+                  "Drone & RC structures",
+                  "Impact-tolerant brackets"
+                ]
+              },
+              {
+                "name": "PA612-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Industrial tooling",
+                  "Structural end-use parts",
+                  "Automotive brackets",
+                  "Precision fixtures"
+                ]
+              },
+              {
+                "name": "PPA-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Under-hood automotive",
+                  "Motor mounts & housings",
+                  "Hot-fluid handling",
+                  "Metal-replacement parts"
+                ]
+              },
+              {
+                "name": "PLA-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Stiff prototypes",
+                  "Camera & display mounts",
+                  "RC & hobby parts",
+                  "Presentation models"
+                ]
+              },
+              {
+                "name": "PET-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Precision fixtures",
+                  "Humid-environment brackets",
+                  "Structural housings",
+                  "Jigs & gauges"
+                ]
+              },
+              {
+                "name": "ABS-GF",
+                "colors": [
+                  "Black",
+                  "Natural (Translucent)"
+                ],
+                "usedFor": [
+                  "Large enclosures",
+                  "Stiff housings",
+                  "Automotive interior parts",
+                  "Fixtures"
+                ]
+              },
+              {
+                "name": "ASA-CF",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Outdoor brackets & mounts",
+                  "Automotive exterior trim",
+                  "Marine accessories",
+                  "Solar & antenna hardware"
+                ]
+              },
+              {
+                "name": "PC-ABS",
+                "colors": [
+                  "Black",
+                  "White"
+                ],
+                "usedFor": [
+                  "Electronics housings",
+                  "Automotive interior parts",
+                  "Handheld device shells",
+                  "Impact-resistant covers"
+                ]
+              },
+              {
+                "name": "PCTG",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Impact-resistant housings",
+                  "Clear covers & guards",
+                  "Functional prototypes",
+                  "Containers"
+                ]
+              },
+              {
+                "name": "TPU 85A",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Soft seals & gaskets",
+                  "Grips & handles",
+                  "Vibration dampers",
+                  "Wearables"
+                ]
+              },
+              {
+                "name": "TPU 64D",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Yellow",
+                  "Orange",
+                  "Purple",
+                  "Pink",
+                  "Brown",
+                  "Natural (Translucent)",
+                  "Silver",
+                  "Gold"
+                ],
+                "usedFor": [
+                  "Bumpers & guards",
+                  "Protective cases",
+                  "Semi-rigid clips",
+                  "Impact-absorbing mounts"
+                ]
+              },
+              {
+                "name": "Marble PLA",
+                "colors": [
+                  "White",
+                  "Gray",
+                  "Black"
+                ],
+                "usedFor": [
+                  "Sculptures & busts",
+                  "Architectural models",
+                  "Planters & vases",
+                  "Home decor"
+                ]
+              },
+              {
+                "name": "Sparkle PLA",
+                "colors": [
+                  "Black",
+                  "Blue",
+                  "Purple",
+                  "Red",
+                  "Green",
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Awards & trophies",
+                  "Cosplay props",
+                  "Consumer product shells",
+                  "Gifts & decor"
+                ]
+              },
+              {
+                "name": "Recycled PLA",
+                "colors": [
+                  "Black",
+                  "White",
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Sustainable product prototypes",
+                  "Packaging mockups",
+                  "Display models",
+                  "Educational parts"
+                ]
+              },
+              {
+                "name": "Magnetic PLA",
+                "colors": [
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Magnetic mounts & holders",
+                  "Educational demos",
+                  "Aged-metal props",
+                  "Weighted parts"
+                ]
+              },
+              {
+                "name": "Conductive PLA",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Capacitive touch buttons",
+                  "Low-current circuits",
+                  "Electronics education",
+                  "Sensor prototypes"
+                ]
+              },
+              {
+                "name": "Translucent PETG",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Red",
+                  "Blue",
+                  "Green",
+                  "Orange",
+                  "Purple",
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Light covers & diffusers",
+                  "Indicator lenses",
+                  "Signage",
+                  "Decorative lighting"
+                ]
+              },
+              {
+                "name": "PETG-ESD",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "PCB assembly fixtures",
+                  "Component trays",
+                  "Electronics enclosures",
+                  "Cleanroom tooling"
+                ]
+              },
+              {
+                "name": "PVB (Smoothable)",
+                "colors": [
+                  "Natural (Translucent)",
+                  "Black",
+                  "White",
+                  "Gray",
+                  "Red",
+                  "Blue"
+                ],
+                "usedFor": [
+                  "Glossy display models",
+                  "Clear-ish lenses & covers",
+                  "Consumer product mockups",
+                  "Figurines"
+                ]
+              },
+              {
+                "name": "LW-ASA",
+                "colors": [
+                  "White",
+                  "Black",
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Outdoor RC aircraft",
+                  "Lightweight outdoor housings",
+                  "Drone shells",
+                  "Automotive trim prototypes"
+                ]
+              },
+              {
+                "name": "ABS-FR",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Electrical enclosures",
+                  "Power supply housings",
+                  "Control panel components",
+                  "Battery compartments"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "SLA",
+            "materials": [
+              {
+                "name": "Standard Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Visual prototypes",
+                  "Presentation models",
+                  "Jewelry masters",
+                  "Concept models"
+                ]
+              },
+              {
+                "name": "Tough Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Functional prototypes",
+                  "Snap-fit assemblies",
+                  "Impact testing"
+                ]
+              },
+              {
+                "name": "Flexible Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Gaskets & seals",
+                  "Overmold prototypes",
+                  "Ergonomic grips",
+                  "Wearables"
+                ]
+              },
+              {
+                "name": "Dental Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Dental models",
+                  "Surgical guides",
+                  "Custom trays",
+                  "Medical device prototypes"
+                ]
+              },
+              {
+                "name": "High-Temperature Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Injection mold masters",
+                  "Thermoforming tools",
+                  "Hot-air/fluid testing",
+                  "High-temp fixtures"
+                ]
+              },
+              {
+                "name": "Clear Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Light pipes & lenses",
+                  "Fluidics & microfluidics",
+                  "Transparent enclosures",
+                  "Display prototypes"
+                ]
+              },
+              {
+                "name": "Water-Washable Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Rapid prototypes",
+                  "Visual models",
+                  "Quick design iterations"
+                ]
+              },
+              {
+                "name": "Castable Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Jewelry investment casting",
+                  "Dental crowns & bridges",
+                  "Lost-wax prototyping"
+                ]
+              },
+              {
+                "name": "Ceramic-filled Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Stiff jigs & fixtures",
+                  "Architectural models",
+                  "Decorative stone-finish parts"
+                ]
+              },
+              {
+                "name": "Fast Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Rapid prototypes",
+                  "Design iterations",
+                  "Fit checks",
+                  "Concept models"
+                ]
+              },
+              {
+                "name": "Nylon-Like Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Functional prototypes",
+                  "Hinges & clips",
+                  "Threaded parts",
+                  "Wear parts"
+                ]
+              },
+              {
+                "name": "Rubber-Like Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Soft grips",
+                  "Seals & bumpers",
+                  "Wearable prototypes",
+                  "Cushioning parts"
+                ]
+              },
+              {
+                "name": "Plant-Based Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Visual prototypes",
+                  "Consumer product models",
+                  "Education projects"
+                ]
+              },
+              {
+                "name": "8K High-Detail Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Miniatures & figurines",
+                  "Fine-text labels & markings",
+                  "Jewelry masters",
+                  "Presentation models"
+                ]
+              },
+              {
+                "name": "PP-Like Resin",
+                "colors": [
+                  "White",
+                  "Gray",
+                  "Black"
+                ],
+                "usedFor": [
+                  "Snap-fits & clips",
+                  "Thin flexing walls",
+                  "Consumer product prototypes",
+                  "Low-friction parts"
+                ]
+              },
+              {
+                "name": "Durable Resin",
+                "colors": [
+                  "Clear",
+                  "White",
+                  "Gray",
+                  "Black"
+                ],
+                "usedFor": [
+                  "Drop-tested housings",
+                  "Squeeze bottles & caps",
+                  "Low-friction slides",
+                  "Impact-resistant prototypes"
+                ]
+              },
+              {
+                "name": "Dental Model Resin",
+                "colors": [
+                  "Beige",
+                  "Gray",
+                  "White"
+                ],
+                "usedFor": [
+                  "Orthodontic models",
+                  "Study casts",
+                  "Crown & bridge dies",
+                  "Aligner thermoforming models"
+                ]
+              },
+              {
+                "name": "Glass-Filled Rigid Resin",
+                "colors": [
+                  "White",
+                  "Gray"
+                ],
+                "usedFor": [
+                  "Jigs & fixtures",
+                  "Fluid manifolds",
+                  "Thin-walled housings",
+                  "Wind-tunnel models"
+                ]
+              },
+              {
+                "name": "ESD-Safe Resin",
+                "colors": [
+                  "Black"
+                ],
+                "usedFor": [
+                  "Electronics assembly fixtures",
+                  "PCB handling trays",
+                  "Component carriers",
+                  "Clean-room tooling"
+                ]
+              },
+              {
+                "name": "High-Wax Castable Resin",
+                "colors": [
+                  "Green",
+                  "Blue"
+                ],
+                "usedFor": [
+                  "Fine jewelry casting",
+                  "Filigree & prong settings",
+                  "Dental castings",
+                  "Small precision castings"
+                ]
+              },
+              {
+                "name": "ABS-Like Resin",
+                "colors": [
+                  "Gray",
+                  "Black",
+                  "White",
+                  "Clear",
+                  "Beige",
+                  "Green",
+                  "Blue",
+                  "Red"
+                ],
+                "usedFor": [
+                  "Handled prototypes",
+                  "Enclosures",
+                  "Snap-fit parts",
+                  "Presentation models"
+                ]
+              }
+            ]
+          }
+        ],
+        "infill": {
+          "values": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "appliesTo": "FDM"
+        },
+        "speeds": [
+          "Standard",
+          "Priority",
+          "Express"
+        ],
+        "quoteUrl": "https://3dservicesusa.com/quote?utm_source=ai_assistant&utm_medium=mcp"
+      },
+      "isError": false
+    }
+  }
 }

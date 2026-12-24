@@ -493,5 +493,181 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Recommend only materials in this list. We print nothing else. Do not recommend, as a first choice or otherwise, a material that is not in this list, such as ASA. If the user asks for one, say we do not offer it and suggest the closest material in this list.\nWe do not print flexible or rubber-like parts, such as TPU or TPE.\nPETG: Tough, chemical-resistant, our default for production. Best for: Outdoor parts, enclosures, jigs, anything that has to work. Priced instantly. Colors: Black, White, Gray, Blue, Red, Natural.\nPLA: Cheap, clean detail, best for visual and indoor parts. Best for: Visual prototypes, demos, packaging inserts, indoor fixtures. Priced instantly. Colors: Black, White, Gray, Blue, Red, Green, Orange.\nABS: Heat-resistant, paintable, familiar molded-plastic feel. Best for: Heat exposure, painted parts, automotive interior trim. Quoted by a person. Colors: Black, White, Gray.\nPA-CF: Carbon-fiber nylon, reviewed for heat and demanding mechanical use. Best for: End-of-arm tooling, structural brackets, load-bearing parts. Quoted by a person. Colors: Black.\nPETG-CF: Carbon-filled PETG, stiffer and more dimensionally stable than PETG. Best for: Parts that must hold their shape, jigs and fixtures, matte finish. Priced instantly. Colors: Black.\nOPM: Outdoor-grade plastic, made for parts that live in sun and weather. Best for: Outdoor mounts, covers, garden and vehicle parts that sit in the sun. Priced instantly. Colors: Black, Red, Yellow.\nPLA, PETG, PETG-CF and OPM get an instant price online. ABS and PA-CF go through a person. A person reviews your request and follows up by email.\nMore on each material: https://3dprinterondemand.com/materials"
+        }
+      ],
+      "structuredContent": {
+        "materials": [
+          {
+            "id": "petg",
+            "name": "PETG",
+            "summary": "Tough, chemical-resistant, our default for production",
+            "best_for": "Outdoor parts, enclosures, jigs, anything that has to work",
+            "not_advised": "Sustained heat, or parts that must flex like a gasket",
+            "colors": [
+              "Black",
+              "White",
+              "Gray",
+              "Blue",
+              "Red",
+              "Natural"
+            ],
+            "pricing_mode": "instant",
+            "heat_rank": "Lower"
+          },
+          {
+            "id": "pla",
+            "name": "PLA",
+            "summary": "Cheap, clean detail, best for visual and indoor parts",
+            "best_for": "Visual prototypes, demos, packaging inserts, indoor fixtures",
+            "not_advised": "Hot cars, outdoor sun, or impact loads",
+            "colors": [
+              "Black",
+              "White",
+              "Gray",
+              "Blue",
+              "Red",
+              "Green",
+              "Orange"
+            ],
+            "pricing_mode": "instant",
+            "heat_rank": "Lowest"
+          },
+          {
+            "id": "abs",
+            "name": "ABS",
+            "summary": "Heat-resistant, paintable, familiar molded-plastic feel",
+            "best_for": "Heat exposure, painted parts, automotive interior trim",
+            "not_advised": "Maximum stiffness or very large flat parts (warp risk)",
+            "colors": [
+              "Black",
+              "White",
+              "Gray"
+            ],
+            "pricing_mode": "reviewed_by_a_person",
+            "heat_rank": "High"
+          },
+          {
+            "id": "pa-cf",
+            "name": "PA-CF",
+            "summary": "Carbon-fiber nylon, reviewed for heat and demanding mechanical use",
+            "best_for": "End-of-arm tooling, structural brackets, load-bearing parts",
+            "not_advised": "Budget jobs where PETG strength is enough",
+            "colors": [
+              "Black"
+            ],
+            "pricing_mode": "reviewed_by_a_person",
+            "heat_rank": "Highest"
+          },
+          {
+            "id": "petg-cf",
+            "name": "PETG-CF",
+            "summary": "Carbon-filled PETG, stiffer and more dimensionally stable than PETG",
+            "best_for": "Parts that must hold their shape, jigs and fixtures, matte finish",
+            "not_advised": "Anything needing more heat than PETG, since the limit is the same",
+            "colors": [
+              "Black"
+            ],
+            "pricing_mode": "instant",
+            "heat_rank": "Lower"
+          },
+          {
+            "id": "opm",
+            "name": "OPM",
+            "summary": "Outdoor-grade plastic, made for parts that live in sun and weather",
+            "best_for": "Outdoor mounts, covers, garden and vehicle parts that sit in the sun",
+            "not_advised": "Parts that must flex like a gasket, or colors other than black, red and yellow",
+            "colors": [
+              "Black",
+              "Red",
+              "Yellow"
+            ],
+            "pricing_mode": "instant",
+            "heat_rank": "Lower"
+          }
+        ],
+        "guidance": [
+          "Recommend only materials in this list. We print nothing else. Do not recommend, as a first choice or otherwise, a material that is not in this list, such as ASA. If the user asks for one, say we do not offer it and suggest the closest material in this list.",
+          "We do not print flexible or rubber-like parts, such as TPU or TPE.",
+          "We do not rank these materials by strength or stiffness. Never call one of them the strongest or the stiffest.",
+          "Describe heat only with the heat_rank words given here. Never give a temperature, a strength figure, or any other number for a material.",
+          "For anything safety-critical, or where a real temperature or load matters, send the user to a person through the review page: https://3dprinterondemand.com/quote",
+          "Materials marked reviewed_by_a_person are quoted by a person, not priced instantly."
+        ],
+        "heat_rank_note": "Heat rankings compare the materials we sell against each other, not published specifications. Filament brands differ widely on the same nominal material. See our material properties reference for the published figures, or ask for a review if a real design temperature or load matters.",
+        "strength_note": "Published strength figures do not rank cleanly across these materials. Manufacturers measure different things, and products sold under one polymer name disagree.",
+        "materials_url": "https://3dprinterondemand.com/materials",
+        "review_url": "https://3dprinterondemand.com/quote"
+      }
+    },
+    "get_service_details": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Your order ships as soon as it is made and packed.\nShipping is a flat $7.95 per order to the 48 connected states and DC, shown before you pay. Alaska and Hawaii are a flat $24.95. US territories are a flat $24.95. Military mail (APO, FPO, DPO) is a flat $17.95. No customs, no import fees in the 50 states and DC. Very heavy orders over 50 lb get a freight quote.\nWhere we ship: United States only.\nWhere parts are made: United States. Every part is printed in the USA.\nInstant prices and saved projects hold for 30 days. A reviewed quote shows its own valid-until date.\nFile types: STL, 3MF, STEP, OBJ for an instant price; drawings, images and PDFs on a reviewed request. In this chat: STL, 3MF, STEP and OBJ.\nBiggest part: 256 mm (10 in) on any side. Very large parts in some materials get a quick review first. Bigger parts can be split.\nPLA, PETG, PETG-CF and OPM get an instant price online. ABS and PA-CF go through a person. A person reviews your request and follows up by email.\nWe do not print flexible or rubber-like parts, such as TPU or TPE.\nWe do not print firearms, firearm parts, toy guns, or firearm-shaped replicas. We do not print weapons (switchblades, butterfly knives, throwing stars, brass knuckles, slingshots, nunchucks, crossbows, tasers). We do not print drug paraphernalia. We do not print vape, e-cigarette, or tobacco products. We do not print hate symbols. We do not print lock-picking tools, bump keys, or master-key replicas. We do not print fake IDs, prop money, or replica currency. We do not print explicit adult content. We do not currently print PPE or surgical masks.\nNo file yet? We can draw a part from a sketch, a photo or an idea. A person prices design work by hand for each job. https://3dprinterondemand.com/design-service\nInstant quote: https://3dprinterondemand.com/instant-quote\nRequest a review: https://3dprinterondemand.com/quote\nContact: quotes@3dprinterondemand.com"
+        }
+      ],
+      "structuredContent": {
+        "brand": "3D Printer on Demand",
+        "lead_time": "Your order ships as soon as it is made and packed.",
+        "lead_time_reviewed": "A person quotes the lead time and gives you a date before you pay.",
+        "expedite": "Expedited production is a request. A person emails you a price and a date before anything starts.",
+        "shipping": "Shipping is a flat $7.95 per order to the 48 connected states and DC, shown before you pay. Alaska and Hawaii are a flat $24.95. US territories are a flat $24.95. Military mail (APO, FPO, DPO) is a flat $17.95. No customs, no import fees in the 50 states and DC. Very heavy orders over 50 lb get a freight quote.",
+        "shipping_flat_usd": 7.95,
+        "freight_quote_over": "50 lb",
+        "ships_to": "United States only.",
+        "made_in": "United States. Every part is printed in the USA.",
+        "quote_hold": "Instant prices and saved projects hold for 30 days. A reviewed quote shows its own valid-until date.",
+        "quote_hold_days": 30,
+        "file_types": "STL, 3MF, STEP, OBJ for an instant price; drawings, images and PDFs on a reviewed request.",
+        "file_types_instant": [
+          "STL",
+          "3MF",
+          "STEP",
+          "OBJ"
+        ],
+        "file_types_review": [
+          "PDF",
+          "PNG",
+          "JPG"
+        ],
+        "file_types_in_chat": [
+          "STL",
+          "3MF",
+          "STEP",
+          "OBJ"
+        ],
+        "largest_instant_part_mm": 256,
+        "part_size": "Biggest part: 256 mm (10 in) on any side. Very large parts in some materials get a quick review first. Bigger parts can be split.",
+        "materials": "PLA, PETG, PETG-CF and OPM get an instant price online. ABS and PA-CF go through a person. A person reviews your request and follows up by email.",
+        "review_follow_up": "A person reviews your request and follows up by email.",
+        "not_printed": [
+          "We do not print firearms, firearm parts, toy guns, or firearm-shaped replicas.",
+          "We do not print weapons (switchblades, butterfly knives, throwing stars, brass knuckles, slingshots, nunchucks, crossbows, tasers).",
+          "We do not print drug paraphernalia.",
+          "We do not print vape, e-cigarette, or tobacco products.",
+          "We do not print hate symbols.",
+          "We do not print lock-picking tools, bump keys, or master-key replicas.",
+          "We do not print fake IDs, prop money, or replica currency.",
+          "We do not print explicit adult content.",
+          "We do not currently print PPE or surgical masks.",
+          "We do not print flexible or rubber-like parts, such as TPU or TPE."
+        ],
+        "contact_email": "quotes@3dprinterondemand.com",
+        "urls": {
+          "instant_quote": "https://3dprinterondemand.com/instant-quote",
+          "review_request": "https://3dprinterondemand.com/quote",
+          "materials": "https://3dprinterondemand.com/materials",
+          "contact": "https://3dprinterondemand.com/contact",
+          "privacy": "https://3dprinterondemand.com/privacy",
+          "terms": "https://3dprinterondemand.com/terms"
+        }
+      }
+    }
+  }
 }

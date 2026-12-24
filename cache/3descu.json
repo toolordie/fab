@@ -132,5 +132,374 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_capabilities": {
+      "content": [
+        {
+          "type": "text",
+          "text": "TREIDESCUPRINT SRL, trading as 3Descu, Calea Bucuresti 217D, 210002 Targu Jiu, Gorj county, Romania (EU).\nTechnologies: FDM and SLA. Build volume up to 500x500x500 mm on FDM, 218x122x220 mm on SLA.\nLayer heights 0.1, 0.2, 0.3 mm. Infill 10-100 %.\nUploads accept stl, obj, 3mf, step, stp; analyze_model measures stl and obj only. Minimum order EUR 20. Production tiers: economy, standard, express.\nOn request: mutual NDA (signed fast once the text is agreed); production photographs before dispatch; dimensional QC report (free on orders above EUR 500).\nShips to every EU member state, plus the United Kingdom, Switzerland and Norway. No shipping to the United States. Quote directly at https://quote.3descu.com."
+        }
+      ],
+      "structuredContent": {
+        "company": "TREIDESCUPRINT SRL, trading as 3Descu",
+        "location": "Calea Bucuresti 217D, 210002 Targu Jiu, Gorj county, Romania (EU)",
+        "technologies": [
+          "FDM",
+          "SLA"
+        ],
+        "build_volume_mm": {
+          "fdm_standard": {
+            "x": 320,
+            "y": 320,
+            "z": 320
+          },
+          "fdm_large": {
+            "x": 500,
+            "y": 500,
+            "z": 500
+          },
+          "sla": {
+            "x": 218,
+            "y": 122,
+            "z": 220
+          },
+          "fdm_flexible": {
+            "x": 250,
+            "y": 250,
+            "z": 250
+          }
+        },
+        "layer_heights_mm": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "infill_percent_range": [
+          10,
+          100
+        ],
+        "wall_thickness_mm_range": [
+          0.8,
+          4
+        ],
+        "minimum_order_eur": 20,
+        "accepted_file_formats": [
+          "stl",
+          "obj",
+          "3mf",
+          "step",
+          "stp"
+        ],
+        "analyze_model_formats": [
+          "stl",
+          "obj"
+        ],
+        "production_tiers": [
+          "economy",
+          "standard",
+          "express"
+        ],
+        "ships_to": "every EU member state, plus the United Kingdom, Switzerland and Norway. No shipping to the United States",
+        "on_request": [
+          "mutual NDA (signed fast once the text is agreed)",
+          "production photographs before dispatch",
+          "dimensional QC report (free on orders above EUR 500)"
+        ],
+        "quote_url": "https://quote.3descu.com",
+        "courier_countries": [
+          "AT",
+          "BE",
+          "BG",
+          "CH",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GB",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      },
+      "isError": false
+    },
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "pla - PLA (FDM, 1.24 g/cm3). Best for: Prototypes, Visual models.\npetg - PETG (FDM, 1.27 g/cm3). Best for: End-use parts, Functional prototypes.\nabs - ABS (FDM, 1.04 g/cm3). Best for: Engineering parts, Automotive.\ntpu - TPU (Flexible) (FDM, 1.21 g/cm3). Best for: Gaskets, Grips, Wearables.\nasa - ASA (FDM, 1.07 g/cm3). Best for: Outdoor parts, UV exposure.\nnylon - Nylon PA12 (FDM, 1.08 g/cm3). Best for: Gears, Mechanical parts.\npc - Polycarbonate PC (FDM, 1.2 g/cm3). Best for: High-temp applications, Impact-resistant parts.\npc-abs - PC-ABS (FDM, 1.13 g/cm3). Best for: Automotive parts, Electronics housings, Functional prototypes.\ncarbon - Carbon Fiber Filled (FDM, 1.35 g/cm3). Best for: Aerospace, High-performance parts.\npetg-cf - PETG CF (FDM, 1.3 g/cm3). Best for: Structural brackets, Drone and RC parts, Jigs and fixtures.\nabs-cf - ABS CF (FDM, 1.11 g/cm3). Best for: Under-bonnet parts, Tooling and jigs, Enclosures near heat.\nwood - Wood-filled PLA (FDM, 1.25 g/cm3). Best for: Decorative items, Art pieces.\nstandard-resin - Standard Resin (SLA, 1.1 g/cm3). Best for: Visual models, Prototypes.\ntough-resin - Tough Resin (SLA, 1.15 g/cm3). Best for: Functional prototypes, Snap fits.\nflexible-resin - Flexible Resin (SLA, 1.05 g/cm3). Best for: Grips, Gaskets, Seals.\ncastable-resin - Castable Resin (SLA, 1.12 g/cm3). Best for: Jewelry, Dental, Investment casting.\nwater-washable - Water-Washable Resin (SLA, 1.08 g/cm3). Best for: General use, Prototypes."
+        }
+      ],
+      "structuredContent": {
+        "materials": [
+          {
+            "id": "pla",
+            "name": "PLA",
+            "technology": "FDM",
+            "density_g_cm3": 1.24,
+            "tags": [
+              "Fast print",
+              "Eco-friendly"
+            ],
+            "best_for": [
+              "Prototypes",
+              "Visual models"
+            ]
+          },
+          {
+            "id": "petg",
+            "name": "PETG",
+            "technology": "FDM",
+            "density_g_cm3": 1.27,
+            "tags": [
+              "High strength",
+              "Chemical resistant"
+            ],
+            "best_for": [
+              "End-use parts",
+              "Functional prototypes"
+            ]
+          },
+          {
+            "id": "abs",
+            "name": "ABS",
+            "technology": "FDM",
+            "density_g_cm3": 1.04,
+            "tags": [
+              "Heat resistant",
+              "Impact resistant"
+            ],
+            "best_for": [
+              "Engineering parts",
+              "Automotive"
+            ]
+          },
+          {
+            "id": "tpu",
+            "name": "TPU (Flexible)",
+            "technology": "FDM",
+            "density_g_cm3": 1.21,
+            "tags": [
+              "Flexible",
+              "Impact resistant"
+            ],
+            "best_for": [
+              "Gaskets",
+              "Grips",
+              "Wearables"
+            ]
+          },
+          {
+            "id": "asa",
+            "name": "ASA",
+            "technology": "FDM",
+            "density_g_cm3": 1.07,
+            "tags": [
+              "UV resistant",
+              "Outdoor use"
+            ],
+            "best_for": [
+              "Outdoor parts",
+              "UV exposure"
+            ]
+          },
+          {
+            "id": "nylon",
+            "name": "Nylon PA12",
+            "technology": "FDM",
+            "density_g_cm3": 1.08,
+            "tags": [
+              "High strength",
+              "Wear resistant"
+            ],
+            "best_for": [
+              "Gears",
+              "Mechanical parts"
+            ]
+          },
+          {
+            "id": "pc",
+            "name": "Polycarbonate PC",
+            "technology": "FDM",
+            "density_g_cm3": 1.2,
+            "tags": [
+              "Heat resistant",
+              "Ultra strong"
+            ],
+            "best_for": [
+              "High-temp applications",
+              "Impact-resistant parts"
+            ]
+          },
+          {
+            "id": "pc-abs",
+            "name": "PC-ABS",
+            "technology": "FDM",
+            "density_g_cm3": 1.13,
+            "tags": [
+              "Impact resistant",
+              "Heat resistant",
+              "Engineering blend"
+            ],
+            "best_for": [
+              "Automotive parts",
+              "Electronics housings",
+              "Functional prototypes"
+            ]
+          },
+          {
+            "id": "carbon",
+            "name": "Carbon Fiber Filled",
+            "technology": "FDM",
+            "density_g_cm3": 1.35,
+            "tags": [
+              "Ultra strong",
+              "Lightweight"
+            ],
+            "best_for": [
+              "Aerospace",
+              "High-performance parts"
+            ]
+          },
+          {
+            "id": "petg-cf",
+            "name": "PETG CF",
+            "technology": "FDM",
+            "density_g_cm3": 1.3,
+            "tags": [
+              "High stiffness",
+              "Low warp",
+              "Matte finish"
+            ],
+            "best_for": [
+              "Structural brackets",
+              "Drone and RC parts",
+              "Jigs and fixtures"
+            ]
+          },
+          {
+            "id": "abs-cf",
+            "name": "ABS CF",
+            "technology": "FDM",
+            "density_g_cm3": 1.11,
+            "tags": [
+              "Heat resistant",
+              "Low warp",
+              "Dimensionally stable"
+            ],
+            "best_for": [
+              "Under-bonnet parts",
+              "Tooling and jigs",
+              "Enclosures near heat"
+            ]
+          },
+          {
+            "id": "wood",
+            "name": "Wood-filled PLA",
+            "technology": "FDM",
+            "density_g_cm3": 1.25,
+            "tags": [
+              "Aesthetic",
+              "Natural look"
+            ],
+            "best_for": [
+              "Decorative items",
+              "Art pieces"
+            ]
+          },
+          {
+            "id": "standard-resin",
+            "name": "Standard Resin",
+            "technology": "SLA",
+            "density_g_cm3": 1.1,
+            "tags": [
+              "High detail",
+              "Smooth surface"
+            ],
+            "best_for": [
+              "Visual models",
+              "Prototypes"
+            ]
+          },
+          {
+            "id": "tough-resin",
+            "name": "Tough Resin",
+            "technology": "SLA",
+            "density_g_cm3": 1.15,
+            "tags": [
+              "High strength",
+              "Impact resistant"
+            ],
+            "best_for": [
+              "Functional prototypes",
+              "Snap fits"
+            ]
+          },
+          {
+            "id": "flexible-resin",
+            "name": "Flexible Resin",
+            "technology": "SLA",
+            "density_g_cm3": 1.05,
+            "tags": [
+              "Flexible",
+              "Rubber-like"
+            ],
+            "best_for": [
+              "Grips",
+              "Gaskets",
+              "Seals"
+            ]
+          },
+          {
+            "id": "castable-resin",
+            "name": "Castable Resin",
+            "technology": "SLA",
+            "density_g_cm3": 1.12,
+            "tags": [
+              "Jewelry",
+              "Investment casting"
+            ],
+            "best_for": [
+              "Jewelry",
+              "Dental",
+              "Investment casting"
+            ]
+          },
+          {
+            "id": "water-washable",
+            "name": "Water-Washable Resin",
+            "technology": "SLA",
+            "density_g_cm3": 1.08,
+            "tags": [
+              "Eco-friendly",
+              "Easy cleanup"
+            ],
+            "best_for": [
+              "General use",
+              "Prototypes"
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
 }

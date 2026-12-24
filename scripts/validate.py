@@ -120,6 +120,14 @@ def validate_catalog(shops_path: Path = DEFAULT_SHOPS, schema_path: Path = DEFAU
             errors.append(f"Shop '{shop_id}': 'official' flag is only used on MCP-enabled shops")
 
         processes = shop.get("processes") or {}
+        if isinstance(processes, dict):
+            for proc_key, spec in processes.items():
+                if isinstance(spec, dict):
+                    pqurl = spec.get("quote_url")
+                    if isinstance(pqurl, str) and not is_valid_https_uri(pqurl):
+                        errors.append(
+                            f"Shop '{shop_id}': invalid HTTPS URL in processes.{proc_key}.quote_url: '{pqurl}'"
+                        )
         manufactured_in = shop.get("manufactured_in") or {}
         if isinstance(manufactured_in, dict) and isinstance(processes, dict):
             for proc_key in manufactured_in:

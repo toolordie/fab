@@ -6,7 +6,7 @@ EASIER: email joel@toolordie.com with your MCP URL or instant-quote URL and we w
 
 ## Inclusion Rules
 
-1. **Instant quote required; official MCP preferred.** Every shop must provide either an **official vendor-operated MCP server** (`official: true`, no unofficial scrapers or third-party wrappers) OR a real **online instant-quote engine** (`quote_url`, not a manual "email sales for a quote" form). For MCP submissions, include proof of official ownership in your PR (docs URL, `.well-known/mcp.json`, or `llms.txt`).
+1. **Instant quote required; official MCP preferred.** Every shop must provide either an **official vendor-operated MCP server** (`official: true`, no unofficial scrapers or third-party wrappers) that returns live pricing/estimates OR a real **online instant-quote engine** (`quote_url`). Pure lead-gen referral forms and manual "email sales for a quote" forms are excluded. For MCP submissions, include proof of official ownership in your PR (docs URL, `.well-known/mcp.json`, or `llms.txt`).
 2. **Hardware, fabrication, packaging, labels, and COTS components only.** The service must manufacture, fabricate, print product packaging/labels, or supply real physical components/materials — not software/DFM-only calculators, novelty POD t-shirt merch, or generic Shopify storefront carts without custom part quoting.
 3. **Never guess geography.** Only set `incorporated_in` and `manufactured_in` (per process) when verified from first-party public documentation. Omit unknown fields rather than guessing.
 4. **Follow standards:**
@@ -25,6 +25,8 @@ EASIER: email joel@toolordie.com with your MCP URL or instant-quote URL and we w
   - `human-quote` — MCP submits files/specs for a human-confirmed price/invoice.
   - `rfq` — Request-for-quote or enquiry routing without instant deterministic pricing.
   - `catalog-only` — Specs/pricing/stock lookup only; purchase externally.
+- **`ordering_status`** *(optional)*: `paused` (MCP/quoting is up, live order placement is temporarily closed) or `quote-only` (MCP provides live pricing/estimates without online checkout). Omit when ordering is active; pair with `ordering_status_note` for a short explanation.
+- **`processes.<slug>.quote_url`** *(optional)*: Process-specific web instant-quote URL override for multi-storefront web shops (e.g., `jlccnc.com` vs. `jlc3dp.com`).
 - **`poll_capability_tools`** *(optional, max 6)*: Zero-argument read-only MCP tool names (like `list_materials`, `get_capabilities`, `list_options`) that our poller can cache into `cache/<id>.json`.
 - **Notes hygiene:** Don't hardcode volatile tool counts in `notes` — `status.json` tracks live tool counts automatically.
 

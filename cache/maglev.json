@@ -583,5 +583,533 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_categories": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"categories\":[{\"id\":\"compute-modules\",\"title\":\"Compute Modules\",\"blurb\":\"System-on-modules, single-board computers and AI accelerators that robotics, drone and edge-AI hardware is built around, from makers worldwide.\",\"count\":60,\"url\":\"/parts/c/compute-modules/\",\"json\":\"/parts/api/categories/compute-modules.json\",\"subcategories\":[{\"id\":\"jetson-modules\",\"title\":\"NVIDIA Jetson Modules\",\"blurb\":\"Production Jetson Orin and Thor system-on-modules that drop into a carrier board.\",\"columns\":[\"ai_tops\",\"cpu\",\"ram_gb\",\"power_w\",\"temp_range\"],\"count\":9},{\"id\":\"jetson-carriers\",\"title\":\"Jetson Carrier Boards & Dev Kits\",\"blurb\":\"Carrier boards, developer kits and boxed systems for Jetson modules.\",\"columns\":[\"modules_supported\",\"ethernet\",\"camera_inputs\",\"power_input\",\"dimensions_mm\"],\"count\":9},{\"id\":\"rockchip-soms\",\"title\":\"Rockchip SoMs\",\"blurb\":\"RK3588, RK3576 and RK3566 system-on-modules from Chinese module makers, many CM4/CM5-pin-compatible.\",\"columns\":[\"soc\",\"npu_tops\",\"ram_gb\",\"form_factor\",\"temp_range\"],\"count\":14},{\"id\":\"sbcs\",\"title\":\"Single-Board Computers\",\"blurb\":\"Ready-to-run boards for prototypes and low-volume robots.\",\"columns\":[\"soc\",\"npu_tops\",\"ram_gb\",\"power_input\",\"dimensions_mm\"],\"count\":4},{\"id\":\"rpi-compute\",\"title\":\"Raspberry Pi Compute Modules\",\"blurb\":\"Raspberry Pi CM4 and CM5 modules and the official IO board.\",\"columns\":[\"cpu\",\"ram_gb\",\"emmc_gb\",\"wireless\",\"temp_range\"],\"count\":5},{\"id\":\"qualcomm\",\"title\":\"Qualcomm Robotics Modules\",\"blurb\":\"Qualcomm QCS/QRB-based dev kits, SoMs and boards for robotics and edge AI.\",\"columns\":[\"soc\",\"ai_tops\",\"ram_gb\",\"form_factor\",\"temp_range\"],\"count\":4},{\"id\":\"nxp-soms\",\"title\":\"NXP i.MX SoMs\",\"blurb\":\"Industrial i.MX 8M Plus, i.MX 93 and i.MX 95 modules with long-term supply.\",\"columns\":[\"soc\",\"npu_tops\",\"ram_gb\",\"form_factor\",\"temp_range\"],\"count\":7},{\"id\":\"ai-accelerators\",\"title\":\"AI Accelerators\",\"blurb\":\"M.2 and HAT neural accelerators that add TOPS to a host board.\",\"columns\":[\"ai_tops\",\"interface\",\"form_factor\",\"power_w\",\"temp_range\"],\"count\":8}]},{\"id\":\"motors\",\"title\":\"Motors & Motor Drivers\",\"blurb\":\"Frameless torque motors, robotics outrunners, small precision motors, steppers and the servo drives that run them, from makers in Europe, the US, Japan and China.\",\"count\":152,\"url\":\"/parts/c/motors/\",\"json\":\"/parts/api/categories/motors.json\",\"subcategories\":[{\"id\":\"frameless-bldc\",\"title\":\"Frameless BLDC Torque Motors\",\"blurb\":\"Stator and rotor kits you build into your own joint housing.\",\"columns\":[\"peak_torque_nm\",\"cont_torque_nm\",\"od_mm\",\"axial_length_mm\",\"voltage_v\",\"mass_g\"],\"count\":79},{\"id\":\"outrunner-bldc\",\"title\":\"Outrunner BLDC (Robotics & Gimbal)\",\"blurb\":\"High-pole-count outrunners for quasi-direct-drive joints, gimbals and hobby robots.\",\"columns\":[\"kv\",\"voltage_v\",\"peak_torque_nm\",\"od_mm\",\"mass_g\"],\"count\":10},{\"id\":\"precision-dc-bldc\",\"title\":\"Small Precision DC & BLDC Motors\",\"blurb\":\"Coreless DC and small brushless motors for grippers, hands and compact axes.\",\"columns\":[\"od_mm\",\"voltage_v\",\"nominal_torque_mnm\",\"no_load_speed_rpm\",\"power_w\",\"mass_g\"],\"count\":10},{\"id\":\"steppers\",\"title\":\"Stepper & Integrated Stepper Motors\",\"blurb\":\"Hybrid steppers, plus steppers with the driver and encoder built in.\",\"columns\":[\"frame_size\",\"holding_torque_nm\",\"rated_current_a\",\"step_angle_deg\",\"length_mm\",\"integrated_driver\"],\"count\":10},{\"id\":\"drivers\",\"title\":\"Motor Drivers & Controllers\",\"blurb\":\"FOC servo drives and eval boards, from open-source robot controllers to industrial EtherCAT drives.\",\"columns\":[\"voltage_v\",\"cont_current_a\",\"peak_current_a\",\"interface\",\"feedback\"],\"count\":43}]},{\"id\":\"actuators\",\"title\":\"Actuators & Transmission\",\"blurb\":\"Robot joint actuators, smart servos, linear actuators, precision gear reducers and joint encoders from makers in China, Korea, Japan, the US, Europe and Canada.\",\"count\":361,\"url\":\"/parts/c/actuators/\",\"json\":\"/parts/api/categories/actuators.json\",\"subcategories\":[{\"id\":\"joint-actuators\",\"title\":\"Integrated Joint Actuators\",\"blurb\":\"Motor, gearbox, driver and encoder in one housing (QDD planetary and harmonic).\",\"columns\":[\"peak_torque_nm\",\"rated_torque_nm\",\"ratio\",\"voltage_v\",\"mass_g\",\"interface\"],\"count\":81},{\"id\":\"strain-wave-reducers\",\"title\":\"Strain-Wave (Harmonic) Reducers\",\"blurb\":\"Zero-backlash harmonic gear units and component sets for robot joints, sizes 11 to 32.\",\"columns\":[\"ratio\",\"rated_torque_nm\",\"peak_torque_nm\",\"backlash_arcsec\",\"od_mm\",\"hollow_shaft\"],\"count\":50},{\"id\":\"planetary-reducers\",\"title\":\"Precision Planetary Reducers\",\"blurb\":\"Low-backlash planetary gearheads and stages for servo axes and QDD joints.\",\"columns\":[\"ratio\",\"rated_torque_nm\",\"backlash_arcmin\",\"frame_mm\",\"stages\"],\"count\":20},{\"id\":\"cycloidal-reducers\",\"title\":\"Cycloidal & RV Reducers\",\"blurb\":\"Stiff, shock-tolerant cycloidal and RV reducers for high-load joints.\",\"columns\":[\"ratio\",\"rated_torque_nm\",\"peak_torque_nm\",\"backlash_arcmin\",\"od_mm\",\"hollow_shaft\"],\"count\":32},{\"id\":\"crossed-roller-bearings\",\"title\":\"Crossed Roller Bearings\",\"blurb\":\"Output bearings that carry radial, axial and tilting loads in one thin ring.\",\"columns\":[\"bore_mm\",\"od_mm\",\"width_mm\",\"dynamic_load_kn\",\"type\"],\"count\":22},{\"id\":\"thin-section-bearings\",\"title\":\"Thin-Section Bearings\",\"blurb\":\"Constant-section ball bearings for compact joints, hands and turntables.\",\"columns\":[\"bore_mm\",\"od_mm\",\"width_mm\",\"type\",\"material\"],\"count\":14},{\"id\":\"joint-brakes\",\"title\":\"Joint Holding Brakes\",\"blurb\":\"Compact permanent-magnet and spring-applied brakes that hold a joint when power is off.\",\"columns\":[\"holding_torque_nm\",\"voltage_v\",\"od_mm\",\"thickness_mm\",\"type\"],\"count\":27},{\"id\":\"magnetic-encoders\",\"title\":\"Magnetic Encoders\",\"blurb\":\"Magnetic angle-sensor ICs, breakout boards, on-axis modules and off-axis ring kits for motor-side commutation and joint output position.\",\"columns\":[\"resolution_bits\",\"accuracy_deg\",\"interface\",\"form\",\"sensing\",\"max_speed_rpm\",\"bore_mm\",\"supply_v\"],\"count\":90},{\"id\":\"joint-encoders\",\"title\":\"Optical, Inductive & Capacitive Encoders\",\"blurb\":\"Non-magnetic rotary encoders for robot joints: optical, inductive, capacitive and electric. Magnetic encoders have their own page.\",\"columns\":[\"resolution_bits\",\"interface\",\"type\"],\"count\":8},{\"id\":\"smart-servos\",\"title\":\"Smart Serial Servos\",\"blurb\":\"Daisy-chained bus servos with position feedback, plus reference micro servos.\",\"columns\":[\"stall_torque_nm\",\"speed_rpm\",\"voltage_v\",\"interface\",\"feedback\"],\"count\":12},{\"id\":\"linear-actuators\",\"title\":\"Linear Actuators\",\"blurb\":\"Electric rod and lead-screw actuators, from 20 mm micro to industrial cylinders.\",\"columns\":[\"stroke_mm\",\"force_n\",\"speed_mm_s\",\"voltage_v\"],\"count\":5}]},{\"id\":\"drone\",\"title\":\"Drone / UAS Components\",\"blurb\":\"Flight controllers, ESCs, motors, props, GNSS, datalinks and sensors for drones, with NDAA and Blue UAS status checked against the official DCMA Blue UAS list.\",\"count\":55,\"url\":\"/parts/c/drone/\",\"json\":\"/parts/api/categories/drone.json\",\"subcategories\":[{\"id\":\"flight-controllers\",\"title\":\"Flight Controllers & Autopilots\",\"blurb\":\"Pixhawk-class, FPV and AI-autopilot boards running PX4, ArduPilot or Betaflight.\",\"columns\":[\"processor\",\"imu_count\",\"weight_g\",\"interfaces\"],\"count\":11},{\"id\":\"escs\",\"title\":\"Electronic Speed Controllers\",\"blurb\":\"4-in-1 and single ESCs for multirotor drones.\",\"columns\":[\"cont_current_a\",\"cells\",\"protocol\",\"weight_g\"],\"count\":8},{\"id\":\"motors\",\"title\":\"Drone Motors\",\"blurb\":\"Brushless outrunners and integrated motor+ESC modules for multirotor and FPV airframes.\",\"columns\":[\"kv\",\"stator\",\"max_thrust_g\",\"weight_g\",\"cells\"],\"count\":7},{\"id\":\"propellers\",\"title\":\"Propellers\",\"blurb\":\"Carbon-fiber and polymer props, sold in CW/CCW pairs unless noted.\",\"columns\":[\"diameter_in\",\"pitch_in\",\"material\"],\"count\":7},{\"id\":\"gnss\",\"title\":\"GNSS / RTK Modules\",\"blurb\":\"GPS, multi-band and RTK receivers with compass for autopilots.\",\"columns\":[\"constellations\",\"rtk\",\"interface\",\"weight_g\"],\"count\":8},{\"id\":\"radios\",\"title\":\"Radios & Datalinks\",\"blurb\":\"Mesh IP radios, telemetry links, HD video links and R/C receivers.\",\"columns\":[\"band\",\"range_km\",\"throughput_mbps\",\"weight_g\"],\"count\":9},{\"id\":\"cameras-compute\",\"title\":\"Drone Cameras & Vision Sensors\",\"blurb\":\"Thermal cores, VIO tracking sensors and camera modules used on drones.\",\"columns\":[\"sensor\",\"resolution\",\"interface\",\"weight_g\"],\"count\":4},{\"id\":\"frames\",\"title\":\"Frames & Kits\",\"blurb\":\"Airframes and dev kits to build on.\",\"columns\":[\"wheelbase_mm\",\"material\",\"weight_g\"],\"count\":1}]},{\"id\":\"test-equipment\",\"title\":\"Actuator Test & Benchmark Equipment\",\"blurb\":\"Torque sensors, dynamometer loads, complete test benches and the bench instruments you need to measure what a joint actuator really does: torque constant, backlash, stiffness, efficiency, heat and bandwidth.\",\"count\":60,\"url\":\"/parts/c/test-equipment/\",\"json\":\"/parts/api/categories/test-equipment.json\",\"subcategories\":[{\"id\":\"torque-sensors\",\"title\":\"Torque Sensors\",\"blurb\":\"Inline rotary torque sensors for running tests and reaction sensors for locked-output tests, from about 1 to 500 N·m.\",\"columns\":[\"rated_torque_nm\",\"sensor_type\",\"max_speed_rpm\",\"accuracy_pct_fs\",\"output\",\"encoder\"],\"count\":20},{\"id\":\"dyno-loads\",\"title\":\"Dynamometer Loads & Brakes\",\"blurb\":\"What the actuator under test pushes against: magnetic powder brakes, hysteresis brakes, and the brake resistors a second actuator needs when it acts as the load.\",\"columns\":[\"rated_torque_nm\",\"load_type\",\"max_speed_rpm\",\"power_w\",\"control\"],\"count\":12},{\"id\":\"test-benches\",\"title\":\"Complete Test Benches\",\"blurb\":\"Ready-built motor dynamometers and reducer test systems that measure torque, speed, efficiency, backlash or stiffness out of the box.\",\"columns\":[\"max_torque_nm\",\"max_speed_rpm\",\"load_type\",\"measures\"],\"count\":6},{\"id\":\"bench-instruments\",\"title\":\"Bench Instruments & Fixtures\",\"blurb\":\"Power supplies, power analyzers, data loggers, thermal cameras, dial indicators, couplings and fixture plates that complete a test bench.\",\"columns\":[\"instrument\",\"range\",\"resolution\",\"interface\"],\"count\":22}]}]}"
+        }
+      ],
+      "structuredContent": {
+        "categories": [
+          {
+            "id": "compute-modules",
+            "title": "Compute Modules",
+            "blurb": "System-on-modules, single-board computers and AI accelerators that robotics, drone and edge-AI hardware is built around, from makers worldwide.",
+            "count": 60,
+            "url": "/parts/c/compute-modules/",
+            "json": "/parts/api/categories/compute-modules.json",
+            "subcategories": [
+              {
+                "id": "jetson-modules",
+                "title": "NVIDIA Jetson Modules",
+                "blurb": "Production Jetson Orin and Thor system-on-modules that drop into a carrier board.",
+                "columns": [
+                  "ai_tops",
+                  "cpu",
+                  "ram_gb",
+                  "power_w",
+                  "temp_range"
+                ],
+                "count": 9
+              },
+              {
+                "id": "jetson-carriers",
+                "title": "Jetson Carrier Boards & Dev Kits",
+                "blurb": "Carrier boards, developer kits and boxed systems for Jetson modules.",
+                "columns": [
+                  "modules_supported",
+                  "ethernet",
+                  "camera_inputs",
+                  "power_input",
+                  "dimensions_mm"
+                ],
+                "count": 9
+              },
+              {
+                "id": "rockchip-soms",
+                "title": "Rockchip SoMs",
+                "blurb": "RK3588, RK3576 and RK3566 system-on-modules from Chinese module makers, many CM4/CM5-pin-compatible.",
+                "columns": [
+                  "soc",
+                  "npu_tops",
+                  "ram_gb",
+                  "form_factor",
+                  "temp_range"
+                ],
+                "count": 14
+              },
+              {
+                "id": "sbcs",
+                "title": "Single-Board Computers",
+                "blurb": "Ready-to-run boards for prototypes and low-volume robots.",
+                "columns": [
+                  "soc",
+                  "npu_tops",
+                  "ram_gb",
+                  "power_input",
+                  "dimensions_mm"
+                ],
+                "count": 4
+              },
+              {
+                "id": "rpi-compute",
+                "title": "Raspberry Pi Compute Modules",
+                "blurb": "Raspberry Pi CM4 and CM5 modules and the official IO board.",
+                "columns": [
+                  "cpu",
+                  "ram_gb",
+                  "emmc_gb",
+                  "wireless",
+                  "temp_range"
+                ],
+                "count": 5
+              },
+              {
+                "id": "qualcomm",
+                "title": "Qualcomm Robotics Modules",
+                "blurb": "Qualcomm QCS/QRB-based dev kits, SoMs and boards for robotics and edge AI.",
+                "columns": [
+                  "soc",
+                  "ai_tops",
+                  "ram_gb",
+                  "form_factor",
+                  "temp_range"
+                ],
+                "count": 4
+              },
+              {
+                "id": "nxp-soms",
+                "title": "NXP i.MX SoMs",
+                "blurb": "Industrial i.MX 8M Plus, i.MX 93 and i.MX 95 modules with long-term supply.",
+                "columns": [
+                  "soc",
+                  "npu_tops",
+                  "ram_gb",
+                  "form_factor",
+                  "temp_range"
+                ],
+                "count": 7
+              },
+              {
+                "id": "ai-accelerators",
+                "title": "AI Accelerators",
+                "blurb": "M.2 and HAT neural accelerators that add TOPS to a host board.",
+                "columns": [
+                  "ai_tops",
+                  "interface",
+                  "form_factor",
+                  "power_w",
+                  "temp_range"
+                ],
+                "count": 8
+              }
+            ]
+          },
+          {
+            "id": "motors",
+            "title": "Motors & Motor Drivers",
+            "blurb": "Frameless torque motors, robotics outrunners, small precision motors, steppers and the servo drives that run them, from makers in Europe, the US, Japan and China.",
+            "count": 152,
+            "url": "/parts/c/motors/",
+            "json": "/parts/api/categories/motors.json",
+            "subcategories": [
+              {
+                "id": "frameless-bldc",
+                "title": "Frameless BLDC Torque Motors",
+                "blurb": "Stator and rotor kits you build into your own joint housing.",
+                "columns": [
+                  "peak_torque_nm",
+                  "cont_torque_nm",
+                  "od_mm",
+                  "axial_length_mm",
+                  "voltage_v",
+                  "mass_g"
+                ],
+                "count": 79
+              },
+              {
+                "id": "outrunner-bldc",
+                "title": "Outrunner BLDC (Robotics & Gimbal)",
+                "blurb": "High-pole-count outrunners for quasi-direct-drive joints, gimbals and hobby robots.",
+                "columns": [
+                  "kv",
+                  "voltage_v",
+                  "peak_torque_nm",
+                  "od_mm",
+                  "mass_g"
+                ],
+                "count": 10
+              },
+              {
+                "id": "precision-dc-bldc",
+                "title": "Small Precision DC & BLDC Motors",
+                "blurb": "Coreless DC and small brushless motors for grippers, hands and compact axes.",
+                "columns": [
+                  "od_mm",
+                  "voltage_v",
+                  "nominal_torque_mnm",
+                  "no_load_speed_rpm",
+                  "power_w",
+                  "mass_g"
+                ],
+                "count": 10
+              },
+              {
+                "id": "steppers",
+                "title": "Stepper & Integrated Stepper Motors",
+                "blurb": "Hybrid steppers, plus steppers with the driver and encoder built in.",
+                "columns": [
+                  "frame_size",
+                  "holding_torque_nm",
+                  "rated_current_a",
+                  "step_angle_deg",
+                  "length_mm",
+                  "integrated_driver"
+                ],
+                "count": 10
+              },
+              {
+                "id": "drivers",
+                "title": "Motor Drivers & Controllers",
+                "blurb": "FOC servo drives and eval boards, from open-source robot controllers to industrial EtherCAT drives.",
+                "columns": [
+                  "voltage_v",
+                  "cont_current_a",
+                  "peak_current_a",
+                  "interface",
+                  "feedback"
+                ],
+                "count": 43
+              }
+            ]
+          },
+          {
+            "id": "actuators",
+            "title": "Actuators & Transmission",
+            "blurb": "Robot joint actuators, smart servos, linear actuators, precision gear reducers and joint encoders from makers in China, Korea, Japan, the US, Europe and Canada.",
+            "count": 361,
+            "url": "/parts/c/actuators/",
+            "json": "/parts/api/categories/actuators.json",
+            "subcategories": [
+              {
+                "id": "joint-actuators",
+                "title": "Integrated Joint Actuators",
+                "blurb": "Motor, gearbox, driver and encoder in one housing (QDD planetary and harmonic).",
+                "columns": [
+                  "peak_torque_nm",
+                  "rated_torque_nm",
+                  "ratio",
+                  "voltage_v",
+                  "mass_g",
+                  "interface"
+                ],
+                "count": 81
+              },
+              {
+                "id": "strain-wave-reducers",
+                "title": "Strain-Wave (Harmonic) Reducers",
+                "blurb": "Zero-backlash harmonic gear units and component sets for robot joints, sizes 11 to 32.",
+                "columns": [
+                  "ratio",
+                  "rated_torque_nm",
+                  "peak_torque_nm",
+                  "backlash_arcsec",
+                  "od_mm",
+                  "hollow_shaft"
+                ],
+                "count": 50
+              },
+              {
+                "id": "planetary-reducers",
+                "title": "Precision Planetary Reducers",
+                "blurb": "Low-backlash planetary gearheads and stages for servo axes and QDD joints.",
+                "columns": [
+                  "ratio",
+                  "rated_torque_nm",
+                  "backlash_arcmin",
+                  "frame_mm",
+                  "stages"
+                ],
+                "count": 20
+              },
+              {
+                "id": "cycloidal-reducers",
+                "title": "Cycloidal & RV Reducers",
+                "blurb": "Stiff, shock-tolerant cycloidal and RV reducers for high-load joints.",
+                "columns": [
+                  "ratio",
+                  "rated_torque_nm",
+                  "peak_torque_nm",
+                  "backlash_arcmin",
+                  "od_mm",
+                  "hollow_shaft"
+                ],
+                "count": 32
+              },
+              {
+                "id": "crossed-roller-bearings",
+                "title": "Crossed Roller Bearings",
+                "blurb": "Output bearings that carry radial, axial and tilting loads in one thin ring.",
+                "columns": [
+                  "bore_mm",
+                  "od_mm",
+                  "width_mm",
+                  "dynamic_load_kn",
+                  "type"
+                ],
+                "count": 22
+              },
+              {
+                "id": "thin-section-bearings",
+                "title": "Thin-Section Bearings",
+                "blurb": "Constant-section ball bearings for compact joints, hands and turntables.",
+                "columns": [
+                  "bore_mm",
+                  "od_mm",
+                  "width_mm",
+                  "type",
+                  "material"
+                ],
+                "count": 14
+              },
+              {
+                "id": "joint-brakes",
+                "title": "Joint Holding Brakes",
+                "blurb": "Compact permanent-magnet and spring-applied brakes that hold a joint when power is off.",
+                "columns": [
+                  "holding_torque_nm",
+                  "voltage_v",
+                  "od_mm",
+                  "thickness_mm",
+                  "type"
+                ],
+                "count": 27
+              },
+              {
+                "id": "magnetic-encoders",
+                "title": "Magnetic Encoders",
+                "blurb": "Magnetic angle-sensor ICs, breakout boards, on-axis modules and off-axis ring kits for motor-side commutation and joint output position.",
+                "columns": [
+                  "resolution_bits",
+                  "accuracy_deg",
+                  "interface",
+                  "form",
+                  "sensing",
+                  "max_speed_rpm",
+                  "bore_mm",
+                  "supply_v"
+                ],
+                "count": 90
+              },
+              {
+                "id": "joint-encoders",
+                "title": "Optical, Inductive & Capacitive Encoders",
+                "blurb": "Non-magnetic rotary encoders for robot joints: optical, inductive, capacitive and electric. Magnetic encoders have their own page.",
+                "columns": [
+                  "resolution_bits",
+                  "interface",
+                  "type"
+                ],
+                "count": 8
+              },
+              {
+                "id": "smart-servos",
+                "title": "Smart Serial Servos",
+                "blurb": "Daisy-chained bus servos with position feedback, plus reference micro servos.",
+                "columns": [
+                  "stall_torque_nm",
+                  "speed_rpm",
+                  "voltage_v",
+                  "interface",
+                  "feedback"
+                ],
+                "count": 12
+              },
+              {
+                "id": "linear-actuators",
+                "title": "Linear Actuators",
+                "blurb": "Electric rod and lead-screw actuators, from 20 mm micro to industrial cylinders.",
+                "columns": [
+                  "stroke_mm",
+                  "force_n",
+                  "speed_mm_s",
+                  "voltage_v"
+                ],
+                "count": 5
+              }
+            ]
+          },
+          {
+            "id": "drone",
+            "title": "Drone / UAS Components",
+            "blurb": "Flight controllers, ESCs, motors, props, GNSS, datalinks and sensors for drones, with NDAA and Blue UAS status checked against the official DCMA Blue UAS list.",
+            "count": 55,
+            "url": "/parts/c/drone/",
+            "json": "/parts/api/categories/drone.json",
+            "subcategories": [
+              {
+                "id": "flight-controllers",
+                "title": "Flight Controllers & Autopilots",
+                "blurb": "Pixhawk-class, FPV and AI-autopilot boards running PX4, ArduPilot or Betaflight.",
+                "columns": [
+                  "processor",
+                  "imu_count",
+                  "weight_g",
+                  "interfaces"
+                ],
+                "count": 11
+              },
+              {
+                "id": "escs",
+                "title": "Electronic Speed Controllers",
+                "blurb": "4-in-1 and single ESCs for multirotor drones.",
+                "columns": [
+                  "cont_current_a",
+                  "cells",
+                  "protocol",
+                  "weight_g"
+                ],
+                "count": 8
+              },
+              {
+                "id": "motors",
+                "title": "Drone Motors",
+                "blurb": "Brushless outrunners and integrated motor+ESC modules for multirotor and FPV airframes.",
+                "columns": [
+                  "kv",
+                  "stator",
+                  "max_thrust_g",
+                  "weight_g",
+                  "cells"
+                ],
+                "count": 7
+              },
+              {
+                "id": "propellers",
+                "title": "Propellers",
+                "blurb": "Carbon-fiber and polymer props, sold in CW/CCW pairs unless noted.",
+                "columns": [
+                  "diameter_in",
+                  "pitch_in",
+                  "material"
+                ],
+                "count": 7
+              },
+              {
+                "id": "gnss",
+                "title": "GNSS / RTK Modules",
+                "blurb": "GPS, multi-band and RTK receivers with compass for autopilots.",
+                "columns": [
+                  "constellations",
+                  "rtk",
+                  "interface",
+                  "weight_g"
+                ],
+                "count": 8
+              },
+              {
+                "id": "radios",
+                "title": "Radios & Datalinks",
+                "blurb": "Mesh IP radios, telemetry links, HD video links and R/C receivers.",
+                "columns": [
+                  "band",
+                  "range_km",
+                  "throughput_mbps",
+                  "weight_g"
+                ],
+                "count": 9
+              },
+              {
+                "id": "cameras-compute",
+                "title": "Drone Cameras & Vision Sensors",
+                "blurb": "Thermal cores, VIO tracking sensors and camera modules used on drones.",
+                "columns": [
+                  "sensor",
+                  "resolution",
+                  "interface",
+                  "weight_g"
+                ],
+                "count": 4
+              },
+              {
+                "id": "frames",
+                "title": "Frames & Kits",
+                "blurb": "Airframes and dev kits to build on.",
+                "columns": [
+                  "wheelbase_mm",
+                  "material",
+                  "weight_g"
+                ],
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "test-equipment",
+            "title": "Actuator Test & Benchmark Equipment",
+            "blurb": "Torque sensors, dynamometer loads, complete test benches and the bench instruments you need to measure what a joint actuator really does: torque constant, backlash, stiffness, efficiency, heat and bandwidth.",
+            "count": 60,
+            "url": "/parts/c/test-equipment/",
+            "json": "/parts/api/categories/test-equipment.json",
+            "subcategories": [
+              {
+                "id": "torque-sensors",
+                "title": "Torque Sensors",
+                "blurb": "Inline rotary torque sensors for running tests and reaction sensors for locked-output tests, from about 1 to 500 N·m.",
+                "columns": [
+                  "rated_torque_nm",
+                  "sensor_type",
+                  "max_speed_rpm",
+                  "accuracy_pct_fs",
+                  "output",
+                  "encoder"
+                ],
+                "count": 20
+              },
+              {
+                "id": "dyno-loads",
+                "title": "Dynamometer Loads & Brakes",
+                "blurb": "What the actuator under test pushes against: magnetic powder brakes, hysteresis brakes, and the brake resistors a second actuator needs when it acts as the load.",
+                "columns": [
+                  "rated_torque_nm",
+                  "load_type",
+                  "max_speed_rpm",
+                  "power_w",
+                  "control"
+                ],
+                "count": 12
+              },
+              {
+                "id": "test-benches",
+                "title": "Complete Test Benches",
+                "blurb": "Ready-built motor dynamometers and reducer test systems that measure torque, speed, efficiency, backlash or stiffness out of the box.",
+                "columns": [
+                  "max_torque_nm",
+                  "max_speed_rpm",
+                  "load_type",
+                  "measures"
+                ],
+                "count": 6
+              },
+              {
+                "id": "bench-instruments",
+                "title": "Bench Instruments & Fixtures",
+                "blurb": "Power supplies, power analyzers, data loggers, thermal cameras, dial indicators, couplings and fixture plates that complete a test bench.",
+                "columns": [
+                  "instrument",
+                  "range",
+                  "resolution",
+                  "interface"
+                ],
+                "count": 22
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
 }

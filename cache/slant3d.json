@@ -502,6 +502,49 @@
           }
         ]
       }
+    },
+    "get_service_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"api\": {\n    \"name\": \"Slant 3D Printing API\",\n    \"summary\": \"A REST API that turns 3D printed manufacturing into an endpoint: upload a model, get an instant quote, place orders, and track fulfillment programmatically. Billed per part, no access fee, parts delivered in 2-5 days.\",\n    \"url\": \"https://www.slant3d.com/api\",\n    \"docs\": \"https://slant3dapi.com/\"\n  },\n  \"teleport\": {\n    \"name\": \"Teleport\",\n    \"summary\": \"Connect your ecommerce store and Slant 3D prints and ships orders on demand — no inventory, step-by-step traceability on thousands of parts.\",\n    \"url\": \"https://www.slant3d.com/teleport\"\n  },\n  \"batch-production\": {\n    \"name\": \"Batch Production\",\n    \"summary\": \"High-volume production FDM 3D printing from giant print farms, for companies that need thousands of identical parts without tooling.\",\n    \"url\": \"https://www.slant3d.com/\"\n  },\n  \"slantbox\": {\n    \"name\": \"SlantBox\",\n    \"summary\": \"A managed print box program from Slant 3D.\",\n    \"url\": \"https://www.slant3d.com/slantbox\"\n  },\n  \"quoter\": {\n    \"name\": \"Instant Quoter\",\n    \"summary\": \"Upload an STL, STEP, 3MF, or OBJ file to get instant per-part pricing, choose material and color, pick a shipping method, and check out. Parts must fit a 220x220x220 mm build volume.\",\n    \"url\": \"https://www.slant3d.com/quoter\"\n  },\n  \"contact\": {\n    \"name\": \"Contact\",\n    \"summary\": \"Reach the Slant 3D team about Teleport, the API, Batch Production, SlantBox, Tangled, Portals, or general questions.\",\n    \"url\": \"https://www.slant3d.com/contact\"\n  }\n}"
+        }
+      ],
+      "structuredContent": {
+        "services": {
+          "api": {
+            "name": "Slant 3D Printing API",
+            "summary": "A REST API that turns 3D printed manufacturing into an endpoint: upload a model, get an instant quote, place orders, and track fulfillment programmatically. Billed per part, no access fee, parts delivered in 2-5 days.",
+            "url": "https://www.slant3d.com/api",
+            "docs": "https://slant3dapi.com/"
+          },
+          "teleport": {
+            "name": "Teleport",
+            "summary": "Connect your ecommerce store and Slant 3D prints and ships orders on demand — no inventory, step-by-step traceability on thousands of parts.",
+            "url": "https://www.slant3d.com/teleport"
+          },
+          "batch-production": {
+            "name": "Batch Production",
+            "summary": "High-volume production FDM 3D printing from giant print farms, for companies that need thousands of identical parts without tooling.",
+            "url": "https://www.slant3d.com/"
+          },
+          "slantbox": {
+            "name": "SlantBox",
+            "summary": "A managed print box program from Slant 3D.",
+            "url": "https://www.slant3d.com/slantbox"
+          },
+          "quoter": {
+            "name": "Instant Quoter",
+            "summary": "Upload an STL, STEP, 3MF, or OBJ file to get instant per-part pricing, choose material and color, pick a shipping method, and check out. Parts must fit a 220x220x220 mm build volume.",
+            "url": "https://www.slant3d.com/quoter"
+          },
+          "contact": {
+            "name": "Contact",
+            "summary": "Reach the Slant 3D team about Teleport, the API, Batch Production, SlantBox, Tangled, Portals, or general questions.",
+            "url": "https://www.slant3d.com/contact"
+          }
+        }
+      }
     }
   }
 }

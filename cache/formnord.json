@@ -217,5 +217,107 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "get_print_service_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"ok\": true,\n  \"tjeneste\": \"FormNord 3D-print på bestilling\",\n  \"nettside\": \"https://formnord.no/print\",\n  \"leverer_til\": \"Kun Norge\",\n  \"filformater\": [\n    \"STL\",\n    \"3MF\"\n  ],\n  \"materialer\": [\n    {\n      \"navn\": \"PETG\",\n      \"beskrivelse\": \"Standardvalget. Sterk, litt fleksibel, tåler fukt og vaskemidler og opptil ca. 70 °C.\",\n      \"farger\": [\n        \"Svart\",\n        \"Hvit\",\n        \"Grå\",\n        \"Blå\",\n        \"Grønn\",\n        \"Rød\"\n      ]\n    },\n    {\n      \"navn\": \"ABS\",\n      \"beskrivelse\": \"For deler som skal tåle varme (opptil ca. 95 °C), for eksempel i bil. Litt mattere overflate.\",\n      \"farger\": [\n        \"Svart\",\n        \"Hvit\"\n      ]\n    }\n  ],\n  \"fyll\": [\n    {\n      \"prosent\": 15,\n      \"navn\": \"Lett\",\n      \"beskrivelse\": \"15 % lightning-fyll og 3 vegger. For kart, figurer og pynt der det er overflaten som teller. Raskest og billigst.\",\n      \"vegger\": 3\n    },\n    {\n      \"prosent\": 20,\n      \"navn\": \"Standard\",\n      \"beskrivelse\": \"20 % fyll og 5 vegger. Passer de fleste deler: holdere, fester, bokser.\",\n      \"vegger\": 5\n    },\n    {\n      \"prosent\": 40,\n      \"navn\": \"Sterk\",\n      \"beskrivelse\": \"40 % fyll og 5 vegger. For deler som tar last, f.eks. braketter og kroker.\",\n      \"vegger\": 5\n    },\n    {\n      \"prosent\": 100,\n      \"navn\": \"Massiv\",\n      \"beskrivelse\": \"100 % fyll. Maksimal styrke og vekt, men mer plast og lengre printtid.\",\n      \"vegger\": 5\n    }\n  ],\n  \"flerfarge\": \"3MF fra Bambu Studio eller OrcaSlicer med opptil 4 farger. Hver farge i filen får en av våre farger (nærmeste foreslås, kan velges med «farger»).\",\n  \"innstillinger\": \"0,2 mm lag, 5 vegger (3 på «Lett»), valgfritt fyll (standard 20 %), support og brim der det trengs. Mange eksemplarer fordeles automatisk på flere plater.\",\n  \"grenser\": {\n    \"storste_mal_mm\": 300,\n    \"maks_antall_per_ordre\": 500,\n    \"maks_filstorrelse_mb\": 500,\n    \"maks_base64_mb\": 30,\n    \"store_filer\": \"Over 25 MB forenkles modellen automatisk før prisberegning (sperrer for mål, volum, antall deler og formavvik). Originalen brukes til printen.\"\n  },\n  \"prismodell\": {\n    \"startavgift_kr\": 39,\n    \"materiale_kr_per_gram\": 0.3,\n    \"printtid_kr_per_time\": 40,\n    \"minstepris_inkl_frakt_kr\": 149,\n    \"frakt\": [\n      {\n        \"metode\": \"Posten Brev\",\n        \"kr\": 38\n      },\n      {\n        \"metode\": \"Posten Norgespakke liten\",\n        \"kr\": 86\n      },\n      {\n        \"metode\": \"Posten Norgespakke stor\",\n        \"kr\": 150\n      }\n    ]\n  },\n  \"levering\": \"Sendes vanligvis innen 5–7 virkedager etter at jobben er godkjent.\",\n  \"tilbud_gyldig_dager\": 14,\n  \"slik_bestiller_du\": \"Be om et tilbud med filen. Du får en pris og en bestillingslenke. Åpne lenken, fyll inn adresse og betal, eller la AI-assistenten bestille for deg (create_order) og betal på betalingslenken. Vi sjekker hver jobb før den printes. Avviser vi den, får du hele beløpet tilbake.\",\n  \"vilkar\": \"https://formnord.no/print/vilkar\",\n  \"kontakt\": \"kundeservice@formnord.no\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "ok": true,
+        "tjeneste": "FormNord 3D-print på bestilling",
+        "nettside": "https://formnord.no/print",
+        "leverer_til": "Kun Norge",
+        "filformater": [
+          "STL",
+          "3MF"
+        ],
+        "materialer": [
+          {
+            "navn": "PETG",
+            "beskrivelse": "Standardvalget. Sterk, litt fleksibel, tåler fukt og vaskemidler og opptil ca. 70 °C.",
+            "farger": [
+              "Svart",
+              "Hvit",
+              "Grå",
+              "Blå",
+              "Grønn",
+              "Rød"
+            ]
+          },
+          {
+            "navn": "ABS",
+            "beskrivelse": "For deler som skal tåle varme (opptil ca. 95 °C), for eksempel i bil. Litt mattere overflate.",
+            "farger": [
+              "Svart",
+              "Hvit"
+            ]
+          }
+        ],
+        "fyll": [
+          {
+            "prosent": 15,
+            "navn": "Lett",
+            "beskrivelse": "15 % lightning-fyll og 3 vegger. For kart, figurer og pynt der det er overflaten som teller. Raskest og billigst.",
+            "vegger": 3
+          },
+          {
+            "prosent": 20,
+            "navn": "Standard",
+            "beskrivelse": "20 % fyll og 5 vegger. Passer de fleste deler: holdere, fester, bokser.",
+            "vegger": 5
+          },
+          {
+            "prosent": 40,
+            "navn": "Sterk",
+            "beskrivelse": "40 % fyll og 5 vegger. For deler som tar last, f.eks. braketter og kroker.",
+            "vegger": 5
+          },
+          {
+            "prosent": 100,
+            "navn": "Massiv",
+            "beskrivelse": "100 % fyll. Maksimal styrke og vekt, men mer plast og lengre printtid.",
+            "vegger": 5
+          }
+        ],
+        "flerfarge": "3MF fra Bambu Studio eller OrcaSlicer med opptil 4 farger. Hver farge i filen får en av våre farger (nærmeste foreslås, kan velges med «farger»).",
+        "innstillinger": "0,2 mm lag, 5 vegger (3 på «Lett»), valgfritt fyll (standard 20 %), support og brim der det trengs. Mange eksemplarer fordeles automatisk på flere plater.",
+        "grenser": {
+          "storste_mal_mm": 300,
+          "maks_antall_per_ordre": 500,
+          "maks_filstorrelse_mb": 500,
+          "maks_base64_mb": 30,
+          "store_filer": "Over 25 MB forenkles modellen automatisk før prisberegning (sperrer for mål, volum, antall deler og formavvik). Originalen brukes til printen."
+        },
+        "prismodell": {
+          "startavgift_kr": 39,
+          "materiale_kr_per_gram": 0.3,
+          "printtid_kr_per_time": 40,
+          "minstepris_inkl_frakt_kr": 149,
+          "frakt": [
+            {
+              "metode": "Posten Brev",
+              "kr": 38
+            },
+            {
+              "metode": "Posten Norgespakke liten",
+              "kr": 86
+            },
+            {
+              "metode": "Posten Norgespakke stor",
+              "kr": 150
+            }
+          ]
+        },
+        "levering": "Sendes vanligvis innen 5–7 virkedager etter at jobben er godkjent.",
+        "tilbud_gyldig_dager": 14,
+        "slik_bestiller_du": "Be om et tilbud med filen. Du får en pris og en bestillingslenke. Åpne lenken, fyll inn adresse og betal, eller la AI-assistenten bestille for deg (create_order) og betal på betalingslenken. Vi sjekker hver jobb før den printes. Avviser vi den, får du hele beløpet tilbake.",
+        "vilkar": "https://formnord.no/print/vilkar",
+        "kontakt": "kundeservice@formnord.no"
+      },
+      "isError": false
+    }
+  }
 }

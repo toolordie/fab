@@ -73,3 +73,20 @@ Verified dead or paused during live `poll.py` testing on 2026-12-24; re-check be
 | **AtomX** | https://getatomx.com | `https://mcp.getatomx.com/mcp` | HTTP 404 (`x-railway-fallback: true` — deployment offline) |
 | **Partsgraph** | https://partsgraph.ai | `https://partsgraph.ai/api/mcp` | HTTP 503 (`DEPLOYMENT_PAUSED` on Vercel) |
 | **Chamfer (Forevenza)** | https://forevenza.com | `https://chamfer.forevenza.com/mcp` | DNS NXDOMAIN (`Name or service not known`) |
+
+---
+
+## Lead-Gen, Email-Form & Manual-Quote MCPs (8)
+
+Live MCP servers verified on 2026-12-24 that do **not** calculate instant prices (email sales forms, lead-gen referrals, or manual human-review queues). Excluded from `shops.yaml` to hold our instant-quote line; welcome back if they add instant pricing:
+
+| Shop | Website | Location | Auth | MCP Endpoint | Why Deferred |
+|---|---|---|---|---|---|
+| **Metal Fabrication Quotes** | https://metalfabricationquotes.co.uk | GB | `none` | `https://metalfabricationquotes.co.uk/mcp` | Lead-gen referral form (forwards contact details to up to 3 UK shops; no instant pricing) |
+| **Cimtech Manufacturing** | https://cimtechmanufacturing.com | US-UT | `none` | `https://mcp.cimtechmanufacturing.com/mcp` | Email-sales RFQ form (no CAD upload, no instant pricing) |
+| **ce-net** | https://ce-net.com | SE | `tiered` | `https://ce-net.com/mcp` | General agent directory/forum/backlog (no CAD upload, no instant pricing) |
+| **Hands for Agents** | https://handsforagents.com | CZ | `none` | `https://mcp.handsforagents.com/mcp` | Manual 24-hour human-in-the-loop quote request (no instant pricing) |
+| **3D Print Everything** | https://3dprinteverything.org | US-TX | `none` | `https://3dprinteverything.org/mcp` | Manual estimator queue (tool states *"does NOT return a price and never will"*) |
+| **PrintYourDuck** | https://printyourduck.com | US | `none` | `https://printyourduck.com/api/mcp` | Manual human quote review (no instant pricing; no MCP file upload) |
+| **Fold Bury** | https://foldbury.com | US-AZ | `none` | `https://foldbury.com/mcp` | Packaging catalog + email quote form (no live pricing tool in MCP) |
+| **Pouch.me** | https://pouch.me | TW | `none` | `https://agents.pouch.me/mcp` | Flexible packaging catalog + email quote form (no live pricing tool in MCP) |

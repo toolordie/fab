@@ -157,5 +157,142 @@
       }
     }
   ],
-  "capabilities": {}
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"materials\":[{\"id\":\"pla\",\"name\":\"PLA Matte\",\"colours\":[\"Ivory White\",\"Ash Gray\",\"Mandarin Orange\",\"Sakura Pink\",\"Lemon Yellow\",\"Charcoal\",\"Grass Green\",\"Latte Brown\",\"Scarlet Red\",\"Ice Blue\",\"Marine Blue\",\"Dark Blue\",\"Dark Brown\",\"Dark Red\",\"Dark Green\",\"Desert Tan\",\"Bone White\",\"Plum\",\"Sky Blue\",\"Apple Green\",\"Dark Chocolate\",\"Caramel\",\"Terracotta\",\"Nardo Gray\",\"Lilac Purple\"],\"use_notes\":\"Prototypes and everyday parts.\"},{\"id\":\"petg\",\"name\":\"PETG Matte\",\"colours\":[\"Black\",\"White\",\"Gray\",\"Pink\",\"Violet\",\"Baby Blue\",\"Avocado Green\",\"Lime\"],\"use_notes\":\"Everyday functional parts.\"},{\"id\":\"asa-cf\",\"name\":\"ASA-CF\",\"colours\":[\"Black\"],\"use_notes\":\"Carbon-fibre reinforced parts for stiffness.\"},{\"id\":\"tpu-98a\",\"name\":\"TPU 98A\",\"colours\":[\"Blue\",\"Yellow\",\"Gray\",\"Black\",\"Red\",\"Neon Green\",\"White\"],\"use_notes\":\"Flexible parts, grips and cushioning.\"},{\"id\":\"tpu-75a\",\"name\":\"TPU 75A\",\"colours\":[\"Black\",\"Grass Green\",\"Dark Green\",\"Red\",\"Pink\",\"Purple\",\"Dark Ivory\",\"Lemon Yellow\",\"Cyan\",\"Mandarin Orange\"],\"use_notes\":\"Flexible parts, grips and cushioning.\"},{\"id\":\"tpu-85a\",\"name\":\"TPU 85A\",\"colours\":[\"Light Cyan\",\"Black\",\"Rose Beige/Flesh\",\"Lime Green\",\"Neon Orange\"],\"use_notes\":\"Flexible parts, grips and cushioning.\"}],\"url_max_bytes\":262144000,\"base64_max_bytes\":8388608}"
+        }
+      ],
+      "structuredContent": {
+        "materials": [
+          {
+            "id": "pla",
+            "name": "PLA Matte",
+            "colours": [
+              "Ivory White",
+              "Ash Gray",
+              "Mandarin Orange",
+              "Sakura Pink",
+              "Lemon Yellow",
+              "Charcoal",
+              "Grass Green",
+              "Latte Brown",
+              "Scarlet Red",
+              "Ice Blue",
+              "Marine Blue",
+              "Dark Blue",
+              "Dark Brown",
+              "Dark Red",
+              "Dark Green",
+              "Desert Tan",
+              "Bone White",
+              "Plum",
+              "Sky Blue",
+              "Apple Green",
+              "Dark Chocolate",
+              "Caramel",
+              "Terracotta",
+              "Nardo Gray",
+              "Lilac Purple"
+            ],
+            "use_notes": "Prototypes and everyday parts."
+          },
+          {
+            "id": "petg",
+            "name": "PETG Matte",
+            "colours": [
+              "Black",
+              "White",
+              "Gray",
+              "Pink",
+              "Violet",
+              "Baby Blue",
+              "Avocado Green",
+              "Lime"
+            ],
+            "use_notes": "Everyday functional parts."
+          },
+          {
+            "id": "asa-cf",
+            "name": "ASA-CF",
+            "colours": [
+              "Black"
+            ],
+            "use_notes": "Carbon-fibre reinforced parts for stiffness."
+          },
+          {
+            "id": "tpu-98a",
+            "name": "TPU 98A",
+            "colours": [
+              "Blue",
+              "Yellow",
+              "Gray",
+              "Black",
+              "Red",
+              "Neon Green",
+              "White"
+            ],
+            "use_notes": "Flexible parts, grips and cushioning."
+          },
+          {
+            "id": "tpu-75a",
+            "name": "TPU 75A",
+            "colours": [
+              "Black",
+              "Grass Green",
+              "Dark Green",
+              "Red",
+              "Pink",
+              "Purple",
+              "Dark Ivory",
+              "Lemon Yellow",
+              "Cyan",
+              "Mandarin Orange"
+            ],
+            "use_notes": "Flexible parts, grips and cushioning."
+          },
+          {
+            "id": "tpu-85a",
+            "name": "TPU 85A",
+            "colours": [
+              "Light Cyan",
+              "Black",
+              "Rose Beige/Flesh",
+              "Lime Green",
+              "Neon Orange"
+            ],
+            "use_notes": "Flexible parts, grips and cushioning."
+          }
+        ],
+        "url_max_bytes": 262144000,
+        "base64_max_bytes": 8388608
+      },
+      "isError": false
+    },
+    "get_service_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"name\":\"The Creative Parrot\",\"description\":\"Friendly made-to-order 3D printing in Flintshire, North Wales. Gifts, props, practical parts and MakerWorld prints.\",\"email\":\"info@thecreativeparrot.co.uk\",\"whatsapp_url\":\"https://wa.me/447512209281\",\"pages\":[\"https://www.thecreativeparrot.co.uk/quote/\",\"https://www.thecreativeparrot.co.uk/materials/\",\"https://www.thecreativeparrot.co.uk/quote/makerworld.php\",\"https://www.thecreativeparrot.co.uk/dream-it/\",\"https://www.thecreativeparrot.co.uk/ai-agents/\"],\"checkout\":\"A human reviews and pays on the website. No payment tools are exposed.\"}"
+        }
+      ],
+      "structuredContent": {
+        "name": "The Creative Parrot",
+        "description": "Friendly made-to-order 3D printing in Flintshire, North Wales. Gifts, props, practical parts and MakerWorld prints.",
+        "email": "info@thecreativeparrot.co.uk",
+        "whatsapp_url": "https://wa.me/447512209281",
+        "pages": [
+          "https://www.thecreativeparrot.co.uk/quote/",
+          "https://www.thecreativeparrot.co.uk/materials/",
+          "https://www.thecreativeparrot.co.uk/quote/makerworld.php",
+          "https://www.thecreativeparrot.co.uk/dream-it/",
+          "https://www.thecreativeparrot.co.uk/ai-agents/"
+        ],
+        "checkout": "A human reviews and pays on the website. No payment tools are exposed."
+      },
+      "isError": false
+    }
+  }
 }
