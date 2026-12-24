@@ -50,6 +50,9 @@ ORDERING_PAUSED_RE = re.compile(
     r"\b(ordering is (temporarily )?closed|not taking new orders|orders? (are )?temporarily paused)\b",
     re.I,
 )
+VOLATILE_CACHE_TS_RE = re.compile(
+    r'(\\"|")(generated_at|timestamp|fetched_at|as_of|updated_at)\1\s*:\s*(\\"|")\d{4}-\d{2}-\d{2}T[^"\\]+\3'
+)
 
 TABLE_START = "<!-- SHOPS_TABLE:START -->"
 TABLE_END = "<!-- SHOPS_TABLE:END -->"
@@ -597,9 +600,14 @@ def write_shop_caches(
         target = (cache_dir / filename).resolve()
         if target.parent != resolved_cache_dir:
             raise ValueError(f"Cache path escaped cache_dir: {target}")
-        if not target.exists() or target.read_text(encoding="utf-8") != rendered:
+        if not target.exists():
             target.write_text(rendered, encoding="utf-8")
             changed = True
+        else:
+            existing_text = target.read_text(encoding="utf-8")
+            if VOLATILE_CACHE_TS_RE.sub("", existing_text) != VOLATILE_CACHE_TS_RE.sub("", rendered):
+                target.write_text(rendered, encoding="utf-8")
+                changed = True
 
     if active_mcp_ids is not None:
         for existing in cache_dir.glob("*.json"):

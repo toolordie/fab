@@ -529,6 +529,16 @@ class TestPollerIntegration(unittest.TestCase):
             self.assertTrue((cdir / "flaky-shop.json").exists())
             self.assertFalse(poll.write_shop_caches(cdir, full, active_mcp_ids={"oshcut", "flaky-shop"}))
 
+            # Volatile generated_at timestamps inside capability payloads must not trigger noisy cache commits
+            full["oshcut"]["capabilities"] = {
+                "list_materials": {"generated_at": "2026-12-24T22:00:00.000Z", "materials": ["PLA"]}
+            }
+            self.assertTrue(poll.write_shop_caches(cdir, full, active_mcp_ids={"oshcut", "flaky-shop"}))
+            full["oshcut"]["capabilities"] = {
+                "list_materials": {"generated_at": "2026-12-24T23:00:00.000Z", "materials": ["PLA"]}
+            }
+            self.assertFalse(poll.write_shop_caches(cdir, full, active_mcp_ids={"oshcut", "flaky-shop"}))
+
     def test_render_readme_tables(self) -> None:
         shops = [
             {
