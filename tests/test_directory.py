@@ -84,6 +84,83 @@ shops:
             errors = validate.validate_catalog(p, ROOT / "schema" / "shops.schema.json")
             self.assertTrue(len(errors) >= 1)
 
+    def test_accepts_web_instant_quote_without_mcp(self) -> None:
+        good_yaml = """
+schema_version: 1
+units: mm
+shops:
+  - id: web-quote-shop
+    name: Web Quote Shop
+    website: https://example.com
+    quote_url: https://example.com/quote
+    type: direct
+    category: finishing-heat-treat
+    ships_to: [US]
+    processes:
+      heat-treating:
+        file_formats: [spec-only]
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "shops.yaml"
+            p.write_text(good_yaml, encoding="utf-8")
+            errors = validate.validate_catalog(p, ROOT / "schema" / "shops.schema.json")
+            self.assertEqual(errors, [], msg="\n".join(errors))
+
+    def test_rejects_shop_without_mcp_or_quote_url(self) -> None:
+        bad_yaml = """
+schema_version: 1
+units: mm
+shops:
+  - id: neither-shop
+    name: Neither Shop
+    website: https://example.com
+    type: direct
+    category: cnc
+    ships_to: [US]
+    processes:
+      cnc:
+        file_formats: [STEP]
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "shops.yaml"
+            p.write_text(bad_yaml, encoding="utf-8")
+            errors = validate.validate_catalog(p, ROOT / "schema" / "shops.schema.json")
+            self.assertTrue(len(errors) >= 1)
+
+    def test_rejects_uk_subdivision_and_duplicate_quote_url(self) -> None:
+        bad_yaml = """
+schema_version: 1
+units: mm
+shops:
+  - id: uk-shop-1
+    name: UK Shop 1
+    website: https://example.com
+    quote_url: https://example.com/quote
+    type: direct
+    category: cnc
+    locations: [UK]
+    ships_to: [UK-ENG]
+    processes:
+      cnc:
+        file_formats: [STEP]
+  - id: uk-shop-2
+    name: UK Shop 2
+    website: https://example.org
+    quote_url: https://example.com/quote/
+    type: direct
+    category: cnc
+    ships_to: [GB]
+    processes:
+      cnc:
+        file_formats: [STEP]
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "shops.yaml"
+            p.write_text(bad_yaml, encoding="utf-8")
+            errors = validate.validate_catalog(p, ROOT / "schema" / "shops.schema.json")
+            self.assertTrue(any("Duplicate quote_url" in e for e in errors))
+            self.assertTrue(any("UK" in e for e in errors))
+
     def test_rejects_uk_in_ships_to(self) -> None:
         bad_yaml = """
 schema_version: 1
@@ -200,25 +277,33 @@ class TestPollerHelpers(unittest.TestCase):
         self.assertEqual([t["name"] for t in res["tools"]], ["list_materials"])
         self.assertIn("list_materials", res["capabilities"])
 
-    def test_write_shop_caches_tags_untrusted_and_prunes(self) -> None:
+    def test_write_shop_caches_preserves_transient_outage_and_prunes_removed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             cdir = Path(tmp) / "cache"
             cdir.mkdir()
-            (cdir / "stale.json").write_text("{}", encoding="utf-8")
+            (cdir / "removed-shop.json").write_text("{}", encoding="utf-8")
+            (cdir / "flaky-shop.json").write_text('{"id":"flaky-shop"}', encoding="utf-8")
             full = {
                 "oshcut": {
                     "url": "https://app.oshcut.com/api/mcp",
                     "server_info": {"name": "OSH Cut"},
                     "tools": [{"name": "list_materials", "description": "List", "inputSchema": {}}],
                     "capabilities": {},
-                }
+                },
+                "flaky-shop": {
+                    "url": "https://flaky.example.com/mcp",
+                    "server_info": None,
+                    "tools": [],
+                    "capabilities": {},
+                },
             }
-            changed = poll.write_shop_caches(cdir, full, prune_removed=True)
+            changed = poll.write_shop_caches(cdir, full, active_mcp_ids={"oshcut", "flaky-shop"})
             self.assertTrue(changed)
             saved = json.loads((cdir / "oshcut.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["_trust"], "untrusted-vendor-data")
-            self.assertFalse((cdir / "stale.json").exists())
-            self.assertFalse(poll.write_shop_caches(cdir, full, prune_removed=True))
+            self.assertFalse((cdir / "removed-shop.json").exists())
+            self.assertTrue((cdir / "flaky-shop.json").exists())
+            self.assertFalse(poll.write_shop_caches(cdir, full, active_mcp_ids={"oshcut", "flaky-shop"}))
 
     def test_render_readme_singular_tool_and_escaping(self) -> None:
         shops = [
@@ -237,6 +322,24 @@ class TestPollerHelpers(unittest.TestCase):
         self.assertIn("Online (1 tool)", md)
         self.assertIn("Demo\\|Shop", md)
         self.assertIn("| `direct` | `cart-url` |", md)
+
+    def test_render_readme_web_quote_shop(self) -> None:
+        shops = [
+            {
+                "id": "web-demo",
+                "name": "Web Demo",
+                "website": "https://example.com",
+                "quote_url": "https://example.com/quote",
+                "llms_txt": "https://example.com/llms.txt",
+                "type": "direct",
+                "category": "sheet-metal",
+                "processes": {"sheet-metal": {"file_formats": ["DXF"]}},
+            }
+        ]
+        md = poll.render_readme_table(shops, {})
+        self.assertIn("Web quote ([`llms.txt`](https://example.com/llms.txt))", md)
+        self.assertIn("[Quote page](https://example.com/quote)", md)
+        self.assertIn("### Sheet Metal, Tube & Waterjet (1)", md)
 
     def test_cap_payload_truncates_oversized_response(self) -> None:
         big = {"text": "x" * 2048}

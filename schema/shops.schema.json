@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/toolordie/fab/schema/shops.schema.json",
-  "title": "Tool or Die Manufacturing MCP Directory Schema",
-  "description": "Schema for shops.yaml — official MCP endpoints for instant-quote physical manufacturing and hardware supply shops.",
+  "title": "Tool or Die Instant-Quote Manufacturing Directory Schema",
+  "description": "Schema for shops.yaml — instant-quote physical manufacturing and hardware supply shops (official MCP servers preferred; web instant-quote engines included).",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "units", "shops"],
@@ -34,12 +34,13 @@
     "isoSubdivision": {
       "type": "string",
       "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
-      "description": "ISO 3166-1 alpha-2 country or ISO 3166-2 subdivision code (e.g. US, US-UT, CA-ON)."
+      "not": { "pattern": "^UK(-|$)" },
+      "description": "ISO 3166-1 alpha-2 country or ISO 3166-2 subdivision code (e.g. US, US-UT, CA-ON; use GB, not UK)."
     },
     "shipRegion": {
       "type": "string",
       "pattern": "^(GLOBAL|EU|NA|APAC|[A-Z]{2}(-[A-Z0-9]{1,3})?)$",
-      "not": { "const": "UK" },
+      "not": { "pattern": "^UK(-|$)" },
       "description": "Controlled region token (GLOBAL, EU, NA, APAC) or ISO 3166-1/3166-2 code (use GB, not UK)."
     },
     "category": {
@@ -54,6 +55,8 @@
         "wire-harness",
         "enclosures",
         "laser-nonmetal",
+        "finishing-heat-treat",
+        "raw-stock",
         "cots-components",
         "packaging",
         "stickers-labels",
@@ -148,12 +151,17 @@
         "id",
         "name",
         "website",
-        "official",
         "type",
         "category",
-        "mcp",
         "processes"
       ],
+      "anyOf": [
+        { "required": ["mcp"] },
+        { "required": ["quote_url"] }
+      ],
+      "dependentRequired": {
+        "mcp": ["official"]
+      },
       "properties": {
         "id": {
           "type": "string",
@@ -168,6 +176,12 @@
           "type": "string",
           "format": "uri",
           "pattern": "^https://"
+        },
+        "quote_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Direct web instant-quote URL (required for shops without an official MCP; optional otherwise)."
         },
         "docs_url": {
           "type": "string",

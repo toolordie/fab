@@ -1,10 +1,12 @@
 # Contributing a Shop to Tool or Die (`/fab`)
 
-Know an instant-quote manufacturing shop, print farm, PCB house, wire harness fab, packaging supplier, or hardware distributor with an **official** MCP server? Pull requests are welcome and take about two minutes.
+EASY: Know an instant-quote manufacturing shop, print farm, PCB house, heat treater, wire harness fab, packaging supplier, or hardware distributor — with an **official MCP server** (preferred) or a **web instant-quote engine**? Pull requests are welcome and take about two minutes.
+
+EASIER: email joel@toolordie.com with your MCP URL or instant-quote URL and we will verify and add it for you.
 
 ## Inclusion Rules
 
-1. **Official MCP servers only (`official: true`).** The MCP endpoint or package must be operated or officially endorsed by the vendor itself — no unofficial scrapers or third-party wrappers. Include proof of official ownership in your PR (docs URL, `.well-known/mcp.json`, or `llms.txt`).
+1. **Instant quote required; official MCP preferred.** Every shop must provide either an **official vendor-operated MCP server** (`official: true`, no unofficial scrapers or third-party wrappers) OR a real **online instant-quote engine** (`quote_url`, not a manual "email sales for a quote" form). For MCP submissions, include proof of official ownership in your PR (docs URL, `.well-known/mcp.json`, or `llms.txt`).
 2. **Hardware, fabrication, packaging, labels, and COTS components only.** The service must manufacture, fabricate, print product packaging/labels, or supply real physical components/materials — not software/DFM-only calculators, novelty POD t-shirt merch, or generic Shopify storefront carts without custom part quoting.
 3. **Never guess geography.** Only set `incorporated_in` and `manufactured_in` (per process) when verified from first-party public documentation. Omit unknown fields rather than guessing.
 4. **Follow standards:**
@@ -64,4 +66,25 @@ Know an instant-quote manufacturing shop, print farm, PCB house, wire harness fa
         materials: [5052-H32, 6061-T6, "304"]
         max_thickness_mm: 12.7
     notes: Concise factual note on capabilities or caveats.
+```
+
+### Web Instant-Quote Template (No MCP Yet)
+
+```yaml
+  - id: example-web-quote
+    name: Example Instant Quote Shop
+    website: https://example.com
+    quote_url: https://example.com/quote
+    llms_txt: https://example.com/llms.txt # optional
+    type: direct
+    category: finishing-heat-treat
+    incorporated_in: US
+    manufactured_in:
+      heat-treating: [US]
+    locations: [US-AZ]
+    ships_to: [US]
+    processes:
+      heat-treating:
+        file_formats: [spec-only]
+    notes: Instant online quote engine (no MCP yet).
 ```

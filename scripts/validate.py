@@ -67,6 +67,7 @@ def validate_catalog(shops_path: Path = DEFAULT_SHOPS, schema_path: Path = DEFAU
 
     seen_ids: set[str] = set()
     seen_urls: dict[str, str] = {}
+    seen_quote_urls: dict[str, str] = {}
 
     for idx, shop in enumerate(shops):
         if not isinstance(shop, dict):
@@ -81,6 +82,7 @@ def validate_catalog(shops_path: Path = DEFAULT_SHOPS, schema_path: Path = DEFAU
         mcp = shop.get("mcp") or {}
         for field_name, val in (
             ("website", shop.get("website")),
+            ("quote_url", shop.get("quote_url")),
             ("docs_url", shop.get("docs_url")),
             ("llms_txt", shop.get("llms_txt")),
             ("mcp.url", mcp.get("url")),
@@ -98,6 +100,25 @@ def validate_catalog(shops_path: Path = DEFAULT_SHOPS, schema_path: Path = DEFAU
                 )
             seen_urls[norm_url] = shop_id
 
+        qurl = shop.get("quote_url")
+        if isinstance(qurl, str):
+            norm_qurl = qurl.rstrip("/").lower()
+            if norm_qurl in seen_quote_urls:
+                errors.append(
+                    f"Duplicate quote_url '{qurl}' shared by '{seen_quote_urls[norm_qurl]}' and '{shop_id}'"
+                )
+            seen_quote_urls[norm_qurl] = shop_id
+
+        # Transport vs endpoint consistency & official flag hygiene
+        if mcp:
+            tr = mcp.get("transport")
+            if tr in ("streamable-http", "sse") and not mcp.get("url"):
+                errors.append(f"Shop '{shop_id}': transport '{tr}' requires mcp.url")
+            if tr in ("stdio", "local-app") and not mcp.get("package"):
+                errors.append(f"Shop '{shop_id}': transport '{tr}' requires mcp.package")
+        elif "official" in shop:
+            errors.append(f"Shop '{shop_id}': 'official' flag is only used on MCP-enabled shops")
+
         processes = shop.get("processes") or {}
         manufactured_in = shop.get("manufactured_in") or {}
         if isinstance(manufactured_in, dict) and isinstance(processes, dict):
@@ -109,6 +130,10 @@ def validate_catalog(shops_path: Path = DEFAULT_SHOPS, schema_path: Path = DEFAU
                     )
 
         ships_to = set(shop.get("ships_to") or [])
+        if "GLOBAL" in ships_to and len(ships_to) > 1:
+            errors.append(
+                f"Shop '{shop_id}': ships_to combines GLOBAL with specific regions ({sorted(ships_to)})"
+            )
         ships_exclude = set(shop.get("ships_to_exclude") or [])
         overlap = ships_to & ships_exclude
         if overlap:

@@ -1789,3 +1789,374 @@ shops:
       packaging-sleeves:
         file_formats: [PDF]
     notes: Chanhassen, MN commercial printer covering manuals, packaging sleeves, kitting, proofing, and cart/account ordering.
+
+  # ===========================================================================
+  # WEB INSTANT-QUOTE SHOPS (NO OFFICIAL MCP YET)
+  # ===========================================================================
+  - id: phoenix-heat-treating
+    name: Phoenix Heat Treating
+    website: https://phoenix-heat-treating.com
+    quote_url: https://phoenix-heat-treating.com/quote
+    type: direct
+    category: finishing-heat-treat
+    incorporated_in: US
+    manufactured_in:
+      heat-treating: [US]
+    locations: [US-AZ]
+    ships_to: [US]
+    processes:
+      heat-treating:
+        file_formats: [spec-only]
+        materials: [Tool Steel, Alloy Steel, Stainless Steel, Aluminum]
+        notes: 25+ vacuum, atmosphere, salt-bath, nitriding, carburizing, annealing, and aluminum heat-treat processes.
+    notes: Phoenix, AZ heat treater with keyless online Quick Quote Engine (no official MCP yet).
+
+  - id: sendcutsend
+    name: SendCutSend
+    website: https://sendcutsend.com
+    quote_url: https://app.sendcutsend.com/
+    llms_txt: https://sendcutsend.com/llm-search-specs/
+    type: direct
+    category: sheet-metal
+    incorporated_in: US
+    manufactured_in:
+      sheet-metal: [US]
+      waterjet: [US]
+      cnc-routing: [US]
+    locations: [US-NV, US-KY, US-TX, US-PA]
+    ships_to: [US, CA]
+    processes:
+      sheet-metal:
+        file_formats: [DXF, STEP, AI, EPS]
+        materials: [5052-H32, 6061-T6, 7075-T6, "304", "316", A36, "4130", C110, C260, Titanium]
+        notes: Laser cutting, CNC bending, tapping, countersinking, PEM hardware, anodizing, powder coat, zinc plating.
+      waterjet:
+        file_formats: [DXF, STEP]
+        materials: [Aluminum, Steel, Stainless Steel, Titanium, Delrin, Carbon Fiber, G10]
+      cnc-routing:
+        file_formats: [DXF, STEP]
+        materials: [Delrin, HDPE, Acrylic, Carbon Fiber, G10, Plywood]
+    notes: Instant web quoting across 4 US facilities; publishes machine-readable LLM search specs (no official MCP yet).
+
+  - id: xometry
+    name: Xometry
+    website: https://www.xometry.com
+    quote_url: https://get.xometry.com/quote
+    type: broker
+    category: multi-process
+    incorporated_in: US
+    locations: [US-MD]
+    ships_to: [GLOBAL]
+    processes:
+      cnc:
+        file_formats: [STEP, IGES, SLDPRT]
+      sheet-metal:
+        file_formats: [STEP, DXF]
+      waterjet:
+        file_formats: [STEP, DXF]
+      injection-molding:
+        file_formats: [STEP]
+      urethane-casting:
+        file_formats: [STEP]
+      fdm:
+        file_formats: [STEP, STL, 3MF]
+      sla:
+        file_formats: [STEP, STL, 3MF]
+      sls:
+        file_formats: [STEP, STL, 3MF]
+        materials: [PA12, PA11, TPU]
+      mjf:
+        file_formats: [STEP, STL, 3MF]
+        materials: [PA12, PA11, TPU]
+      dmls:
+        file_formats: [STEP, STL, 3MF]
+    notes: Global multi-process instant quoting marketplace with US (xometry.com) and EU/UK (xometry.eu) portals (no official MCP yet).
+
+  - id: protolabs
+    name: Protolabs
+    website: https://www.protolabs.com
+    quote_url: https://www.protolabs.com/upload/
+    type: direct
+    category: multi-process
+    incorporated_in: US
+    manufactured_in:
+      cnc: [US, GB, DE]
+      injection-molding: [US, GB, DE]
+      sheet-metal: [US]
+      sla: [US, GB, DE]
+      sls: [US, GB, DE]
+      mjf: [US, GB, DE]
+      dmls: [US, GB, DE]
+    locations: [US-MN, GB, DE]
+    ships_to: [GLOBAL]
+    processes:
+      cnc:
+        file_formats: [STEP, IGES, SLDPRT]
+      injection-molding:
+        file_formats: [STEP, IGES, SLDPRT]
+      sheet-metal:
+        file_formats: [STEP, DXF]
+      sla:
+        file_formats: [STEP, STL]
+      sls:
+        file_formats: [STEP, STL]
+        materials: [PA12, PA11]
+      mjf:
+        file_formats: [STEP, STL]
+        materials: [PA12]
+      dmls:
+        file_formats: [STEP, STL]
+    notes: Direct US/UK/DE plants plus Protolabs Network partner lane; automated DFM & instant web quoting (no official MCP yet).
+
+  - id: fictiv
+    name: Fictiv
+    website: https://www.fictiv.com
+    quote_url: https://app.fictiv.com/
+    type: broker
+    category: multi-process
+    incorporated_in: US
+    locations: [US-CA]
+    ships_to: [US]
+    processes:
+      cnc:
+        file_formats: [STEP]
+      injection-molding:
+        file_formats: [STEP]
+      urethane-casting:
+        file_formats: [STEP]
+      sheet-metal:
+        file_formats: [STEP, DXF]
+      sla:
+        file_formats: [STEP, STL]
+      sls:
+        file_formats: [STEP, STL]
+        materials: [PA12]
+      mjf:
+        file_formats: [STEP, STL]
+        materials: [PA12]
+    notes: Multi-process instant quoting and automated DFM across US and overseas partner factories; standard checkout US (no official MCP yet).
+
+  - id: oshpark
+    name: OSH Park
+    website: https://oshpark.com
+    quote_url: https://oshpark.com/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: US
+    manufactured_in:
+      pcb: [US]
+    locations: [US-OR]
+    ships_to: [GLOBAL]
+    processes:
+      pcb:
+        file_formats: [KiCad, Gerber, ZIP]
+        materials: [FR-4, ENIG]
+        notes: 2-, 4-, and 6-layer US-fabricated bare PCBs priced by board area.
+    notes: Instant web PCB quoting with US fabrication and free worldwide standard shipping (no official MCP yet).
+
+  - id: jlcpcb
+    name: JLCPCB
+    website: https://jlcpcb.com
+    quote_url: https://cart.jlcpcb.com/quote
+    type: direct
+    category: multi-process
+    incorporated_in: CN
+    manufactured_in:
+      pcb: [CN]
+      pcba: [CN]
+      cnc: [CN]
+      sla: [CN]
+      sls: [CN]
+      mjf: [CN]
+      dmls: [CN]
+    locations: [CN]
+    ships_to: [GLOBAL]
+    processes:
+      pcb:
+        file_formats: [Gerber, ZIP]
+      pcba:
+        file_formats: [Gerber, BOM, CSV, ZIP]
+      cnc:
+        file_formats: [STEP]
+      sla:
+        file_formats: [STL, STEP, OBJ, 3MF]
+      sls:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12]
+      mjf:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12]
+      dmls:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [316L, AlSi10Mg, Ti64]
+    notes: Instant web quoting for PCBs, PCBA, stencils, CNC, and JLC3DP additive manufacturing (community MCPs exist; no official MCP yet).
+
+  - id: pcbway
+    name: PCBWay
+    website: https://www.pcbway.com
+    quote_url: https://www.pcbway.com/orderonline.aspx
+    type: direct
+    category: multi-process
+    incorporated_in: CN
+    manufactured_in:
+      pcb: [CN]
+      pcba: [CN]
+      cnc: [CN]
+      sheet-metal: [CN]
+      fdm: [CN]
+      sla: [CN]
+      sls: [CN]
+      mjf: [CN]
+      dmls: [CN]
+    locations: [CN]
+    ships_to: [GLOBAL]
+    processes:
+      pcb:
+        file_formats: [Gerber, ODB++, ZIP]
+      pcba:
+        file_formats: [Gerber, BOM, ZIP]
+      cnc:
+        file_formats: [STEP]
+      sheet-metal:
+        file_formats: [STEP, DXF]
+      fdm:
+        file_formats: [STL, STEP, OBJ, 3MF]
+      sla:
+        file_formats: [STL, STEP, OBJ, 3MF]
+      sls:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12]
+      mjf:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12]
+      dmls:
+        file_formats: [STL, STEP, OBJ, 3MF]
+    notes: Instant web quoting for PCBs, SMT assembly, CNC, sheet metal, and 3D printing (community Partner API MCP exists; no official MCP yet).
+
+  - id: jawstec
+    name: JawsTec
+    website: https://www.jawstec.com
+    quote_url: https://www.jawstec.com/3d-printing-quote/
+    type: direct
+    category: 3d-printing
+    incorporated_in: US
+    manufactured_in:
+      mjf: [US]
+      sls: [US]
+      sla: [US]
+      dmls: [US]
+    locations: [US-ID]
+    ships_to: [US]
+    certifications: [ITAR]
+    processes:
+      mjf:
+        file_formats: [STL, STEP, OBJ]
+        materials: [PA12, PA11, TPU]
+      sls:
+        file_formats: [STL, STEP, OBJ]
+        materials: [PA12, PA11, TPU]
+      sla:
+        file_formats: [STL, STEP, OBJ]
+      dmls:
+        file_formats: [STL, STEP, OBJ]
+        materials: [316L, AlSi10Mg, Ti64, Inconel 718]
+    notes: Idaho ITAR-registered industrial 3D printing bureau with instant web quoting (no official MCP yet).
+
+  - id: craftcloud
+    name: Craftcloud
+    website: https://craftcloud3d.com
+    quote_url: https://craftcloud3d.com/
+    type: broker
+    category: 3d-printing
+    incorporated_in: DE
+    locations: [DE]
+    ships_to: [GLOBAL]
+    processes:
+      fdm:
+        file_formats: [STL, OBJ, STEP, 3MF]
+      sla:
+        file_formats: [STL, OBJ, STEP, 3MF]
+      sls:
+        file_formats: [STL, OBJ, STEP, 3MF]
+        materials: [PA12, PA11, TPU]
+      mjf:
+        file_formats: [STL, OBJ, STEP, 3MF]
+        materials: [PA12]
+      dmls:
+        file_formats: [STL, OBJ, STEP, 3MF]
+    notes: Global instant-quote comparator across 150+ 3D printing bureaus worldwide (no official MCP yet).
+
+  - id: ponoko
+    name: Ponoko
+    website: https://www.ponoko.com
+    quote_url: https://www.ponoko.com/
+    type: broker
+    category: laser-nonmetal
+    incorporated_in: US
+    locations: [US-CA]
+    ships_to: [GLOBAL]
+    processes:
+      laser-cutting:
+        file_formats: [SVG, DXF, AI, EPS]
+        materials: [Acrylic, Delrin, Plywood, MDF, Leather, Felt, Stainless Steel, Aluminum]
+    notes: Instant web laser-cutting quotes for plastics, wood, leather, and metals (no official MCP yet).
+
+  - id: onlinemetals
+    name: OnlineMetals
+    website: https://www.onlinemetals.com
+    quote_url: https://www.onlinemetals.com/
+    type: distributor
+    category: raw-stock
+    incorporated_in: US
+    locations: [US-WA]
+    ships_to: [US]
+    processes:
+      raw-stock:
+        file_formats: [spec-only]
+        materials: [6061-T6, 7075-T6, 5052-H32, "304", "316", "1018", "4130", C360, C110, Titanium, Delrin, UHMW, Acrylic]
+        notes: Instant custom cut-to-length raw metal and plastic bar, sheet, plate, and tube stock.
+    notes: Instant online pricing for cut-to-size raw metal & plastic stock from US warehouses (no official MCP yet).
+
+  - id: mcmaster-carr
+    name: McMaster-Carr
+    website: https://www.mcmaster.com
+    quote_url: https://www.mcmaster.com/
+    type: distributor
+    category: cots-components
+    incorporated_in: US
+    locations: [US-IL]
+    ships_to: [US]
+    processes:
+      mechanical-hardware:
+        file_formats: [spec-only]
+        notes: Fasteners, bearings, shafts, seals, fittings, springs, tooling, and raw stock with live pricing and downloadable STEP CAD.
+    notes: Instant catalog pricing, same-day US dispatch, and native STEP models (no official MCP yet).
+
+  - id: packlane
+    name: Packlane
+    website: https://packlane.com
+    quote_url: https://packlane.com/
+    type: direct
+    category: packaging
+    incorporated_in: US
+    ships_to: [US, CA]
+    processes:
+      custom-packaging:
+        file_formats: [PDF, AI, PNG, JPG]
+        notes: Custom-printed corrugated mailer boxes, shipping boxes, and folding cartons with live 3D instant pricing.
+    notes: Instant online 3D box customizer and pricing; standard checkout US/Canada (no official MCP yet).
+
+  - id: sticker-mule
+    name: Sticker Mule
+    website: https://www.stickermule.com
+    quote_url: https://www.stickermule.com/
+    type: direct
+    category: stickers-labels
+    incorporated_in: US
+    locations: [US-NY]
+    ships_to: [GLOBAL]
+    processes:
+      stickers-labels:
+        file_formats: [PDF, AI, EPS, SVG, PNG, JPG]
+        notes: Custom die-cut stickers, roll labels, poly mailers, and packing tape with instant pricing and online proofs.
+    notes: Instant online quoting for stickers, labels, and custom packaging tape; US & EU fulfillment (no official MCP yet).
