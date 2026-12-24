@@ -1,0 +1,67 @@
+# Contributing a Shop to Tool or Die (`/fab`)
+
+Know an instant-quote manufacturing shop, print farm, PCB house, wire harness fab, packaging supplier, or hardware distributor with an **official** MCP server? Pull requests are welcome and take about two minutes.
+
+## Inclusion Rules
+
+1. **Official MCP servers only (`official: true`).** The MCP endpoint or package must be operated or officially endorsed by the vendor itself — no unofficial scrapers or third-party wrappers. Include proof of official ownership in your PR (docs URL, `.well-known/mcp.json`, or `llms.txt`).
+2. **Hardware, fabrication, packaging, labels, and COTS components only.** The service must manufacture, fabricate, print product packaging/labels, or supply real physical components/materials — not software/DFM-only calculators, novelty POD t-shirt merch, or generic Shopify storefront carts without custom part quoting.
+3. **Never guess geography.** Only set `incorporated_in` and `manufactured_in` (per process) when verified from first-party public documentation. Omit unknown fields rather than guessing.
+4. **Follow standards:**
+   - **ISO 3166-1 alpha-2** for countries (`US`, `DE`, `GB` not `UK`, `CA`, `AU`, `JP`, `CN`; quote `"NO"` for Norway so YAML 1.1 doesn't parse it as `false`).
+   - **ISO 3166-2** for states/provinces (`US-UT`, `US-CA`, `CA-ON`).
+   - **Controlled region tokens** for `ships_to` (optional if unverified): `GLOBAL`, `EU`, `NA`, `APAC`, or ISO codes. Don't combine `GLOBAL` with individual countries.
+   - **SI millimeters (`mm`)** for all tolerances, thicknesses, diameters, and build volumes (`max_build_mm: [X, Y, Z]`; for 2D laser/waterjet beds, put max material thickness as Z or use `max_thickness_mm`).
+   - Quote purely numeric alloy grades like `"304"`, `"316"`, or `"1045"` so YAML keeps them as strings.
+
+## Field Reference
+
+- **`type`:** `direct` (in-house factory/shop), `broker` (multi-shop network/marketplace), or `distributor` (COTS/stock supplier).
+- **`checkout`:**
+  - `cart-url` — MCP returns a web cart/checkout link for human payment.
+  - `direct-order` — MCP supports placing orders directly (typically with API key/OAuth/wallet).
+  - `human-quote` — MCP submits files/specs for a human-confirmed price/invoice.
+  - `rfq` — Request-for-quote or enquiry routing without instant deterministic pricing.
+  - `catalog-only` — Specs/pricing/stock lookup only; purchase externally.
+- **`poll_capability_tools`** *(optional, max 6)*: Zero-argument read-only MCP tool names (like `list_materials`, `get_capabilities`, `list_options`) that our poller can cache into `cache/<id>.json`.
+- **Notes hygiene:** Don't hardcode volatile tool counts in `notes` — `status.json` tracks live tool counts automatically.
+
+## How to Submit a PR
+
+1. Append your shop entry to the matching section of [`shops.yaml`](./shops.yaml).
+2. Validate locally (optional — CI also runs this automatically):
+   ```bash
+   pip install -r requirements.txt
+   python scripts/validate.py
+   python scripts/poll.py --shop <your-shop-id> --check-only
+   ```
+3. Open a pull request! Do **not** manually edit `status.json`, `directory.json`, `cache/`, or the auto-generated table in `README.md` — our GitHub Action refreshes those automatically when merged to `main` (and every 6 hours thereafter).
+
+## Minimal Shop Template
+
+```yaml
+  - id: example-shop
+    name: Example Fab
+    website: https://example.com
+    docs_url: https://example.com/mcp
+    official: true
+    type: direct # direct | broker | distributor
+    category: sheet-metal # see schema/shops.schema.json for allowed categories
+    incorporated_in: US # optional — omit if unverified
+    manufactured_in: # optional — omit unknown processes
+      sheet-metal: [US]
+    locations: [US-TX] # optional
+    ships_to: [US] # optional — omit if unverified
+    mcp:
+      url: https://api.example.com/mcp
+      transport: streamable-http
+      auth: none # none | guest-token | tiered | api-key | oauth
+      checkout: cart-url # cart-url | direct-order | human-quote | rfq | catalog-only
+      poll_capability_tools: [list_materials] # optional zero-arg read tools
+    processes:
+      sheet-metal:
+        file_formats: [STEP, DXF]
+        materials: [5052-H32, 6061-T6, "304"]
+        max_thickness_mm: 12.7
+    notes: Concise factual note on capabilities or caveats.
+```

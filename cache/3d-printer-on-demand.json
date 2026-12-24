@@ -1,0 +1,497 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "3d-printer-on-demand",
+  "url": "https://3dprinterondemand.com/api/mcp",
+  "server_info": {
+    "name": "3d-printer-on-demand",
+    "title": "3D Printer on Demand",
+    "version": "1.1.0"
+  },
+  "tools": [
+    {
+      "name": "get_print_quote",
+      "description": "Use this when someone asks how much it costs to 3D print a part, or wants a quote to have a 3D model (an STL, 3MF, STEP or OBJ file) printed and shipped by 3D Printer on Demand. It reads the attached file, checks that it can be printed, saves the quote, and returns the estimate with a private link that opens the saved quote on our website. When no file is attached, or the file type cannot be read, it returns a link to upload the file on our website. It does not cover drawings or photos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string",
+                "description": "Download URL of the attached file."
+              },
+              "file_id": {
+                "type": "string",
+                "description": "Identifier of the attached file."
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ],
+            "additionalProperties": true,
+            "description": "The STL, 3MF, STEP or OBJ file the user attached."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "petg",
+              "pla",
+              "abs",
+              "pa-cf",
+              "petg-cf",
+              "opm"
+            ],
+            "default": "petg",
+            "description": "Material id, one of the listed values. Default petg."
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Color name for the chosen material. Default is the material's first color."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 1,
+            "description": "How many copies of the part."
+          },
+          "part_description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What the user says this part is or what it is for, in their own words, if they said. Leave out if they did not."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "update_print_quote",
+      "description": "Use this when someone wants a different quantity or color on a quote 3D Printer on Demand already gave them. It takes that quote's private link and the new quantity, works out the estimate again from the file saved with the quote, saves it, and returns the new estimate with a new private link. The earlier link keeps the earlier quote. It does not take a new file, a different material, or a link that did not come from one of our quotes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_url": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The private quote link from an earlier quote in this chat."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "The new number of copies of the part."
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "A new color for the same material. Leave out to keep the saved color."
+          }
+        },
+        "required": [
+          "quote_url",
+          "quantity"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "Use this when someone asks which plastics 3D Printer on Demand prints, which colors each comes in, which material suits a job, or which materials are quoted by a person. It returns each material with what it is for, what it is not advised for, its colors and how it is quoted, plus plain guidance on comparing them. It returns no engineering figures.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_service_details",
+      "description": "Use this when someone asks how 3D Printer on Demand works: lead time, shipping, how long a quote is held, accepted file types, the largest part, the items we refuse to print, or where to upload a file, request a review or get in touch. It returns these facts as our website publishes them.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "check_printability",
+      "description": "Use this when someone attaches an STL, 3MF, STEP or OBJ file and wants to know whether it will 3D print well: size, walls, mesh problems and what to change. It reads the file, runs the same automatic design checks as our website, and stores nothing. It gives no quote. When no file is attached, it returns a link to upload the file on our website.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string",
+                "description": "Download URL of the attached file."
+              },
+              "file_id": {
+                "type": "string",
+                "description": "Identifier of the attached file."
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ],
+            "additionalProperties": true,
+            "description": "The STL, 3MF, STEP or OBJ file the user attached."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "petg",
+              "pla",
+              "abs",
+              "pa-cf",
+              "petg-cf",
+              "opm"
+            ],
+            "description": "Material id the part would be printed in, if the user named one, one of the listed values."
+          },
+          "part_description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What the user says this part is or what it is for, in their own words, if they said. Leave out if they did not."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_design_guidance",
+      "description": "Use this when someone asks how to design a part for FDM 3D printing: wall thickness, tolerances, hole clearances, overhangs and supports, orientation, infill, bosses, ribs, snap fits, threaded inserts, dimensional accuracy, published material figures, or printing compared with molding or machining. It takes a topic or the question and returns short answers with their published sources and a link to the full page. It does not check a specific file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "wall-thickness",
+              "fdm-tolerances",
+              "supports-and-overhangs",
+              "orientation",
+              "infill",
+              "hole-clearances",
+              "dimensional-accuracy",
+              "bosses",
+              "ribs",
+              "snap-fits",
+              "threaded-inserts",
+              "fdm-vs-injection-molding",
+              "fdm-vs-cnc",
+              "production-economics",
+              "prototype-to-production",
+              "material-properties",
+              "threads",
+              "hinges",
+              "joining-printed-parts"
+            ],
+            "description": "The engineering topic, when it is clear which one the user means."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The user's question in their own words. Used only to pick the topic and the most relevant answers."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "recommend_material",
+      "description": "Use this when someone wants help choosing which of our plastics suits a part, from where it will be used: indoor or outdoor, heat, impact, flexing, chemicals, looks and material cost. It returns the materials we offer that fit, best match first, the reasons in plain words, and the ones ruled out and why. It does not rank materials by strength or stiffness, and it sends safety-critical parts to a person.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "indoor",
+              "outdoor"
+            ],
+            "description": "Where the part lives. Default indoor."
+          },
+          "heat_exposure": {
+            "type": "string",
+            "enum": [
+              "none",
+              "warm",
+              "hot"
+            ],
+            "description": "How much heat the part sees in use. Default none."
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "no_preference",
+              "high"
+            ],
+            "description": "high when the part takes knocks or drops."
+          },
+          "flexibility": {
+            "type": "string",
+            "enum": [
+              "no_preference",
+              "flexible",
+              "rigid"
+            ],
+            "description": "flexible for parts that must bend and spring back, rigid for parts that must not."
+          },
+          "chemical_exposure": {
+            "type": "string",
+            "enum": [
+              "none",
+              "some",
+              "harsh"
+            ],
+            "description": "Contact with oils, fuels, cleaners or solvents. Default none."
+          },
+          "appearance": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "high"
+            ],
+            "description": "high when looks and color choice matter."
+          },
+          "cost_sensitivity": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "high"
+            ],
+            "description": "high when keeping material cost low matters most."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "compare_print_vs_molding",
+      "description": "Use this when someone wants to compare 3D printing with injection molding for a quantity, using their own numbers: quantity, printed unit cost, tooling cost and molded unit cost. It returns the totals for each, the crossover quantity on those numbers, and the published range with sources. It makes up no cost, and when a number is missing it says which.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "The total or yearly quantity to compare."
+          },
+          "printed_unit_cost": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The user's cost per printed part, in US dollars."
+          },
+          "tooling_cost": {
+            "type": "number",
+            "minimum": 0,
+            "description": "What the mold costs, in US dollars. 0 if the user has no tooling quote yet."
+          },
+          "molded_unit_cost": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The user's cost per molded part once the tool exists, in US dollars."
+          },
+          "tool_revisions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Expected tool revisions. Default 0."
+          },
+          "revision_cost": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Cost per tool revision, in US dollars."
+          },
+          "setup_cost": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Setup or secondary cost per printed order, in US dollars. Default 0."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "size_hole_or_tolerance",
+      "description": "Use this when someone asks what clearance or hole size to draw for a printed fit: a sliding part, a bolt or pin through a hole, two printed parts that mate, a press fit, or a snap fit. It returns published starting clearances and hole guidance, each with its source, and how to test the fit. It gives no single universal hole offset, because none is published.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fit_type": {
+            "type": "string",
+            "enum": [
+              "sliding-moving",
+              "bolt-clearance",
+              "pin-in-hole",
+              "mating-fdm-parts",
+              "press-interference",
+              "snap-fit"
+            ],
+            "description": "What the fit is for: sliding-moving, bolt-clearance, pin-in-hole, mating-fdm-parts, press-interference or snap-fit."
+          },
+          "hole_diameter_mm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 500,
+            "description": "The hole diameter the user plans to draw, in mm."
+          },
+          "hole_axis": {
+            "type": "string",
+            "enum": [
+              "vertical-z",
+              "horizontal-xy"
+            ],
+            "description": "vertical-z when the hole goes through a top or bottom face, horizontal-xy when it goes through a side wall."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "quote_from_link",
+      "description": "Use this when someone shares a link to a 3D model, such as a model page on Thingiverse or Printables or a direct link to an STL, 3MF, STEP or OBJ file, and wants a quote to have it printed and shipped by 3D Printer on Demand. It reads the model's licence where the site publishes one, gets the file, checks that it can be printed, saves the quote, and returns the estimate with a private link that opens the saved quote on our website. When the link offers several files, it lists them to pick from. Links that are not model pages with a licence need the person to confirm they have the right to print the file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The link to the model page or to the file, starting with https."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "petg",
+              "pla",
+              "abs",
+              "pa-cf",
+              "petg-cf",
+              "opm"
+            ],
+            "default": "petg",
+            "description": "Material id, one of the listed values. Default petg."
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Color name for the chosen material. Default is the material's first color."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 1,
+            "description": "How many copies of the part."
+          },
+          "rights_confirmed": {
+            "type": "boolean",
+            "description": "True only when the person has said they own this file or have the right to have it printed. Leave out otherwise."
+          },
+          "file_key": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "The file_key of one file from an earlier answer that listed several files for this link."
+          },
+          "part_description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What the user says this part is or what it is for, in their own words, if they said. Leave out if they did not."
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Use this when someone who ordered from 3D Printer on Demand asks where their order is or what state it is in. It takes the private order link from their order email and returns the order's status, its parts, how many have shipped, and any tracking numbers. It does not show the shipping address and it does not change the order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_link": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The private order link from the order confirmation or shipping email."
+          }
+        },
+        "required": [
+          "order_link"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "reorder_from_order",
+      "description": "Use this when someone wants the same parts again from an earlier 3D Printer on Demand order. It takes the private order link from their order email, works out a new estimate for each part from the files saved with that order, and returns a private link to review the parts and order them on our website. It takes no payment and does not change the earlier order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_link": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The private order link from the order confirmation or shipping email."
+          }
+        },
+        "required": [
+          "order_link"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "combine_quotes",
+      "description": "Use this when someone has two or more quotes from 3D Printer on Demand in this chat and wants to order the parts together. It takes the private quote links, saves one quote that holds all the parts, and returns its private link with one combined total and one shipping charge, next to what the quotes cost ordered one by one. It does not change the earlier quotes, and it does not take a quote made outside this chat or a part still waiting for a person.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "minItems": 2,
+            "maxItems": 20,
+            "description": "The private quote links from earlier quotes in this chat, one per part."
+          }
+        },
+        "required": [
+          "quote_urls"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "capabilities": {}
+}

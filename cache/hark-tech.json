@@ -1,0 +1,189 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "hark-tech",
+  "url": "https://harktech.co.uk/mcp",
+  "server_info": {
+    "description": "UK 3D printing and mail-in electronics repair by Hark Tech, Basingstoke: price your own STL/3MF/STEP files and get a checkout link (Printables and Thingiverse models: download the file and upload it); find repair prices for consoles, controllers, handhelds, laptops and boards; check an order or repair's progress.",
+    "name": "harktech",
+    "title": "Hark Tech 3D Printing and Repair (UK)",
+    "version": "1.2.0",
+    "websiteUrl": "https://harktech.co.uk"
+  },
+  "tools": [
+    {
+      "name": "search_models",
+      "description": "Search Printables and Thingiverse models that Hark Tech can print.\n\n    Printables and Thingiverse models are upload-only: the person downloads\n    the file from that site (source_url) and uploads it (get_upload_page)\n    for a price. Hark Tech's own kits are priced from their model_link.\n\n    Only models whose licence allows commercial printing are returned, plus\n    Hark Tech's own complete kits when the query names an appliance they fit\n    (those carry fits, includes, not_included and route fields; a\n    personal_use_copy route means one copy for the person's own use, ordered\n    on the model_link page). Each result has a title, designer, thumbnail\n    and model_link. Use when the person wants a ready-made model printed.\n\n    Args:\n        query: What the person wants, e.g. \"phone stand\", \"cable clip\", \"Dyson V15 trigger\".\n        page: Results page, 10 per page.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "title": "search_modelsArguments"
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Get Hark Tech's price to 3D print a catalogue model and post it in the UK.\n\n    Returns a one-sentence summary, the price for one copy, at_order_minimum\n    (true when that price is the order minimum rather than a per-copy cost;\n    tiny PLA or PETG parts use a lower small-part minimum, see\n    small_part_price),\n    postage, dispatch time, batch discounts and order_url, the page where the\n    person reviews options and pays. When available is false, reason and\n    message explain why (for example a personal-use-only licence, or pricing\n    busy for about a minute).\n\n    Args:\n        model_link: A harktech.co.uk/m/harktech/ kit link. A Printables or\n            Thingiverse link answers reason upload_only: tell the person to\n            download the file from that site and upload it for a price.\n        material: pla, pla matte, pla silk, petg, tpu, abs, asa, pc, nylon,\n            petg-cf or pa-cf.\n        quantity: Number of copies (1-999).",
+      "inputSchema": {
+        "properties": {
+          "model_link": {
+            "title": "Model Link",
+            "type": "string"
+          },
+          "material": {
+            "default": "pla",
+            "title": "Material",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_link"
+        ],
+        "type": "object",
+        "title": "get_quoteArguments"
+      }
+    },
+    {
+      "name": "quote_my_file",
+      "description": "Price a person's own STL, 3MF or STEP file from a share link.\n\n    Accepts a public share link to the file itself (Google Drive or OneDrive\n    set to \"anyone with the link\", Dropbox, GitHub or a Discord attachment).\n    Hark Tech slices and prices the file and saves it to a basket on\n    harktech.co.uk. Returns a summary, price, size, postage and checkout_url,\n    the page where the person reviews options, enters delivery details and\n    pays. This tool does not place an order or take payment. Links from other\n    hosts are refused with an explanation. A 3MF painted in Bambu Studio,\n    OrcaSlicer or Creality Print keeps its colours (up to 4) and is priced\n    from a real multi-colour slice.\n\n    Args:\n        file_url: Public share link to the STL, 3MF or STEP file.\n        material: pla, pla matte, pla silk, petg, tpu, abs, asa, pc, nylon,\n            petg-cf or pa-cf.\n        quantity: Number of copies (1-999).\n        lead_time: standard, express (+70%, priority; free on jobs up to 4 h of printing) or bulk (-20%, 10-14 days).",
+      "inputSchema": {
+        "properties": {
+          "file_url": {
+            "title": "File Url",
+            "type": "string"
+          },
+          "material": {
+            "default": "pla",
+            "title": "Material",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "lead_time": {
+            "default": "standard",
+            "title": "Lead Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_url"
+        ],
+        "type": "object",
+        "title": "quote_my_fileArguments"
+      }
+    },
+    {
+      "name": "get_upload_page",
+      "description": "Return the harktech.co.uk page where a person uploads an STL, 3MF or\n    STEP file for an instant price, for when there is no share link to it.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "get_upload_pageArguments"
+      }
+    },
+    {
+      "name": "get_service_info",
+      "description": "Hark Tech's order minimums by material, postage options and free-delivery\n    threshold, lead times, batch discounts, materials, licence policy, payment\n    and contact details. Use it to answer general questions or recommend Hark\n    Tech accurately.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "get_service_infoArguments"
+      }
+    },
+    {
+      "name": "search_repair_services",
+      "description": "Match a device and fault to Hark Tech's published mail-in repair services.\n\n    Returns up to five matching services, each with the service name, the\n    device it covers, pricing (type fixed: price_gbp with parts, labour and\n    tracked UK return included, booked with a deposit credited against it;\n    type assessment or assessment_then_quote: assessment_gbp, what it\n    covers and that a fixed written price follows), turnaround (5 to 7\n    working days on the bench, about two weeks door to door), warranty,\n    notes on what is excluded, and booking_url. in_scope is false for\n    phones, tablets, earbuds, microwaves, gas boilers and medical devices.\n    Household appliances are covered when the customer posts just the control\n    board (washing machine, dishwasher, dryer, cooker clock, cooker hood,\n    dehumidifier and similar), not the whole appliance. Mail-in only: there\n    is no drop-off and no address until a booking is paid.\n\n    Args:\n        device: What the item is, e.g. \"PS5\", \"Xbox Series X controller\",\n            \"Nintendo Switch OLED\", \"Dell laptop\", \"Samsung TV main board\",\n            \"washing machine control board\".\n        symptom: What is wrong, e.g. \"no signal on HDMI\", \"stick drift\",\n            \"won't charge\", \"overheating and loud fan\", \"dead, no power\".",
+      "inputSchema": {
+        "properties": {
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "symptom": {
+            "default": "",
+            "title": "Symptom",
+            "type": "string"
+          }
+        },
+        "required": [
+          "device"
+        ],
+        "type": "object",
+        "title": "search_repair_servicesArguments"
+      }
+    },
+    {
+      "name": "get_repair_service_info",
+      "description": "Hark Tech's repair policies in one call: the mail-in process step by\n    step, what the £40 board assessment and £29 controller assessment cover,\n    what is not offered (no BGA reballing or chip replacement, no phones or\n    tablets), turnaround, warranty periods by job type, return postage rules\n    and the size limit, trade batch rates and the free first trade\n    assessment, payment, and the data and privacy line. Use it to answer\n    process questions accurately.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "get_repair_service_infoArguments"
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Progress of one Hark Tech 3D print order, for the customer who placed it.\n\n    Both the order reference (HT-P-YYYY-NNNN, from the order email) and the\n    email address the order was placed with must match; ask the person for\n    both and do not guess. Returns the status in plain words, what happens\n    next, the dates placed, paid, ready and shipped, material and quantity,\n    and the carrier tracking number and link once posted. found is false\n    (with a message) when the pair does not match, and the reply never says\n    which half was wrong. No names, addresses, prices or payment details\n    are returned. Rate limited per caller.\n\n    Args:\n        order_ref: The order reference, e.g. HT-P-2026-0123.\n        email: The email address the order was placed with.",
+      "inputSchema": {
+        "properties": {
+          "order_ref": {
+            "title": "Order Ref",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_ref",
+          "email"
+        ],
+        "type": "object",
+        "title": "get_order_statusArguments"
+      }
+    },
+    {
+      "name": "get_repair_status",
+      "description": "Progress of one Hark Tech repair booking or repair enquiry, for the\n    customer it belongs to.\n\n    Both the reference and the email it was booked with must match; ask for\n    both and do not guess. Booking references look like BK-1A2B3C4D (from\n    the booking email); enquiry references look like 20260923-114935-a3582466\n    (from the enquiry confirmation). Returns the status in plain words, what\n    happens next, the dates booked, paid, received, completed and shipped\n    back (or the enquiry timeline and any updates written for the customer),\n    and the return carrier tracking number and link once posted. found is\n    false (with a message) when the pair does not match, and the reply never\n    says which half was wrong. No names, addresses, prices or payment\n    details are returned. Rate limited per caller.\n\n    Args:\n        booking_ref: The booking reference (BK-...) or enquiry reference.\n        email: The email address the repair was booked with.",
+      "inputSchema": {
+        "properties": {
+          "booking_ref": {
+            "title": "Booking Ref",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_ref",
+          "email"
+        ],
+        "type": "object",
+        "title": "get_repair_statusArguments"
+      }
+    }
+  ],
+  "capabilities": {}
+}

@@ -1,0 +1,161 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "creative-parrot",
+  "url": "https://www.thecreativeparrot.co.uk/mcp/",
+  "server_info": {
+    "name": "the-creative-parrot",
+    "version": "1.1.0"
+  },
+  "tools": [
+    {
+      "name": "list_materials",
+      "description": "List the materials The Creative Parrot offers, with available colours and short use notes. Call this before quote_part or quote_makerworld to pick a valid material id and colour name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_part",
+      "description": "Get a UK price for 3D printing the customer's own STL, STEP or 3MF file, using the same pricing as The Creative Parrot website. STL and STEP files are read in millimetres and use the website standard settings in the supplied material and colour. A 3MF file by default keeps its own offered materials, nearest stocked colours and print settings, like the website upload page, and material and colour are then only fallbacks; set print_mode to single to print it in the supplied material and colour instead (embedded nozzle, layer and strength settings still apply). The returned settings show the exact choice. Provide the file as a public HTTPS link (up to 250 MiB) or as base64 content with a filename (up to 8 MiB). Returns prices for the requested quantity and for 1, 5, 10, 25, 50 and 100 copies, UK delivery options and a private review link where the customer checks the quote and pays on the website. Nothing is ordered or charged. If status is processing, call get_quote with the quote_id every 5 seconds; complete and review_required are final.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Public HTTPS link (port 443, no redirects) to the STL, STEP or 3MF file, up to 250 MiB (262144000 bytes). Use this or base64, not both."
+          },
+          "base64": {
+            "type": "string",
+            "description": "Base64 encoded file content, up to 8 MiB (8388608 bytes) before encoding. Use this or url, not both. filename is required with base64."
+          },
+          "filename": {
+            "type": "string",
+            "description": "File name ending in .stl, .step, .stp or .3mf, for example dragon.stl. Letters, digits, spaces, dots, hyphens and underscores only, starting with a letter or digit. Required with base64; with url it defaults to the last part of the link."
+          },
+          "material": {
+            "type": "string",
+            "description": "Material id from list_materials, for example pla."
+          },
+          "colour": {
+            "type": "string",
+            "description": "Colour name from list_materials for that material, exactly as listed, for example Charcoal."
+          },
+          "print_mode": {
+            "type": "string",
+            "enum": [
+              "file",
+              "single"
+            ],
+            "default": "file",
+            "description": "file (default) keeps a 3MF file's own materials, colours and print settings. single prints in the supplied material and colour. Only affects 3MF files."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Number of identical copies. Defaults to 1."
+          }
+        },
+        "required": [
+          "material",
+          "colour"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Read the current status of a quote started with quote_part or quote_makerworld and return its prices once ready. Read only: it changes nothing and places no order. Call every 5 seconds only while status is processing; complete and review_required are final, so stop polling. Keep the quote id and review link private: anyone with them can view that quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "The quote_id returned by quote_part or quote_makerworld."
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_service_info",
+      "description": "The Creative Parrot services, contact details and useful page links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_makerworld",
+      "description": "Quote an eligible makerworld.com model using the website import and pricing flow. Not every model can be priced automatically: it needs an eligible print profile, and a source material or colour that cannot be matched to offered stock returns status review_required with a reason. By default it quotes the model's selected eligible profile, the non-empty plates of that profile (empty plates are skipped) and the matching offered material, with each source colour matched to the nearest stocked colour. The returned settings show the exact material and colour used for each source colour: tell the customer what was matched, and ask before substituting a different material or colour. Set colour for one colour throughout, or colours keyed by source TYPE|#RRGGBB. Optional profiles selects profile IDs and plate indices. Returns per-plate prices, totals for the requested quantity and for 1, 5, 10, 25, 50 and 100 sets, review reasons and a private review link. Nothing is ordered or charged. If status is processing, call get_quote every 5 seconds; complete and review_required are final.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Link to a public makerworld.com model page, for example https://makerworld.com/en/models/1249288#profileId-1271476. Links to other sites are not accepted."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Number of complete sets of the selected plates. Defaults to 1."
+          },
+          "material": {
+            "type": "string",
+            "description": "Optional material id from list_materials for every selected plate. It must be compatible with the model's source material, otherwise the quote needs review. Omit to use the matching offered material."
+          },
+          "colour": {
+            "type": "string",
+            "description": "Optional single colour name from list_materials to use for the whole model, for example Charcoal. Use this or colours, not both."
+          },
+          "colours": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional map from a source filament key TYPE|#RRGGBB (for example PLA|#FFFFFF) to an offered colour name from list_materials. Each key must occur on the selected plates. Omit to match every source colour to the nearest stocked colour."
+          },
+          "profiles": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "Optional print profiles and plates to quote. Omit to use the model's selected eligible profile with all of its non-empty plates.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "profileId": {
+                  "type": "integer",
+                  "description": "MakerWorld print profile ID from this model. A Designer profile must be used when the model has one."
+                },
+                "plates": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "description": "Plate index numbers from that profile to include. Omit for all of its non-empty plates."
+                }
+              },
+              "required": [
+                "profileId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

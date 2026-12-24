@@ -1,0 +1,565 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "hardcopy-labs",
+  "url": "https://mcp.hardcopylabs.com/mcp",
+  "server_info": {
+    "name": "HardCopy",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "preview_print_order",
+      "description": "Show the buyer exactly what would be printed, with the total price, before they order.\n\n    Renders each part and prices the whole order. Use it when the user wants to order or\n    reorder a print, or change one they've previewed. Returns, for each part, an image with\n    its dimensions, material, color and quantity, plus one total with shipping included.\n    It does not create an order or a charge.\n\n    Where the in-chat card isn't supported, show each image_url or give the buyer\n    viewer_url. Parts are drawn separately, not as an assembly. The images come from the\n    real model file.\n\n    submit_print_job and reorder_print_job need the preview_id and preview_version returned\n    here, and buyer_confirmed=true once the buyer has seen the images and said yes. Any\n    change to the model, options or notes needs a new preview; replaces_preview_id cancels\n    the old one.",
+      "inputSchema": {
+        "$defs": {
+          "OrderPart": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "Short part name, shown on the card and receipt.",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "material": {
+                "default": "pla",
+                "description": "PLA or PETG only.",
+                "maxLength": 20,
+                "title": "Material",
+                "type": "string"
+              },
+              "color": {
+                "default": "black",
+                "description": "Filament color for this part.",
+                "maxLength": 40,
+                "title": "Color",
+                "type": "string"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Copies of THIS part. Capped by how long this part takes to print, not a flat number -- checked once its geometry is known; a rejected order reports the real cap for this part's size.",
+                "maximum": 500,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "model_id": {
+                "default": "",
+                "description": "Reusable id from validate_stl; valid for 24 hours.",
+                "maxLength": 64,
+                "title": "Model Id",
+                "type": "string"
+              },
+              "stl_base64": {
+                "default": "",
+                "description": "STL in millimeters; give exactly one model source.",
+                "maxLength": 25000000,
+                "title": "Stl Base64",
+                "type": "string"
+              },
+              "openscad_source": {
+                "default": "",
+                "description": "OpenSCAD in millimeters; give exactly one model source.",
+                "maxLength": 50000,
+                "title": "Openscad Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "OrderPart",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "job_name": {
+            "default": "",
+            "description": "Short order name shown with the preview.",
+            "title": "Job Name",
+            "type": "string"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "PLA or PETG. Default PLA for new models; omit to retain reorder materials.",
+            "title": "Material"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Selected filament color. Default black for new models; omit to retain reorder colors.",
+            "title": "Color"
+          },
+          "quantity": {
+            "default": 1,
+            "description": "How many identical copies. The totals cover all of them. Capped by how long the part takes to print, not a flat number -- a quick part allows many copies, a very large or slow one may allow as few as 1; submit_print_job reports the real cap if this is too many.",
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "stl_base64": {
+            "default": "",
+            "description": "The model as a base64-encoded STL file (binary or ASCII), in millimeters.",
+            "title": "Stl Base64",
+            "type": "string"
+          },
+          "openscad_source": {
+            "default": "",
+            "description": "OpenSCAD source in millimeters. Rendered and validated before preview; never an illustrative AI image.",
+            "title": "Openscad Source",
+            "type": "string"
+          },
+          "parts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/OrderPart"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The WHOLE order, one entry per part. Use a model_id from earlier validation, an STL, or OpenSCAD. Each entry has its own name, material, color and quantity. Each part's quantity is capped by its own print time, not a flat count. Shipping and handling are charged once; never add independent quote totals.",
+            "title": "Parts"
+          },
+          "reorder_of": {
+            "default": "",
+            "description": "Existing order ID to preview for reorder; omit new model inputs when using this.",
+            "title": "Reorder Of",
+            "type": "string"
+          },
+          "notes": {
+            "default": "",
+            "description": "Operator instructions to show and bind to this preview; changes require a new preview.",
+            "title": "Notes",
+            "type": "string"
+          },
+          "replaces_preview_id": {
+            "default": "",
+            "description": "When revising an unplaced order, pass its previous preview id. It is invalidated even if the new render fails.",
+            "title": "Replaces Preview Id",
+            "type": "string"
+          }
+        },
+        "title": "preview_print_orderArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "validate_stl",
+      "description": "Check whether a 3D model can be printed, and what it would cost.\n\n    Use this when the user has an STL file (base64-encoded) and wants to know if it is\n    printable or how much it costs. Returns whether the mesh is closed, its dimensions,\n    which printers it fits on, and the total for PLA and PETG with shipping included.\n    It does not create an order.\n\n    Pass quantity for several copies. For an order with several parts, pass them all in\n    parts: the total includes shipping and handling once, so separate quotes don't add up\n    to the order price. Each checked file returns a model_id that can stand in for the\n    file for 24 hours. To order, use preview_print_order next.",
+      "inputSchema": {
+        "$defs": {
+          "OrderPart": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "Short part name, shown on the card and receipt.",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "material": {
+                "default": "pla",
+                "description": "PLA or PETG only.",
+                "maxLength": 20,
+                "title": "Material",
+                "type": "string"
+              },
+              "color": {
+                "default": "black",
+                "description": "Filament color for this part.",
+                "maxLength": 40,
+                "title": "Color",
+                "type": "string"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Copies of THIS part. Capped by how long this part takes to print, not a flat number -- checked once its geometry is known; a rejected order reports the real cap for this part's size.",
+                "maximum": 500,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "model_id": {
+                "default": "",
+                "description": "Reusable id from validate_stl; valid for 24 hours.",
+                "maxLength": 64,
+                "title": "Model Id",
+                "type": "string"
+              },
+              "stl_base64": {
+                "default": "",
+                "description": "STL in millimeters; give exactly one model source.",
+                "maxLength": 25000000,
+                "title": "Stl Base64",
+                "type": "string"
+              },
+              "openscad_source": {
+                "default": "",
+                "description": "OpenSCAD in millimeters; give exactly one model source.",
+                "maxLength": 50000,
+                "title": "Openscad Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "OrderPart",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "stl_base64": {
+            "default": "",
+            "description": "The model as a base64-encoded STL file (binary or ASCII), in millimeters.",
+            "title": "Stl Base64",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "description": "How many identical copies. The totals cover all of them. Capped by how long the part takes to print, not a flat number -- a quick part allows many copies, a very large or slow one may allow as few as 1; submit_print_job reports the real cap if this is too many.",
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "parts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/OrderPart"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The WHOLE order, one entry per part. Use a model_id from earlier validation, an STL, or OpenSCAD. Each entry has its own name, material, color and quantity. Each part's quantity is capped by its own print time, not a flat count. Shipping and handling are charged once; never add independent quote totals.",
+            "title": "Parts"
+          }
+        },
+        "title": "validate_stlArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "submit_print_job",
+      "description": "Create a 3D print order from a preview the buyer has confirmed.\n\n    Needs preview_id and preview_version from preview_print_order, buyer_confirmed=true\n    (the buyer saw the preview images and said yes), and job_name. The buyer enters their\n    name, US address and email on the Stripe page, so leave ship_to and contact_email\n    empty. ship_to is needed only on servers that don't take payment. The model, material, color, quantities and notes come from the preview, so leave those\n    fields empty. A call without a preview returns a preview and creates no order.\n\n    Returns a job ID, the total and a Stripe payment link when payment is required. The\n    buyer pays in their own browser, and printing starts only after payment.",
+      "inputSchema": {
+        "$defs": {
+          "OrderPart": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "Short part name, shown on the card and receipt.",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "material": {
+                "default": "pla",
+                "description": "PLA or PETG only.",
+                "maxLength": 20,
+                "title": "Material",
+                "type": "string"
+              },
+              "color": {
+                "default": "black",
+                "description": "Filament color for this part.",
+                "maxLength": 40,
+                "title": "Color",
+                "type": "string"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Copies of THIS part. Capped by how long this part takes to print, not a flat number -- checked once its geometry is known; a rejected order reports the real cap for this part's size.",
+                "maximum": 500,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "model_id": {
+                "default": "",
+                "description": "Reusable id from validate_stl; valid for 24 hours.",
+                "maxLength": 64,
+                "title": "Model Id",
+                "type": "string"
+              },
+              "stl_base64": {
+                "default": "",
+                "description": "STL in millimeters; give exactly one model source.",
+                "maxLength": 25000000,
+                "title": "Stl Base64",
+                "type": "string"
+              },
+              "openscad_source": {
+                "default": "",
+                "description": "OpenSCAD in millimeters; give exactly one model source.",
+                "maxLength": 50000,
+                "title": "Openscad Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "OrderPart",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "job_name": {
+            "description": "A short name for the item, shown on the order and the receipt, e.g. \"Desk cable clip\".",
+            "title": "Job Name",
+            "type": "string"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Print material: pla or petg.",
+            "title": "Material"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filament color, e.g. black or white.",
+            "title": "Color"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional notes for the operator, e.g. which face should look best.",
+            "title": "Notes"
+          },
+          "contact_email": {
+            "default": "",
+            "description": "Omit for Checkout. Optional legacy email for receipt and updates.",
+            "title": "Contact Email",
+            "type": "string"
+          },
+          "ship_to": {
+            "default": "",
+            "description": "Omit for Checkout. Legacy callers may supply the full US shipping address and recipient here.",
+            "title": "Ship To",
+            "type": "string"
+          },
+          "stl_base64": {
+            "default": "",
+            "description": "The model as a base64-encoded STL file, in millimeters. Give this or openscad_source, not both.",
+            "title": "Stl Base64",
+            "type": "string"
+          },
+          "openscad_source": {
+            "default": "",
+            "description": "OpenSCAD source for the model, in millimeters; rendered on our server. Preferred for models designed in the conversation. Give this or stl_base64, not both.",
+            "title": "Openscad Source",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How many identical copies. Capped by print time, not a flat number; the totals cover all of them.",
+            "title": "Quantity"
+          },
+          "parts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/OrderPart"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The WHOLE order, one entry per part. Use a model_id from earlier validation, an STL, or OpenSCAD. Each entry has its own name, material, color and quantity. Each part's quantity is capped by its own print time, not a flat count. Shipping and handling are charged once; never add independent quote totals.",
+            "title": "Parts"
+          },
+          "preview_id": {
+            "default": "",
+            "description": "The id returned by preview_print_order for the images shown to the buyer.",
+            "title": "Preview Id",
+            "type": "string"
+          },
+          "preview_version": {
+            "default": "",
+            "description": "The exact preview version the buyer confirmed; changes require a new preview.",
+            "title": "Preview Version",
+            "type": "string"
+          },
+          "buyer_confirmed": {
+            "default": false,
+            "description": "True ONLY after showing every preview image/options/price and receiving explicit buyer confirmation. Not proof of human viewing.",
+            "title": "Buyer Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job_name"
+        ],
+        "title": "submit_print_jobArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_job_status",
+      "description": "Look up the current status of a print job (submitted, approved, printing, QC,\n    shipped) and its UPS tracking number once shipped. Use when the user asks about\n    an order they placed with HardCopy Labs.",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "description": "The order id, like hc-1a2b3c4d, returned by submit_print_job.",
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "check_job_statusArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "reorder_print_job",
+      "description": "Order a past print again, from a new preview the buyer has confirmed.\n\n    First call preview_print_order with reorder_of set to the earlier order's ID and any\n    changes. Then call this with that preview's preview_id and preview_version, and\n    buyer_confirmed=true once the buyer has seen it and said yes. A call without a preview\n    returns a preview and creates no order.\n\n    In the preview, quantity means complete sets for an order with several parts, and a\n    material or color change applies to every part. Prices are recalculated. The buyer\n    enters their address and email again on the Stripe page, so leave ship_to and\n    contact_email empty. Orders that HardCopy Labs cancelled,\n    or that still await payment, can't be reordered. Returns a new job ID, the total and a\n    payment link when payment is required.",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "description": "The id of the earlier order to copy, like hc-1a2b3c4d.",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "ship_to": {
+            "default": "",
+            "description": "Omit for Checkout. Legacy callers can supply a new recipient and US address.",
+            "title": "Ship To",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How many identical copies. Capped by print time, not a flat number; the totals cover all of them.",
+            "title": "Quantity"
+          },
+          "material": {
+            "default": "",
+            "description": "pla or petg. Leave empty to keep the earlier order's material.",
+            "title": "Material",
+            "type": "string"
+          },
+          "color": {
+            "default": "",
+            "description": "Filament color. Leave empty to keep the earlier order's color.",
+            "title": "Color",
+            "type": "string"
+          },
+          "contact_email": {
+            "default": "",
+            "description": "Omit for Checkout. Never copied from an earlier order.",
+            "title": "Contact Email",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional notes for the operator.",
+            "title": "Notes"
+          },
+          "preview_id": {
+            "default": "",
+            "description": "The id returned by preview_print_order for the images shown to the buyer.",
+            "title": "Preview Id",
+            "type": "string"
+          },
+          "preview_version": {
+            "default": "",
+            "description": "The exact preview version the buyer confirmed; changes require a new preview.",
+            "title": "Preview Version",
+            "type": "string"
+          },
+          "buyer_confirmed": {
+            "default": false,
+            "description": "True ONLY after showing every preview image/options/price and receiving explicit buyer confirmation. Not proof of human viewing.",
+            "title": "Buyer Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "reorder_print_jobArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "capabilities": {}
+}

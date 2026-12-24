@@ -1,0 +1,248 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "teal-packaging",
+  "url": "https://tealpackaging.com/mcp",
+  "server_info": {
+    "name": "teal-packaging-commerce",
+    "version": "1.1.0"
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search Teal Packaging's catalog of 1,300+ custom packaging products (boxes, mailers, rigid boxes, bags, papers, labels). Returns matching products with URLs and starting prices. Teal has two lanes: 81 products are listed in the online shop (https://tealpackaging.com/shop/) with a minimum set per product (as low as 5 units); the shop is quote-only for now, so for a shop product the buyer requests a quote (request_quote or the product page) and Teal replies with pricing within one business day; everything else is custom-made to spec, from a 50-unit minimum (no minimum on rigid boxes), quoted per project from about $0.44/unit at volume. Free US shipping, free dieline design, and a digital proof before anything prints. Turnaround is stated per product and runs from about 7 business days for in-house items, longer for complex or high volume jobs. Sample kit available ($50, credited toward the first custom order). 0xteal is Teal's live swag platform at https://0xteal.com/ (Teal sets up a store for each company at brand.0xteal.com, makes the box, sources merch, kits, stores and ships); demo requests at https://0xteal.com/book-a-demo/ or with request_swag_demo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the buyer needs, e.g. 'magnetic rigid box', 'bakery boxes', 'custom tissue paper'"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 5, max 10)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_product",
+      "description": "Get details for one Teal Packaging product by slug (from search_products url, e.g. 'custom-brownie-boxes').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      }
+    },
+    {
+      "name": "request_quote",
+      "description": "Request a custom packaging quote from Teal Packaging on behalf of a buyer. A specialist replies by email within one business day with exact per-unit pricing. Use for any custom order (sizes, quantities, materials, printing).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Buyer's name"
+          },
+          "email": {
+            "type": "string",
+            "description": "Buyer's email for the quote"
+          },
+          "product": {
+            "type": "string",
+            "description": "Product needed, e.g. 'Custom Mailer Boxes'"
+          },
+          "quantity": {
+            "type": "string",
+            "description": "Quantity needed, e.g. '250'"
+          },
+          "details": {
+            "type": "string",
+            "description": "Sizes, materials, print, deadline - anything relevant"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Buyer's phone number if available"
+          },
+          "company": {
+            "type": "string",
+            "description": "Buyer's company if available"
+          },
+          "size": {
+            "type": "string",
+            "description": "Packaging dimensions, e.g. 8 x 6 x 2"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Dimension unit, e.g. in, cm, mm"
+          },
+          "timeline": {
+            "type": "string",
+            "description": "Deadline, needed-by date, or urgency"
+          },
+          "material": {
+            "type": "string",
+            "description": "Requested stock or material"
+          },
+          "print": {
+            "type": "string",
+            "description": "Requested printing or colors"
+          },
+          "finishing": {
+            "type": "string",
+            "description": "Requested coating, lamination, foil, embossing, etc."
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "product"
+        ]
+      }
+    },
+    {
+      "name": "search_shop_products",
+      "description": "Search the 81 products listed in Teal's online shop (https://tealpackaging.com/shop/), each with a minimum set per product. The shop is quote-only for now: the buyer requests a quote (request_quote or the product page). Returns up to 10 matches with slug, name, family, minimum order, lowest unit price, and the product page link. Use get_shop_price for the exact price at a quantity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the buyer needs, e.g. 'mailer boxes', 'stand up pouches', 'labels'"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_shop_price",
+      "description": "Live price for one shop product at a quantity (US pricing). Resolves the cheapest live configuration at that quantity and returns the variant spec, unit price, total at that quantity (free US shipping), and the full quantity price ladder. Errors if the quantity is below the product minimum. The shop is quote-only for now: the buyer requests a quote (request_quote or the product page).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Shop product slug from search_shop_products, e.g. 'custom-mailer-boxes'"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Units needed (must meet the product minimum)"
+          }
+        },
+        "required": [
+          "slug",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "get_shop_checkout_link",
+      "description": "Link to a shop product page at a quantity. The shop is quote-only for now, so there is no online checkout: the link opens the product page, where the buyer can request a quote (or use request_quote). MCP performs no charging.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Shop product slug, e.g. 'custom-mailer-boxes'"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Units the buyer needs"
+          }
+        },
+        "required": [
+          "slug",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "request_swag_demo",
+      "description": "Request a 0xteal demo and kit quote. 0xteal (https://0xteal.com/) is Teal Packaging's live swag platform and branded kit program: Teal manufactures the printed kit box from a 50-unit minimum (no minimum on rigid boxes), sources merch to spec from 100 units per item (quote only), and kits, stores and ships each kit to recipients from its fulfillment center in West Chicago, Illinois on a published fee card (kitting $2.00 a kit or $5.75 for five or more items or any kit with tissue and a card; $2.50 per shipment; storage $1.00 per cubic foot per month, $25 minimum; receiving $0.50 per unit on client-supplied goods). Use when a buyer wants a company swag store for employees, onboarding or welcome kits, holiday or client gift kits, or conference kits shipped to recipients. A specialist replies by email within one business day with a walkthrough and a kit quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Buyer's name"
+          },
+          "email": {
+            "type": "string",
+            "description": "Buyer's email for the walkthrough and kit quote"
+          },
+          "company": {
+            "type": "string",
+            "description": "Buyer's company"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Buyer's phone number if available"
+          },
+          "occasion": {
+            "type": "string",
+            "description": "What the kits are for: onboarding, holiday gifting, client gifts, conference, employee store, other"
+          },
+          "recipients": {
+            "type": "string",
+            "description": "Roughly how many recipients or kits, e.g. '120 new hires a year' or '500 holiday kits'"
+          },
+          "kit_contents": {
+            "type": "string",
+            "description": "What goes in the kit, e.g. 'printed box, hoodie, tumbler, welcome card'"
+          },
+          "ship_to": {
+            "type": "string",
+            "description": "'recipient homes', 'one office', 'event venue', or mixed"
+          },
+          "store": {
+            "type": "string",
+            "description": "'yes' if the buyer wants a company store (Teal sets up a store for each company at brand.0xteal.com), else 'no'"
+          },
+          "timeline": {
+            "type": "string",
+            "description": "Needed-by date or urgency"
+          },
+          "details": {
+            "type": "string",
+            "description": "Anything else relevant: brand, budget range, countries, existing merch to warehouse"
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "order_sample_kit",
+      "description": "Order Teal Packaging's sample kit (3-5 real material/print samples; $50, credited toward the buyer's first custom order, US only). Returns a secure Stripe checkout link to complete payment. ACP-capable agents can instead complete checkout programmatically via https://tealpackaging.com/acp (see agents.md).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "interest": {
+            "type": "string",
+            "description": "What packaging the buyer is evaluating (helps tailor the kit)"
+          }
+        },
+        "required": []
+      }
+    }
+  ],
+  "capabilities": {}
+}

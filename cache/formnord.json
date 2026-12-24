@@ -1,0 +1,221 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "formnord",
+  "url": "https://formnord.no/mcp",
+  "server_info": {
+    "name": "formnord-print",
+    "title": "FormNord 3D-print",
+    "version": "1.2.3",
+    "websiteUrl": "https://formnord.no/print"
+  },
+  "tools": [
+    {
+      "name": "get_print_service_info",
+      "description": "Returns FormNord 3D printing service details: materials (PETG, ABS) and colours, infill options (15 light / 20 standard / 40 strong / 100 solid %), print settings, maximum size, pricing model, shipping options and delivery time. Delivery to Norway only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_print_quote",
+      "description": "Prices printing of a 3D model (STL, 3MF, or a zip containing them, max 300 mm on the longest side) in PETG or ABS, including shipping within Norway. Takes exactly one model source: file_url, file_base64, stl_text, upload_id or file_id. Returns tilbud_id (the quote id), the total price in NOK with breakdown, estimated weight and print time, and bestill_url, a page where the user can review the quote and order. Quotes are valid for 14 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_url": {
+            "type": "string",
+            "description": "Direct https link to an .stl, .3mf or .zip file up to 500 MB. Web pages about a model (e.g. Thingiverse or Printables pages) cannot be downloaded automatically."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The model file encoded as base64, up to 30 MB."
+          },
+          "stl_text": {
+            "type": "string",
+            "description": "ASCII STL content of a small model."
+          },
+          "upload_id": {
+            "type": "string",
+            "description": "Id of an upload page from create_upload_link, once the file has been uploaded there."
+          },
+          "file_id": {
+            "type": "string",
+            "description": "fil_id returned by POST https://formnord.no/api/print/fil (multipart upload)."
+          },
+          "filename": {
+            "type": "string",
+            "description": "File name, e.g. \"holder.stl\"."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "PETG",
+              "ABS"
+            ],
+            "default": "PETG",
+            "description": "PETG is the default and suits most parts. ABS for heat resistance."
+          },
+          "color": {
+            "type": "string",
+            "description": "PETG: Svart, Hvit, Grå, Blå, Grønn, Rød. ABS: Svart, Hvit. Default Svart."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 1
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multicolour 3MF (Bambu Studio/OrcaSlicer) only: one of our colour names per colour slot in the file, in slot order. Without it, the nearest available colours are chosen (listed in fargeplasser)."
+          },
+          "infill": {
+            "type": "integer",
+            "enum": [
+              15,
+              20,
+              40,
+              100
+            ],
+            "default": 20,
+            "description": "15 = light (lightning infill, 3 walls; maps, figures, decor), 20 = standard (most parts), 40 = strong (load-bearing), 100 = solid."
+          },
+          "zip_entry": {
+            "type": "string",
+            "description": "For a zip with several models: the name of the model to price (the names are listed in valg when it is missing)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote_status",
+      "description": "Look up an earlier quote by quote_id: price, whether it has expired, whether it has been ordered, and the order status (awaiting payment, queued, shipped).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "tilbud_id from get_print_quote."
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_upload_link",
+      "description": "Creates a one-time web page (upload_url) where the user can upload a model file from their own device: STL, 3MF or zip up to 500 MB. Returns upload_url and upload_id; get_print_quote accepts the upload_id once the file is uploaded. Large models are simplified automatically for pricing. The page is valid for 24 hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_cart",
+      "description": "Combines up to 10 quotes (tilbud_id values) into one order with one start fee, one shipping package and the minimum price applied to the whole order, for models that come in several files. Returns kurv_id (the cart id), the combined price (pris.totalt, and pris.spart: the saving compared with ordering each part alone) and bestill_url, a page where the user can order the cart. Each call creates a new cart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "tilbud_id from get_print_quote, one per part."
+          }
+        },
+        "required": [
+          "quote_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Places an order in the user's name for a quote (quote_id) or a cart of several parts (cart_id) and returns payment_url, where the user pays with Vipps or card. The order is unpaid until they do. Requires the user's name, email, Norwegian mobile number and a delivery address in Norway, plus accepted_terms and confirmed_rights, which record the user's own acceptance of https://formnord.no/print/vilkar and of their right to use the model. Repeated calls for the same quote return the same order. Error codes: price_pending (slicing is still confirming the exact price), price_updated (the exact price differs from the estimate; total_nok holds the new price).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "tilbud_id from get_print_quote (one part). Give either quote_id or cart_id."
+          },
+          "cart_id": {
+            "type": "string",
+            "description": "kurv_id from create_cart (several parts in one order)."
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "first_name": {
+                "type": "string"
+              },
+              "last_name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "Order confirmation and shipping updates go here."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Norwegian mobile number, used by Posten for delivery notices."
+              },
+              "address": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "postcode": {
+                "type": "string",
+                "description": "4-digit Norwegian postcode."
+              },
+              "city": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string",
+                "description": "Optional note to the workshop, e.g. which side should look best."
+              }
+            },
+            "required": [
+              "first_name",
+              "last_name",
+              "email",
+              "phone",
+              "address",
+              "postcode",
+              "city"
+            ],
+            "additionalProperties": false
+          },
+          "accepted_terms": {
+            "type": "boolean",
+            "description": "Whether the user has explicitly accepted https://formnord.no/print/vilkar."
+          },
+          "confirmed_rights": {
+            "type": "boolean",
+            "description": "Whether the user has confirmed that they have the right to use and print the model."
+          }
+        },
+        "required": [
+          "customer",
+          "accepted_terms",
+          "confirmed_rights"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

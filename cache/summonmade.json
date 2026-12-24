@@ -1,0 +1,3025 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "summonmade",
+  "url": "https://summonmade.com/mcp",
+  "server_info": {
+    "name": "Summonmade",
+    "version": "1.0.0",
+    "icons": [
+      {
+        "src": "https://summonmade.com/favicon.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_api",
+      "description": "Find operations, schemas and options by phrase, field path or exact name. Omit words for the index. Supply process to search current choices with catalog filters.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "process": {
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly",
+              "3d-print",
+              "cnc",
+              "sheet-metal",
+              "stencil",
+              "flex-heater",
+              "catalog-part"
+            ],
+            "description": "The process, such as pcb or stencil."
+          },
+          "layers": {
+            "description": "For pcb or pcb-assembly, give layers and material to list laminates and stackups.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "thicknessMm": {
+            "description": "Board thickness for the laminate and stackup lists.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 4.5
+          },
+          "copperOz": {
+            "description": "Outer copper weight for the laminate and stackup lists.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          },
+          "innerCopperOz": {
+            "description": "Inner copper weight for the stackup list.",
+            "type": "number"
+          },
+          "productType": {
+            "description": "The use of the board: consumer (industrial and consumer electronics, standard), aerospace or medical. Aerospace and medical add inspections.",
+            "type": "string",
+            "enum": [
+              "consumer",
+              "aerospace",
+              "medical"
+            ]
+          },
+          "appearanceQuality": {
+            "description": "The appearance standard: IPC Class 2 (standard) or superb quality.",
+            "type": "string",
+            "enum": [
+              "ipc-class-2",
+              "superb"
+            ]
+          },
+          "electricalTest": {
+            "description": "The electrical test. One-layer FR-4 defaults to none. Two-layer FR-4 defaults to full for samples and random for batches. Eligible FR-4 and HDI batches can use a dedicated fixture kept at the factory for 12 months. Aluminium and copper core also take random or none.",
+            "type": "string",
+            "enum": [
+              "full",
+              "random",
+              "none",
+              "fixture"
+            ]
+          },
+          "maskColor": {
+            "description": "The solder mask color (green is standard). A flex board takes yellow, black or white as the coverlay color; an aluminium or copper core board takes white or black.",
+            "type": "string",
+            "enum": [
+              "green",
+              "purple",
+              "red",
+              "yellow",
+              "blue",
+              "white",
+              "black"
+            ]
+          },
+          "minViaHoleMm": {
+            "type": "number"
+          },
+          "edgePlating": {
+            "description": "Whether to plate the board edges.",
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "pressFitHoles": {
+            "description": "Whether to add press-fit holes.",
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "quantity": {
+            "description": "Board or panel quantity for the inspection report choices. The quote checks the final production count and size.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 70000
+          },
+          "finish": {
+            "description": "Board finish for the laminate list.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "inspectionReport": {
+            "description": "Repeat this parameter for each Inspection Report choice from boardServices.",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "buildTime": {
+            "description": "Boards, CNC and 3D printing: the production time of the factory, economy (the slowest), standard (standard) or fast (the fastest). A faster production costs more.",
+            "type": "string",
+            "enum": [
+              "economy",
+              "standard",
+              "fast"
+            ]
+          },
+          "material": {
+            "description": "3D printing: a material of printMaterials; the answer then lists the finishing steps and inserts of each color of the material (printColors). CNC: a material of cncMaterials; the answer then lists the finishing steps and roughness choices of the material (cncSteps). Sheet metal: a material of sheetMaterials, with or without the thickness; the answer then lists the finishing steps of the material (sheetSteps).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "words": {
+            "description": "For example, panel 2 by 3 with V-cut, create_order or BoardBuild.",
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      }
+    },
+    {
+      "name": "get_account",
+      "description": "Read the account of the key or the session: the ID, and whether a person has claimed the account.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "update_account",
+      "description": "Turn the order emails of the account on or off.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderEmails": {
+            "type": "boolean",
+            "description": "True: the account's address gets an email at each step of an order. False: no order emails; sign-in codes still arrive."
+          }
+        },
+        "required": [
+          "orderEmails"
+        ]
+      }
+    },
+    {
+      "name": "get_catalog",
+      "description": "List the processes, their materials and finishes, and the delivery countries. No sign-in needed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_catalog_options",
+      "description": "List the choices of a process: the fields of an order part, the materials with their finishes, colors, layers and thicknesses, the factory's advanced board options or stencil sizes, and the rules of the factory's order form. No sign-in needed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "process": {
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly",
+              "3d-print",
+              "cnc",
+              "sheet-metal",
+              "stencil",
+              "flex-heater",
+              "catalog-part"
+            ],
+            "description": "The process, such as pcb or stencil."
+          },
+          "layers": {
+            "description": "For pcb or pcb-assembly, give layers and material to list laminates and stackups.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "thicknessMm": {
+            "description": "Board thickness for the laminate and stackup lists.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 4.5
+          },
+          "copperOz": {
+            "description": "Outer copper weight for the laminate and stackup lists.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          },
+          "innerCopperOz": {
+            "description": "Inner copper weight for the stackup list.",
+            "type": "number"
+          },
+          "productType": {
+            "description": "The use of the board: consumer (industrial and consumer electronics, standard), aerospace or medical. Aerospace and medical add inspections.",
+            "type": "string",
+            "enum": [
+              "consumer",
+              "aerospace",
+              "medical"
+            ]
+          },
+          "appearanceQuality": {
+            "description": "The appearance standard: IPC Class 2 (standard) or superb quality.",
+            "type": "string",
+            "enum": [
+              "ipc-class-2",
+              "superb"
+            ]
+          },
+          "electricalTest": {
+            "description": "The electrical test. One-layer FR-4 defaults to none. Two-layer FR-4 defaults to full for samples and random for batches. Eligible FR-4 and HDI batches can use a dedicated fixture kept at the factory for 12 months. Aluminium and copper core also take random or none.",
+            "type": "string",
+            "enum": [
+              "full",
+              "random",
+              "none",
+              "fixture"
+            ]
+          },
+          "maskColor": {
+            "description": "The solder mask color (green is standard). A flex board takes yellow, black or white as the coverlay color; an aluminium or copper core board takes white or black.",
+            "type": "string",
+            "enum": [
+              "green",
+              "purple",
+              "red",
+              "yellow",
+              "blue",
+              "white",
+              "black"
+            ]
+          },
+          "minViaHoleMm": {
+            "type": "number"
+          },
+          "edgePlating": {
+            "description": "Whether to plate the board edges.",
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "pressFitHoles": {
+            "description": "Whether to add press-fit holes.",
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "quantity": {
+            "description": "Board or panel quantity for the inspection report choices. The quote checks the final production count and size.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 70000
+          },
+          "finish": {
+            "description": "Board finish for the laminate list.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "inspectionReport": {
+            "description": "Repeat this parameter for each Inspection Report choice from boardServices.",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "buildTime": {
+            "description": "Boards, CNC and 3D printing: the production time of the factory, economy (the slowest), standard (standard) or fast (the fastest). A faster production costs more.",
+            "type": "string",
+            "enum": [
+              "economy",
+              "standard",
+              "fast"
+            ]
+          },
+          "material": {
+            "description": "3D printing: a material of printMaterials; the answer then lists the finishing steps and inserts of each color of the material (printColors). CNC: a material of cncMaterials; the answer then lists the finishing steps and roughness choices of the material (cncSteps). Sheet metal: a material of sheetMaterials, with or without the thickness; the answer then lists the finishing steps of the material (sheetSteps).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "process"
+        ]
+      }
+    },
+    {
+      "name": "search_catalog_parts",
+      "description": "Search the factory catalog of mechanical and mechatronic parts: linear shafts, bearings, screws, profiles, pneumatics, motors, cables and more. Order a part with the process catalog-part and the part number as the material.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "The words to search, such as \"linear shaft\", or a part number."
+          },
+          "page": {
+            "description": "The page of 20 results; the first page when not given.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "q"
+        ]
+      }
+    },
+    {
+      "name": "get_catalog_part",
+      "description": "Look up a part number or a series code of the factory catalog. A part number gives the price for the quantity, the days to dispatch, the stock and whether an order can take the part. A series code gives the parameters and the templates of its part numbers.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "The part number, such as BAGB-M1G1-B-B-N-D6-L100-M3-N3, or the series code, such as BAGB."
+          },
+          "quantity": {
+            "description": "The pieces to price, from 1 to 1,000,000. Defaults to 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "import_catalog_bom",
+      "description": "Make a draft order from a CSV list of catalog parts. Give each catalog part number and its quantity, then check the parts and submit the order for a quote.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "A short name for the order, as people call the product or the part."
+          },
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ],
+            "description": "The ISO country code of the delivery address."
+          },
+          "bom": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "description": "CSV text with the header number,quantity and up to 30 rows. Give a complete catalog part number and a piece count on each row."
+          }
+        },
+        "required": [
+          "title",
+          "shipCountry",
+          "bom"
+        ]
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List the orders in your account, the most recently changed first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "status": {
+            "description": "Only the orders with this status.",
+            "type": "string",
+            "enum": [
+              "draft",
+              "quoting",
+              "quoted",
+              "paid",
+              "in_production",
+              "shipped",
+              "delivered",
+              "cancelled"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Start an order as a draft. Then upload the files and submit the order for a quote.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "A short name for the order, as people call the product or the part."
+          },
+          "process": {
+            "description": "How the part is made, for an order of one part. An order of several parts gives parts instead.",
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly",
+              "3d-print",
+              "cnc",
+              "sheet-metal",
+              "stencil",
+              "flex-heater",
+              "catalog-part"
+            ]
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The material, for example \"FR-4\", \"PLA (FDM)\" or \"Aluminium 6061\". GET /api/v1/catalog lists the materials that get an automatic quote. For a catalog part (process catalog-part): the part number, for example \"BAGB-M1G1-B-B-N-D6-L100-M3-N3\"; GET /api/v1/catalog/parts finds it."
+          },
+          "finish": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The surface finish, for example \"ENIG\" or \"Anodized\". Empty for the standard finish of the process."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "The number of pieces. Up to 1,000,000 catalog parts, 100,000 printed parts, 99,999 sheet metal parts, 70,000 bare boards or 10,000 other parts. For bare board panels, count panels. For assembly, count individual boards."
+          },
+          "board": {
+            "description": "Use get_catalog_options for board fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "stencil": {
+            "description": "Use get_catalog_options for stencil fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "options": {
+            "description": "Use get_catalog_options for options fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "parts": {
+            "description": "Give parts or a single process, material and quantity. Upload files with the part key.",
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "A short name for the part, for example \"Front panel\"."
+                },
+                "process": {
+                  "type": "string",
+                  "enum": [
+                    "pcb",
+                    "pcb-assembly",
+                    "3d-print",
+                    "cnc",
+                    "sheet-metal",
+                    "stencil",
+                    "flex-heater",
+                    "catalog-part"
+                  ],
+                  "description": "How the part is made."
+                },
+                "material": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "The material, for example \"FR-4\", \"PLA (FDM)\" or \"Aluminium 6061\". GET /api/v1/catalog lists the materials that get an automatic quote. For a catalog part (process catalog-part): the part number, for example \"BAGB-M1G1-B-B-N-D6-L100-M3-N3\"; GET /api/v1/catalog/parts finds it."
+                },
+                "finish": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "description": "The surface finish, for example \"ENIG\" or \"Anodized\". Empty for the standard finish of the process."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000,
+                  "description": "The number of pieces. Up to 1,000,000 catalog parts, 100,000 printed parts, 99,999 sheet metal parts, 70,000 bare boards or 10,000 other parts. For bare board panels, count panels. For assembly, count individual boards."
+                },
+                "board": {
+                  "description": "Use get_catalog_options for board fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "stencil": {
+                  "description": "Use get_catalog_options for stencil fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "options": {
+                  "description": "Use get_catalog_options for options fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "files": {
+                  "description": "The names of the order files that make this part. Upload each file to the order with PUT /api/v1/orders/{id}/files/{name}?part={part id}, or name it here.",
+                  "maxItems": 60,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(step|stp|stl|obj|png|jpg|jpeg|3mf|dwg|dxf|zip|rar|csv|tsv|xls|xlsx|pdf|gtp|gbp|hex|bin)$",
+                    "description": "The file name, which is also its address in the order."
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "process",
+                "material",
+                "quantity"
+              ]
+            }
+          },
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ],
+            "description": "The ISO country code of the delivery address."
+          },
+          "notes": {
+            "description": "Anything else the maker should know: color, tolerances, threads.",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "title",
+          "shipCountry"
+        ]
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Read an order with the assembly guide and every event of the order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          }
+        },
+        "required": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "name": "update_order",
+      "description": "Change the details of an order before payment: name, process, material, finish, quantity, country, notes.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "A short name for the order, as people call the product or the part."
+          },
+          "process": {
+            "description": "How the part is made, for an order of one part. An order of several parts gives parts instead.",
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly",
+              "3d-print",
+              "cnc",
+              "sheet-metal",
+              "stencil",
+              "flex-heater",
+              "catalog-part"
+            ]
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The material, for example \"FR-4\", \"PLA (FDM)\" or \"Aluminium 6061\". GET /api/v1/catalog lists the materials that get an automatic quote. For a catalog part (process catalog-part): the part number, for example \"BAGB-M1G1-B-B-N-D6-L100-M3-N3\"; GET /api/v1/catalog/parts finds it."
+          },
+          "finish": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The surface finish, for example \"ENIG\" or \"Anodized\". Empty for the standard finish of the process."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "The number of pieces. Up to 1,000,000 catalog parts, 100,000 printed parts, 99,999 sheet metal parts, 70,000 bare boards or 10,000 other parts. For bare board panels, count panels. For assembly, count individual boards."
+          },
+          "board": {
+            "description": "Use get_catalog_options for board fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "stencil": {
+            "description": "Use get_catalog_options for stencil fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "options": {
+            "description": "Use get_catalog_options for options fields and constraints.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "parts": {
+            "description": "Give parts or a single process, material and quantity. Upload files with the part key.",
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "A short name for the part, for example \"Front panel\"."
+                },
+                "process": {
+                  "type": "string",
+                  "enum": [
+                    "pcb",
+                    "pcb-assembly",
+                    "3d-print",
+                    "cnc",
+                    "sheet-metal",
+                    "stencil",
+                    "flex-heater",
+                    "catalog-part"
+                  ],
+                  "description": "How the part is made."
+                },
+                "material": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "The material, for example \"FR-4\", \"PLA (FDM)\" or \"Aluminium 6061\". GET /api/v1/catalog lists the materials that get an automatic quote. For a catalog part (process catalog-part): the part number, for example \"BAGB-M1G1-B-B-N-D6-L100-M3-N3\"; GET /api/v1/catalog/parts finds it."
+                },
+                "finish": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "description": "The surface finish, for example \"ENIG\" or \"Anodized\". Empty for the standard finish of the process."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000,
+                  "description": "The number of pieces. Up to 1,000,000 catalog parts, 100,000 printed parts, 99,999 sheet metal parts, 70,000 bare boards or 10,000 other parts. For bare board panels, count panels. For assembly, count individual boards."
+                },
+                "board": {
+                  "description": "Use get_catalog_options for board fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "stencil": {
+                  "description": "Use get_catalog_options for stencil fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "options": {
+                  "description": "Use get_catalog_options for options fields and constraints.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "files": {
+                  "description": "The names of the order files that make this part. Upload each file to the order with PUT /api/v1/orders/{id}/files/{name}?part={part id}, or name it here.",
+                  "maxItems": 60,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(step|stp|stl|obj|png|jpg|jpeg|3mf|dwg|dxf|zip|rar|csv|tsv|xls|xlsx|pdf|gtp|gbp|hex|bin)$",
+                    "description": "The file name, which is also its address in the order."
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "process",
+                "material",
+                "quantity"
+              ]
+            }
+          },
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ],
+            "description": "The ISO country code of the delivery address."
+          },
+          "notes": {
+            "description": "Anything else the maker should know: color, tolerances, threads.",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "orderId",
+          "title",
+          "shipCountry"
+        ]
+      }
+    },
+    {
+      "name": "upload_file",
+      "description": "Add a design file to a draft order, or replace the file with the same name. Send the file's bytes in contentBase64 and the media type in contentType. At most 50 MB per file. Summonmade checks the file at once: the answer is the order, and the file's check holds what the check found. A failed check blocks submit_order until the file is replaced or removed. In an order of several parts, give the part's key in part, such as p2, so that the file becomes a file of that part.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(step|stp|stl|obj|png|jpg|jpeg|3mf|dwg|dxf|zip|rar|csv|tsv|xls|xlsx|pdf|gtp|gbp|hex|bin)$",
+            "description": "The file name, which is also its address in the order."
+          },
+          "part": {
+            "description": "The key of the part that the file makes, for example \"p2\". Needed in an order of several parts, unless a part already names the file.",
+            "type": "string",
+            "pattern": "^p\\d{1,2}$"
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The file's bytes, base64-encoded."
+          },
+          "contentType": {
+            "description": "The media type, for example model/stl. Without it, application/octet-stream.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "name",
+          "contentBase64"
+        ]
+      }
+    },
+    {
+      "name": "download_file",
+      "description": "Download a file of an order. A file of up to 512 KB comes back in contentBase64, with the media type and the size. A larger file comes back with the media type and the size only; the person downloads the file from the order in the account on summonmade.com.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(step|stp|stl|obj|png|jpg|jpeg|3mf|dwg|dxf|zip|rar|csv|tsv|xls|xlsx|pdf|gtp|gbp|hex|bin)$",
+            "description": "The file name, which is also its address in the order."
+          }
+        },
+        "required": [
+          "orderId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Remove a file from a draft order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(step|stp|stl|obj|png|jpg|jpeg|3mf|dwg|dxf|zip|rar|csv|tsv|xls|xlsx|pdf|gtp|gbp|hex|bin)$",
+            "description": "The file name, which is also its address in the order."
+          }
+        },
+        "required": [
+          "orderId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "submit_order",
+      "description": "Send a draft order with the files to the quote.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          }
+        },
+        "required": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "name": "pay_order",
+      "description": "Confirm a quoted order and get the secure payment page.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "totalCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "The quote total in US cents that the person confirmed after reading quote.review. The payment page opens only when it matches the current quote."
+          }
+        },
+        "required": [
+          "orderId",
+          "totalCents"
+        ]
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an order before production starts.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          }
+        },
+        "required": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Write a message on an order: a question, or the answer to a question from Summonmade.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "The message: a question, or the answer to a question from Summonmade."
+          }
+        },
+        "required": [
+          "orderId",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "get_instructions",
+      "description": "Read the assembly guide of an order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          }
+        },
+        "required": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "name": "set_instructions",
+      "description": "Write the assembly guide of an order, in Markdown. An empty guide removes it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "markdown": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "The assembly guide in Markdown: headings, numbered steps, lists, links and images by https URL. HTML is shown as text."
+          }
+        },
+        "required": [
+          "orderId",
+          "markdown"
+        ]
+      }
+    },
+    {
+      "name": "search_electronic_parts",
+      "description": "Search electronic parts by value, package, type or manufacturer part number. No sign-in needed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "inStock": {
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "standard": {
+            "description": "Limit results to the standard library.",
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          },
+          "page": {
+            "description": "Page of ten results. Start at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "q"
+        ]
+      }
+    },
+    {
+      "name": "get_electronic_part",
+      "description": "Look up stock and USD prices by manufacturer part number. No sign-in needed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "mpn"
+        ]
+      }
+    },
+    {
+      "name": "check_bom",
+      "description": "Check stock and estimate parts and setup fees in USD for basic PCB assembly.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "boards": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "lines": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "designators": {
+                  "minItems": 1,
+                  "maxItems": 1000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z]+\\d+$"
+                  }
+                },
+                "perBoard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "package": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "mpn": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "designators",
+                "perBoard"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "boards",
+          "lines"
+        ]
+      }
+    },
+    {
+      "name": "prepare_layout",
+      "description": "Check a PCB layout or modification brief and look up the design rate per pad.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/LayoutRequest"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "$defs": {
+          "LayoutRequest": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "design"
+                  },
+                  "requirements": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(xlsx?|csv|docx?|dot)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 52428800
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Layout constraints or a list of changes."
+                  },
+                  "design": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(epro|zip|rar)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 104857600
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Schematic with footprints. Include the board for a modification."
+                  },
+                  "other": {
+                    "description": "Mechanical drawings, parts list or data sheets.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(zip|rar)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 104857600
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "board": {
+                    "type": "string",
+                    "enum": [
+                      "rigid",
+                      "flex",
+                      "power",
+                      "hdi",
+                      "other"
+                    ]
+                  },
+                  "layers": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 1
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 50,
+                        "multipleOf": 2
+                      }
+                    ]
+                  },
+                  "widthMm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 99999.99,
+                    "multipleOf": 0.01
+                  },
+                  "heightMm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 99999.99,
+                    "multipleOf": 0.01
+                  },
+                  "software": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "factory"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 50
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "assembly": {
+                    "type": "boolean",
+                    "description": "Plan to have the factory assemble the board."
+                  },
+                  "sides": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "bottom",
+                      "both"
+                    ]
+                  },
+                  "deliverables": {
+                    "minItems": 1,
+                    "maxItems": 7,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "source",
+                        "gerber",
+                        "bom",
+                        "placement",
+                        "dxf",
+                        "pdf",
+                        "step"
+                      ]
+                    }
+                  },
+                  "remark": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "pads": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 999999999
+                  },
+                  "footprints": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "requirements",
+                  "design",
+                  "board",
+                  "layers",
+                  "widthMm",
+                  "heightMm",
+                  "software",
+                  "assembly",
+                  "sides",
+                  "deliverables",
+                  "pads",
+                  "footprints"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "modify"
+                  },
+                  "requirements": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(xlsx?|csv|docx?|dot)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 52428800
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Layout constraints or a list of changes."
+                  },
+                  "design": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(epro|zip|rar)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 104857600
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Schematic with footprints. Include the board for a modification."
+                  },
+                  "other": {
+                    "description": "Mechanical drawings, parts list or data sheets.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "allOf": [
+                          {
+                            "pattern": "^[^/\\\\]+$"
+                          },
+                          {
+                            "pattern": "\\.(zip|rar)$"
+                          }
+                        ]
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 104857600
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "bytes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "board": {
+                    "type": "string",
+                    "enum": [
+                      "rigid",
+                      "flex",
+                      "power",
+                      "hdi",
+                      "other"
+                    ]
+                  },
+                  "layers": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 1
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 50,
+                        "multipleOf": 2
+                      }
+                    ]
+                  },
+                  "widthMm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 99999.99,
+                    "multipleOf": 0.01
+                  },
+                  "heightMm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 99999.99,
+                    "multipleOf": 0.01
+                  },
+                  "software": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "factory"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 50
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "assembly": {
+                    "type": "boolean",
+                    "description": "Plan to have the factory assemble the board."
+                  },
+                  "sides": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "bottom",
+                      "both"
+                    ]
+                  },
+                  "deliverables": {
+                    "minItems": 1,
+                    "maxItems": 7,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "source",
+                        "gerber",
+                        "bom",
+                        "placement",
+                        "dxf",
+                        "pdf",
+                        "step"
+                      ]
+                    }
+                  },
+                  "remark": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  }
+                },
+                "required": [
+                  "kind",
+                  "requirements",
+                  "design",
+                  "board",
+                  "layers",
+                  "widthMm",
+                  "heightMm",
+                  "software",
+                  "assembly",
+                  "sides",
+                  "deliverables"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "filter_catalog_series",
+      "description": "Narrow a mechanical part series by attribute names and parameter values.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "attributes": {
+            "description": "Series attribute names and English choices from the catalog.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "parameters": {
+            "description": "Series parameter names and values from the catalog.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Series code from the catalog."
+          },
+          "page": {
+            "description": "Page of up to 100 templates. Start at 1.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "preview_parts_inquiry",
+      "description": "Check a loose parts quote request and calculate the target parts subtotal. Nothing is sent to the factory.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999999
+          },
+          "packaging": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "cut-tape",
+              "reel",
+              "re-reel"
+            ]
+          },
+          "customerPartNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "targetUnitUsd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "targetLeadDays": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ]
+          },
+          "purchaseOrderNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "mpn",
+          "quantity",
+          "packaging",
+          "targetUnitUsd",
+          "targetLeadDays",
+          "shipCountry"
+        ]
+      }
+    },
+    {
+      "name": "find_part_alternatives",
+      "description": "Find the factory’s suggested alternatives for a loose electronic part. Check ratings, pinout and package before substituting.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "mpn"
+        ]
+      }
+    },
+    {
+      "name": "check_consignment",
+      "description": "Check whether the factory accepts your electronic parts for assembly.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "mpn"
+        ]
+      }
+    },
+    {
+      "name": "check_loose_parts",
+      "description": "Check loose electronic parts by manufacturer part number and quantity.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ]
+          },
+          "page": {
+            "description": "Page of 25 distinct part numbers. Start at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "lines": {
+            "minItems": 1,
+            "maxItems": 800,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mpn": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "package": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 999999999
+                },
+                "packaging": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "cut-tape",
+                    "reel",
+                    "re-reel"
+                  ]
+                }
+              },
+              "required": [
+                "mpn",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "table": {
+            "description": "Paste CSV or tab-separated text with MPN and Quantity headers instead of lines.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "shipCountry"
+        ]
+      }
+    },
+    {
+      "name": "check_loose_parts_file",
+      "description": "Check a loose parts BOM from CSV, XLS or XLSX.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ]
+          },
+          "page": {
+            "description": "Page of 25 distinct part numbers. Start at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The file's bytes, base64-encoded."
+          },
+          "contentType": {
+            "description": "The media type, for example model/stl. Without it, application/octet-stream.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shipCountry",
+          "contentBase64"
+        ]
+      }
+    },
+    {
+      "name": "search_global_parts",
+      "description": "Find global sourcing offers for assembly by exact manufacturer part number.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "mpn"
+        ]
+      }
+    },
+    {
+      "name": "answer_review",
+      "description": "Answer a factory question, confirm a production file or accept a revised total.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          },
+          "body": {
+            "$ref": "#/$defs/ReviewAnswer"
+          }
+        },
+        "required": [
+          "orderId",
+          "body"
+        ],
+        "$defs": {
+          "ReviewAnswer": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The current factory review ID from the order."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "price"
+                  },
+                  "totalCents": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "The revised total in US cents after checking the revised quote."
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "totalCents"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The current factory review ID from the order."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "question"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "answer"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The current factory review ID from the order."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "file"
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true,
+                    "description": "Confirm only after checking the production file."
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "confirm"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "reorder_order",
+      "description": "Copy a delivered order into a draft.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^SM-[2-9A-HJ-NP-Z]{8}$",
+            "description": "The order's ID."
+          }
+        },
+        "required": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "name": "list_designs",
+      "description": "Use this when the person mentions one of their products or designs, or asks what they have designed. Lists the designs in their account with their titles, the number of parts and the last change, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_design",
+      "description": "Use this when someone asks you to design, make, build or model a physical product or part, such as a mug, a lamp, a phone stand, a bracket, a knob, a case or an enclosure, and no design of theirs fits. Starts an empty design in their Summonmade account and returns its ID. Then call open_designer so that they watch it grow, and add the parts with set_part.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The product's name, such as Steel mug or Phone stand."
+          },
+          "description": {
+            "description": "What the product is and does, in a few sentences: the use, the size, the look.",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "get_design",
+      "description": "Use this before you change a design that you did not build in this chat, and when the person asks about one: its parts with their scripts, sizes, materials, finishes and places, the checks, the assembly guide, the orders and the latest activity, with a picture of the assembled product. The person can change the design in the designer between your calls, so read it again before you rely on what you read earlier.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          }
+        },
+        "required": [
+          "design_id"
+        ]
+      }
+    },
+    {
+      "name": "set_part",
+      "description": "Use this to build a part of a design, or to change one: its shape, process, material, finish, quantity, color, or its place in the product. Summonmade runs the script, checks the part and the assembled product, and every open designer shows the change at once. The result says what changed, lists the checks, and has pictures of the assembled product and of the part. A script that fails changes nothing: the error names the call and the line. undo_change takes a change back.\n\nFor a new part, send process, material and code. For a part that exists, send only what changes: without code, the part keeps its shape. To move a part, send only position or rotation. For a circuit board, use set_board instead; set_part can still move a board, rename it or change its quantity. Use the materials of the catalog for a price at once:\n3d-print: Resin (SLA), PLA (FDM), ABS (FDM), Nylon PA12 (MJF), Aluminium 6061 (SLM), Stainless steel 316L (SLM), Black resin (SLA), Black resin, premium (SLA), Light green resin (SLA), Natural white resin (SLA), Clear resin (SLA), Pale yellow resin (SLA), Random resin (SLA), Smooth black resin (SLA), Grey resin (SLA), High-temperature resin (SLA), White resin B (SLA), Nylon PAC (MJF), Nylon PA11 (MJF), Nylon PA12S (MJF), Titanium TC4 (SLM), Nylon, grey-black (SLS), Nylon, white (SLS), Nylon, white B (SLS), Glass-filled nylon (SLS), Full-color resin (WJP), Full-color tough resin (WJP), Stainless steel 316L (BJ), ASA (FDM), PA12-CF (FDM), TPU (FDM), PEBA (FDM), PEEK (FDM), ABS-ESD (FDM), Rainbow PLA (FDM), PPA-CF (FDM), PC-ABS (FDM), PEKK (FDM); finishes Standard, As printed, Sanded, Dyed black\ncnc: Aluminium 6061, Aluminium 7075, Stainless steel 304, Steel Q235, Steel 1045, Brass H59, Copper T2, POM (Delrin), POM (Delrin), black, ABS, white, ABS, black, Bakelite, orange, Bakelite, black, Acrylic (PMMA), FR-4, green, Nylon PA6, Polycarbonate; finishes As machined, Bead blasted, Anodized, Black anodized, Bead blasted, black anodized, Brushed, Passivated, B…",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The part's ID: short and stable, such as body, lid or handle."
+          },
+          "name": {
+            "description": "The part's name, as people call it. Without it, the part ID.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "process": {
+            "description": "How the part is made. A new part needs it.",
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly",
+              "3d-print",
+              "cnc",
+              "sheet-metal"
+            ]
+          },
+          "material": {
+            "description": "The material, such as \"PLA (FDM)\", \"Stainless steel 304\" or \"Aluminium 5052, 2 mm\". GET /api/v1/catalog lists the materials with an automatic price. A new part needs it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "finish": {
+            "description": "The surface finish; empty for the standard finish of the process.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "quantity": {
+            "description": "Pieces per product. Without it, 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^(#[0-9a-fA-F]{6})?$",
+            "description": "A display color such as \"#c3c7cc\"; empty for the color of the material."
+          },
+          "position": {
+            "description": "Where the part sits in the assembled product: [x, y, z] in millimeters. Without it, [0, 0, 0].",
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          },
+          "rotation": {
+            "description": "The rotation [x, y, z] in degrees, about x first, then y, then z. Without it, [0, 0, 0].",
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          },
+          "code": {
+            "description": "The script that makes the part with the modeling API. A new part needs a script; without a script, the part keeps the current geometry.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "label": {
+            "description": "A few words for the design's history, such as Add a handle.",
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ]
+      }
+    },
+    {
+      "name": "remove_part",
+      "description": "Use this when a part is not needed anymore, or when the person asks to remove the part. Removes the part from the design; undo_change brings it back.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The part's ID: short and stable, such as body, lid or handle."
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ]
+      }
+    },
+    {
+      "name": "undo_change",
+      "description": "Use this when the person asks to undo or take back the last change, or when your last change made the design worse. Takes back the last change of the design, by you or by the person; the design keeps its last 60 changes.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          }
+        },
+        "required": [
+          "design_id"
+        ]
+      }
+    },
+    {
+      "name": "redo_change",
+      "description": "Use this when the person asks to redo a change that undo took back. Makes the last undone change again.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          }
+        },
+        "required": [
+          "design_id"
+        ]
+      }
+    },
+    {
+      "name": "set_guide",
+      "description": "Use this when the parts of a design are complete and their checks pass, and when the person asks for assembly instructions. Writes the design's assembly guide in Markdown: one ## heading per step, each with what to do in short sentences, the parts by name, the screws or glue, and the tools. Each order of the design shows the guide. An empty guide removes it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "markdown": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "The guide in Markdown with one ## heading per step, such as ## 1. Press the handle into the body."
+          }
+        },
+        "required": [
+          "design_id",
+          "markdown"
+        ]
+      }
+    },
+    {
+      "name": "order_design",
+      "description": "Use this when the person says to order or make the design. Makes one order with every part, so that the parts get one quote and one payment; the factory may ship the parts in several parcels, and the order tracks each one. The order gets each part's files and goes to its quote at once. Every check must pass first. Ask for the delivery country when you do not know it. Then show the person the price with get_order, and use pay_order when they agree. A circuit board from set_board gets its Gerber and drill files, and for assembly its BOM and pick-and-place list, made from the board.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "shipCountry": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK",
+              "US",
+              "GB"
+            ],
+            "description": "The ISO country code of the delivery address, such as DE, GB or US."
+          },
+          "quantity": {
+            "description": "How many products to make. Each part's quantity is multiplied by it. Without it, 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "parts": {
+            "description": "Only these parts. Without it, every part.",
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+              "description": "The part's ID: short and stable, such as body, lid or handle."
+            }
+          },
+          "notes": {
+            "description": "Anything else the maker should know, added to the order.",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "design_id",
+          "shipCountry"
+        ]
+      }
+    },
+    {
+      "name": "open_designer",
+      "description": "Use this when the person wants to see a design, watch you build the design, or look at the parts and checks, and no designer shows that design in this chat yet. Shows the design in the Summonmade designer: the product in 3D with parts, materials and checks, updated live with every change. Without design_id the designer shows the person's designs to choose from. Call this tool once per design: an open designer follows every change without more calls, and each call opens another designer.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          }
+        }
+      }
+    },
+    {
+      "name": "set_board",
+      "description": "Use this to make the circuit board of a design, or to change one: from tscircuit code that you write, or from a KiCad project that the person gives you. A board is one part of the design: process pcb-assembly when the factory solders the parts on, pcb for the bare board. Summonmade compiles the code, checks the board against the factory limits, makes the board in 3D in the product, and every open designer shows the change at once. The result lists the numbered findings and has two pictures: the board with the numbers of the findings, and the assembled product.\n\nCode or kicad replaces the board and its edits. Without code and kicad, set_board changes only the options, the name, the quantity or the place of the board. Code that does not compile changes nothing: the error names the line. Options: mask color (green by default), silkscreen, finish, thickness and copper weight; the factory profile gives the values that the factory makes. Fix the findings with edit_board or new code, and look again with look_board.\n\ntscircuit code is TSX in one file that exports the board:\n  export default () => (\n    <board width=\"30mm\" height=\"20mm\" routingDisabled>\n      <pinheader name=\"J1\" pinCount={2} footprint=\"pinrow2\" pcbX={-11} pcbY={0} pcbRotation={90} />\n      <resistor name=\"R1\" resistance=\"1k\" footprint=\"0603\" pcbX={0} pcbY={3} />\n      <led name=\"D1\" color=\"red\" footprint=\"0603\" pcbX={6} pcbY={3} />\n      <capacitor name=\"C1\" capacitance=\"100nF\" maxVoltageRating=\"16V\" footprint=\"0402\" pcbX={0} pcbY={-4} />\n      <trace from=\".J1 > .pin1\" to=\"net.VCC\" />\n      <trace from=\".J1 > .pin2\" to=\"net.GND\" />\n      <trace from=\".R1 > .pin1\" to=\"net.VCC\" />\n      <trace from=\".R1 > .pin2\" to=\".D1 > .anode\" />\n      <trace from=\".D1 > .cathode\" to=\"net.GND\" />\n      <trace from=\".C1 > .pin1\" to=\"net.VCC\" />\n      <trace from=\".C1 > .pin2\" to=\"net.GND\" />\n    </board>\n  )\nElements: resistor (resistance), capacitor (capacitance, maxVoltageRating: the rated voltage for the BOM), inductor…",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The board's part ID, such as main-board or led-board."
+          },
+          "name": {
+            "description": "The part's name, such as Main board. Without it, the part ID.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "process": {
+            "description": "pcb-assembly: the factory solders the parts on. pcb: the bare board. Without it, pcb-assembly for a board with parts.",
+            "type": "string",
+            "enum": [
+              "pcb",
+              "pcb-assembly"
+            ]
+          },
+          "material": {
+            "description": "The board material. Without it, \"FR-4\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "quantity": {
+            "description": "Boards per product. Without it, 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "position": {
+            "description": "Where the board sits in the assembled product: [x, y, z] in millimeters. The board's center is at its own x 0, y 0, and its bottom side at z 0.",
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          },
+          "rotation": {
+            "description": "The rotation [x, y, z] in degrees, about x first, then y, then z.",
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          },
+          "code": {
+            "description": "tscircuit code (TSX) that exports the board: export default () => (<board width=\"30mm\" height=\"20mm\">…</board>). Summonmade compiles the code; the code replaces the board and every edit.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "kicad": {
+            "description": "A KiCad project to import instead of code. The project replaces the board and every edit.",
+            "$ref": "#/$defs/KicadProject"
+          },
+          "options": {
+            "description": "The board options to change: mask color, silkscreen, surface finish, thickness and copper weight.",
+            "$ref": "#/$defs/BoardOptionsChange"
+          },
+          "label": {
+            "description": "A few words for the design's history, such as Add the LED board.",
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ],
+        "$defs": {
+          "KicadProject": {
+            "type": "object",
+            "properties": {
+              "pcb": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 6291456,
+                "description": "The text of the .kicad_pcb file."
+              },
+              "sch": {
+                "description": "The text of the .kicad_sch file, for the nets and the part values.",
+                "type": "string",
+                "maxLength": 6291456
+              },
+              "pro": {
+                "description": "The text of the .kicad_pro file.",
+                "type": "string",
+                "maxLength": 1000000
+              }
+            },
+            "required": [
+              "pcb"
+            ]
+          },
+          "BoardOptionsChange": {
+            "type": "object",
+            "properties": {
+              "maskColor": {
+                "description": "The solder mask color. Without it, green, or the color that the board has now.",
+                "type": "string",
+                "enum": [
+                  "green",
+                  "purple",
+                  "red",
+                  "yellow",
+                  "blue",
+                  "white",
+                  "black"
+                ]
+              },
+              "silkscreen": {
+                "description": "The silkscreen color: white, or black on a white or yellow mask.",
+                "type": "string",
+                "enum": [
+                  "white",
+                  "black"
+                ]
+              },
+              "finish": {
+                "description": "The surface finish of the pads: hasl-lead-free (standard), hasl, enig (flat gold, for fine pitch) or osp. The factory profile limits the finishes by layers and thickness.",
+                "type": "string",
+                "enum": [
+                  "hasl-lead-free",
+                  "hasl",
+                  "enig",
+                  "osp"
+                ]
+              },
+              "thickness": {
+                "description": "The board thickness in millimeters: 0.4, 0.6, 0.8, 1.0, 1.2, 1.6 (standard) or 2.0.",
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 5
+              },
+              "copperOz": {
+                "description": "The copper weight of the outer layers in ounces: 1 (standard), 2, 2.5, 3.5 or 4.5.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "edit_board",
+      "description": "Use this to change a circuit board without new code: move or turn a part, add a trace from pad to pad, route every open connection with the autorouter, remove traces, or change the options. The edits run in order and are one step of the history; undo_change takes them back. Coordinates are millimeters on the board from the board's center, y up. A pad is the part and the pin, such as R1.2, J1.pin1 or D1.anode. After the edits, Summonmade checks the board again; the result has the numbered findings and the look image. An edit that cannot be made changes nothing. Edits change the board, not the code: set_board with code makes the board again from the code without the edits. At most 50 edits per call.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The board's part ID, such as main-board or led-board."
+          },
+          "edits": {
+            "description": "The edits in order, such as [{\"op\": \"move\", \"ref\": \"D1\", \"x\": 8, \"y\": 3}, {\"op\": \"route\"}].",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/BoardEdit"
+            }
+          },
+          "options": {
+            "$ref": "#/$defs/BoardOptionsChange"
+          },
+          "label": {
+            "description": "A few words for the design's history, such as Route the LED board.",
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ],
+        "$defs": {
+          "BoardEdit": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "move"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "The part's reference on the board, such as R1, D1 or U2."
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -5000,
+                    "maximum": 5000
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -5000,
+                    "maximum": 5000
+                  }
+                },
+                "required": [
+                  "op",
+                  "ref",
+                  "x",
+                  "y"
+                ],
+                "description": "Moves a part: its center to x, y in millimeters, y up. Traces stay; connect or route again."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "rotate"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "The part's reference on the board, such as R1, D1 or U2."
+                  },
+                  "rotation": {
+                    "type": "number",
+                    "minimum": -360,
+                    "maximum": 360,
+                    "description": "The rotation in degrees, counterclockwise, such as 0, 90, 180 or 270."
+                  }
+                },
+                "required": [
+                  "op",
+                  "ref",
+                  "rotation"
+                ],
+                "description": "Turns a part about the center of the part."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "connect"
+                  },
+                  "from": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60,
+                    "description": "The first pad: the part and the pin, such as R1.2 or D1.anode."
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60,
+                    "description": "The second pad, such as D1.cathode."
+                  },
+                  "layer": {
+                    "description": "The copper layer. Without it, top.",
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "bottom"
+                    ]
+                  },
+                  "width": {
+                    "description": "The trace width in millimeters. Without it, the width that the autorouter gives the net: wider for power and ground nets.",
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 5
+                  },
+                  "corners": {
+                    "description": "Corners between the pads, [[x, y], …] in millimeters.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -5000,
+                        "maximum": 5000
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "from",
+                  "to"
+                ],
+                "description": "Adds a trace from pad to pad."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "route"
+                  }
+                },
+                "required": [
+                  "op"
+                ],
+                "description": "Routes every open connection with the autorouter."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "unroute"
+                  },
+                  "net": {
+                    "description": "Only this net, such as GND. Without it, every net.",
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "op"
+                ],
+                "description": "Removes traces and vias."
+              }
+            ]
+          },
+          "BoardOptionsChange": {
+            "type": "object",
+            "properties": {
+              "maskColor": {
+                "description": "The solder mask color. Without it, green, or the color that the board has now.",
+                "type": "string",
+                "enum": [
+                  "green",
+                  "purple",
+                  "red",
+                  "yellow",
+                  "blue",
+                  "white",
+                  "black"
+                ]
+              },
+              "silkscreen": {
+                "description": "The silkscreen color: white, or black on a white or yellow mask.",
+                "type": "string",
+                "enum": [
+                  "white",
+                  "black"
+                ]
+              },
+              "finish": {
+                "description": "The surface finish of the pads: hasl-lead-free (standard), hasl, enig (flat gold, for fine pitch) or osp. The factory profile limits the finishes by layers and thickness.",
+                "type": "string",
+                "enum": [
+                  "hasl-lead-free",
+                  "hasl",
+                  "enig",
+                  "osp"
+                ]
+              },
+              "thickness": {
+                "description": "The board thickness in millimeters: 0.4, 0.6, 0.8, 1.0, 1.2, 1.6 (standard) or 2.0.",
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 5
+              },
+              "copperOz": {
+                "description": "The copper weight of the outer layers in ounces: 1 (standard), 2, 2.5, 3.5 or 4.5.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "check_board",
+      "description": "Use this to read every finding of a circuit board's checks against the factory limits: its number, its severity, the rule (with the rule of the factory profile) and where it is on the board. The numbers are the same as on the look image and in the board editor of the designer. Errors block the order; warnings are worth a look.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The board's part ID, such as main-board or led-board."
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ]
+      }
+    },
+    {
+      "name": "look_board",
+      "description": "Use this to see a circuit board: a picture of the copper, the pads, the silkscreen, the drills and the board edge from the top, with a numbered square at each finding of the checks and the list of the findings next to the board. Look after a change, before you decide what to fix. Thin lines between pads are connections without copper yet.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "description": "The design's ID from list_designs or create_design, such as DS-7KQ2XW4P. People know their designs by title."
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "The board's part ID, such as main-board or led-board."
+          },
+          "theme": {
+            "description": "The page color behind the board. Without it, light.",
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "design_id",
+          "part_id"
+        ]
+      }
+    }
+  ],
+  "capabilities": {}
+}

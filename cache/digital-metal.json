@@ -1,0 +1,744 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "digital-metal",
+  "url": "https://www.digitalmetal.io/api/v1/mcp",
+  "server_info": {
+    "name": "io.digitalmetal/casting",
+    "title": "Digital Metal",
+    "version": "2.1.0",
+    "description": "Check CAD, quote custom metal castings, review quantities, start guest checkout and track orders.",
+    "websiteUrl": "https://www.digitalmetal.io/resources/mcp"
+  },
+  "tools": [
+    {
+      "name": "get_agent_guidance",
+      "description": "Read the casting workflow, upload and retry instructions, approval steps, reference lifetimes and links to the API schema.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "List casting materials, post-processing options, shipping countries and defaults for a new website upload. Use the returned ids in get_quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Price one part and return geometry notes for the customer’s agent. Supply a new CAD file or a previous job_id. Custom mesh settings trigger a fresh check at shop settings. Optionally compare quantities. If still running, poll dfm_job_status and call get_quote with the returned job_id and the same selections. No order is placed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_ref": {
+            "type": "string",
+            "description": "Private file_ref returned by dfm_create_upload (after the PUT), dfm_analyze or dfm_quick_info."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The file bytes, base64-encoded. Only for files up to 3 MB; requires filename."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original filename with its extension (.step, .stp, .igs, .iges, .stl, .obj, .3mf, .ply, .glb or .gltf). Required with file_base64."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "material_id": {
+            "type": "string",
+            "description": "Active material id from list_materials. A fresh quote defaults to the website’s first active material."
+          },
+          "post_processing_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "maxItems": 20,
+            "description": "Finish ids from list_materials. An empty array selects Standard Finish when available. Its cost is included."
+          },
+          "compare_quantities": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "description": "Exact number of identical parts. The buyer can choose any whole number in this range, including quantities outside the comparisons."
+            },
+            "maxItems": 10,
+            "uniqueItems": true,
+            "description": "Optional examples to price alongside the selection. The buyer can choose other quantities later."
+          },
+          "destination_country": {
+            "type": "string",
+            "description": "Two-letter shipping country from list_materials. Required to show shipping and start checkout."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Exact number of identical parts. The buyer can choose any whole number in this range, including quantities outside the comparisons.",
+            "default": 5
+          },
+          "wait_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120,
+            "default": 20,
+            "description": "Time to wait for DFM. Use 0 for a job id immediately."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "select_quantity",
+      "description": "Reprice any whole quantity in quantity_range, even if it was never compared. Optionally change the alloy, finish or destination. Omitted options stay selected. Use the new quote_ref and show updated totals before checkout. No new CAD analysis.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_ref": {
+            "type": "string",
+            "description": "Private quote_ref from get_quote or select_quantity. Use the latest selection."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Exact number of identical parts. The buyer can choose any whole number in this range, including quantities outside the comparisons."
+          },
+          "material_id": {
+            "type": "string",
+            "description": "Active material id from list_materials. A fresh quote defaults to the website’s first active material."
+          },
+          "post_processing_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "maxItems": 20,
+            "description": "Finish ids from list_materials. An empty array selects Standard Finish when available. Its cost is included."
+          },
+          "compare_quantities": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "description": "Exact number of identical parts. The buyer can choose any whole number in this range, including quantities outside the comparisons."
+            },
+            "maxItems": 10,
+            "uniqueItems": true,
+            "description": "Optional examples to price alongside the selection. The buyer can choose other quantities later."
+          },
+          "destination_country": {
+            "type": "string",
+            "description": "Two-letter shipping country from list_materials. Required to show shipping and start checkout."
+          }
+        },
+        "required": [
+          "quote_ref",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_review_link",
+      "description": "Return a private review_url for the buyer to adjust quantity, material, finishes and shipping, then approve checkout. Optional shipping preselection. Creates no order or payment. Check get_checkout with the original quote_ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_ref": {
+            "type": "string",
+            "description": "Private quote_ref from get_quote or select_quantity. Use the latest selection."
+          },
+          "shipping_rate_id": {
+            "type": "string",
+            "description": "Shipping option id from the selected quote."
+          }
+        },
+        "required": [
+          "quote_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_review",
+      "description": "Refresh the original review selection and geometry notes, or return the checkout the buyer started. Unsubmitted browser edits stay local.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "review_ref": {
+            "type": "string",
+            "description": "Private fragment after # in review_url."
+          }
+        },
+        "required": [
+          "review_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "place_order",
+      "description": "Only after the customer approves the exact selection and shipping, create a pending order and return its Stripe checkout_url and private order_ref. The customer supplies contact, delivery and payment details on Stripe. Payment confirms the order. Retry with the same inputs to resume.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_ref": {
+            "type": "string",
+            "description": "Private quote_ref from get_quote or select_quantity. Use the latest selection."
+          },
+          "shipping_rate_id": {
+            "type": "string",
+            "description": "Shipping option id from the selected quote."
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set true only after the customer explicitly approves this selection, shipping and pre-tax total."
+          }
+        },
+        "required": [
+          "quote_ref",
+          "shipping_rate_id",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_checkout",
+      "description": "Use any unexpired quote_ref for this quote, including the one sent for review. Returns not_started or checkout_started with the saved quantity, order_ref and payment_status. No writes. Use track_order for later updates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_ref": {
+            "type": "string",
+            "description": "Private quote_ref from get_quote or select_quantity. Use the latest selection."
+          }
+        },
+        "required": [
+          "quote_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "track_order",
+      "description": "Read payment, production, delivery and shipment tracking. Use the private order_ref from place_order, or the order number and matching checkout email for an existing order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_ref": {
+            "type": "string",
+            "description": "Private order_ref returned by place_order."
+          },
+          "order_number": {
+            "type": "string",
+            "description": "Order number from the confirmation email."
+          },
+          "email": {
+            "type": "string",
+            "description": "Checkout email, only needed with order_number."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "casting_design_rules",
+      "description": "The Digital Metal casting rules as numbers and plain-language guidance (envelope, minimum wall, fillets, hole sizes, drain holes). Read before modelling a part meant to be cast.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_analyze",
+      "description": "Run full DFM analysis on a STEP/glTF/GLB. Waits up to wait_seconds (default 120) and, when finished, returns the Digital Metal casting report; otherwise returns the job_id to poll with dfm_job_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_ref": {
+            "type": "string",
+            "description": "Private file_ref returned by dfm_create_upload (after the PUT), dfm_analyze or dfm_quick_info."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The file bytes, base64-encoded. Only for files up to 3 MB; requires filename."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original filename with its extension (.step, .stp, .igs, .iges, .stl, .obj, .3mf, .ply, .glb or .gltf). Required with file_base64."
+          },
+          "wait_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 240,
+            "description": "How long to wait for the result (0–240, default 120). 0 returns immediately with the job_id."
+          },
+          "pull": {
+            "type": "string",
+            "description": "Mold pull direction for draft/undercut checks: \"cardinal\" (default, best of ±X/±Y/±Z), \"hemisphere\", or \"x,y,z\"."
+          },
+          "alpha_min": {
+            "type": "number",
+            "description": "Undercut threshold in degrees (default 0.5)."
+          },
+          "alpha_warn": {
+            "type": "number",
+            "description": "Low-draft warning threshold in degrees (default 3.0)."
+          },
+          "max_edge": {
+            "type": "number",
+            "description": "Analysis mesh size in mm. Default: chosen from part size."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_casting_report",
+      "description": "Digital Metal casting verdict for a finished job: each fail/warning with the feature position, measured value, limit, and a concrete fix (with target values where computable). Also lists rules that had nothing to check. For an assembly, pass node_id (from dfm_assembly) for one part.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id (from dfm_assembly). Omit for single-part jobs."
+          },
+          "max_per_rule": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Issues listed per rule, worst first (default 10). The rest are counted in issues_omitted."
+          },
+          "rule": {
+            "type": "string",
+            "description": "Only list issues of this rule (e.g. \"sharp_internal_corner\"); combine with a larger max_per_rule to see all of them."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_compare",
+      "description": "Diff the casting reports of two jobs (before/after an edit): resolved issues, issues still open (with before/after values), and new issues. Issues are matched by rule and position, so export both revisions in the same coordinate frame.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before_job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "after_job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "max_per_rule": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Issues listed per rule, worst first (default 10). The rest are counted in issues_omitted."
+          }
+        },
+        "required": [
+          "before_job_id",
+          "after_job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_job_status",
+      "description": "Status of an analysis job: queued | running | done | error. Assembly jobs include per-part progress.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_create_upload",
+      "description": "Prepare one CAD upload up to 25 MB. PUT bytes with the returned headers, or send browser_upload_url privately to the customer if you lack file access. Links expire in 15 minutes. Keep file_ref for get_quote, dfm_analyze or dfm_quick_info.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Filename with extension (.step, .stp, .igs, .iges, .stl, .obj, .3mf, .ply, .glb or .gltf)."
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "File size in bytes (optional, checked against the 25 MB limit)."
+          },
+          "sha256": {
+            "type": "string",
+            "description": "Hex SHA-256 of the file (optional). Each upload gets its own private reference."
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_upload",
+      "description": "Check a private upload link before it expires. When status is uploaded, use the original file_ref for get_quote. A waiting response contains the create-only PUT instructions for the browser.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "upload_ref": {
+            "type": "string",
+            "description": "Private upload_ref from dfm_create_upload."
+          }
+        },
+        "required": [
+          "upload_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_quick_info",
+      "description": "Fast geometry-only pass (a few seconds): volume (cm³), surface area (cm²), bounding box (mm), feature count, and a preview GLB URL. Does not run DFM rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_ref": {
+            "type": "string",
+            "description": "Private file_ref returned by dfm_create_upload (after the PUT), dfm_analyze or dfm_quick_info."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The file bytes, base64-encoded. Only for files up to 3 MB; requires filename."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original filename with its extension (.step, .stp, .igs, .iges, .stl, .obj, .3mf, .ply, .glb or .gltf). Required with file_base64."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_process_summary",
+      "description": "Verdict for every manufacturing process the job was checked against (Digital Metal casting, sand/investment casting, CNC 3/5-axis, injection molding, additive, sheet metal, SendCutSend), with failing and warning rule names. Configurations with the same outcome are grouped. Pass node_id for one assembly part.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id (from dfm_assembly). Omit for single-part jobs."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_module_detail",
+      "description": "Rule-by-rule findings for one process module/configuration, each finding anchored to the feature position and size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "module": {
+            "type": "string",
+            "description": "Module key from dfm_process_summary, e.g. \"cnc\", \"casting\", \"injection\", \"additive\", \"digital_metal_casting\"."
+          },
+          "configuration": {
+            "type": "string",
+            "description": "Configuration key, e.g. \"3-axis\", \"investment\". Default: the module's first configuration."
+          },
+          "include_passes": {
+            "type": "boolean",
+            "description": "Include passing rules and findings (default false)."
+          },
+          "max_findings": {
+            "type": "number",
+            "description": "Cap on findings per rule (default 25, max 500)."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id (from dfm_assembly). Omit for single-part jobs."
+          }
+        },
+        "required": [
+          "job_id",
+          "module"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_recommendation",
+      "description": "Ranked manufacturing-process recommendation: every process scored, with reasons, disqualifiers and geometry signals (e.g. \"thread post-machining\", \"prismatic surface\"). For an assembly part pass node_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id. Omit for single-part jobs."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_recompute",
+      "description": "Re-run a finished analysis with a different mold pull direction (draft and undercut checks for casting cores, molding, etc.) without re-uploading. Creates a NEW job (returned job_id; the original is kept, so the two can be compared) and waits for it like dfm_analyze.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "pull": {
+            "type": "string",
+            "description": "\"cardinal\" (best of ±X/±Y/±Z), \"hemisphere\", or a direction \"x,y,z\", e.g. \"0,0,1\"."
+          },
+          "alpha_min": {
+            "type": "number",
+            "description": "Undercut threshold in degrees (default: the original job's)."
+          },
+          "alpha_warn": {
+            "type": "number",
+            "description": "Low-draft warning threshold in degrees (default: the original job's)."
+          },
+          "wait_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 240,
+            "description": "How long to wait for the result (default 120)."
+          }
+        },
+        "required": [
+          "job_id",
+          "pull"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_features",
+      "description": "Features recognized on the part (holes, bosses, walls, fillets, slots, …) with type, size, depth, centroid, and detected threads. Filter by kind, e.g. \"hole\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Case-insensitive filter on feature kind / role / surface type, e.g. \"hole\", \"boss\", \"fillet\", \"cylinder\"."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum features to return (default 200)."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id (from dfm_assembly). Omit for single-part jobs."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_artifacts",
+      "description": "URLs of the generated files for a finished job: thickness / clearance / features GLB heatmaps and the full features, modules and per-vertex JSON. Hand the URLs to a viewer or fetch them in code; do not paste their contents into context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_assembly",
+      "description": "For a multi-body STEP: each instance (node id) with its geometry hash, analysis state and recommended process, plus progress. Identical parts share one analysis. Set include_graph for the full tree with transforms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "include_graph": {
+            "type": "boolean",
+            "description": "Include the full assembly graph (instances, transforms, names). Default false."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_part_detail",
+      "description": "One assembly part's raw analysis by node id: features, modules (all process results), recommendation, or report (markdown). Prefer dfm_casting_report / dfm_recommendation with node_id for compact views.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Part node id from dfm_assembly."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "features",
+              "modules",
+              "recommendation",
+              "report"
+            ]
+          }
+        },
+        "required": [
+          "job_id",
+          "node_id",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_assembly_plan",
+      "description": "Assembly motion plan for a multi-body job: insertion sequence, per-part motions, tiers, blockers and groups. Errors until the planner has finished.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_list_modules",
+      "description": "Every process rule module with its configurations and rule keys. Pass module for the full spec with parameters and rule definitions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string",
+            "description": "Module key for the full spec."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_eval_module",
+      "description": "Re-check a finished job against rules without re-running the analysis (milliseconds). Either a shipped module by module_key with parameter overrides (e.g. digital_metal_casting with min_wall_thickness_mm=2.5, or a SendCutSend material/gauge), or your own declarative module_spec (grammar: dfm_rule_schema; templates: dfm_list_modules). Returns one module result with per-rule findings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Private job_id returned by dfm_analyze or get_quote. Pass it back unchanged."
+          },
+          "module_key": {
+            "type": "string",
+            "description": "Shipped module key, e.g. \"digital_metal_casting\", \"cnc\", \"sendcutsend\"."
+          },
+          "module_spec": {
+            "type": "object",
+            "description": "A custom module spec: {key, name, configurations: {<key>: {name, parameters}}, rules: [...]}. Use instead of module_key."
+          },
+          "configuration_key": {
+            "type": "string",
+            "description": "Configuration to evaluate. Required with module_spec; defaults to the module's first for module_key."
+          },
+          "overrides": {
+            "type": "object",
+            "description": "Parameter overrides, e.g. {\"min_wall_thickness_mm\": 2.5}."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Assembly part node id. Omit for single-part jobs."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dfm_rule_schema",
+      "description": "Grammar of declarative DFM rules: selector sets, metrics, comparison ops and right-hand-side forms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

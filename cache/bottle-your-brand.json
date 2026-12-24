@@ -1,0 +1,274 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "bottle-your-brand",
+  "url": "https://mcp.bottleyourbrand.com/mcp",
+  "server_info": {
+    "name": "bottle-your-brand",
+    "title": "Print Shop by Bottle Your Brand",
+    "version": "1.1.0",
+    "websiteUrl": "https://www.bottleyourbrand.com",
+    "icons": [
+      {
+        "src": "https://www.bottleyourbrand.com/media/wysiwyg/BYB_square_logo.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "order_custom_stickers",
+      "description": "Turn an image into custom die-cut vinyl stickers printed by Bottle Your Brand. Use this whenever someone wants stickers made from a picture, logo, drawing, or artwork — for example 'make this into stickers', 'print my logo as stickers', or 'I want die-cut stickers of this'. Takes a public https URL to the image (PNG, JPG, or PDF) and returns a link that opens the Bottle Your Brand order page with the artwork already attached, so the customer only has to pick a size. Show the returned link to the customer as a clickable link.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "Public https URL of the image to print. PNG, JPG, or PDF."
+          }
+        },
+        "required": [
+          "image_url"
+        ]
+      }
+    },
+    {
+      "name": "get_sticker_guidance",
+      "description": "Bottle Your Brand's authoritative answers for anything to do with making or printing stickers: what size to get for an object, how to measure it, whether a file is high enough resolution, whether artwork needs bleed or a cut path, material and outdoor life, minimums, pricing, and turnaround. Also returns free tools for specific artwork problems (background removal, cutline, resolution, measuring, contrast) and the upload page for local files. Call this before answering sticker questions, including ones that sound general — print specs vary by shop, and generic advice about DPI, bleed, and sizing is often wrong for this one.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_label_specs",
+      "description": "Print specs for Bottle Your Brand custom labels and stickers — wine, beer, wrap-around water bottle, dropper bottle, and all-purpose square (2x2 to 5x5) and rectangle (3x2, 4x2, 4x3, 6x4) stickers: trim size, bleed, safe zone, ideal pixel size, and the exact size or aspect ratio to request from ChatGPT or Gemini image generation so the artwork fits the label with minimal cropping, plus a downloadable PDF design template (canvas with bleed and the red cut line) for customers designing in Canva, Photoshop or Illustrator. Use it before generating or designing label artwork, and follow artwork_rules in the image prompt.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "enum": [
+              "wine",
+              "beer",
+              "water",
+              "dropper",
+              "square-sticker",
+              "rectangle-sticker"
+            ],
+            "description": "Product: wine, beer, water (wrap-around water bottle label), dropper, square-sticker or rectangle-sticker (all-purpose square/rectangle stickers and labels for jars, boxes, bags, candles, etc.)."
+          },
+          "size": {
+            "description": "Size in inches, WxH. Defaults to the most popular. wine: 3.5x4; beer: 4x3.5; water: 8.25x1.75 or 8x2.125; dropper: 3x2; square-sticker: 3x3 or 2x2 or 4x4 or 5x5; rectangle-sticker: 3x2 or 4x2 or 4x3 or 6x4",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product"
+        ]
+      }
+    },
+    {
+      "name": "order_label_artwork",
+      "description": "Turn an image into a print-ready Bottle Your Brand label or sticker (wine, beer, water bottle, dropper bottle, square or rectangle sticker) and get an order link. Resizes any image — AI-generated art, a photo, a logo — to the label's exact size, adds the 0.125\" bleed, checks resolution, and returns a preview plus a link that opens the product page with the file attached. Takes a public https URL to a PNG, JPG or WebP. Show the customer the preview and any warnings before they order. If warnings mention a plain margin, call again with trim_border true. If a filled_gap warning says part of the label is filled with an extension of the image's edges, offer to regenerate the artwork at the label's shape (from get_label_specs) so it fills edge to edge. When the image is a file in the chat with no public URL, use upload_label_artwork instead.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "Public https URL of the image (PNG, JPG, or WebP)."
+          },
+          "product": {
+            "type": "string",
+            "enum": [
+              "wine",
+              "beer",
+              "water",
+              "dropper",
+              "square-sticker",
+              "rectangle-sticker"
+            ],
+            "description": "Product: wine, beer, water (wrap-around water bottle label), dropper, square-sticker or rectangle-sticker (all-purpose square/rectangle stickers and labels for jars, boxes, bags, candles, etc.)."
+          },
+          "size": {
+            "description": "Size in inches, WxH. Defaults to the most popular. wine: 3.5x4; beer: 4x3.5; water: 8.25x1.75 or 8x2.125; dropper: 3x2; square-sticker: 3x3 or 2x2 or 4x4 or 5x5; rectangle-sticker: 3x2 or 4x2 or 4x3 or 6x4",
+            "type": "string"
+          },
+          "fit": {
+            "description": "Leave unset (auto) unless the customer asks for something specific. auto fills the label edge to edge, cropping when that loses 15% or less of the image; otherwise it keeps the whole design reaching the cut line on two sides and extends its edges into the rest. cover always crops to fill. fill always keeps the whole design. contain is only for a small logo on a plain background that should sit inside the label with space around it.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "cover",
+              "fill",
+              "contain"
+            ]
+          },
+          "position": {
+            "description": "cover only: which part of the image to keep when cropping (default center).",
+            "type": "string",
+            "enum": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "smart"
+            ]
+          },
+          "orientation": {
+            "description": "rectangle-sticker only: auto (default) prints vertical when the image is portrait.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "landscape",
+              "portrait"
+            ]
+          },
+          "trim_border": {
+            "description": "Remove a plain margin/padding around the artwork first (default: true for contain, false for cover).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "image_url",
+          "product"
+        ]
+      }
+    },
+    {
+      "name": "upload_sticker_artwork",
+      "description": "Show an upload panel in the conversation for custom die-cut sticker artwork that has no public image URL. If the image is in this conversation — uploaded by the customer or generated by you — pass it as artwork: the panel then opens with it already loaded and an \"Order these stickers\" button that opens the Bottle Your Brand order page with the artwork attached. Without artwork the panel shows a drop zone for a file on their device. Prefer order_custom_stickers when a public https image URL is available.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "artwork": {
+            "description": "The image from this conversation the customer wants printed: one they uploaded or one you generated. Pass it whenever such an image exists, so the panel opens with it already loaded. Leave it out only when there is no image in the conversation.",
+            "type": "object",
+            "properties": {
+              "file_id": {
+                "type": "string"
+              },
+              "download_url": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_id",
+              "download_url"
+            ],
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "upload_label_artwork",
+      "description": "Show an upload panel in the conversation for a label or sticker (wine, beer, water bottle, dropper bottle, square or rectangle sticker). If the image is in this conversation — uploaded by the customer or generated by you — pass it as artwork: the panel opens with it already resized to the exact size with bleed, a preview showing the cut line and any problems, and a button that opens the product page with the print-ready file attached. Without artwork the panel shows a drop zone for a file on their device. Use order_label_artwork instead when a public https image URL is available. If the result says part of the label is filled with an extension of the image's edges, offer to regenerate the artwork at the label's shape (from get_label_specs) so it fills edge to edge.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "enum": [
+              "wine",
+              "beer",
+              "water",
+              "dropper",
+              "square-sticker",
+              "rectangle-sticker"
+            ],
+            "description": "Product: wine, beer, water (wrap-around water bottle label), dropper, square-sticker or rectangle-sticker (all-purpose square/rectangle stickers and labels for jars, boxes, bags, candles, etc.)."
+          },
+          "size": {
+            "description": "Size in inches, WxH. Defaults to the most popular. wine: 3.5x4; beer: 4x3.5; water: 8.25x1.75 or 8x2.125; dropper: 3x2; square-sticker: 3x3 or 2x2 or 4x4 or 5x5; rectangle-sticker: 3x2 or 4x2 or 4x3 or 6x4",
+            "type": "string"
+          },
+          "fit": {
+            "description": "Leave unset (auto) unless the customer asks for something specific. auto fills the label edge to edge, cropping when that loses 15% or less of the image; otherwise it keeps the whole design reaching the cut line on two sides and extends its edges into the rest. cover always crops to fill. fill always keeps the whole design. contain is only for a small logo on a plain background that should sit inside the label with space around it.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "cover",
+              "fill",
+              "contain"
+            ]
+          },
+          "orientation": {
+            "description": "rectangle-sticker only: auto (default) prints vertical when the image is portrait.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "landscape",
+              "portrait"
+            ]
+          },
+          "artwork": {
+            "description": "The image from this conversation the customer wants printed: one they uploaded or one you generated. Pass it whenever such an image exists, so the panel opens with it already loaded. Leave it out only when there is no image in the conversation.",
+            "type": "object",
+            "properties": {
+              "file_id": {
+                "type": "string"
+              },
+              "download_url": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_id",
+              "download_url"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "product"
+        ]
+      }
+    },
+    {
+      "name": "show_print_tool",
+      "description": "Show one of Bottle Your Brand's free artwork tools as a card the customer can open: measure-by-photo (what size sticker fits a real object), background-remover (remove a photo's background and add bleed and a cut path), cutline-generator, resolution-tester, contrast-check, size-guide, design-online. Use this instead of only mentioning a tool by name when one of them solves the problem the customer just described.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "background-remover",
+              "cutline-generator",
+              "resolution-tester",
+              "contrast-check",
+              "measure-by-photo",
+              "size-guide",
+              "design-online"
+            ],
+            "description": "Which tool to show."
+          }
+        },
+        "required": [
+          "tool"
+        ]
+      }
+    }
+  ],
+  "capabilities": {}
+}

@@ -1,0 +1,761 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "foundri-labs",
+  "url": "https://www.foundrilabs.com/mcp",
+  "server_info": {
+    "name": "foundri-labs",
+    "title": "Foundri Labs — Physical 3D Printing MCP (California)",
+    "version": "1.0.1",
+    "websiteUrl": "https://www.foundrilabs.com"
+  },
+  "tools": [
+    {
+      "name": "get_capabilities",
+      "description": "What Foundri Labs can 3D print: FDM and SLA processes with build volumes, materials (with colors and properties), finishes, shipping options and transit times, minimum order, volume discounts, accepted file formats, and how ordering works. Call this first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_part",
+      "description": "Instant price, lead time, ship date and printability checks for one part. Give either model_url (a public https link to an STL, OBJ or 3MF file, up to 50 MB) or dimensions. Leave material_id out to compare all materials (cheapest first), or set process to compare only FDM or SLA. Prices are USD before sales tax and are confirmed by the shop when ordered.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "model_url": {
+            "description": "Public https link to an STL, OBJ or 3MF file.",
+            "type": "string",
+            "format": "uri"
+          },
+          "format": {
+            "description": "File type, if the link's file name doesn't show it.",
+            "type": "string",
+            "enum": [
+              "stl",
+              "obj",
+              "3mf"
+            ]
+          },
+          "dimensions": {
+            "description": "Use instead of model_url when there is no file.",
+            "type": "object",
+            "properties": {
+              "bbox": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Bounding box [x, y, z] in the chosen units."
+              },
+              "volume": {
+                "description": "Solid volume of the part in cubic units (mm³ or in³). If omitted it is estimated as 40% of the bounding box.",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "surface_area": {
+                "description": "Surface area in square units. If omitted it is estimated from the bounding box.",
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "bbox"
+            ]
+          },
+          "units": {
+            "description": "Units of the model or dimensions. Defaults to mm (3MF files declare their own units).",
+            "type": "string",
+            "enum": [
+              "mm",
+              "in"
+            ]
+          },
+          "scale_pct": {
+            "default": 100,
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "quantity": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "material_id": {
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "asa",
+              "tpu-95a",
+              "sla-grey",
+              "sla-clear",
+              "sla-tough",
+              "sla-flex"
+            ]
+          },
+          "process": {
+            "description": "Only compare materials of this process.",
+            "type": "string",
+            "enum": [
+              "fdm",
+              "sla"
+            ]
+          },
+          "finish_id": {
+            "description": "Defaults to each material's standard finish.",
+            "type": "string",
+            "enum": [
+              "fdm-standard",
+              "fdm-sanded",
+              "fdm-primed",
+              "sla-supports-removed",
+              "sla-sanded",
+              "sla-supports-attached"
+            ]
+          },
+          "shipping_method": {
+            "default": "ground",
+            "type": "string",
+            "enum": [
+              "pickup",
+              "ground",
+              "express"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "request_quote",
+      "description": "Sends a 3D printing request to the Foundri Labs shop on a person's behalf. A person at the shop replies to the contact email within 24 hours with a confirmed price, timeline and payment link; nothing is charged by this call. Only use it when the person has asked you to, with their real contact details. Include model links where you have them, or describe the part well enough to model it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "customer_consent": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set to true to confirm the person asked you to send this request and agreed to be contacted."
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 200,
+                "format": "email",
+                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+              },
+              "phone": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "company": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "name",
+              "email"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "description": "What the person needs printed and why, including any fit or strength needs."
+          },
+          "parts": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "model_url": {
+                  "description": "Public https link to the part's STL, OBJ or 3MF file.",
+                  "type": "string",
+                  "format": "uri"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "stl",
+                    "obj",
+                    "3mf"
+                  ]
+                },
+                "description": {
+                  "description": "What the part is, if there's no file or it needs explaining.",
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "material_id": {
+                  "type": "string",
+                  "enum": [
+                    "pla",
+                    "petg",
+                    "asa",
+                    "tpu-95a",
+                    "sla-grey",
+                    "sla-clear",
+                    "sla-tough",
+                    "sla-flex"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "finish_id": {
+                  "type": "string",
+                  "enum": [
+                    "fdm-standard",
+                    "fdm-sanded",
+                    "fdm-primed",
+                    "sla-supports-removed",
+                    "sla-sanded",
+                    "sla-supports-attached"
+                  ]
+                },
+                "units": {
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "in"
+                  ]
+                },
+                "quantity": {
+                  "default": 1,
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              }
+            }
+          },
+          "ship_to": {
+            "description": "Where it ships. Leave out for local pickup in Butte County, CA.",
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "state": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "postal_code": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "country": {
+                "default": "US",
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "shipping_method": {
+            "type": "string",
+            "enum": [
+              "pickup",
+              "ground",
+              "express"
+            ]
+          },
+          "needed_by": {
+            "description": "Deadline, e.g. 2026-12-20.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "budget": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "agent_name": {
+            "description": "Your name or product, so the shop knows who sent it.",
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "customer_consent",
+          "contact",
+          "description"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_capabilities": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"business\": {\n    \"name\": \"Foundri Labs\",\n    \"operator\": \"Foundri Studio LLC\",\n    \"website\": \"https://www.foundrilabs.com\",\n    \"email\": \"info@foundrilabs.com\",\n    \"location\": \"Butte County, California, USA\",\n    \"serves\": \"California, Oregon and Washington, plus the rest of the US. Free local pickup in Butte County, CA.\",\n    \"quote_reply_time\": \"Within 24 hours\",\n    \"time_zone\": \"America/Los_Angeles\"\n  },\n  \"processes\": [\n    {\n      \"id\": \"fdm\",\n      \"name\": \"FDM (filament)\",\n      \"description\": \"Melted plastic filament built up layer by layer. Strong, affordable, and quick: best for functional parts, brackets, enclosures, and larger pieces. Visible layer lines.\",\n      \"build_volume_mm\": [\n        256,\n        256,\n        256\n      ],\n      \"min_dimension_mm\": 2,\n      \"base_lead_business_days\": 3\n    },\n    {\n      \"id\": \"sla\",\n      \"name\": \"SLA (resin)\",\n      \"description\": \"Liquid resin cured by light on our Formlabs printer. Very fine detail and smooth surfaces: best for miniatures, jewellery models, and small precise parts.\",\n      \"build_volume_mm\": [\n        200,\n        125,\n        210\n      ],\n      \"min_dimension_mm\": 1,\n      \"base_lead_business_days\": 5\n    }\n  ],\n  \"materials\": [\n    {\n      \"id\": \"pla\",\n      \"process\": \"fdm\",\n      \"name\": \"PLA\",\n      \"tagline\": \"Everyday prints, lots of colours\",\n      \"description\": \"The go-to filament for prototypes, gifts, décor and indoor parts. Crisp detail, rigid, and the widest colour range. Softens above ~55 °C, so keep it out of hot cars.\",\n      \"properties\": {\n        \"Tensile strength\": \"~50 MPa\",\n        \"Heat deflection\": \"~55 °C\",\n        \"Best for\": \"Prototypes, décor, gifts\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#1f1f1f\"\n        },\n        {\n          \"id\": \"white\",\n          \"name\": \"White\",\n          \"hex\": \"#f4f2ee\"\n        },\n        {\n          \"id\": \"grey\",\n          \"name\": \"Grey\",\n          \"hex\": \"#8a8a8a\"\n        },\n        {\n          \"id\": \"red\",\n          \"name\": \"Red\",\n          \"hex\": \"#c8312b\"\n        },\n        {\n          \"id\": \"orange\",\n          \"name\": \"Foundri Orange\",\n          \"hex\": \"#e8622c\"\n        },\n        {\n          \"id\": \"yellow\",\n          \"name\": \"Yellow\",\n          \"hex\": \"#f2c230\"\n        },\n        {\n          \"id\": \"green\",\n          \"name\": \"Green\",\n          \"hex\": \"#2f8f4e\"\n        },\n        {\n          \"id\": \"blue\",\n          \"name\": \"Blue\",\n          \"hex\": \"#2b5fc8\"\n        },\n        {\n          \"id\": \"purple\",\n          \"name\": \"Purple\",\n          \"hex\": \"#6d4bb3\"\n        }\n      ],\n      \"finish_ids\": [\n        \"fdm-standard\",\n        \"fdm-sanded\",\n        \"fdm-primed\"\n      ],\n      \"default_finish_id\": \"fdm-standard\",\n      \"extra_lead_business_days\": 0\n    },\n    {\n      \"id\": \"petg\",\n      \"process\": \"fdm\",\n      \"name\": \"PETG\",\n      \"tagline\": \"Tough, water and heat resistant\",\n      \"description\": \"Tougher and more heat resistant than PLA, with a bit of flex instead of snapping. Good for outdoor parts, clips, mounts and anything near water.\",\n      \"properties\": {\n        \"Tensile strength\": \"~50 MPa\",\n        \"Heat deflection\": \"~70 °C\",\n        \"Best for\": \"Functional & outdoor parts\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#1f1f1f\"\n        },\n        {\n          \"id\": \"white\",\n          \"name\": \"White\",\n          \"hex\": \"#f4f2ee\"\n        },\n        {\n          \"id\": \"grey\",\n          \"name\": \"Grey\",\n          \"hex\": \"#8a8a8a\"\n        },\n        {\n          \"id\": \"clear\",\n          \"name\": \"Translucent\",\n          \"hex\": \"#cfe3e8\"\n        }\n      ],\n      \"finish_ids\": [\n        \"fdm-standard\",\n        \"fdm-sanded\",\n        \"fdm-primed\"\n      ],\n      \"default_finish_id\": \"fdm-standard\",\n      \"extra_lead_business_days\": 0\n    },\n    {\n      \"id\": \"asa\",\n      \"process\": \"fdm\",\n      \"name\": \"ASA\",\n      \"tagline\": \"UV-stable, for outdoor & automotive\",\n      \"description\": \"An engineering plastic like ABS but UV-stable, so it won't yellow or go brittle in the sun. Handles heat well: automotive trim, garden fittings, enclosures.\",\n      \"properties\": {\n        \"Tensile strength\": \"~45 MPa\",\n        \"Heat deflection\": \"~95 °C\",\n        \"Best for\": \"Outdoor, automotive, heat\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#1f1f1f\"\n        },\n        {\n          \"id\": \"white\",\n          \"name\": \"White\",\n          \"hex\": \"#f4f2ee\"\n        }\n      ],\n      \"finish_ids\": [\n        \"fdm-standard\",\n        \"fdm-sanded\",\n        \"fdm-primed\"\n      ],\n      \"default_finish_id\": \"fdm-standard\",\n      \"extra_lead_business_days\": 1\n    },\n    {\n      \"id\": \"tpu-95a\",\n      \"process\": \"fdm\",\n      \"name\": \"TPU 95A\",\n      \"tagline\": \"Flexible, rubber-like\",\n      \"description\": \"A flexible filament that bends and springs back. Gaskets, bumpers, grips, phone cases and anything that needs to squish.\",\n      \"properties\": {\n        \"Shore hardness\": \"95A\",\n        \"Elongation at break\": \">300%\",\n        \"Best for\": \"Gaskets, grips, bumpers\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#1f1f1f\"\n        },\n        {\n          \"id\": \"white\",\n          \"name\": \"White\",\n          \"hex\": \"#f4f2ee\"\n        }\n      ],\n      \"finish_ids\": [\n        \"fdm-standard\"\n      ],\n      \"default_finish_id\": \"fdm-standard\",\n      \"extra_lead_business_days\": 1\n    },\n    {\n      \"id\": \"sla-grey\",\n      \"process\": \"sla\",\n      \"name\": \"Standard Resin\",\n      \"tagline\": \"Fine detail, smooth surface\",\n      \"description\": \"Formlabs standard resin. Captures tiny features with a smooth, matte surface: miniatures, display models, and detailed prototypes.\",\n      \"properties\": {\n        \"Layer height\": \"50 µm\",\n        \"Tensile strength\": \"~65 MPa\",\n        \"Best for\": \"Miniatures, display models\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"grey\",\n          \"name\": \"Grey\",\n          \"hex\": \"#8f9296\"\n        },\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#25262a\"\n        },\n        {\n          \"id\": \"white\",\n          \"name\": \"White\",\n          \"hex\": \"#eeeeea\"\n        }\n      ],\n      \"finish_ids\": [\n        \"sla-supports-removed\",\n        \"sla-sanded\",\n        \"sla-supports-attached\"\n      ],\n      \"default_finish_id\": \"sla-supports-removed\",\n      \"extra_lead_business_days\": 0\n    },\n    {\n      \"id\": \"sla-clear\",\n      \"process\": \"sla\",\n      \"name\": \"Clear Resin\",\n      \"tagline\": \"Transparent parts and light pipes\",\n      \"description\": \"Translucent straight off the printer, and close to glass-clear with the clear-coat finish. Lenses, light covers, fluidics, and see-through prototypes.\",\n      \"properties\": {\n        \"Layer height\": \"50 µm\",\n        \"Tensile strength\": \"~65 MPa\",\n        \"Best for\": \"Light pipes, see-through parts\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"clear\",\n          \"name\": \"Clear\",\n          \"hex\": \"#d8e7ec\"\n        }\n      ],\n      \"finish_ids\": [\n        \"sla-supports-removed\",\n        \"sla-sanded\",\n        \"sla-supports-attached\"\n      ],\n      \"default_finish_id\": \"sla-supports-removed\",\n      \"extra_lead_business_days\": 0\n    },\n    {\n      \"id\": \"sla-tough\",\n      \"process\": \"sla\",\n      \"name\": \"Tough Resin\",\n      \"tagline\": \"Strong, impact-resistant\",\n      \"description\": \"A tough engineering resin that takes impact and stress without cracking. Snap fits, jigs, and functional prototypes that need resin's precision.\",\n      \"properties\": {\n        \"Layer height\": \"100 µm\",\n        \"Tensile strength\": \"~46 MPa\",\n        \"Best for\": \"Snap fits, jigs, functional parts\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"grey\",\n          \"name\": \"Grey\",\n          \"hex\": \"#7c8185\"\n        }\n      ],\n      \"finish_ids\": [\n        \"sla-supports-removed\",\n        \"sla-sanded\",\n        \"sla-supports-attached\"\n      ],\n      \"default_finish_id\": \"sla-supports-removed\",\n      \"extra_lead_business_days\": 1\n    },\n    {\n      \"id\": \"sla-flex\",\n      \"process\": \"sla\",\n      \"name\": \"Flexible 80A Resin\",\n      \"tagline\": \"Soft-touch, rubbery detail\",\n      \"description\": \"A soft resin that feels like rubber, with resin-level detail. Seals, cushioning, soft-touch grips and wearable prototypes.\",\n      \"properties\": {\n        \"Shore hardness\": \"80A\",\n        \"Elongation at break\": \"~120%\",\n        \"Best for\": \"Seals, soft grips\"\n      },\n      \"colors\": [\n        {\n          \"id\": \"black\",\n          \"name\": \"Black\",\n          \"hex\": \"#2a2a2a\"\n        }\n      ],\n      \"finish_ids\": [\n        \"sla-supports-removed\"\n      ],\n      \"default_finish_id\": \"sla-supports-removed\",\n      \"extra_lead_business_days\": 2\n    }\n  ],\n  \"finishes\": [\n    {\n      \"id\": \"fdm-standard\",\n      \"process\": \"fdm\",\n      \"name\": \"Standard\",\n      \"description\": \"Supports removed, ready to use. Layer lines visible.\",\n      \"extra_lead_business_days\": 0,\n      \"default\": true\n    },\n    {\n      \"id\": \"fdm-sanded\",\n      \"process\": \"fdm\",\n      \"name\": \"Sanded\",\n      \"description\": \"Hand-sanded to soften layer lines and support marks.\",\n      \"extra_lead_business_days\": 1,\n      \"default\": false\n    },\n    {\n      \"id\": \"fdm-primed\",\n      \"process\": \"fdm\",\n      \"name\": \"Sanded + Primed\",\n      \"description\": \"Sanded and sprayed with grey filler primer, ready for paint.\",\n      \"extra_lead_business_days\": 2,\n      \"default\": false\n    },\n    {\n      \"id\": \"sla-supports-removed\",\n      \"process\": \"sla\",\n      \"name\": \"Supports Removed\",\n      \"description\": \"Washed, post-cured, supports clipped off. Small marks where supports touched.\",\n      \"extra_lead_business_days\": 0,\n      \"default\": true\n    },\n    {\n      \"id\": \"sla-sanded\",\n      \"process\": \"sla\",\n      \"name\": \"Supports Removed + Sanded\",\n      \"description\": \"Support marks sanded smooth for a clean, display-ready surface.\",\n      \"extra_lead_business_days\": 1,\n      \"default\": false\n    },\n    {\n      \"id\": \"sla-supports-attached\",\n      \"process\": \"sla\",\n      \"name\": \"Supports Attached\",\n      \"description\": \"Washed and cured with supports left on, so you can remove them yourself.\",\n      \"extra_lead_business_days\": 0,\n      \"default\": false\n    }\n  ],\n  \"shipping_methods\": [\n    {\n      \"id\": \"pickup\",\n      \"name\": \"Local pickup — Butte County\",\n      \"description\": \"Free. We'll email you when it's ready to pick up.\",\n      \"transit_business_days\": 0,\n      \"price_usd\": 0\n    },\n    {\n      \"id\": \"ground\",\n      \"name\": \"Standard shipping\",\n      \"description\": \"USPS Ground Advantage / UPS Ground, 2–5 business days.\",\n      \"transit_business_days\": 4,\n      \"price_usd\": \"$8.95 + $0.25 per part\"\n    },\n    {\n      \"id\": \"express\",\n      \"name\": \"Express shipping\",\n      \"description\": \"UPS 2nd Day Air.\",\n      \"transit_business_days\": 2,\n      \"price_usd\": \"$24.95 + $0.50 per part\"\n    }\n  ],\n  \"pricing\": {\n    \"currency\": \"USD\",\n    \"minimum_order_usd\": 15,\n    \"volume_discounts\": [\n      {\n        \"min_quantity\": 100,\n        \"discount_pct\": 20\n      },\n      {\n        \"min_quantity\": 50,\n        \"discount_pct\": 15\n      },\n      {\n        \"min_quantity\": 25,\n        \"discount_pct\": 10\n      },\n      {\n        \"min_quantity\": 10,\n        \"discount_pct\": 5\n      }\n    ],\n    \"sales_tax\": \"7.25% on deliveries to CA and on local pickups\",\n    \"quote_valid_days\": 30\n  },\n  \"files\": {\n    \"accepted_formats\": [\n      \"stl\",\n      \"obj\",\n      \"3mf\"\n    ],\n    \"also_accepted_by_email\": [\n      \"STEP\",\n      \"photos\",\n      \"sketches\"\n    ],\n    \"design_help\": \"No file? Describe the part (or send photos with measurements) in request_quote and we model it.\"\n  },\n  \"how_to_order\": [\n    \"Call quote_part for an instant price and printability checks.\",\n    \"Call request_quote with the person's contact details; the shop replies within 24 hours with a confirmed price and a payment link.\",\n    \"Or send the person to https://www.foundrilabs.com/order to upload files, configure parts and pay by card themselves.\"\n  ],\n  \"not_printed\": \"Safety-critical parts (brakes, child car seats, load-bearing or pressurized hardware), weapons, and anything illegal.\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "business": {
+          "name": "Foundri Labs",
+          "operator": "Foundri Studio LLC",
+          "website": "https://www.foundrilabs.com",
+          "email": "info@foundrilabs.com",
+          "location": "Butte County, California, USA",
+          "serves": "California, Oregon and Washington, plus the rest of the US. Free local pickup in Butte County, CA.",
+          "quote_reply_time": "Within 24 hours",
+          "time_zone": "America/Los_Angeles"
+        },
+        "processes": [
+          {
+            "id": "fdm",
+            "name": "FDM (filament)",
+            "description": "Melted plastic filament built up layer by layer. Strong, affordable, and quick: best for functional parts, brackets, enclosures, and larger pieces. Visible layer lines.",
+            "build_volume_mm": [
+              256,
+              256,
+              256
+            ],
+            "min_dimension_mm": 2,
+            "base_lead_business_days": 3
+          },
+          {
+            "id": "sla",
+            "name": "SLA (resin)",
+            "description": "Liquid resin cured by light on our Formlabs printer. Very fine detail and smooth surfaces: best for miniatures, jewellery models, and small precise parts.",
+            "build_volume_mm": [
+              200,
+              125,
+              210
+            ],
+            "min_dimension_mm": 1,
+            "base_lead_business_days": 5
+          }
+        ],
+        "materials": [
+          {
+            "id": "pla",
+            "process": "fdm",
+            "name": "PLA",
+            "tagline": "Everyday prints, lots of colours",
+            "description": "The go-to filament for prototypes, gifts, décor and indoor parts. Crisp detail, rigid, and the widest colour range. Softens above ~55 °C, so keep it out of hot cars.",
+            "properties": {
+              "Tensile strength": "~50 MPa",
+              "Heat deflection": "~55 °C",
+              "Best for": "Prototypes, décor, gifts"
+            },
+            "colors": [
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#1f1f1f"
+              },
+              {
+                "id": "white",
+                "name": "White",
+                "hex": "#f4f2ee"
+              },
+              {
+                "id": "grey",
+                "name": "Grey",
+                "hex": "#8a8a8a"
+              },
+              {
+                "id": "red",
+                "name": "Red",
+                "hex": "#c8312b"
+              },
+              {
+                "id": "orange",
+                "name": "Foundri Orange",
+                "hex": "#e8622c"
+              },
+              {
+                "id": "yellow",
+                "name": "Yellow",
+                "hex": "#f2c230"
+              },
+              {
+                "id": "green",
+                "name": "Green",
+                "hex": "#2f8f4e"
+              },
+              {
+                "id": "blue",
+                "name": "Blue",
+                "hex": "#2b5fc8"
+              },
+              {
+                "id": "purple",
+                "name": "Purple",
+                "hex": "#6d4bb3"
+              }
+            ],
+            "finish_ids": [
+              "fdm-standard",
+              "fdm-sanded",
+              "fdm-primed"
+            ],
+            "default_finish_id": "fdm-standard",
+            "extra_lead_business_days": 0
+          },
+          {
+            "id": "petg",
+            "process": "fdm",
+            "name": "PETG",
+            "tagline": "Tough, water and heat resistant",
+            "description": "Tougher and more heat resistant than PLA, with a bit of flex instead of snapping. Good for outdoor parts, clips, mounts and anything near water.",
+            "properties": {
+              "Tensile strength": "~50 MPa",
+              "Heat deflection": "~70 °C",
+              "Best for": "Functional & outdoor parts"
+            },
+            "colors": [
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#1f1f1f"
+              },
+              {
+                "id": "white",
+                "name": "White",
+                "hex": "#f4f2ee"
+              },
+              {
+                "id": "grey",
+                "name": "Grey",
+                "hex": "#8a8a8a"
+              },
+              {
+                "id": "clear",
+                "name": "Translucent",
+                "hex": "#cfe3e8"
+              }
+            ],
+            "finish_ids": [
+              "fdm-standard",
+              "fdm-sanded",
+              "fdm-primed"
+            ],
+            "default_finish_id": "fdm-standard",
+            "extra_lead_business_days": 0
+          },
+          {
+            "id": "asa",
+            "process": "fdm",
+            "name": "ASA",
+            "tagline": "UV-stable, for outdoor & automotive",
+            "description": "An engineering plastic like ABS but UV-stable, so it won't yellow or go brittle in the sun. Handles heat well: automotive trim, garden fittings, enclosures.",
+            "properties": {
+              "Tensile strength": "~45 MPa",
+              "Heat deflection": "~95 °C",
+              "Best for": "Outdoor, automotive, heat"
+            },
+            "colors": [
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#1f1f1f"
+              },
+              {
+                "id": "white",
+                "name": "White",
+                "hex": "#f4f2ee"
+              }
+            ],
+            "finish_ids": [
+              "fdm-standard",
+              "fdm-sanded",
+              "fdm-primed"
+            ],
+            "default_finish_id": "fdm-standard",
+            "extra_lead_business_days": 1
+          },
+          {
+            "id": "tpu-95a",
+            "process": "fdm",
+            "name": "TPU 95A",
+            "tagline": "Flexible, rubber-like",
+            "description": "A flexible filament that bends and springs back. Gaskets, bumpers, grips, phone cases and anything that needs to squish.",
+            "properties": {
+              "Shore hardness": "95A",
+              "Elongation at break": ">300%",
+              "Best for": "Gaskets, grips, bumpers"
+            },
+            "colors": [
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#1f1f1f"
+              },
+              {
+                "id": "white",
+                "name": "White",
+                "hex": "#f4f2ee"
+              }
+            ],
+            "finish_ids": [
+              "fdm-standard"
+            ],
+            "default_finish_id": "fdm-standard",
+            "extra_lead_business_days": 1
+          },
+          {
+            "id": "sla-grey",
+            "process": "sla",
+            "name": "Standard Resin",
+            "tagline": "Fine detail, smooth surface",
+            "description": "Formlabs standard resin. Captures tiny features with a smooth, matte surface: miniatures, display models, and detailed prototypes.",
+            "properties": {
+              "Layer height": "50 µm",
+              "Tensile strength": "~65 MPa",
+              "Best for": "Miniatures, display models"
+            },
+            "colors": [
+              {
+                "id": "grey",
+                "name": "Grey",
+                "hex": "#8f9296"
+              },
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#25262a"
+              },
+              {
+                "id": "white",
+                "name": "White",
+                "hex": "#eeeeea"
+              }
+            ],
+            "finish_ids": [
+              "sla-supports-removed",
+              "sla-sanded",
+              "sla-supports-attached"
+            ],
+            "default_finish_id": "sla-supports-removed",
+            "extra_lead_business_days": 0
+          },
+          {
+            "id": "sla-clear",
+            "process": "sla",
+            "name": "Clear Resin",
+            "tagline": "Transparent parts and light pipes",
+            "description": "Translucent straight off the printer, and close to glass-clear with the clear-coat finish. Lenses, light covers, fluidics, and see-through prototypes.",
+            "properties": {
+              "Layer height": "50 µm",
+              "Tensile strength": "~65 MPa",
+              "Best for": "Light pipes, see-through parts"
+            },
+            "colors": [
+              {
+                "id": "clear",
+                "name": "Clear",
+                "hex": "#d8e7ec"
+              }
+            ],
+            "finish_ids": [
+              "sla-supports-removed",
+              "sla-sanded",
+              "sla-supports-attached"
+            ],
+            "default_finish_id": "sla-supports-removed",
+            "extra_lead_business_days": 0
+          },
+          {
+            "id": "sla-tough",
+            "process": "sla",
+            "name": "Tough Resin",
+            "tagline": "Strong, impact-resistant",
+            "description": "A tough engineering resin that takes impact and stress without cracking. Snap fits, jigs, and functional prototypes that need resin's precision.",
+            "properties": {
+              "Layer height": "100 µm",
+              "Tensile strength": "~46 MPa",
+              "Best for": "Snap fits, jigs, functional parts"
+            },
+            "colors": [
+              {
+                "id": "grey",
+                "name": "Grey",
+                "hex": "#7c8185"
+              }
+            ],
+            "finish_ids": [
+              "sla-supports-removed",
+              "sla-sanded",
+              "sla-supports-attached"
+            ],
+            "default_finish_id": "sla-supports-removed",
+            "extra_lead_business_days": 1
+          },
+          {
+            "id": "sla-flex",
+            "process": "sla",
+            "name": "Flexible 80A Resin",
+            "tagline": "Soft-touch, rubbery detail",
+            "description": "A soft resin that feels like rubber, with resin-level detail. Seals, cushioning, soft-touch grips and wearable prototypes.",
+            "properties": {
+              "Shore hardness": "80A",
+              "Elongation at break": "~120%",
+              "Best for": "Seals, soft grips"
+            },
+            "colors": [
+              {
+                "id": "black",
+                "name": "Black",
+                "hex": "#2a2a2a"
+              }
+            ],
+            "finish_ids": [
+              "sla-supports-removed"
+            ],
+            "default_finish_id": "sla-supports-removed",
+            "extra_lead_business_days": 2
+          }
+        ],
+        "finishes": [
+          {
+            "id": "fdm-standard",
+            "process": "fdm",
+            "name": "Standard",
+            "description": "Supports removed, ready to use. Layer lines visible.",
+            "extra_lead_business_days": 0,
+            "default": true
+          },
+          {
+            "id": "fdm-sanded",
+            "process": "fdm",
+            "name": "Sanded",
+            "description": "Hand-sanded to soften layer lines and support marks.",
+            "extra_lead_business_days": 1,
+            "default": false
+          },
+          {
+            "id": "fdm-primed",
+            "process": "fdm",
+            "name": "Sanded + Primed",
+            "description": "Sanded and sprayed with grey filler primer, ready for paint.",
+            "extra_lead_business_days": 2,
+            "default": false
+          },
+          {
+            "id": "sla-supports-removed",
+            "process": "sla",
+            "name": "Supports Removed",
+            "description": "Washed, post-cured, supports clipped off. Small marks where supports touched.",
+            "extra_lead_business_days": 0,
+            "default": true
+          },
+          {
+            "id": "sla-sanded",
+            "process": "sla",
+            "name": "Supports Removed + Sanded",
+            "description": "Support marks sanded smooth for a clean, display-ready surface.",
+            "extra_lead_business_days": 1,
+            "default": false
+          },
+          {
+            "id": "sla-supports-attached",
+            "process": "sla",
+            "name": "Supports Attached",
+            "description": "Washed and cured with supports left on, so you can remove them yourself.",
+            "extra_lead_business_days": 0,
+            "default": false
+          }
+        ],
+        "shipping_methods": [
+          {
+            "id": "pickup",
+            "name": "Local pickup — Butte County",
+            "description": "Free. We'll email you when it's ready to pick up.",
+            "transit_business_days": 0,
+            "price_usd": 0
+          },
+          {
+            "id": "ground",
+            "name": "Standard shipping",
+            "description": "USPS Ground Advantage / UPS Ground, 2–5 business days.",
+            "transit_business_days": 4,
+            "price_usd": "$8.95 + $0.25 per part"
+          },
+          {
+            "id": "express",
+            "name": "Express shipping",
+            "description": "UPS 2nd Day Air.",
+            "transit_business_days": 2,
+            "price_usd": "$24.95 + $0.50 per part"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "minimum_order_usd": 15,
+          "volume_discounts": [
+            {
+              "min_quantity": 100,
+              "discount_pct": 20
+            },
+            {
+              "min_quantity": 50,
+              "discount_pct": 15
+            },
+            {
+              "min_quantity": 25,
+              "discount_pct": 10
+            },
+            {
+              "min_quantity": 10,
+              "discount_pct": 5
+            }
+          ],
+          "sales_tax": "7.25% on deliveries to CA and on local pickups",
+          "quote_valid_days": 30
+        },
+        "files": {
+          "accepted_formats": [
+            "stl",
+            "obj",
+            "3mf"
+          ],
+          "also_accepted_by_email": [
+            "STEP",
+            "photos",
+            "sketches"
+          ],
+          "design_help": "No file? Describe the part (or send photos with measurements) in request_quote and we model it."
+        },
+        "how_to_order": [
+          "Call quote_part for an instant price and printability checks.",
+          "Call request_quote with the person's contact details; the shop replies within 24 hours with a confirmed price and a payment link.",
+          "Or send the person to https://www.foundrilabs.com/order to upload files, configure parts and pay by card themselves."
+        ],
+        "not_printed": "Safety-critical parts (brakes, child car seats, load-bearing or pressurized hardware), weapons, and anything illegal."
+      }
+    }
+  }
+}

@@ -1,0 +1,1033 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "acorn-harness",
+  "url": "https://acornharness.com/mcp",
+  "server_info": {
+    "name": "acorn-harness",
+    "title": "Acorn Harness",
+    "version": "1.1.0",
+    "description": "Configure, price and order custom XT30, XT30(2+2) and XT30 + JST GH wire harnesses.",
+    "websiteUrl": "https://acornharness.com/developers",
+    "icons": [
+      {
+        "src": "https://acornharness.com/icon.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      },
+      {
+        "src": "https://acornharness.com/icon-512.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_options",
+      "description": "List every option for an Acorn Harness custom wire harness: connector types (XT30, XT30(2+2), XT30 + JST GH), wire length range, power gauges, end A and end B terminations (straight, right angle up/down, unterminated tinned leads on end B), wire colors, extras (twisted or crossed signal pair, JST GH end B), the rules for combining them, required_choices (with the question to ask the user for each), optional_choices and their defaults, pricing rules, lead time, shipping and returns. Call it when you need the allowed values; it takes no arguments and changes nothing.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_harness",
+      "description": "Price one or more custom wire harness designs exactly as acornharness.com checkout will. Returns, for each design, a picture (side view plus both ends' rear views, as the configurator draws it: show it to the user), a configurator_url that opens the design on the site, and defaults_applied. Every item needs connector, length_mm, power_gauge, end_a, end_b, quantity, or a complete design code / configurator URL in design. Items missing any of them are refused with the questions to ask: ask the user, don't guess, and ask about end A and end B separately. Colors, twisting, crossing and end_b_gh have defaults, listed in defaults_applied for you to tell the user. Volume discounts count every harness across all items. Also returns the shipping options and prices to ship_to (the US if omitted; ask the user where it ships). Prices exclude shipping (chosen at checkout from those options) and sales tax; outside the US the buyer pays import duties and taxes on delivery. Nothing is ordered or saved.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "design": {
+                  "description": "A complete design code or configurator URL (e.g. \"https://acornharness.com/?k=22&l=350&g=16&a=st&b=ra-d&c=red.black.green.yellow&t=1&q=1\"), from a previous quote or pasted by the user. With it, no other field is required; any field given overrides it.",
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "connector": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Connector family: \"xt30\" = XT30 (power only, 2 pins); \"xt30-22\" = XT30(2+2) (power + 2 signal pins); \"xt30-gh\" = XT30 + JST GH (power + signal on gh). The same on both ends, except that end B can be unterminated (end_b) or, on \"xt30-22\", move its signal pair to a JST GH plug (end_b_gh). Every plug is the female, cable-side part (XT30U-F / XT30(2+2)-F with gold contacts; JST GH GHR-02V-S housings), which mates with the male headers on batteries, ESCs, boards and actuators. There is no gender option.",
+                  "type": "string",
+                  "enum": [
+                    "xt30",
+                    "xt30-22",
+                    "xt30-gh"
+                  ]
+                },
+                "length_mm": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Wire length in mm, 30–3000, rounded to the nearest 5 mm. Wire only, measured between the rear faces of the plugs (to the wire tips on a pigtail). 1 in = 25.4 mm.",
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 3000
+                },
+                "power_gauge": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Power wire gauge in AWG: 14 (up to ~30 A), 16 (up to ~22 A), 18 (up to ~16 A). Signal wire gauge is signal_gauge.",
+                  "type": "number",
+                  "enum": [
+                    14,
+                    16,
+                    18
+                  ]
+                },
+                "end_a": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How the wires leave end A's plug: \"straight\" = wires exit inline with the plug; \"ra-up\" = power wires bend 90° up, as drawn in the rear (wire side) view; \"ra-down\" = power wires bend 90° down, as drawn in the rear (wire side) view. In that rear view the power pins are on the left, the signal pins on the right. End A always has a plug. Ask about end A and end B separately: \"right angle on one end\" still leaves which way, and what the other end is.",
+                  "type": "string",
+                  "enum": [
+                    "straight",
+                    "ra-up",
+                    "ra-down"
+                  ]
+                },
+                "end_b": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How the wires leave end B's plug: \"straight\" = wires exit inline with the plug; \"ra-up\" = power wires bend 90° up, as drawn in the rear (wire side) view; \"ra-down\" = power wires bend 90° down, as drawn in the rear (wire side) view; \"unterminated\" = no plug: wires stripped 6 mm and tinned, for screw terminals or soldering. In that rear view the power pins are on the left, the signal pins on the right. \"unterminated\" makes a pigtail. Ask about end A and end B separately: \"right angle on one end\" still leaves which way, and what the other end is.",
+                  "type": "string",
+                  "enum": [
+                    "straight",
+                    "ra-up",
+                    "ra-down",
+                    "unterminated"
+                  ]
+                },
+                "colors": {
+                  "description": "Optional; defaults red (+), black (−), green (signal 1), yellow (signal 2). Power wires are red or black; signal wires green or yellow. The result's defaults_applied lists any color left out: tell the user.",
+                  "type": "object",
+                  "properties": {
+                    "power_pos": {
+                      "description": "Power + wire, red or black. Default red.",
+                      "type": "string",
+                      "enum": [
+                        "red",
+                        "black"
+                      ]
+                    },
+                    "power_neg": {
+                      "description": "Power − wire, red or black. Default black.",
+                      "type": "string",
+                      "enum": [
+                        "red",
+                        "black"
+                      ]
+                    },
+                    "signal_1": {
+                      "description": "Signal 1 (pin 1), green or yellow. Default green. Signal-pair connectors only.",
+                      "type": "string",
+                      "enum": [
+                        "green",
+                        "yellow"
+                      ]
+                    },
+                    "signal_2": {
+                      "description": "Signal 2 (pin 2), green or yellow. Default yellow. Signal-pair connectors only.",
+                      "type": "string",
+                      "enum": [
+                        "green",
+                        "yellow"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "twisted": {
+                  "description": "Optional, \"xt30-22\" and \"xt30-gh\" only: twist the signal pair (recommended for CAN). Default true; tell the user if you rely on it.",
+                  "type": "boolean"
+                },
+                "swap_signals": {
+                  "description": "Optional, \"xt30-22\" and \"xt30-gh\" only: cross the signal pair, end A pin 1 to end B pin 2 and 2 to 1 (e.g. to swap CAN H/L). Needs signal pins on end B (a plug, or end_b_gh). Default false (straight through); tell the user if you rely on it.",
+                  "type": "boolean"
+                },
+                "end_b_gh": {
+                  "description": "Optional, \"xt30-22\" only: end B's signal pair goes to its own JST GH 1.25 mm 2-pin plug, and end B's power to a 2-pin XT30 (or tinned leads if end_b is \"unterminated\"). End A keeps the XT30(2+2). Default false (end B is an XT30(2+2) like end A); ask if the user mentions JST GH.",
+                  "type": "boolean"
+                },
+                "signal_gauge": {
+                  "description": "Optional, \"xt30-22\" without end_b_gh only: signal wire gauge in AWG, 24 or 30. Default 24; 30 is thinner and more flexible. Any JST GH plug (\"xt30-gh\", or end_b_gh) is always 30 AWG, to fit the GH contacts. Ask if the user mentions signal wire size; tell the user if you rely on the default.",
+                  "type": "number",
+                  "enum": [
+                    24,
+                    30
+                  ]
+                },
+                "quantity": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How many of this design, 1–5000. Volume discounts count every harness in the order.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "1–40 wire harness designs. Volume discounts count every harness across all items."
+          },
+          "ship_to": {
+            "description": "Two-letter ISO country code the order ships to, e.g. \"US\", \"CA\", \"GB\", \"DE\", \"JP\", \"AU\". Omitted = US. Ships to the US and 55 more countries; list_options has every country. Shipping is priced for it, and checkout only accepts an address there.",
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          }
+        },
+        "required": [
+          "items"
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "ORDERING IS TEMPORARILY CLOSED: Acorn Harness is not taking new orders right now, and create_order will refuse. Tell the user before collecting an order. list_options and quote_harness still work for designing and pricing. Create an unpaid order for one or more wire harness designs and get a checkout_url on acornharness.com for the buyer. The buyer opens it to pay (card, Link or wallet, via Stripe) and enter the shipping address (in the ship_to country) and, in the US, the shipping speed (other countries have one service, International Tracked); nothing is charged or built until they pay there, and the link expires after 24 hours. Quote first with quote_harness and confirm the design, quantity and price with the user before calling this. Never ask for or accept card numbers or other payment details in the conversation. Items take the same fields as quote_harness and must be just as complete: pass back each quoted item's config (or design) once the user has confirmed it, and the same ship_to.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "design": {
+                  "description": "A complete design code or configurator URL (e.g. \"https://acornharness.com/?k=22&l=350&g=16&a=st&b=ra-d&c=red.black.green.yellow&t=1&q=1\"), from a previous quote or pasted by the user. With it, no other field is required; any field given overrides it.",
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "connector": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Connector family: \"xt30\" = XT30 (power only, 2 pins); \"xt30-22\" = XT30(2+2) (power + 2 signal pins); \"xt30-gh\" = XT30 + JST GH (power + signal on gh). The same on both ends, except that end B can be unterminated (end_b) or, on \"xt30-22\", move its signal pair to a JST GH plug (end_b_gh). Every plug is the female, cable-side part (XT30U-F / XT30(2+2)-F with gold contacts; JST GH GHR-02V-S housings), which mates with the male headers on batteries, ESCs, boards and actuators. There is no gender option.",
+                  "type": "string",
+                  "enum": [
+                    "xt30",
+                    "xt30-22",
+                    "xt30-gh"
+                  ]
+                },
+                "length_mm": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Wire length in mm, 30–3000, rounded to the nearest 5 mm. Wire only, measured between the rear faces of the plugs (to the wire tips on a pigtail). 1 in = 25.4 mm.",
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 3000
+                },
+                "power_gauge": {
+                  "description": "Required: ask the user if they haven't said; never guess it. Power wire gauge in AWG: 14 (up to ~30 A), 16 (up to ~22 A), 18 (up to ~16 A). Signal wire gauge is signal_gauge.",
+                  "type": "number",
+                  "enum": [
+                    14,
+                    16,
+                    18
+                  ]
+                },
+                "end_a": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How the wires leave end A's plug: \"straight\" = wires exit inline with the plug; \"ra-up\" = power wires bend 90° up, as drawn in the rear (wire side) view; \"ra-down\" = power wires bend 90° down, as drawn in the rear (wire side) view. In that rear view the power pins are on the left, the signal pins on the right. End A always has a plug. Ask about end A and end B separately: \"right angle on one end\" still leaves which way, and what the other end is.",
+                  "type": "string",
+                  "enum": [
+                    "straight",
+                    "ra-up",
+                    "ra-down"
+                  ]
+                },
+                "end_b": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How the wires leave end B's plug: \"straight\" = wires exit inline with the plug; \"ra-up\" = power wires bend 90° up, as drawn in the rear (wire side) view; \"ra-down\" = power wires bend 90° down, as drawn in the rear (wire side) view; \"unterminated\" = no plug: wires stripped 6 mm and tinned, for screw terminals or soldering. In that rear view the power pins are on the left, the signal pins on the right. \"unterminated\" makes a pigtail. Ask about end A and end B separately: \"right angle on one end\" still leaves which way, and what the other end is.",
+                  "type": "string",
+                  "enum": [
+                    "straight",
+                    "ra-up",
+                    "ra-down",
+                    "unterminated"
+                  ]
+                },
+                "colors": {
+                  "description": "Optional; defaults red (+), black (−), green (signal 1), yellow (signal 2). Power wires are red or black; signal wires green or yellow. The result's defaults_applied lists any color left out: tell the user.",
+                  "type": "object",
+                  "properties": {
+                    "power_pos": {
+                      "description": "Power + wire, red or black. Default red.",
+                      "type": "string",
+                      "enum": [
+                        "red",
+                        "black"
+                      ]
+                    },
+                    "power_neg": {
+                      "description": "Power − wire, red or black. Default black.",
+                      "type": "string",
+                      "enum": [
+                        "red",
+                        "black"
+                      ]
+                    },
+                    "signal_1": {
+                      "description": "Signal 1 (pin 1), green or yellow. Default green. Signal-pair connectors only.",
+                      "type": "string",
+                      "enum": [
+                        "green",
+                        "yellow"
+                      ]
+                    },
+                    "signal_2": {
+                      "description": "Signal 2 (pin 2), green or yellow. Default yellow. Signal-pair connectors only.",
+                      "type": "string",
+                      "enum": [
+                        "green",
+                        "yellow"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "twisted": {
+                  "description": "Optional, \"xt30-22\" and \"xt30-gh\" only: twist the signal pair (recommended for CAN). Default true; tell the user if you rely on it.",
+                  "type": "boolean"
+                },
+                "swap_signals": {
+                  "description": "Optional, \"xt30-22\" and \"xt30-gh\" only: cross the signal pair, end A pin 1 to end B pin 2 and 2 to 1 (e.g. to swap CAN H/L). Needs signal pins on end B (a plug, or end_b_gh). Default false (straight through); tell the user if you rely on it.",
+                  "type": "boolean"
+                },
+                "end_b_gh": {
+                  "description": "Optional, \"xt30-22\" only: end B's signal pair goes to its own JST GH 1.25 mm 2-pin plug, and end B's power to a 2-pin XT30 (or tinned leads if end_b is \"unterminated\"). End A keeps the XT30(2+2). Default false (end B is an XT30(2+2) like end A); ask if the user mentions JST GH.",
+                  "type": "boolean"
+                },
+                "signal_gauge": {
+                  "description": "Optional, \"xt30-22\" without end_b_gh only: signal wire gauge in AWG, 24 or 30. Default 24; 30 is thinner and more flexible. Any JST GH plug (\"xt30-gh\", or end_b_gh) is always 30 AWG, to fit the GH contacts. Ask if the user mentions signal wire size; tell the user if you rely on the default.",
+                  "type": "number",
+                  "enum": [
+                    24,
+                    30
+                  ]
+                },
+                "quantity": {
+                  "description": "Required: ask the user if they haven't said; never guess it. How many of this design, 1–5000. Volume discounts count every harness in the order.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "1–40 wire harness designs. Volume discounts count every harness across all items."
+          },
+          "ship_to": {
+            "description": "Two-letter ISO country code the order ships to, e.g. \"US\", \"CA\", \"GB\", \"DE\", \"JP\", \"AU\". Omitted = US. Ships to the US and 55 more countries; list_options has every country. Shipping is priced for it, and checkout only accepts an address there.",
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "email": {
+            "description": "Buyer's email, only if they gave it: prefills checkout; the receipt, invoice and tracking go there.",
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "reference": {
+            "description": "Buyer's PO number or note, echoed back on the order.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "idempotency_key": {
+            "description": "Any unique string. Retrying with the same key and the same items returns the same order instead of a second one.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "items"
+        ]
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Check an order by the id create_order returned (starts with cs_). Returns status: awaiting_payment (checkout_url still valid), payment_processing (a bank payment settling), payment_failed or expired (create a new order), or paid (built and shipped within 5 business days; tracking is emailed to the buyer), plus the charged totals. Never returns addresses or contact details.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "pattern": "^cs_(test|live)_[A-Za-z0-9]+$",
+            "description": "The order id from create_order, e.g. cs_live_a1B2…"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "list_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Acorn Harness options: XT30, XT30(2+2), XT30 + JST GH; 30–3000 mm; 14/16/18 AWG. Prices from $17.00.\n\n{\"product\":\"Custom XT30, XT30(2+2) and XT30 + JST GH wire harnesses (jumpers and pigtails), made to order and Assembled in the USA.\",\"connectors\":[{\"id\":\"xt30\",\"name\":\"XT30\",\"description\":\"Power only, 2 pins\",\"signal_pair\":false,\"wires_in_pin_order\":[\"power_pos\",\"power_neg\"],\"base_price\":19.91},{\"id\":\"xt30-22\",\"name\":\"XT30(2+2)\",\"description\":\"Power + 2 signal pins\",\"signal_pair\":true,\"wires_in_pin_order\":[\"power_pos\",\"power_neg\",\"signal_1\",\"signal_2\"],\"base_price\":24.09},{\"id\":\"xt30-gh\",\"name\":\"XT30 + JST GH\",\"description\":\"Power + signal on GH\",\"signal_pair\":true,\"wires_in_pin_order\":[\"power_pos\",\"power_neg\",\"signal_1\",\"signal_2\"],\"base_price\":28.09}],\"length_mm\":{\"min\":30,\"max\":3000,\"step\":5,\"measured\":\"Wire only, between the rear faces of the plugs; to the wire tips on a pigtail.\",\"tolerance_mm\":[{\"up_to_mm\":99,\"plus_minus\":5},{\"up_to_mm\":600,\"plus_minus\":15},{\"up_to_mm\":1200,\"plus_minus\":20},{\"up_to_mm\":3000,\"plus_minus\":25}]},\"power_gauges\":[{\"awg\":14,\"rated_amps\":30,\"stranding\":\"400/0.08 MM\",\"price_per_mm\":0.00415},{\"awg\":16,\"rated_amps\":22,\"stranding\":\"252/0.08 MM\",\"price_per_mm\":0.00365},{\"awg\":18,\"rated_amps\":16,\"stranding\":\"150/0.08 MM\",\"price_per_mm\":0.00316}],\"signal_gauge_awg\":{\"default\":24,\"xt30_22_choices\":[24,30],\"with_jst_gh\":30,\"rule\":\"XT30(2+2) without a JST GH plug: 24 or 30 AWG (signal_gauge). Any JST GH plug (xt30-gh, or end_b_gh): 30 AWG end to end. No price difference.\"},\"wire\":\"UL3135 silicone, 0.08 mm tinned copper strands. Power soldered and heat-shrunk; signals crimped.\",\"plugs\":\"Every plug is the female, cable-side part (XT30U-F / XT30(2+2)-F with gold contacts; JST GH GHR-02V-S housings), which mates with the male headers on batteries, ESCs, boards and actuators. There is no gender option.\",\"required_choices\":[{\"field\":\"connector\",\"question\":\"Connector: XT30 (power only), XT30(2+2) (power + 2 signal pins, e.g. CAN), or XT30 + JST GH (power on an XT30, signal pair on a JST GH plug)?\"},{\"field\":\"length_mm\",\"question\":\"Wire length in mm (30–3000, wire only, plugs not included)?\"},{\"field\":\"power_gauge\",\"question\":\"Power wire gauge: 14 AWG (up to ~30 A), 16 AWG (up to ~22 A), 18 AWG (up to ~16 A)?\"},{\"field\":\"end_a\",\"question\":\"End A: straight, right angle up, or right angle down?\"},{\"field\":\"end_b\",\"question\":\"End B: straight, right angle up, right angle down, or unterminated (tinned leads, a pigtail)?\"},{\"field\":\"quantity\",\"question\":\"Quantity (1–5000)?\"}],\"optional_choices\":[{\"field\":\"colors\",\"default\":{\"power_pos\":\"red\",\"power_neg\":\"black\",\"signal_1\":\"green\",\"signal_2\":\"yellow\"}},{\"field\":\"twisted\",\"default\":true,\"applies_to\":[\"xt30-22\",\"xt30-gh\"]},{\"field\":\"swap_signals\",\"default\":false,\"applies_to\":[\"xt30-22\",\"xt30-gh\"]},{\"field\":\"end_b_gh\",\"default\":false,\"applies_to\":[\"xt30-22\"]},{\"field\":\"signal_gauge\",\"default\":24,\"choices\":[24,30],\"applies_to\":[\"xt30-22 without end_b_gh\"]}],\"ends\":{\"end_a\":{\"terminations\":[\"straight\",\"ra-up\",\"ra-down\"],\"note\":\"Always a plug. On \\\"xt30-22\\\" its signal pair is in the XT30(2+2); on \\\"xt30-gh\\\" on its own JST GH.\"},\"end_b\":{\"terminations\":[\"straight\",\"ra-up\",\"ra-down\",\"unterminated\"],\"note\":\"A plug, or \\\"unterminated\\\" (tinned leads). On \\\"xt30-22\\\", end_b_gh moves its signal pair to a JST GH plug.\"}},\"terminations\":[{\"id\":\"straight\",\"label\":\"Straight\",\"description\":\"Wires exit inline with the plug\",\"allowed_on\":[\"end_a\",\"end_b\"],\"price_change\":0},{\"id\":\"ra-up\",\"label\":\"Right Angle ↑\",\"description\":\"Power wires bend 90° up, as drawn in the rear (wire side) view\",\"allowed_on\":[\"end_a\",\"end_b\"],\"price_change\":2},{\"id\":\"ra-down\",\"label\":\"Right Angle ↓\",\"description\":\"Power wires bend 90° down, as drawn in the rear (wire side) view\",\"allowed_on\":[\"end_a\",\"end_b\"],\"price_change\":2},{\"id\":\"unterminated\",\"label\":\"Unterminated\",\"description\":\"No plug: wires stripped 6 mm and tinned, for screw terminals or soldering\",\"allowed_on\":[\"end_b\"],\"price_change\":-3}],\"colors\":{\"power\":[{\"id\":\"red\",\"label\":\"Red\"},{\"id\":\"black\",\"label\":\"Black\"}],\"signal\":[{\"id\":\"green\",\"label\":\"Green\"},{\"id\":\"yellow\",\"label\":\"Yellow\"}]},\"extras\":[{\"field\":\"twisted\",\"applies_to\":[\"xt30-22\",\"xt30-gh\"],\"default\":true,\"price_change\":1},{\"field\":\"swap_signals\",\"applies_to\":[\"xt30-22\",\"xt30-gh\"],\"default\":false,\"price_change\":0},{\"field\":\"end_b_gh\",\"applies_to\":[\"xt30-22\"],\"default\":false,\"price_change\":2}],\"constraints\":[\"Only end_b can be \\\"unterminated\\\"; end A always has a plug.\",\"\\\"xt30\\\" is power only: signal colors, swap_signals, end_b_gh and signal_gauge are rejected, and twisted is ignored.\",\"end_b_gh is only for \\\"xt30-22\\\" (\\\"xt30-gh\\\" already has a JST GH plug on each plugged end).\",\"swap_signals needs signal pins on end B: a plug on end B, or end_b_gh.\",\"signal_gauge 24 is only for \\\"xt30-22\\\" without end_b_gh; any JST GH plug is 30 AWG.\",\"With \\\"xt30-gh\\\" and end_b \\\"unterminated\\\", all four wires are tinned on end B.\",\"Quantity 1–5000 per design, up to 40 designs per order.\"],\"pricing\":{\"currency\":\"USD\",\"from\":17,\"rule\":\"unit price = connector base + length × price_per_mm of the power gauge + right-angle ends + extras (− unterminated end B), then the order's volume discount.\",\"volume_discounts\":[{\"min_harnesses\":10,\"discount\":0.05},{\"min_harnesses\":100,\"discount\":0.1},{\"min_harnesses\":1000,\"discount\":0.2}],\"excludes\":\"Shipping (priced by weight and destination; chosen at checkout), sales tax where applicable, and import duties and taxes outside the US.\",\"note\":\"Use quote_harness for the exact price; it is the same calculation checkout uses.\"},\"fulfillment\":{\"lead_time_business_days\":5,\"ships_to\":\"US and 55 more countries\",\"ship_to_default\":\"US\",\"shipping_zones\":[{\"zone\":\"us\",\"label\":\"United States\",\"countries\":[{\"code\":\"US\",\"name\":\"United States\"}],\"services\":[{\"label\":\"US Ground\",\"transit_business_days\":{\"min\":2,\"max\":5},\"from_price\":9,\"up_to_lb\":1},{\"label\":\"US Priority (2-3 days)\",\"transit_business_days\":{\"min\":2,\"max\":3},\"from_price\":14,\"up_to_lb\":1},{\"label\":\"US Next Day\",\"transit_business_days\":{\"min\":1,\"max\":1},\"from_price\":48,\"up_to_lb\":1},{\"label\":\"San Francisco Pickup\",\"transit_business_days\":null,\"from_price\":0,\"up_to_lb\":null}]},{\"zone\":\"north-america\",\"label\":\"Canada and Mexico\",\"countries\":[{\"code\":\"CA\",\"name\":\"Canada\"},{\"code\":\"MX\",\"name\":\"Mexico\"}],\"services\":[{\"label\":\"International Tracked (UPS Worldwide Expedited)\",\"transit_business_days\":{\"min\":2,\"max\":4},\"from_price\":25,\"up_to_lb\":1}]},{\"zone\":\"europe\",\"label\":\"Europe\",\"countries\":[{\"code\":\"AT\",\"name\":\"Austria\"},{\"code\":\"BE\",\"name\":\"Belgium\"},{\"code\":\"BG\",\"name\":\"Bulgaria\"},{\"code\":\"HR\",\"name\":\"Croatia\"},{\"code\":\"CY\",\"name\":\"Cyprus\"},{\"code\":\"CZ\",\"name\":\"Czechia\"},{\"code\":\"DK\",\"name\":\"Denmark\"},{\"code\":\"EE\",\"name\":\"Estonia\"},{\"code\":\"FI\",\"name\":\"Finland\"},{\"code\":\"FR\",\"name\":\"France\"},{\"code\":\"DE\",\"name\":\"Germany\"},{\"code\":\"GR\",\"name\":\"Greece\"},{\"code\":\"HU\",\"name\":\"Hungary\"},{\"code\":\"IE\",\"name\":\"Ireland\"},{\"code\":\"IT\",\"name\":\"Italy\"},{\"code\":\"LV\",\"name\":\"Latvia\"},{\"code\":\"LT\",\"name\":\"Lithuania\"},{\"code\":\"LU\",\"name\":\"Luxembourg\"},{\"code\":\"MT\",\"name\":\"Malta\"},{\"code\":\"NL\",\"name\":\"Netherlands\"},{\"code\":\"PL\",\"name\":\"Poland\"},{\"code\":\"PT\",\"name\":\"Portugal\"},{\"code\":\"RO\",\"name\":\"Romania\"},{\"code\":\"SK\",\"name\":\"Slovakia\"},{\"code\":\"SI\",\"name\":\"Slovenia\"},{\"code\":\"ES\",\"name\":\"Spain\"},{\"code\":\"SE\",\"name\":\"Sweden\"},{\"code\":\"GB\",\"name\":\"United Kingdom\"},{\"code\":\"NO\",\"name\":\"Norway\"},{\"code\":\"CH\",\"name\":\"Switzerland\"},{\"code\":\"IS\",\"name\":\"Iceland\"},{\"code\":\"LI\",\"name\":\"Liechtenstein\"}],\"services\":[{\"label\":\"International Tracked (UPS Worldwide Expedited)\",\"transit_business_days\":{\"min\":4,\"max\":6},\"from_price\":28,\"up_to_lb\":1}]},{\"zone\":\"asia-pacific\",\"label\":\"Asia-Pacific\",\"countries\":[{\"code\":\"AU\",\"name\":\"Australia\"},{\"code\":\"NZ\",\"name\":\"New Zealand\"},{\"code\":\"JP\",\"name\":\"Japan\"},{\"code\":\"KR\",\"name\":\"South Korea\"},{\"code\":\"SG\",\"name\":\"Singapore\"},{\"code\":\"TW\",\"name\":\"Taiwan\"},{\"code\":\"HK\",\"name\":\"Hong Kong SAR China\"},{\"code\":\"MY\",\"name\":\"Malaysia\"},{\"code\":\"TH\",\"name\":\"Thailand\"},{\"code\":\"PH\",\"name\":\"Philippines\"},{\"code\":\"IN\",\"name\":\"India\"}],\"services\":[{\"label\":\"International Tracked (UPS Worldwide Expedited)\",\"transit_business_days\":{\"min\":3,\"max\":6},\"from_price\":44,\"up_to_lb\":1}]},{\"zone\":\"world\",\"label\":\"Rest of world\",\"countries\":[{\"code\":\"IL\",\"name\":\"Israel\"},{\"code\":\"AE\",\"name\":\"United Arab Emirates\"},{\"code\":\"SA\",\"name\":\"Saudi Arabia\"},{\"code\":\"QA\",\"name\":\"Qatar\"},{\"code\":\"TR\",\"name\":\"Türkiye\"},{\"code\":\"ZA\",\"name\":\"South Africa\"},{\"code\":\"BR\",\"name\":\"Brazil\"},{\"code\":\"CL\",\"name\":\"Chile\"},{\"code\":\"CO\",\"name\":\"Colombia\"},{\"code\":\"CR\",\"name\":\"Costa Rica\"}],\"services\":[{\"label\":\"International Tracked\",\"transit_business_days\":{\"min\":3,\"max\":6},\"from_price\":84,\"up_to_lb\":1}]}],\"international\":\"Prices and shipping exclude import duties, taxes (VAT/GST) and carrier brokerage fees: for orders shipped outside the US, the buyer pays these to the carrier or customs on delivery. Shipped with a commercial invoice (HS code 8544.42) at the price paid. Pass ship_to to quote_harness for the exact shipping price.\",\"testing\":\"100% continuity and insulation tested before it ships.\",\"returns\":\"No returns: every wire harness is made to order to your spec, and continuity tested before it ships. If one arrives damaged or defective, email support@almond.bot with photos within 14 days of delivery and we'll repair or replace it.\",\"damage_claim_days\":14},\"contact\":{\"email\":\"support@almond.bot\",\"address\":\"Almond Robotics, 2325 3rd St, Unit 346, San Francisco, CA 94107, US\"},\"links\":{\"configurator\":\"https://acornharness.com/#design\",\"docs\":\"https://acornharness.com/developers\",\"reference\":\"https://acornharness.com/llms-full.txt\"}}"
+        }
+      ],
+      "structuredContent": {
+        "product": "Custom XT30, XT30(2+2) and XT30 + JST GH wire harnesses (jumpers and pigtails), made to order and Assembled in the USA.",
+        "connectors": [
+          {
+            "id": "xt30",
+            "name": "XT30",
+            "description": "Power only, 2 pins",
+            "signal_pair": false,
+            "wires_in_pin_order": [
+              "power_pos",
+              "power_neg"
+            ],
+            "base_price": 19.91
+          },
+          {
+            "id": "xt30-22",
+            "name": "XT30(2+2)",
+            "description": "Power + 2 signal pins",
+            "signal_pair": true,
+            "wires_in_pin_order": [
+              "power_pos",
+              "power_neg",
+              "signal_1",
+              "signal_2"
+            ],
+            "base_price": 24.09
+          },
+          {
+            "id": "xt30-gh",
+            "name": "XT30 + JST GH",
+            "description": "Power + signal on GH",
+            "signal_pair": true,
+            "wires_in_pin_order": [
+              "power_pos",
+              "power_neg",
+              "signal_1",
+              "signal_2"
+            ],
+            "base_price": 28.09
+          }
+        ],
+        "length_mm": {
+          "min": 30,
+          "max": 3000,
+          "step": 5,
+          "measured": "Wire only, between the rear faces of the plugs; to the wire tips on a pigtail.",
+          "tolerance_mm": [
+            {
+              "up_to_mm": 99,
+              "plus_minus": 5
+            },
+            {
+              "up_to_mm": 600,
+              "plus_minus": 15
+            },
+            {
+              "up_to_mm": 1200,
+              "plus_minus": 20
+            },
+            {
+              "up_to_mm": 3000,
+              "plus_minus": 25
+            }
+          ]
+        },
+        "power_gauges": [
+          {
+            "awg": 14,
+            "rated_amps": 30,
+            "stranding": "400/0.08 MM",
+            "price_per_mm": 0.00415
+          },
+          {
+            "awg": 16,
+            "rated_amps": 22,
+            "stranding": "252/0.08 MM",
+            "price_per_mm": 0.00365
+          },
+          {
+            "awg": 18,
+            "rated_amps": 16,
+            "stranding": "150/0.08 MM",
+            "price_per_mm": 0.00316
+          }
+        ],
+        "signal_gauge_awg": {
+          "default": 24,
+          "xt30_22_choices": [
+            24,
+            30
+          ],
+          "with_jst_gh": 30,
+          "rule": "XT30(2+2) without a JST GH plug: 24 or 30 AWG (signal_gauge). Any JST GH plug (xt30-gh, or end_b_gh): 30 AWG end to end. No price difference."
+        },
+        "wire": "UL3135 silicone, 0.08 mm tinned copper strands. Power soldered and heat-shrunk; signals crimped.",
+        "plugs": "Every plug is the female, cable-side part (XT30U-F / XT30(2+2)-F with gold contacts; JST GH GHR-02V-S housings), which mates with the male headers on batteries, ESCs, boards and actuators. There is no gender option.",
+        "required_choices": [
+          {
+            "field": "connector",
+            "question": "Connector: XT30 (power only), XT30(2+2) (power + 2 signal pins, e.g. CAN), or XT30 + JST GH (power on an XT30, signal pair on a JST GH plug)?"
+          },
+          {
+            "field": "length_mm",
+            "question": "Wire length in mm (30–3000, wire only, plugs not included)?"
+          },
+          {
+            "field": "power_gauge",
+            "question": "Power wire gauge: 14 AWG (up to ~30 A), 16 AWG (up to ~22 A), 18 AWG (up to ~16 A)?"
+          },
+          {
+            "field": "end_a",
+            "question": "End A: straight, right angle up, or right angle down?"
+          },
+          {
+            "field": "end_b",
+            "question": "End B: straight, right angle up, right angle down, or unterminated (tinned leads, a pigtail)?"
+          },
+          {
+            "field": "quantity",
+            "question": "Quantity (1–5000)?"
+          }
+        ],
+        "optional_choices": [
+          {
+            "field": "colors",
+            "default": {
+              "power_pos": "red",
+              "power_neg": "black",
+              "signal_1": "green",
+              "signal_2": "yellow"
+            }
+          },
+          {
+            "field": "twisted",
+            "default": true,
+            "applies_to": [
+              "xt30-22",
+              "xt30-gh"
+            ]
+          },
+          {
+            "field": "swap_signals",
+            "default": false,
+            "applies_to": [
+              "xt30-22",
+              "xt30-gh"
+            ]
+          },
+          {
+            "field": "end_b_gh",
+            "default": false,
+            "applies_to": [
+              "xt30-22"
+            ]
+          },
+          {
+            "field": "signal_gauge",
+            "default": 24,
+            "choices": [
+              24,
+              30
+            ],
+            "applies_to": [
+              "xt30-22 without end_b_gh"
+            ]
+          }
+        ],
+        "ends": {
+          "end_a": {
+            "terminations": [
+              "straight",
+              "ra-up",
+              "ra-down"
+            ],
+            "note": "Always a plug. On \"xt30-22\" its signal pair is in the XT30(2+2); on \"xt30-gh\" on its own JST GH."
+          },
+          "end_b": {
+            "terminations": [
+              "straight",
+              "ra-up",
+              "ra-down",
+              "unterminated"
+            ],
+            "note": "A plug, or \"unterminated\" (tinned leads). On \"xt30-22\", end_b_gh moves its signal pair to a JST GH plug."
+          }
+        },
+        "terminations": [
+          {
+            "id": "straight",
+            "label": "Straight",
+            "description": "Wires exit inline with the plug",
+            "allowed_on": [
+              "end_a",
+              "end_b"
+            ],
+            "price_change": 0
+          },
+          {
+            "id": "ra-up",
+            "label": "Right Angle ↑",
+            "description": "Power wires bend 90° up, as drawn in the rear (wire side) view",
+            "allowed_on": [
+              "end_a",
+              "end_b"
+            ],
+            "price_change": 2
+          },
+          {
+            "id": "ra-down",
+            "label": "Right Angle ↓",
+            "description": "Power wires bend 90° down, as drawn in the rear (wire side) view",
+            "allowed_on": [
+              "end_a",
+              "end_b"
+            ],
+            "price_change": 2
+          },
+          {
+            "id": "unterminated",
+            "label": "Unterminated",
+            "description": "No plug: wires stripped 6 mm and tinned, for screw terminals or soldering",
+            "allowed_on": [
+              "end_b"
+            ],
+            "price_change": -3
+          }
+        ],
+        "colors": {
+          "power": [
+            {
+              "id": "red",
+              "label": "Red"
+            },
+            {
+              "id": "black",
+              "label": "Black"
+            }
+          ],
+          "signal": [
+            {
+              "id": "green",
+              "label": "Green"
+            },
+            {
+              "id": "yellow",
+              "label": "Yellow"
+            }
+          ]
+        },
+        "extras": [
+          {
+            "field": "twisted",
+            "applies_to": [
+              "xt30-22",
+              "xt30-gh"
+            ],
+            "default": true,
+            "price_change": 1
+          },
+          {
+            "field": "swap_signals",
+            "applies_to": [
+              "xt30-22",
+              "xt30-gh"
+            ],
+            "default": false,
+            "price_change": 0
+          },
+          {
+            "field": "end_b_gh",
+            "applies_to": [
+              "xt30-22"
+            ],
+            "default": false,
+            "price_change": 2
+          }
+        ],
+        "constraints": [
+          "Only end_b can be \"unterminated\"; end A always has a plug.",
+          "\"xt30\" is power only: signal colors, swap_signals, end_b_gh and signal_gauge are rejected, and twisted is ignored.",
+          "end_b_gh is only for \"xt30-22\" (\"xt30-gh\" already has a JST GH plug on each plugged end).",
+          "swap_signals needs signal pins on end B: a plug on end B, or end_b_gh.",
+          "signal_gauge 24 is only for \"xt30-22\" without end_b_gh; any JST GH plug is 30 AWG.",
+          "With \"xt30-gh\" and end_b \"unterminated\", all four wires are tinned on end B.",
+          "Quantity 1–5000 per design, up to 40 designs per order."
+        ],
+        "pricing": {
+          "currency": "USD",
+          "from": 17,
+          "rule": "unit price = connector base + length × price_per_mm of the power gauge + right-angle ends + extras (− unterminated end B), then the order's volume discount.",
+          "volume_discounts": [
+            {
+              "min_harnesses": 10,
+              "discount": 0.05
+            },
+            {
+              "min_harnesses": 100,
+              "discount": 0.1
+            },
+            {
+              "min_harnesses": 1000,
+              "discount": 0.2
+            }
+          ],
+          "excludes": "Shipping (priced by weight and destination; chosen at checkout), sales tax where applicable, and import duties and taxes outside the US.",
+          "note": "Use quote_harness for the exact price; it is the same calculation checkout uses."
+        },
+        "fulfillment": {
+          "lead_time_business_days": 5,
+          "ships_to": "US and 55 more countries",
+          "ship_to_default": "US",
+          "shipping_zones": [
+            {
+              "zone": "us",
+              "label": "United States",
+              "countries": [
+                {
+                  "code": "US",
+                  "name": "United States"
+                }
+              ],
+              "services": [
+                {
+                  "label": "US Ground",
+                  "transit_business_days": {
+                    "min": 2,
+                    "max": 5
+                  },
+                  "from_price": 9,
+                  "up_to_lb": 1
+                },
+                {
+                  "label": "US Priority (2-3 days)",
+                  "transit_business_days": {
+                    "min": 2,
+                    "max": 3
+                  },
+                  "from_price": 14,
+                  "up_to_lb": 1
+                },
+                {
+                  "label": "US Next Day",
+                  "transit_business_days": {
+                    "min": 1,
+                    "max": 1
+                  },
+                  "from_price": 48,
+                  "up_to_lb": 1
+                },
+                {
+                  "label": "San Francisco Pickup",
+                  "transit_business_days": null,
+                  "from_price": 0,
+                  "up_to_lb": null
+                }
+              ]
+            },
+            {
+              "zone": "north-america",
+              "label": "Canada and Mexico",
+              "countries": [
+                {
+                  "code": "CA",
+                  "name": "Canada"
+                },
+                {
+                  "code": "MX",
+                  "name": "Mexico"
+                }
+              ],
+              "services": [
+                {
+                  "label": "International Tracked (UPS Worldwide Expedited)",
+                  "transit_business_days": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "from_price": 25,
+                  "up_to_lb": 1
+                }
+              ]
+            },
+            {
+              "zone": "europe",
+              "label": "Europe",
+              "countries": [
+                {
+                  "code": "AT",
+                  "name": "Austria"
+                },
+                {
+                  "code": "BE",
+                  "name": "Belgium"
+                },
+                {
+                  "code": "BG",
+                  "name": "Bulgaria"
+                },
+                {
+                  "code": "HR",
+                  "name": "Croatia"
+                },
+                {
+                  "code": "CY",
+                  "name": "Cyprus"
+                },
+                {
+                  "code": "CZ",
+                  "name": "Czechia"
+                },
+                {
+                  "code": "DK",
+                  "name": "Denmark"
+                },
+                {
+                  "code": "EE",
+                  "name": "Estonia"
+                },
+                {
+                  "code": "FI",
+                  "name": "Finland"
+                },
+                {
+                  "code": "FR",
+                  "name": "France"
+                },
+                {
+                  "code": "DE",
+                  "name": "Germany"
+                },
+                {
+                  "code": "GR",
+                  "name": "Greece"
+                },
+                {
+                  "code": "HU",
+                  "name": "Hungary"
+                },
+                {
+                  "code": "IE",
+                  "name": "Ireland"
+                },
+                {
+                  "code": "IT",
+                  "name": "Italy"
+                },
+                {
+                  "code": "LV",
+                  "name": "Latvia"
+                },
+                {
+                  "code": "LT",
+                  "name": "Lithuania"
+                },
+                {
+                  "code": "LU",
+                  "name": "Luxembourg"
+                },
+                {
+                  "code": "MT",
+                  "name": "Malta"
+                },
+                {
+                  "code": "NL",
+                  "name": "Netherlands"
+                },
+                {
+                  "code": "PL",
+                  "name": "Poland"
+                },
+                {
+                  "code": "PT",
+                  "name": "Portugal"
+                },
+                {
+                  "code": "RO",
+                  "name": "Romania"
+                },
+                {
+                  "code": "SK",
+                  "name": "Slovakia"
+                },
+                {
+                  "code": "SI",
+                  "name": "Slovenia"
+                },
+                {
+                  "code": "ES",
+                  "name": "Spain"
+                },
+                {
+                  "code": "SE",
+                  "name": "Sweden"
+                },
+                {
+                  "code": "GB",
+                  "name": "United Kingdom"
+                },
+                {
+                  "code": "NO",
+                  "name": "Norway"
+                },
+                {
+                  "code": "CH",
+                  "name": "Switzerland"
+                },
+                {
+                  "code": "IS",
+                  "name": "Iceland"
+                },
+                {
+                  "code": "LI",
+                  "name": "Liechtenstein"
+                }
+              ],
+              "services": [
+                {
+                  "label": "International Tracked (UPS Worldwide Expedited)",
+                  "transit_business_days": {
+                    "min": 4,
+                    "max": 6
+                  },
+                  "from_price": 28,
+                  "up_to_lb": 1
+                }
+              ]
+            },
+            {
+              "zone": "asia-pacific",
+              "label": "Asia-Pacific",
+              "countries": [
+                {
+                  "code": "AU",
+                  "name": "Australia"
+                },
+                {
+                  "code": "NZ",
+                  "name": "New Zealand"
+                },
+                {
+                  "code": "JP",
+                  "name": "Japan"
+                },
+                {
+                  "code": "KR",
+                  "name": "South Korea"
+                },
+                {
+                  "code": "SG",
+                  "name": "Singapore"
+                },
+                {
+                  "code": "TW",
+                  "name": "Taiwan"
+                },
+                {
+                  "code": "HK",
+                  "name": "Hong Kong SAR China"
+                },
+                {
+                  "code": "MY",
+                  "name": "Malaysia"
+                },
+                {
+                  "code": "TH",
+                  "name": "Thailand"
+                },
+                {
+                  "code": "PH",
+                  "name": "Philippines"
+                },
+                {
+                  "code": "IN",
+                  "name": "India"
+                }
+              ],
+              "services": [
+                {
+                  "label": "International Tracked (UPS Worldwide Expedited)",
+                  "transit_business_days": {
+                    "min": 3,
+                    "max": 6
+                  },
+                  "from_price": 44,
+                  "up_to_lb": 1
+                }
+              ]
+            },
+            {
+              "zone": "world",
+              "label": "Rest of world",
+              "countries": [
+                {
+                  "code": "IL",
+                  "name": "Israel"
+                },
+                {
+                  "code": "AE",
+                  "name": "United Arab Emirates"
+                },
+                {
+                  "code": "SA",
+                  "name": "Saudi Arabia"
+                },
+                {
+                  "code": "QA",
+                  "name": "Qatar"
+                },
+                {
+                  "code": "TR",
+                  "name": "Türkiye"
+                },
+                {
+                  "code": "ZA",
+                  "name": "South Africa"
+                },
+                {
+                  "code": "BR",
+                  "name": "Brazil"
+                },
+                {
+                  "code": "CL",
+                  "name": "Chile"
+                },
+                {
+                  "code": "CO",
+                  "name": "Colombia"
+                },
+                {
+                  "code": "CR",
+                  "name": "Costa Rica"
+                }
+              ],
+              "services": [
+                {
+                  "label": "International Tracked",
+                  "transit_business_days": {
+                    "min": 3,
+                    "max": 6
+                  },
+                  "from_price": 84,
+                  "up_to_lb": 1
+                }
+              ]
+            }
+          ],
+          "international": "Prices and shipping exclude import duties, taxes (VAT/GST) and carrier brokerage fees: for orders shipped outside the US, the buyer pays these to the carrier or customs on delivery. Shipped with a commercial invoice (HS code 8544.42) at the price paid. Pass ship_to to quote_harness for the exact shipping price.",
+          "testing": "100% continuity and insulation tested before it ships.",
+          "returns": "No returns: every wire harness is made to order to your spec, and continuity tested before it ships. If one arrives damaged or defective, email support@almond.bot with photos within 14 days of delivery and we'll repair or replace it.",
+          "damage_claim_days": 14
+        },
+        "contact": {
+          "email": "support@almond.bot",
+          "address": "Almond Robotics, 2325 3rd St, Unit 346, San Francisco, CA 94107, US"
+        },
+        "links": {
+          "configurator": "https://acornharness.com/#design",
+          "docs": "https://acornharness.com/developers",
+          "reference": "https://acornharness.com/llms-full.txt"
+        }
+      }
+    }
+  }
+}

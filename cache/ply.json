@@ -1,0 +1,2584 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "ply",
+  "url": "https://www.plyparts.com/mcp",
+  "server_info": {
+    "name": "ply 3D Printing",
+    "version": "1.1.0",
+    "title": "ply 3D Printing",
+    "websiteUrl": "https://www.plyparts.com",
+    "icons": [
+      {
+        "src": "https://www.plyparts.com/icon.png",
+        "mimeType": "image/png"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "make_part",
+      "description": "Build, check and price a custom 3D-printed part from exact sizes (mm): plate with holes, L-bracket, spacer/standoff, washer, or box with lid. Shows the part in 3D with its price and an Order button. Sizes left out use sensible defaults. Use again with new sizes or options when the customer asks for changes.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "template": {
+            "type": "string",
+            "enum": [
+              "plate",
+              "bracket",
+              "spacer",
+              "washer",
+              "box",
+              "tray",
+              "enclosure",
+              "tslot-bracket",
+              "tslot-plate",
+              "tslot-mount",
+              "tslot-cap",
+              "tslot-cover",
+              "tslot-panel",
+              "tslot-cable"
+            ],
+            "description": "plate = flat plate with holes; bracket = L-bracket; spacer = spacer/standoff; washer; box = box with optional lift-off lid, sized by the inside; tray = open tray / bin / organizer sized by the OUTSIDE (width, depth, height), optional compartments; for T-slot aluminum extrusion (pick its profile): tslot-bracket = corner bracket, tslot-plate = joining plate, tslot-mount = mounting plate (bolts into a slot + the customer's own holes), tslot-cap = end cap / foot, tslot-cover = slot cover, tslot-panel = panel clip, tslot-cable = cable clip"
+          },
+          "width": {
+            "description": "plate/bracket: width (mm)",
+            "type": "number"
+          },
+          "depth": {
+            "description": "plate: depth (mm)",
+            "type": "number"
+          },
+          "thickness": {
+            "description": "plate/bracket: thickness (mm)",
+            "type": "number"
+          },
+          "cornerRadius": {
+            "description": "plate: outside corner radius, 0 = square; box: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holePattern": {
+            "description": "plate: hole layout",
+            "type": "string",
+            "enum": [
+              "none",
+              "center",
+              "corners",
+              "grid"
+            ]
+          },
+          "holeDiameter": {
+            "description": "plate: diameter of the pattern holes; bracket: hole diameter (0 = no holes) (mm)",
+            "type": "number"
+          },
+          "holeInset": {
+            "description": "plate, corner holes: distance from each edge to the hole center (mm)",
+            "type": "number"
+          },
+          "gridColumns": {
+            "description": "plate, grid: hole columns",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "gridRows": {
+            "description": "plate, grid: hole rows",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "screw": {
+            "description": "plate/bracket/tslot-mount: the screw the holes are for (ply sizes them; omit or custom = use holeDiameter)",
+            "type": "string",
+            "enum": [
+              "custom",
+              "M1.6",
+              "M2",
+              "M2.5",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M8",
+              "M10",
+              "M12",
+              "#2",
+              "#4",
+              "#6",
+              "#8",
+              "#10",
+              "1/4",
+              "5/16",
+              "3/8",
+              "1/2"
+            ]
+          },
+          "board": {
+            "description": "plate/tslot-mount: a circuit board whose mounting holes ply places from the maker's drawing (rpi5 = Raspberry Pi 5, rpi4b = Raspberry Pi 4 Model B, rpi3bplus = Raspberry Pi 3 Model B+, rpizero2w = Raspberry Pi Zero 2 W / Zero W, pico = Raspberry Pi Pico, rpicam = Raspberry Pi Camera Module 3 / v2, uno = Arduino Uno (R3 / R4), mega = Arduino Mega 2560, jetson-orin-nano = NVIDIA Jetson Orin Nano Developer Kit, esp32-devkitc = Espressif ESP32-DevKitC V4, esp32-s3-devkitc = Espressif ESP32-S3-DevKitC-1 (v1.1), xiao-esp32s3 = Seeed Studio XIAO ESP32-S3, heltec-v4 = Heltec WiFi LoRa 32 V4, heltec-v3 = Heltec WiFi LoRa 32 V3, esp32-cam = AI-Thinker ESP32-CAM, ipi-smarc-rb5 = ADLINK I-Pi SMARC RB5 (I-Pi SMARC Plus carrier), esp32-devkit-v1-30 = ESP32 DevKit V1, 30 pins (generic), esp32-38-wide = ESP32 38-pin board, wide with 4 holes (generic), esp32-38-narrow = ESP32 38-pin board, narrow (fits most copies)); also give width/depth (hole pattern + 12 mm), screw and, on tslot-mount, standoffHeight",
+            "type": "string",
+            "enum": [
+              "none",
+              "rpi5",
+              "rpi4b",
+              "rpi3bplus",
+              "rpizero2w",
+              "pico",
+              "rpicam",
+              "uno",
+              "mega",
+              "jetson-orin-nano",
+              "esp32-devkitc",
+              "esp32-s3-devkitc",
+              "xiao-esp32s3",
+              "heltec-v4",
+              "heltec-v3",
+              "esp32-cam",
+              "ipi-smarc-rb5",
+              "esp32-devkit-v1-30",
+              "esp32-38-wide",
+              "esp32-38-narrow"
+            ]
+          },
+          "holeStyle": {
+            "description": "with screw: plain hole, screw threads into the plastic, counterbored, countersunk (flat head), hex nut pocket, or heat-set insert",
+            "type": "string",
+            "enum": [
+              "clearance",
+              "tap",
+              "counterbore",
+              "countersink",
+              "nut",
+              "insert"
+            ]
+          },
+          "extraHoles": {
+            "description": "plate: holes at exact spots, x/y = hole center in mm from the plate's center",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "diameter": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "diameter"
+              ]
+            }
+          },
+          "legA": {
+            "description": "bracket: base leg length (mm)",
+            "type": "number"
+          },
+          "legB": {
+            "description": "bracket: upright leg length (mm)",
+            "type": "number"
+          },
+          "innerRadius": {
+            "description": "bracket: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holesA": {
+            "description": "bracket: holes in the base leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "holesB": {
+            "description": "bracket: holes in the upright leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "outerDiameter": {
+            "description": "spacer/washer: outside diameter (hex: across the flats) (mm)",
+            "type": "number"
+          },
+          "innerDiameter": {
+            "description": "spacer/washer: hole diameter, 0 = solid spacer (mm)",
+            "type": "number"
+          },
+          "height": {
+            "description": "spacer: height; washer: thickness (mm)",
+            "type": "number"
+          },
+          "shape": {
+            "description": "spacer/washer: round or hex; tslot-plate: L, T, X, straight or gusset",
+            "type": "string",
+            "enum": [
+              "round",
+              "hex",
+              "L",
+              "T",
+              "X",
+              "straight",
+              "gusset"
+            ]
+          },
+          "innerWidth": {
+            "description": "box: inside width (mm)",
+            "type": "number"
+          },
+          "innerDepth": {
+            "description": "box: inside depth (mm)",
+            "type": "number"
+          },
+          "innerHeight": {
+            "description": "box: inside height (mm)",
+            "type": "number"
+          },
+          "wall": {
+            "description": "box: wall thickness (mm)",
+            "type": "number"
+          },
+          "lid": {
+            "description": "box: lid",
+            "type": "string",
+            "enum": [
+              "lift-off",
+              "none"
+            ]
+          },
+          "giftRibbon": {
+            "description": "box: a gift ribbon printed into the box and lid in a second color (ribbonColor); bow = ribbon plus a gift bow set into the lid (needs the lift-off lid, box at least 40 mm outside)",
+            "type": "string",
+            "enum": [
+              "none",
+              "ribbon",
+              "bow"
+            ]
+          },
+          "floor": {
+            "description": "tray: floor thickness (mm)",
+            "type": "number"
+          },
+          "compartmentsX": {
+            "description": "tray: compartments across (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "compartmentsY": {
+            "description": "tray: compartments front to back (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "drain": {
+            "description": "tray: drain holes through each compartment's floor",
+            "type": "string",
+            "enum": [
+              "none",
+              "holes"
+            ]
+          },
+          "drainDiameter": {
+            "description": "tray: drain hole size (mm)",
+            "type": "number"
+          },
+          "dripTray": {
+            "description": "tray: a drip tray it sits in (use with drain holes)",
+            "type": "string",
+            "enum": [
+              "none",
+              "yes"
+            ]
+          },
+          "dripHeight": {
+            "description": "tray: drip tray outside height (mm)",
+            "type": "number"
+          },
+          "pattern": {
+            "description": "tray: design pressed into the outside walls",
+            "type": "string",
+            "enum": [
+              "none",
+              "fluted",
+              "hex",
+              "diamond"
+            ]
+          },
+          "diameter": {
+            "description": "bow: how wide across (mm)",
+            "type": "number"
+          },
+          "ribbon": {
+            "description": "bow: ribbon thickness (mm)",
+            "type": "number"
+          },
+          "loops": {
+            "description": "bow: number of ribbon loops (5–12)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "layers": {
+            "description": "bow: one or two layers of loops",
+            "type": "string",
+            "enum": [
+              "one",
+              "two"
+            ]
+          },
+          "profile": {
+            "description": "T-slot parts: the extrusion (8020-10 = 80/20 10 series 1 in, 8020-15 = 15 series 1.5 in, m20 = 20 mm / 2020)",
+            "type": "string",
+            "enum": [
+              "8020-10",
+              "8020-15",
+              "m20"
+            ]
+          },
+          "holes": {
+            "description": "tslot-bracket: bolts per leg (1–4)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "span": {
+            "description": "tslot-bracket: one or two profiles wide",
+            "type": "string",
+            "enum": [
+              "single",
+              "double"
+            ]
+          },
+          "gusset": {
+            "description": "tslot-bracket: side gussets",
+            "type": "string",
+            "enum": [
+              "sides",
+              "none"
+            ]
+          },
+          "keys": {
+            "description": "tslot-bracket/mount/panel: alignment keys that sit in the slot",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "armA": {
+            "description": "tslot-plate: holes along the first arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "armB": {
+            "description": "tslot-plate: holes along the second arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotHoles": {
+            "description": "tslot-mount: bolts into the slot",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotOffset": {
+            "description": "tslot-mount: slot line from the plate's center, across (mm)",
+            "type": "number"
+          },
+          "plugDepth": {
+            "description": "tslot-cap: plug length into the slots (mm)",
+            "type": "number"
+          },
+          "centerHole": {
+            "description": "tslot-cap: hole to reach the end bolt",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "length": {
+            "description": "tslot-cover: length (mm)",
+            "type": "number"
+          },
+          "panelThickness": {
+            "description": "tslot-panel: panel thickness (mm)",
+            "type": "number"
+          },
+          "reach": {
+            "description": "tslot-panel: overlap onto the panel (mm)",
+            "type": "number"
+          },
+          "cableDiameter": {
+            "description": "tslot-cable: cable bundle diameter (mm)",
+            "type": "number"
+          },
+          "material": {
+            "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+            "type": "string"
+          },
+          "color": {
+            "description": "Color name, e.g. black, white, red (default black)",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Plastic parts only. Default balanced; strong for parts under load",
+            "type": "string",
+            "enum": [
+              "economy",
+              "balanced",
+              "strong",
+              "heavy"
+            ]
+          },
+          "quantity": {
+            "description": "How many (default 1)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "ribbonColor": {
+            "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template"
+        ]
+      }
+    },
+    {
+      "name": "price_file",
+      "description": "Price the customer's 3D file (STL, 3MF, STEP or OBJ) and show it in ply's card. Without a file, shows the card with an upload button (with sourceUrl: the model page to download it from). In ChatGPT, pass a file the customer attached. Pass `path` (from an earlier result) to change options for a file already priced.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "file": {
+            "description": "A 3D file the customer attached in this chat",
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "path": {
+            "description": "The file's ply path from an earlier price_file result",
+            "type": "string"
+          },
+          "fileName": {
+            "description": "The file's name, with a path",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "description": "The model page the customer picked (they download the file there and drop it in the card)",
+            "type": "string"
+          },
+          "sourceTitle": {
+            "description": "That model's name",
+            "type": "string"
+          },
+          "material": {
+            "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+            "type": "string"
+          },
+          "color": {
+            "description": "Color name, e.g. black, white, red (default black)",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Plastic parts only. Default balanced; strong for parts under load",
+            "type": "string",
+            "enum": [
+              "economy",
+              "balanced",
+              "strong",
+              "heavy"
+            ]
+          },
+          "quantity": {
+            "description": "How many (default 1)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "ribbonColor": {
+            "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+            "type": "string"
+          },
+          "process": {
+            "description": "fdm = plastic (default); resin = fine detail (miniatures, figurines, smooth looks)",
+            "type": "string",
+            "enum": [
+              "fdm",
+              "resin"
+            ]
+          },
+          "units": {
+            "description": "Units of an STL/OBJ file, which doesn't say (default mm). Use in if the part comes out 25x too small.",
+            "type": "string",
+            "enum": [
+              "mm",
+              "in"
+            ]
+          },
+          "sanding": {
+            "description": "Resin only: sanded finish",
+            "type": "boolean"
+          },
+          "coating": {
+            "description": "Resin only: coating (needs sanding)",
+            "type": "string",
+            "enum": [
+              "none",
+              "matte",
+              "gloss"
+            ]
+          },
+          "drawnTogether": {
+            "description": "Only when price_file listed groups of touching pieces: one answer per group, in its order",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "together",
+                "apart",
+                "trim",
+                "separate"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "price_model_link",
+      "description": "Show a 3D model's page in ply's card with an upload box: the customer opens the link, downloads the file (STL, 3MF, STEP or OBJ) and drops it in for an instant price. ply doesn't download models from any site itself.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The model's page"
+          },
+          "title": {
+            "description": "The model's name",
+            "type": "string"
+          },
+          "material": {
+            "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+            "type": "string"
+          },
+          "color": {
+            "description": "Color name, e.g. black, white, red (default black)",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Plastic parts only. Default balanced; strong for parts under load",
+            "type": "string",
+            "enum": [
+              "economy",
+              "balanced",
+              "strong",
+              "heavy"
+            ]
+          },
+          "quantity": {
+            "description": "How many (default 1)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "ribbonColor": {
+            "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+            "type": "string"
+          },
+          "process": {
+            "description": "fdm = plastic (default); resin = fine detail (miniatures, figurines, smooth looks)",
+            "type": "string",
+            "enum": [
+              "fdm",
+              "resin"
+            ]
+          },
+          "units": {
+            "description": "Units of an STL/OBJ file, which doesn't say (default mm). Use in if the part comes out 25x too small.",
+            "type": "string",
+            "enum": [
+              "mm",
+              "in"
+            ]
+          },
+          "sanding": {
+            "description": "Resin only: sanded finish",
+            "type": "boolean"
+          },
+          "coating": {
+            "description": "Resin only: coating (needs sanding)",
+            "type": "string",
+            "enum": [
+              "none",
+              "matte",
+              "gloss"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "find_models",
+      "description": "Search Printables for ready-made 3D models. Returns titles, designers and page links; the customer downloads their pick and drops it into ply's card.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for, e.g. 'milwaukee m18 battery holder'"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "recommend_material",
+      "description": "Run ply's material advisor (\"Help me choose\" on plyparts.com) for a part: it may ask up to 2 questions about how the part is used, then recommends a process, material, color and strength. Give either the part's ply `path` (a file) or its template and sizes (a built part).",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "use": {
+            "type": "string",
+            "description": "What the part is for, in the customer's words (where it's used, heat, water, loads, looks)"
+          },
+          "answers": {
+            "description": "The advisor's earlier questions and the customer's answers",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ]
+            }
+          },
+          "path": {
+            "description": "A file's ply path from price_file",
+            "type": "string"
+          },
+          "fileName": {
+            "description": "The file's name, as in price_file (it can tell the advisor what the part is)",
+            "type": "string"
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "plate",
+              "bracket",
+              "spacer",
+              "washer",
+              "box",
+              "tray",
+              "enclosure",
+              "tslot-bracket",
+              "tslot-plate",
+              "tslot-mount",
+              "tslot-cap",
+              "tslot-cover",
+              "tslot-panel",
+              "tslot-cable"
+            ],
+            "description": "plate = flat plate with holes; bracket = L-bracket; spacer = spacer/standoff; washer; box = box with optional lift-off lid, sized by the inside; tray = open tray / bin / organizer sized by the OUTSIDE (width, depth, height), optional compartments; for T-slot aluminum extrusion (pick its profile): tslot-bracket = corner bracket, tslot-plate = joining plate, tslot-mount = mounting plate (bolts into a slot + the customer's own holes), tslot-cap = end cap / foot, tslot-cover = slot cover, tslot-panel = panel clip, tslot-cable = cable clip"
+          },
+          "width": {
+            "description": "plate/bracket: width (mm)",
+            "type": "number"
+          },
+          "depth": {
+            "description": "plate: depth (mm)",
+            "type": "number"
+          },
+          "thickness": {
+            "description": "plate/bracket: thickness (mm)",
+            "type": "number"
+          },
+          "cornerRadius": {
+            "description": "plate: outside corner radius, 0 = square; box: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holePattern": {
+            "description": "plate: hole layout",
+            "type": "string",
+            "enum": [
+              "none",
+              "center",
+              "corners",
+              "grid"
+            ]
+          },
+          "holeDiameter": {
+            "description": "plate: diameter of the pattern holes; bracket: hole diameter (0 = no holes) (mm)",
+            "type": "number"
+          },
+          "holeInset": {
+            "description": "plate, corner holes: distance from each edge to the hole center (mm)",
+            "type": "number"
+          },
+          "gridColumns": {
+            "description": "plate, grid: hole columns",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "gridRows": {
+            "description": "plate, grid: hole rows",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "screw": {
+            "description": "plate/bracket/tslot-mount: the screw the holes are for (ply sizes them; omit or custom = use holeDiameter)",
+            "type": "string",
+            "enum": [
+              "custom",
+              "M1.6",
+              "M2",
+              "M2.5",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M8",
+              "M10",
+              "M12",
+              "#2",
+              "#4",
+              "#6",
+              "#8",
+              "#10",
+              "1/4",
+              "5/16",
+              "3/8",
+              "1/2"
+            ]
+          },
+          "board": {
+            "description": "plate/tslot-mount: a circuit board whose mounting holes ply places from the maker's drawing (rpi5 = Raspberry Pi 5, rpi4b = Raspberry Pi 4 Model B, rpi3bplus = Raspberry Pi 3 Model B+, rpizero2w = Raspberry Pi Zero 2 W / Zero W, pico = Raspberry Pi Pico, rpicam = Raspberry Pi Camera Module 3 / v2, uno = Arduino Uno (R3 / R4), mega = Arduino Mega 2560, jetson-orin-nano = NVIDIA Jetson Orin Nano Developer Kit, esp32-devkitc = Espressif ESP32-DevKitC V4, esp32-s3-devkitc = Espressif ESP32-S3-DevKitC-1 (v1.1), xiao-esp32s3 = Seeed Studio XIAO ESP32-S3, heltec-v4 = Heltec WiFi LoRa 32 V4, heltec-v3 = Heltec WiFi LoRa 32 V3, esp32-cam = AI-Thinker ESP32-CAM, ipi-smarc-rb5 = ADLINK I-Pi SMARC RB5 (I-Pi SMARC Plus carrier), esp32-devkit-v1-30 = ESP32 DevKit V1, 30 pins (generic), esp32-38-wide = ESP32 38-pin board, wide with 4 holes (generic), esp32-38-narrow = ESP32 38-pin board, narrow (fits most copies)); also give width/depth (hole pattern + 12 mm), screw and, on tslot-mount, standoffHeight",
+            "type": "string",
+            "enum": [
+              "none",
+              "rpi5",
+              "rpi4b",
+              "rpi3bplus",
+              "rpizero2w",
+              "pico",
+              "rpicam",
+              "uno",
+              "mega",
+              "jetson-orin-nano",
+              "esp32-devkitc",
+              "esp32-s3-devkitc",
+              "xiao-esp32s3",
+              "heltec-v4",
+              "heltec-v3",
+              "esp32-cam",
+              "ipi-smarc-rb5",
+              "esp32-devkit-v1-30",
+              "esp32-38-wide",
+              "esp32-38-narrow"
+            ]
+          },
+          "holeStyle": {
+            "description": "with screw: plain hole, screw threads into the plastic, counterbored, countersunk (flat head), hex nut pocket, or heat-set insert",
+            "type": "string",
+            "enum": [
+              "clearance",
+              "tap",
+              "counterbore",
+              "countersink",
+              "nut",
+              "insert"
+            ]
+          },
+          "extraHoles": {
+            "description": "plate: holes at exact spots, x/y = hole center in mm from the plate's center",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "diameter": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "diameter"
+              ]
+            }
+          },
+          "legA": {
+            "description": "bracket: base leg length (mm)",
+            "type": "number"
+          },
+          "legB": {
+            "description": "bracket: upright leg length (mm)",
+            "type": "number"
+          },
+          "innerRadius": {
+            "description": "bracket: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holesA": {
+            "description": "bracket: holes in the base leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "holesB": {
+            "description": "bracket: holes in the upright leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "outerDiameter": {
+            "description": "spacer/washer: outside diameter (hex: across the flats) (mm)",
+            "type": "number"
+          },
+          "innerDiameter": {
+            "description": "spacer/washer: hole diameter, 0 = solid spacer (mm)",
+            "type": "number"
+          },
+          "height": {
+            "description": "spacer: height; washer: thickness (mm)",
+            "type": "number"
+          },
+          "shape": {
+            "description": "spacer/washer: round or hex; tslot-plate: L, T, X, straight or gusset",
+            "type": "string",
+            "enum": [
+              "round",
+              "hex",
+              "L",
+              "T",
+              "X",
+              "straight",
+              "gusset"
+            ]
+          },
+          "innerWidth": {
+            "description": "box: inside width (mm)",
+            "type": "number"
+          },
+          "innerDepth": {
+            "description": "box: inside depth (mm)",
+            "type": "number"
+          },
+          "innerHeight": {
+            "description": "box: inside height (mm)",
+            "type": "number"
+          },
+          "wall": {
+            "description": "box: wall thickness (mm)",
+            "type": "number"
+          },
+          "lid": {
+            "description": "box: lid",
+            "type": "string",
+            "enum": [
+              "lift-off",
+              "none"
+            ]
+          },
+          "giftRibbon": {
+            "description": "box: a gift ribbon printed into the box and lid in a second color (ribbonColor); bow = ribbon plus a gift bow set into the lid (needs the lift-off lid, box at least 40 mm outside)",
+            "type": "string",
+            "enum": [
+              "none",
+              "ribbon",
+              "bow"
+            ]
+          },
+          "floor": {
+            "description": "tray: floor thickness (mm)",
+            "type": "number"
+          },
+          "compartmentsX": {
+            "description": "tray: compartments across (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "compartmentsY": {
+            "description": "tray: compartments front to back (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "drain": {
+            "description": "tray: drain holes through each compartment's floor",
+            "type": "string",
+            "enum": [
+              "none",
+              "holes"
+            ]
+          },
+          "drainDiameter": {
+            "description": "tray: drain hole size (mm)",
+            "type": "number"
+          },
+          "dripTray": {
+            "description": "tray: a drip tray it sits in (use with drain holes)",
+            "type": "string",
+            "enum": [
+              "none",
+              "yes"
+            ]
+          },
+          "dripHeight": {
+            "description": "tray: drip tray outside height (mm)",
+            "type": "number"
+          },
+          "pattern": {
+            "description": "tray: design pressed into the outside walls",
+            "type": "string",
+            "enum": [
+              "none",
+              "fluted",
+              "hex",
+              "diamond"
+            ]
+          },
+          "diameter": {
+            "description": "bow: how wide across (mm)",
+            "type": "number"
+          },
+          "ribbon": {
+            "description": "bow: ribbon thickness (mm)",
+            "type": "number"
+          },
+          "loops": {
+            "description": "bow: number of ribbon loops (5–12)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "layers": {
+            "description": "bow: one or two layers of loops",
+            "type": "string",
+            "enum": [
+              "one",
+              "two"
+            ]
+          },
+          "profile": {
+            "description": "T-slot parts: the extrusion (8020-10 = 80/20 10 series 1 in, 8020-15 = 15 series 1.5 in, m20 = 20 mm / 2020)",
+            "type": "string",
+            "enum": [
+              "8020-10",
+              "8020-15",
+              "m20"
+            ]
+          },
+          "holes": {
+            "description": "tslot-bracket: bolts per leg (1–4)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "span": {
+            "description": "tslot-bracket: one or two profiles wide",
+            "type": "string",
+            "enum": [
+              "single",
+              "double"
+            ]
+          },
+          "gusset": {
+            "description": "tslot-bracket: side gussets",
+            "type": "string",
+            "enum": [
+              "sides",
+              "none"
+            ]
+          },
+          "keys": {
+            "description": "tslot-bracket/mount/panel: alignment keys that sit in the slot",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "armA": {
+            "description": "tslot-plate: holes along the first arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "armB": {
+            "description": "tslot-plate: holes along the second arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotHoles": {
+            "description": "tslot-mount: bolts into the slot",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotOffset": {
+            "description": "tslot-mount: slot line from the plate's center, across (mm)",
+            "type": "number"
+          },
+          "plugDepth": {
+            "description": "tslot-cap: plug length into the slots (mm)",
+            "type": "number"
+          },
+          "centerHole": {
+            "description": "tslot-cap: hole to reach the end bolt",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "length": {
+            "description": "tslot-cover: length (mm)",
+            "type": "number"
+          },
+          "panelThickness": {
+            "description": "tslot-panel: panel thickness (mm)",
+            "type": "number"
+          },
+          "reach": {
+            "description": "tslot-panel: overlap onto the panel (mm)",
+            "type": "number"
+          },
+          "cableDiameter": {
+            "description": "tslot-cable: cable bundle diameter (mm)",
+            "type": "number"
+          }
+        },
+        "required": [
+          "use"
+        ]
+      }
+    },
+    {
+      "name": "order_part",
+      "description": "Put a part into a ply cart and get the link to finish the order on plyparts.com (shipping, payment, engineer review). Nothing is charged here. For a built part pass the same template, sizes and options; for a file pass its path and options.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "template": {
+            "type": "string",
+            "enum": [
+              "plate",
+              "bracket",
+              "spacer",
+              "washer",
+              "box",
+              "tray",
+              "enclosure",
+              "tslot-bracket",
+              "tslot-plate",
+              "tslot-mount",
+              "tslot-cap",
+              "tslot-cover",
+              "tslot-panel",
+              "tslot-cable"
+            ],
+            "description": "plate = flat plate with holes; bracket = L-bracket; spacer = spacer/standoff; washer; box = box with optional lift-off lid, sized by the inside; tray = open tray / bin / organizer sized by the OUTSIDE (width, depth, height), optional compartments; for T-slot aluminum extrusion (pick its profile): tslot-bracket = corner bracket, tslot-plate = joining plate, tslot-mount = mounting plate (bolts into a slot + the customer's own holes), tslot-cap = end cap / foot, tslot-cover = slot cover, tslot-panel = panel clip, tslot-cable = cable clip"
+          },
+          "width": {
+            "description": "plate/bracket: width (mm)",
+            "type": "number"
+          },
+          "depth": {
+            "description": "plate: depth (mm)",
+            "type": "number"
+          },
+          "thickness": {
+            "description": "plate/bracket: thickness (mm)",
+            "type": "number"
+          },
+          "cornerRadius": {
+            "description": "plate: outside corner radius, 0 = square; box: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holePattern": {
+            "description": "plate: hole layout",
+            "type": "string",
+            "enum": [
+              "none",
+              "center",
+              "corners",
+              "grid"
+            ]
+          },
+          "holeDiameter": {
+            "description": "plate: diameter of the pattern holes; bracket: hole diameter (0 = no holes) (mm)",
+            "type": "number"
+          },
+          "holeInset": {
+            "description": "plate, corner holes: distance from each edge to the hole center (mm)",
+            "type": "number"
+          },
+          "gridColumns": {
+            "description": "plate, grid: hole columns",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "gridRows": {
+            "description": "plate, grid: hole rows",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "screw": {
+            "description": "plate/bracket/tslot-mount: the screw the holes are for (ply sizes them; omit or custom = use holeDiameter)",
+            "type": "string",
+            "enum": [
+              "custom",
+              "M1.6",
+              "M2",
+              "M2.5",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M8",
+              "M10",
+              "M12",
+              "#2",
+              "#4",
+              "#6",
+              "#8",
+              "#10",
+              "1/4",
+              "5/16",
+              "3/8",
+              "1/2"
+            ]
+          },
+          "board": {
+            "description": "plate/tslot-mount: a circuit board whose mounting holes ply places from the maker's drawing (rpi5 = Raspberry Pi 5, rpi4b = Raspberry Pi 4 Model B, rpi3bplus = Raspberry Pi 3 Model B+, rpizero2w = Raspberry Pi Zero 2 W / Zero W, pico = Raspberry Pi Pico, rpicam = Raspberry Pi Camera Module 3 / v2, uno = Arduino Uno (R3 / R4), mega = Arduino Mega 2560, jetson-orin-nano = NVIDIA Jetson Orin Nano Developer Kit, esp32-devkitc = Espressif ESP32-DevKitC V4, esp32-s3-devkitc = Espressif ESP32-S3-DevKitC-1 (v1.1), xiao-esp32s3 = Seeed Studio XIAO ESP32-S3, heltec-v4 = Heltec WiFi LoRa 32 V4, heltec-v3 = Heltec WiFi LoRa 32 V3, esp32-cam = AI-Thinker ESP32-CAM, ipi-smarc-rb5 = ADLINK I-Pi SMARC RB5 (I-Pi SMARC Plus carrier), esp32-devkit-v1-30 = ESP32 DevKit V1, 30 pins (generic), esp32-38-wide = ESP32 38-pin board, wide with 4 holes (generic), esp32-38-narrow = ESP32 38-pin board, narrow (fits most copies)); also give width/depth (hole pattern + 12 mm), screw and, on tslot-mount, standoffHeight",
+            "type": "string",
+            "enum": [
+              "none",
+              "rpi5",
+              "rpi4b",
+              "rpi3bplus",
+              "rpizero2w",
+              "pico",
+              "rpicam",
+              "uno",
+              "mega",
+              "jetson-orin-nano",
+              "esp32-devkitc",
+              "esp32-s3-devkitc",
+              "xiao-esp32s3",
+              "heltec-v4",
+              "heltec-v3",
+              "esp32-cam",
+              "ipi-smarc-rb5",
+              "esp32-devkit-v1-30",
+              "esp32-38-wide",
+              "esp32-38-narrow"
+            ]
+          },
+          "holeStyle": {
+            "description": "with screw: plain hole, screw threads into the plastic, counterbored, countersunk (flat head), hex nut pocket, or heat-set insert",
+            "type": "string",
+            "enum": [
+              "clearance",
+              "tap",
+              "counterbore",
+              "countersink",
+              "nut",
+              "insert"
+            ]
+          },
+          "extraHoles": {
+            "description": "plate: holes at exact spots, x/y = hole center in mm from the plate's center",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "diameter": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "diameter"
+              ]
+            }
+          },
+          "legA": {
+            "description": "bracket: base leg length (mm)",
+            "type": "number"
+          },
+          "legB": {
+            "description": "bracket: upright leg length (mm)",
+            "type": "number"
+          },
+          "innerRadius": {
+            "description": "bracket: inside corner radius (mm)",
+            "type": "number"
+          },
+          "holesA": {
+            "description": "bracket: holes in the base leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "holesB": {
+            "description": "bracket: holes in the upright leg",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "outerDiameter": {
+            "description": "spacer/washer: outside diameter (hex: across the flats) (mm)",
+            "type": "number"
+          },
+          "innerDiameter": {
+            "description": "spacer/washer: hole diameter, 0 = solid spacer (mm)",
+            "type": "number"
+          },
+          "height": {
+            "description": "spacer: height; washer: thickness (mm)",
+            "type": "number"
+          },
+          "shape": {
+            "description": "spacer/washer: round or hex; tslot-plate: L, T, X, straight or gusset",
+            "type": "string",
+            "enum": [
+              "round",
+              "hex",
+              "L",
+              "T",
+              "X",
+              "straight",
+              "gusset"
+            ]
+          },
+          "innerWidth": {
+            "description": "box: inside width (mm)",
+            "type": "number"
+          },
+          "innerDepth": {
+            "description": "box: inside depth (mm)",
+            "type": "number"
+          },
+          "innerHeight": {
+            "description": "box: inside height (mm)",
+            "type": "number"
+          },
+          "wall": {
+            "description": "box: wall thickness (mm)",
+            "type": "number"
+          },
+          "lid": {
+            "description": "box: lid",
+            "type": "string",
+            "enum": [
+              "lift-off",
+              "none"
+            ]
+          },
+          "giftRibbon": {
+            "description": "box: a gift ribbon printed into the box and lid in a second color (ribbonColor); bow = ribbon plus a gift bow set into the lid (needs the lift-off lid, box at least 40 mm outside)",
+            "type": "string",
+            "enum": [
+              "none",
+              "ribbon",
+              "bow"
+            ]
+          },
+          "floor": {
+            "description": "tray: floor thickness (mm)",
+            "type": "number"
+          },
+          "compartmentsX": {
+            "description": "tray: compartments across (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "compartmentsY": {
+            "description": "tray: compartments front to back (1 = none)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "drain": {
+            "description": "tray: drain holes through each compartment's floor",
+            "type": "string",
+            "enum": [
+              "none",
+              "holes"
+            ]
+          },
+          "drainDiameter": {
+            "description": "tray: drain hole size (mm)",
+            "type": "number"
+          },
+          "dripTray": {
+            "description": "tray: a drip tray it sits in (use with drain holes)",
+            "type": "string",
+            "enum": [
+              "none",
+              "yes"
+            ]
+          },
+          "dripHeight": {
+            "description": "tray: drip tray outside height (mm)",
+            "type": "number"
+          },
+          "pattern": {
+            "description": "tray: design pressed into the outside walls",
+            "type": "string",
+            "enum": [
+              "none",
+              "fluted",
+              "hex",
+              "diamond"
+            ]
+          },
+          "diameter": {
+            "description": "bow: how wide across (mm)",
+            "type": "number"
+          },
+          "ribbon": {
+            "description": "bow: ribbon thickness (mm)",
+            "type": "number"
+          },
+          "loops": {
+            "description": "bow: number of ribbon loops (5–12)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "layers": {
+            "description": "bow: one or two layers of loops",
+            "type": "string",
+            "enum": [
+              "one",
+              "two"
+            ]
+          },
+          "profile": {
+            "description": "T-slot parts: the extrusion (8020-10 = 80/20 10 series 1 in, 8020-15 = 15 series 1.5 in, m20 = 20 mm / 2020)",
+            "type": "string",
+            "enum": [
+              "8020-10",
+              "8020-15",
+              "m20"
+            ]
+          },
+          "holes": {
+            "description": "tslot-bracket: bolts per leg (1–4)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "span": {
+            "description": "tslot-bracket: one or two profiles wide",
+            "type": "string",
+            "enum": [
+              "single",
+              "double"
+            ]
+          },
+          "gusset": {
+            "description": "tslot-bracket: side gussets",
+            "type": "string",
+            "enum": [
+              "sides",
+              "none"
+            ]
+          },
+          "keys": {
+            "description": "tslot-bracket/mount/panel: alignment keys that sit in the slot",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "armA": {
+            "description": "tslot-plate: holes along the first arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "armB": {
+            "description": "tslot-plate: holes along the second arm",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotHoles": {
+            "description": "tslot-mount: bolts into the slot",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slotOffset": {
+            "description": "tslot-mount: slot line from the plate's center, across (mm)",
+            "type": "number"
+          },
+          "plugDepth": {
+            "description": "tslot-cap: plug length into the slots (mm)",
+            "type": "number"
+          },
+          "centerHole": {
+            "description": "tslot-cap: hole to reach the end bolt",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "length": {
+            "description": "tslot-cover: length (mm)",
+            "type": "number"
+          },
+          "panelThickness": {
+            "description": "tslot-panel: panel thickness (mm)",
+            "type": "number"
+          },
+          "reach": {
+            "description": "tslot-panel: overlap onto the panel (mm)",
+            "type": "number"
+          },
+          "cableDiameter": {
+            "description": "tslot-cable: cable bundle diameter (mm)",
+            "type": "number"
+          },
+          "path": {
+            "description": "A file's ply path (from price_file)",
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "material": {
+            "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+            "type": "string"
+          },
+          "color": {
+            "description": "Color name, e.g. black, white, red (default black)",
+            "type": "string"
+          },
+          "strength": {
+            "description": "Plastic parts only. Default balanced; strong for parts under load",
+            "type": "string",
+            "enum": [
+              "economy",
+              "balanced",
+              "strong",
+              "heavy"
+            ]
+          },
+          "quantity": {
+            "description": "How many (default 1)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "ribbonColor": {
+            "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+            "type": "string"
+          },
+          "process": {
+            "description": "fdm = plastic (default); resin = fine detail (miniatures, figurines, smooth looks)",
+            "type": "string",
+            "enum": [
+              "fdm",
+              "resin"
+            ]
+          },
+          "units": {
+            "description": "Units of an STL/OBJ file, which doesn't say (default mm). Use in if the part comes out 25x too small.",
+            "type": "string",
+            "enum": [
+              "mm",
+              "in"
+            ]
+          },
+          "sanding": {
+            "description": "Resin only: sanded finish",
+            "type": "boolean"
+          },
+          "coating": {
+            "description": "Resin only: coating (needs sanding)",
+            "type": "string",
+            "enum": [
+              "none",
+              "matte",
+              "gloss"
+            ]
+          },
+          "drawnTogether": {
+            "description": "Only when price_file listed groups of touching pieces: one answer per group, in its order",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "together",
+                "apart",
+                "trim",
+                "separate"
+              ]
+            }
+          },
+          "thumb": {
+            "description": "Leave empty (the ply card fills in a picture).",
+            "type": "string",
+            "maxLength": 300000
+          }
+        }
+      }
+    },
+    {
+      "name": "price_cart",
+      "description": "Price a cart of several different parts at once (built parts from sizes and/or the customer's files, each with its own options and quantity). ply's card shows them in a grid with each part's picture, quantity, price and the total, and an Order button for all of them. Call again with the whole updated list after any change.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "parts": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "type": "string",
+                  "enum": [
+                    "plate",
+                    "bracket",
+                    "spacer",
+                    "washer",
+                    "box",
+                    "tray",
+                    "enclosure",
+                    "tslot-bracket",
+                    "tslot-plate",
+                    "tslot-mount",
+                    "tslot-cap",
+                    "tslot-cover",
+                    "tslot-panel",
+                    "tslot-cable"
+                  ],
+                  "description": "plate = flat plate with holes; bracket = L-bracket; spacer = spacer/standoff; washer; box = box with optional lift-off lid, sized by the inside; tray = open tray / bin / organizer sized by the OUTSIDE (width, depth, height), optional compartments; for T-slot aluminum extrusion (pick its profile): tslot-bracket = corner bracket, tslot-plate = joining plate, tslot-mount = mounting plate (bolts into a slot + the customer's own holes), tslot-cap = end cap / foot, tslot-cover = slot cover, tslot-panel = panel clip, tslot-cable = cable clip"
+                },
+                "width": {
+                  "description": "plate/bracket: width (mm)",
+                  "type": "number"
+                },
+                "depth": {
+                  "description": "plate: depth (mm)",
+                  "type": "number"
+                },
+                "thickness": {
+                  "description": "plate/bracket: thickness (mm)",
+                  "type": "number"
+                },
+                "cornerRadius": {
+                  "description": "plate: outside corner radius, 0 = square; box: inside corner radius (mm)",
+                  "type": "number"
+                },
+                "holePattern": {
+                  "description": "plate: hole layout",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "center",
+                    "corners",
+                    "grid"
+                  ]
+                },
+                "holeDiameter": {
+                  "description": "plate: diameter of the pattern holes; bracket: hole diameter (0 = no holes) (mm)",
+                  "type": "number"
+                },
+                "holeInset": {
+                  "description": "plate, corner holes: distance from each edge to the hole center (mm)",
+                  "type": "number"
+                },
+                "gridColumns": {
+                  "description": "plate, grid: hole columns",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "gridRows": {
+                  "description": "plate, grid: hole rows",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "screw": {
+                  "description": "plate/bracket/tslot-mount: the screw the holes are for (ply sizes them; omit or custom = use holeDiameter)",
+                  "type": "string",
+                  "enum": [
+                    "custom",
+                    "M1.6",
+                    "M2",
+                    "M2.5",
+                    "M3",
+                    "M4",
+                    "M5",
+                    "M6",
+                    "M8",
+                    "M10",
+                    "M12",
+                    "#2",
+                    "#4",
+                    "#6",
+                    "#8",
+                    "#10",
+                    "1/4",
+                    "5/16",
+                    "3/8",
+                    "1/2"
+                  ]
+                },
+                "board": {
+                  "description": "plate/tslot-mount: a circuit board whose mounting holes ply places from the maker's drawing (rpi5 = Raspberry Pi 5, rpi4b = Raspberry Pi 4 Model B, rpi3bplus = Raspberry Pi 3 Model B+, rpizero2w = Raspberry Pi Zero 2 W / Zero W, pico = Raspberry Pi Pico, rpicam = Raspberry Pi Camera Module 3 / v2, uno = Arduino Uno (R3 / R4), mega = Arduino Mega 2560, jetson-orin-nano = NVIDIA Jetson Orin Nano Developer Kit, esp32-devkitc = Espressif ESP32-DevKitC V4, esp32-s3-devkitc = Espressif ESP32-S3-DevKitC-1 (v1.1), xiao-esp32s3 = Seeed Studio XIAO ESP32-S3, heltec-v4 = Heltec WiFi LoRa 32 V4, heltec-v3 = Heltec WiFi LoRa 32 V3, esp32-cam = AI-Thinker ESP32-CAM, ipi-smarc-rb5 = ADLINK I-Pi SMARC RB5 (I-Pi SMARC Plus carrier), esp32-devkit-v1-30 = ESP32 DevKit V1, 30 pins (generic), esp32-38-wide = ESP32 38-pin board, wide with 4 holes (generic), esp32-38-narrow = ESP32 38-pin board, narrow (fits most copies)); also give width/depth (hole pattern + 12 mm), screw and, on tslot-mount, standoffHeight",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "rpi5",
+                    "rpi4b",
+                    "rpi3bplus",
+                    "rpizero2w",
+                    "pico",
+                    "rpicam",
+                    "uno",
+                    "mega",
+                    "jetson-orin-nano",
+                    "esp32-devkitc",
+                    "esp32-s3-devkitc",
+                    "xiao-esp32s3",
+                    "heltec-v4",
+                    "heltec-v3",
+                    "esp32-cam",
+                    "ipi-smarc-rb5",
+                    "esp32-devkit-v1-30",
+                    "esp32-38-wide",
+                    "esp32-38-narrow"
+                  ]
+                },
+                "holeStyle": {
+                  "description": "with screw: plain hole, screw threads into the plastic, counterbored, countersunk (flat head), hex nut pocket, or heat-set insert",
+                  "type": "string",
+                  "enum": [
+                    "clearance",
+                    "tap",
+                    "counterbore",
+                    "countersink",
+                    "nut",
+                    "insert"
+                  ]
+                },
+                "extraHoles": {
+                  "description": "plate: holes at exact spots, x/y = hole center in mm from the plate's center",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "diameter": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "diameter"
+                    ]
+                  }
+                },
+                "legA": {
+                  "description": "bracket: base leg length (mm)",
+                  "type": "number"
+                },
+                "legB": {
+                  "description": "bracket: upright leg length (mm)",
+                  "type": "number"
+                },
+                "innerRadius": {
+                  "description": "bracket: inside corner radius (mm)",
+                  "type": "number"
+                },
+                "holesA": {
+                  "description": "bracket: holes in the base leg",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "holesB": {
+                  "description": "bracket: holes in the upright leg",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "outerDiameter": {
+                  "description": "spacer/washer: outside diameter (hex: across the flats) (mm)",
+                  "type": "number"
+                },
+                "innerDiameter": {
+                  "description": "spacer/washer: hole diameter, 0 = solid spacer (mm)",
+                  "type": "number"
+                },
+                "height": {
+                  "description": "spacer: height; washer: thickness (mm)",
+                  "type": "number"
+                },
+                "shape": {
+                  "description": "spacer/washer: round or hex; tslot-plate: L, T, X, straight or gusset",
+                  "type": "string",
+                  "enum": [
+                    "round",
+                    "hex",
+                    "L",
+                    "T",
+                    "X",
+                    "straight",
+                    "gusset"
+                  ]
+                },
+                "innerWidth": {
+                  "description": "box: inside width (mm)",
+                  "type": "number"
+                },
+                "innerDepth": {
+                  "description": "box: inside depth (mm)",
+                  "type": "number"
+                },
+                "innerHeight": {
+                  "description": "box: inside height (mm)",
+                  "type": "number"
+                },
+                "wall": {
+                  "description": "box: wall thickness (mm)",
+                  "type": "number"
+                },
+                "lid": {
+                  "description": "box: lid",
+                  "type": "string",
+                  "enum": [
+                    "lift-off",
+                    "none"
+                  ]
+                },
+                "giftRibbon": {
+                  "description": "box: a gift ribbon printed into the box and lid in a second color (ribbonColor); bow = ribbon plus a gift bow set into the lid (needs the lift-off lid, box at least 40 mm outside)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "ribbon",
+                    "bow"
+                  ]
+                },
+                "floor": {
+                  "description": "tray: floor thickness (mm)",
+                  "type": "number"
+                },
+                "compartmentsX": {
+                  "description": "tray: compartments across (1 = none)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "compartmentsY": {
+                  "description": "tray: compartments front to back (1 = none)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "drain": {
+                  "description": "tray: drain holes through each compartment's floor",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "holes"
+                  ]
+                },
+                "drainDiameter": {
+                  "description": "tray: drain hole size (mm)",
+                  "type": "number"
+                },
+                "dripTray": {
+                  "description": "tray: a drip tray it sits in (use with drain holes)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "yes"
+                  ]
+                },
+                "dripHeight": {
+                  "description": "tray: drip tray outside height (mm)",
+                  "type": "number"
+                },
+                "pattern": {
+                  "description": "tray: design pressed into the outside walls",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "fluted",
+                    "hex",
+                    "diamond"
+                  ]
+                },
+                "diameter": {
+                  "description": "bow: how wide across (mm)",
+                  "type": "number"
+                },
+                "ribbon": {
+                  "description": "bow: ribbon thickness (mm)",
+                  "type": "number"
+                },
+                "loops": {
+                  "description": "bow: number of ribbon loops (5–12)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "layers": {
+                  "description": "bow: one or two layers of loops",
+                  "type": "string",
+                  "enum": [
+                    "one",
+                    "two"
+                  ]
+                },
+                "profile": {
+                  "description": "T-slot parts: the extrusion (8020-10 = 80/20 10 series 1 in, 8020-15 = 15 series 1.5 in, m20 = 20 mm / 2020)",
+                  "type": "string",
+                  "enum": [
+                    "8020-10",
+                    "8020-15",
+                    "m20"
+                  ]
+                },
+                "holes": {
+                  "description": "tslot-bracket: bolts per leg (1–4)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "span": {
+                  "description": "tslot-bracket: one or two profiles wide",
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "double"
+                  ]
+                },
+                "gusset": {
+                  "description": "tslot-bracket: side gussets",
+                  "type": "string",
+                  "enum": [
+                    "sides",
+                    "none"
+                  ]
+                },
+                "keys": {
+                  "description": "tslot-bracket/mount/panel: alignment keys that sit in the slot",
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no"
+                  ]
+                },
+                "armA": {
+                  "description": "tslot-plate: holes along the first arm",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "armB": {
+                  "description": "tslot-plate: holes along the second arm",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "slotHoles": {
+                  "description": "tslot-mount: bolts into the slot",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "slotOffset": {
+                  "description": "tslot-mount: slot line from the plate's center, across (mm)",
+                  "type": "number"
+                },
+                "plugDepth": {
+                  "description": "tslot-cap: plug length into the slots (mm)",
+                  "type": "number"
+                },
+                "centerHole": {
+                  "description": "tslot-cap: hole to reach the end bolt",
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no"
+                  ]
+                },
+                "length": {
+                  "description": "tslot-cover: length (mm)",
+                  "type": "number"
+                },
+                "panelThickness": {
+                  "description": "tslot-panel: panel thickness (mm)",
+                  "type": "number"
+                },
+                "reach": {
+                  "description": "tslot-panel: overlap onto the panel (mm)",
+                  "type": "number"
+                },
+                "cableDiameter": {
+                  "description": "tslot-cable: cable bundle diameter (mm)",
+                  "type": "number"
+                },
+                "path": {
+                  "description": "A file's ply path (from price_file)",
+                  "type": "string"
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "material": {
+                  "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+                  "type": "string"
+                },
+                "color": {
+                  "description": "Color name, e.g. black, white, red (default black)",
+                  "type": "string"
+                },
+                "strength": {
+                  "description": "Plastic parts only. Default balanced; strong for parts under load",
+                  "type": "string",
+                  "enum": [
+                    "economy",
+                    "balanced",
+                    "strong",
+                    "heavy"
+                  ]
+                },
+                "quantity": {
+                  "description": "How many (default 1)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ribbonColor": {
+                  "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+                  "type": "string"
+                },
+                "process": {
+                  "description": "fdm = plastic (default); resin = fine detail (miniatures, figurines, smooth looks)",
+                  "type": "string",
+                  "enum": [
+                    "fdm",
+                    "resin"
+                  ]
+                },
+                "units": {
+                  "description": "Units of an STL/OBJ file, which doesn't say (default mm). Use in if the part comes out 25x too small.",
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "in"
+                  ]
+                },
+                "sanding": {
+                  "description": "Resin only: sanded finish",
+                  "type": "boolean"
+                },
+                "coating": {
+                  "description": "Resin only: coating (needs sanding)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "matte",
+                    "gloss"
+                  ]
+                }
+              }
+            },
+            "description": "Every part in the cart (up to 40): a built part (template + sizes) or a file (path from price_file), each with its own material, color, strength and quantity"
+          }
+        },
+        "required": [
+          "parts"
+        ]
+      }
+    },
+    {
+      "name": "order_cart",
+      "description": "Put every part from price_cart into one ply cart and get the link to finish the order on plyparts.com (shipping, payment, engineer review). Pass the same parts list. Nothing is charged here.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "parts": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "type": "string",
+                  "enum": [
+                    "plate",
+                    "bracket",
+                    "spacer",
+                    "washer",
+                    "box",
+                    "tray",
+                    "enclosure",
+                    "tslot-bracket",
+                    "tslot-plate",
+                    "tslot-mount",
+                    "tslot-cap",
+                    "tslot-cover",
+                    "tslot-panel",
+                    "tslot-cable"
+                  ],
+                  "description": "plate = flat plate with holes; bracket = L-bracket; spacer = spacer/standoff; washer; box = box with optional lift-off lid, sized by the inside; tray = open tray / bin / organizer sized by the OUTSIDE (width, depth, height), optional compartments; for T-slot aluminum extrusion (pick its profile): tslot-bracket = corner bracket, tslot-plate = joining plate, tslot-mount = mounting plate (bolts into a slot + the customer's own holes), tslot-cap = end cap / foot, tslot-cover = slot cover, tslot-panel = panel clip, tslot-cable = cable clip"
+                },
+                "width": {
+                  "description": "plate/bracket: width (mm)",
+                  "type": "number"
+                },
+                "depth": {
+                  "description": "plate: depth (mm)",
+                  "type": "number"
+                },
+                "thickness": {
+                  "description": "plate/bracket: thickness (mm)",
+                  "type": "number"
+                },
+                "cornerRadius": {
+                  "description": "plate: outside corner radius, 0 = square; box: inside corner radius (mm)",
+                  "type": "number"
+                },
+                "holePattern": {
+                  "description": "plate: hole layout",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "center",
+                    "corners",
+                    "grid"
+                  ]
+                },
+                "holeDiameter": {
+                  "description": "plate: diameter of the pattern holes; bracket: hole diameter (0 = no holes) (mm)",
+                  "type": "number"
+                },
+                "holeInset": {
+                  "description": "plate, corner holes: distance from each edge to the hole center (mm)",
+                  "type": "number"
+                },
+                "gridColumns": {
+                  "description": "plate, grid: hole columns",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "gridRows": {
+                  "description": "plate, grid: hole rows",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "screw": {
+                  "description": "plate/bracket/tslot-mount: the screw the holes are for (ply sizes them; omit or custom = use holeDiameter)",
+                  "type": "string",
+                  "enum": [
+                    "custom",
+                    "M1.6",
+                    "M2",
+                    "M2.5",
+                    "M3",
+                    "M4",
+                    "M5",
+                    "M6",
+                    "M8",
+                    "M10",
+                    "M12",
+                    "#2",
+                    "#4",
+                    "#6",
+                    "#8",
+                    "#10",
+                    "1/4",
+                    "5/16",
+                    "3/8",
+                    "1/2"
+                  ]
+                },
+                "board": {
+                  "description": "plate/tslot-mount: a circuit board whose mounting holes ply places from the maker's drawing (rpi5 = Raspberry Pi 5, rpi4b = Raspberry Pi 4 Model B, rpi3bplus = Raspberry Pi 3 Model B+, rpizero2w = Raspberry Pi Zero 2 W / Zero W, pico = Raspberry Pi Pico, rpicam = Raspberry Pi Camera Module 3 / v2, uno = Arduino Uno (R3 / R4), mega = Arduino Mega 2560, jetson-orin-nano = NVIDIA Jetson Orin Nano Developer Kit, esp32-devkitc = Espressif ESP32-DevKitC V4, esp32-s3-devkitc = Espressif ESP32-S3-DevKitC-1 (v1.1), xiao-esp32s3 = Seeed Studio XIAO ESP32-S3, heltec-v4 = Heltec WiFi LoRa 32 V4, heltec-v3 = Heltec WiFi LoRa 32 V3, esp32-cam = AI-Thinker ESP32-CAM, ipi-smarc-rb5 = ADLINK I-Pi SMARC RB5 (I-Pi SMARC Plus carrier), esp32-devkit-v1-30 = ESP32 DevKit V1, 30 pins (generic), esp32-38-wide = ESP32 38-pin board, wide with 4 holes (generic), esp32-38-narrow = ESP32 38-pin board, narrow (fits most copies)); also give width/depth (hole pattern + 12 mm), screw and, on tslot-mount, standoffHeight",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "rpi5",
+                    "rpi4b",
+                    "rpi3bplus",
+                    "rpizero2w",
+                    "pico",
+                    "rpicam",
+                    "uno",
+                    "mega",
+                    "jetson-orin-nano",
+                    "esp32-devkitc",
+                    "esp32-s3-devkitc",
+                    "xiao-esp32s3",
+                    "heltec-v4",
+                    "heltec-v3",
+                    "esp32-cam",
+                    "ipi-smarc-rb5",
+                    "esp32-devkit-v1-30",
+                    "esp32-38-wide",
+                    "esp32-38-narrow"
+                  ]
+                },
+                "holeStyle": {
+                  "description": "with screw: plain hole, screw threads into the plastic, counterbored, countersunk (flat head), hex nut pocket, or heat-set insert",
+                  "type": "string",
+                  "enum": [
+                    "clearance",
+                    "tap",
+                    "counterbore",
+                    "countersink",
+                    "nut",
+                    "insert"
+                  ]
+                },
+                "extraHoles": {
+                  "description": "plate: holes at exact spots, x/y = hole center in mm from the plate's center",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "diameter": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "diameter"
+                    ]
+                  }
+                },
+                "legA": {
+                  "description": "bracket: base leg length (mm)",
+                  "type": "number"
+                },
+                "legB": {
+                  "description": "bracket: upright leg length (mm)",
+                  "type": "number"
+                },
+                "innerRadius": {
+                  "description": "bracket: inside corner radius (mm)",
+                  "type": "number"
+                },
+                "holesA": {
+                  "description": "bracket: holes in the base leg",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "holesB": {
+                  "description": "bracket: holes in the upright leg",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "outerDiameter": {
+                  "description": "spacer/washer: outside diameter (hex: across the flats) (mm)",
+                  "type": "number"
+                },
+                "innerDiameter": {
+                  "description": "spacer/washer: hole diameter, 0 = solid spacer (mm)",
+                  "type": "number"
+                },
+                "height": {
+                  "description": "spacer: height; washer: thickness (mm)",
+                  "type": "number"
+                },
+                "shape": {
+                  "description": "spacer/washer: round or hex; tslot-plate: L, T, X, straight or gusset",
+                  "type": "string",
+                  "enum": [
+                    "round",
+                    "hex",
+                    "L",
+                    "T",
+                    "X",
+                    "straight",
+                    "gusset"
+                  ]
+                },
+                "innerWidth": {
+                  "description": "box: inside width (mm)",
+                  "type": "number"
+                },
+                "innerDepth": {
+                  "description": "box: inside depth (mm)",
+                  "type": "number"
+                },
+                "innerHeight": {
+                  "description": "box: inside height (mm)",
+                  "type": "number"
+                },
+                "wall": {
+                  "description": "box: wall thickness (mm)",
+                  "type": "number"
+                },
+                "lid": {
+                  "description": "box: lid",
+                  "type": "string",
+                  "enum": [
+                    "lift-off",
+                    "none"
+                  ]
+                },
+                "giftRibbon": {
+                  "description": "box: a gift ribbon printed into the box and lid in a second color (ribbonColor); bow = ribbon plus a gift bow set into the lid (needs the lift-off lid, box at least 40 mm outside)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "ribbon",
+                    "bow"
+                  ]
+                },
+                "floor": {
+                  "description": "tray: floor thickness (mm)",
+                  "type": "number"
+                },
+                "compartmentsX": {
+                  "description": "tray: compartments across (1 = none)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "compartmentsY": {
+                  "description": "tray: compartments front to back (1 = none)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "drain": {
+                  "description": "tray: drain holes through each compartment's floor",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "holes"
+                  ]
+                },
+                "drainDiameter": {
+                  "description": "tray: drain hole size (mm)",
+                  "type": "number"
+                },
+                "dripTray": {
+                  "description": "tray: a drip tray it sits in (use with drain holes)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "yes"
+                  ]
+                },
+                "dripHeight": {
+                  "description": "tray: drip tray outside height (mm)",
+                  "type": "number"
+                },
+                "pattern": {
+                  "description": "tray: design pressed into the outside walls",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "fluted",
+                    "hex",
+                    "diamond"
+                  ]
+                },
+                "diameter": {
+                  "description": "bow: how wide across (mm)",
+                  "type": "number"
+                },
+                "ribbon": {
+                  "description": "bow: ribbon thickness (mm)",
+                  "type": "number"
+                },
+                "loops": {
+                  "description": "bow: number of ribbon loops (5–12)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "layers": {
+                  "description": "bow: one or two layers of loops",
+                  "type": "string",
+                  "enum": [
+                    "one",
+                    "two"
+                  ]
+                },
+                "profile": {
+                  "description": "T-slot parts: the extrusion (8020-10 = 80/20 10 series 1 in, 8020-15 = 15 series 1.5 in, m20 = 20 mm / 2020)",
+                  "type": "string",
+                  "enum": [
+                    "8020-10",
+                    "8020-15",
+                    "m20"
+                  ]
+                },
+                "holes": {
+                  "description": "tslot-bracket: bolts per leg (1–4)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "span": {
+                  "description": "tslot-bracket: one or two profiles wide",
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "double"
+                  ]
+                },
+                "gusset": {
+                  "description": "tslot-bracket: side gussets",
+                  "type": "string",
+                  "enum": [
+                    "sides",
+                    "none"
+                  ]
+                },
+                "keys": {
+                  "description": "tslot-bracket/mount/panel: alignment keys that sit in the slot",
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no"
+                  ]
+                },
+                "armA": {
+                  "description": "tslot-plate: holes along the first arm",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "armB": {
+                  "description": "tslot-plate: holes along the second arm",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "slotHoles": {
+                  "description": "tslot-mount: bolts into the slot",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "slotOffset": {
+                  "description": "tslot-mount: slot line from the plate's center, across (mm)",
+                  "type": "number"
+                },
+                "plugDepth": {
+                  "description": "tslot-cap: plug length into the slots (mm)",
+                  "type": "number"
+                },
+                "centerHole": {
+                  "description": "tslot-cap: hole to reach the end bolt",
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no"
+                  ]
+                },
+                "length": {
+                  "description": "tslot-cover: length (mm)",
+                  "type": "number"
+                },
+                "panelThickness": {
+                  "description": "tslot-panel: panel thickness (mm)",
+                  "type": "number"
+                },
+                "reach": {
+                  "description": "tslot-panel: overlap onto the panel (mm)",
+                  "type": "number"
+                },
+                "cableDiameter": {
+                  "description": "tslot-cable: cable bundle diameter (mm)",
+                  "type": "number"
+                },
+                "path": {
+                  "description": "A file's ply path (from price_file)",
+                  "type": "string"
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "material": {
+                  "description": "Material name or id, e.g. PLA, PETG, ASA, TPU (default PLA).",
+                  "type": "string"
+                },
+                "color": {
+                  "description": "Color name, e.g. black, white, red (default black)",
+                  "type": "string"
+                },
+                "strength": {
+                  "description": "Plastic parts only. Default balanced; strong for parts under load",
+                  "type": "string",
+                  "enum": [
+                    "economy",
+                    "balanced",
+                    "strong",
+                    "heavy"
+                  ]
+                },
+                "quantity": {
+                  "description": "How many (default 1)",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ribbonColor": {
+                  "description": "Box with a gift ribbon: the ribbon and bow color, same material (e.g. Crimson Red Sparkle, Good as Gold). Default: the part's color",
+                  "type": "string"
+                },
+                "process": {
+                  "description": "fdm = plastic (default); resin = fine detail (miniatures, figurines, smooth looks)",
+                  "type": "string",
+                  "enum": [
+                    "fdm",
+                    "resin"
+                  ]
+                },
+                "units": {
+                  "description": "Units of an STL/OBJ file, which doesn't say (default mm). Use in if the part comes out 25x too small.",
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "in"
+                  ]
+                },
+                "sanding": {
+                  "description": "Resin only: sanded finish",
+                  "type": "boolean"
+                },
+                "coating": {
+                  "description": "Resin only: coating (needs sanding)",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "matte",
+                    "gloss"
+                  ]
+                }
+              }
+            },
+            "description": "Every part in the cart (up to 40): a built part (template + sizes) or a file (path from price_file), each with its own material, color, strength and quantity"
+          },
+          "thumbs": {
+            "description": "Leave empty (the ply card fills in pictures).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300000
+            }
+          }
+        },
+        "required": [
+          "parts"
+        ]
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "The materials, colors and strength levels ply prints custom parts in, with what each material is good for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "capabilities": {}
+}

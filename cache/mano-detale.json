@@ -1,0 +1,93 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "mano-detale",
+  "url": "https://www.manodetale.lt/api/mcp",
+  "server_info": {
+    "name": "manodetale-pricing",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "get_print_options",
+      "description": "List current material and colour IDs, stock, layer heights (mm), infill percentages, build volume and custom quote limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_uploaded_model",
+      "description": "Upload actual STL, OBJ or 3MF bytes as base64 and get a preliminary EUR print price before shipping. Omitted options use store defaults. The MCP quote tool writes your file to a temporary, isolated sandbox and requests its deletion after processing.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "File name with the original extension."
+          },
+          "fileBase64": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 4194304,
+            "format": "base64",
+            "contentEncoding": "base64",
+            "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$",
+            "description": "Standard padded base64 of the file, up to 3 MiB before encoding."
+          },
+          "options": {
+            "description": "Use materialId, colorId and other values from get_print_options.",
+            "type": "object",
+            "properties": {
+              "materialId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "colorId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "extraColorIds": {
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "layerHeight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "infillPercent": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 100
+              },
+              "supports": {
+                "type": "boolean"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999
+              },
+              "scalePercent": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 2540
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "fileName",
+          "fileBase64"
+        ]
+      }
+    }
+  ],
+  "capabilities": {}
+}

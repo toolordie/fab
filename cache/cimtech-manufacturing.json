@@ -1,0 +1,118 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "cimtech-manufacturing",
+  "url": "https://mcp.cimtechmanufacturing.com/mcp",
+  "server_info": {
+    "name": "cimtech-mcp",
+    "version": "1.0.0",
+    "title": "Cimtech Manufacturing",
+    "websiteUrl": "https://www.cimtechmanufacturing.com"
+  },
+  "tools": [
+    {
+      "name": "get_company_info",
+      "description": "Who Cimtech Manufacturing is, where it is, and how to reach its team.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_capabilities",
+      "description": "Cimtech's manufacturing services, the industries it serves, and its process from design to delivery.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_checklist",
+      "description": "What to gather before asking for a manufacturing quote, so the team can price the part without a long back-and-forth.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "request_quote",
+      "description": "Emails the person's project to Cimtech's team, who reply by email with a quote or questions. Only call it after the person has asked for a quote and confirmed their name, email and project details.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "The person's full name."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "description": "Where Cimtech should reply."
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "projectDetails": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 4000,
+            "description": "What the part is, dimensions with units, tolerances, finish and anything else from quote_checklist."
+          },
+          "material": {
+            "description": "Material and grade, if known.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "quantity": {
+            "description": "How many, e.g. \"5 prototypes, then 500 a year\".",
+            "type": "string",
+            "maxLength": 200
+          },
+          "neededBy": {
+            "description": "When the parts are needed.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "hasFiles": {
+            "default": false,
+            "description": "True if the person has drawings or CAD files to send after.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "projectDetails"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_company_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Cimtech Manufacturing is a precision machine shop and metal fabricator in Provo, Utah, founded in 1988 by Saul Siney Sosa. It takes parts from CAD design through prototyping to production runs, and is committed to American manufacturing.\nAddress: 744 S 100 E, Provo, UT 84606\nPhone: (801) 373-6813\nEmail: purchasing@gatehardware.com\nWebsite: https://www.cimtechmanufacturing.com\nQuote requests with drawings or CAD files: https://www.cimtechmanufacturing.com/quote"
+        }
+      ]
+    },
+    "list_capabilities": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Services:\n- CNC machining: Multi-axis precision machining, with tolerances down to ±0.0001\".\n- Metal fabrication: Cutting, forming and welding for complex assemblies.\n- CAD/CAM solutions: Design, modeling and manufacturing engineering.\n- Quality control: Inspection processes with CMM verification.\n- Rapid prototyping: Fast-turnaround prototypes for design validation and iteration.\n- Production runs: From pilot runs to high-volume production.\n\nIndustries served:\n- Aerospace: Precision components for commercial and defense applications.\n- Industrial: Heavy equipment parts and specialized manufacturing.\n- Medical: Medical device components and instruments.\n- Automotive: Performance parts and custom fabrication.\n- Construction: Structural components and specialized construction equipment.\n- Technology: Precision housings and thermal management parts.\n\nProcess:\n1. Design and planning: CAD modeling, material selection and manufacturing strategy.\n2. Prototyping: prototypes to validate and test the design.\n3. Manufacturing: CNC machining and fabrication with quality checkpoints.\n4. Inspection and delivery: final inspection, documentation and shipment.\n\nFor anything not listed (a specific material, machine size or certification), ask the team with request_quote or by phone."
+        }
+      ]
+    }
+  }
+}

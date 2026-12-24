@@ -1,0 +1,62 @@
+name: Poll Official Shop MCPs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - shops.yaml
+  schedule:
+    # Run every 6 hours at minute 17 to avoid top-of-hour traffic spikes
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_write:
+        description: "Force rewrite of status.json, directory.json, and cache/ even without diffs"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: poll-official-mcps
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate shops.yaml
+        run: python scripts/validate.py
+
+      - name: Poll MCP endpoints and refresh generated files
+        env:
+          FORCE_WRITE: ${{ inputs.force_write }}
+        run: |
+          if [ "$FORCE_WRITE" = "true" ]; then
+            python scripts/poll.py --write --force-write
+          else
+            python scripts/poll.py --write
+          fi
+
+      - name: Commit changes if status, tools, or cache changed
+        run: |
+          if [ -z "$(git status --porcelain status.json directory.json README.md cache)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "toolordie-bot"
+          git config user.email "bot@toolordie.org"
+          git add status.json directory.json README.md cache
+          git commit -m "chore: refresh live MCP status, tools, and cache"
+          git push

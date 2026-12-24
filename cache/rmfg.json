@@ -1,0 +1,3953 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "rmfg",
+  "url": "https://api.rmfg.com/mcp",
+  "server_info": {
+    "name": "rmfg",
+    "version": "0.2.0"
+  },
+  "tools": [
+    {
+      "name": "submit_feedback",
+      "description": "Send feedback about an API/MCP bug or improvement so we can look into it. Include reproduction steps, expected and actual behavior, and a proposed fix when known. Never include credentials, private URLs, customer files or transcripts. Returns confirmation that we received your feedback. Reuse operation_key for identical retries only; at most five new reports per hour.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "actual_behavior": {
+                "maxLength": 2000,
+                "minLength": 5,
+                "title": "Actual Behavior",
+                "type": "string"
+              },
+              "category": {
+                "default": "bug",
+                "enum": [
+                  "bug",
+                  "improvement"
+                ],
+                "title": "Category",
+                "type": "string"
+              },
+              "description": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "title": "Description",
+                "type": "string"
+              },
+              "expected_behavior": {
+                "maxLength": 2000,
+                "minLength": 5,
+                "title": "Expected Behavior",
+                "type": "string"
+              },
+              "operation": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Operation",
+                "type": "string"
+              },
+              "proposed_fix": {
+                "anyOf": [
+                  {
+                    "maxLength": 4000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Proposed Fix"
+              },
+              "reproduction_steps": {
+                "maxLength": 4000,
+                "minLength": 10,
+                "title": "Reproduction Steps",
+                "type": "string"
+              },
+              "request_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Request Id"
+              },
+              "surface": {
+                "enum": [
+                  "api",
+                  "mcp"
+                ],
+                "title": "Surface",
+                "type": "string"
+              },
+              "title": {
+                "maxLength": 160,
+                "minLength": 5,
+                "title": "Title",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "surface",
+              "operation",
+              "description",
+              "reproduction_steps",
+              "expected_behavior",
+              "actual_behavior"
+            ],
+            "title": "V1FeedbackRequest",
+            "type": "object"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "request",
+          "operation_key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "connect_account",
+      "description": "Sign this client in to the customer's RMFG account. Not needed to quote or to prepare a cart. Use it when the customer already has an account, or wants order tracking and review links here. Without an account on this connection the server answers 401 and your client opens RMFG sign-in; call it again afterwards. Pass project_key to save a temporary project to the account, keeping its design, quote and cart IDs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_agent_guidance",
+      "description": "Read the RMFG agent rules and workflow. Call once before quoting or ordering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "begin_project",
+      "description": "Start quoting with no signup. Returns a private project key. Pass it as project_key on later tools, or send Authorization: Bearer <key>. The key can upload, quote, choose shipping, and prepare a cart. It cannot pay or place an order. The customer needs one link, cart_url from create_checkout: they sign in there and pay, or save the parts for later, and the project is saved to their account. Call once per job and reuse the key. Do not call this when an account is already connected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Short name for the temporary project."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_docs",
+      "description": "Search the live rmfg.com documentation: materials, thicknesses, tolerances, part size limits, services, lead times, shipping, tax exemption and policies. Returns page URLs with excerpts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_doc",
+      "description": "Read one public rmfg.com page as Markdown, by URL or path from search_docs. For all manufacturing limits before upload, read /docs/manufacturing-rules.txt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_catalog",
+      "description": "Find material, finish, or hardware catalog IDs. Fetches all pages before filtering by text. Catalog availability does not replace per-design DFM checks. For a temporary project, pass project_key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "catalog": {
+            "type": "string",
+            "enum": [
+              "materials",
+              "tube_profiles",
+              "finishes",
+              "powder_coat_colors",
+              "taps",
+              "studs",
+              "nuts",
+              "standoffs"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "catalog"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "prepare_upload",
+      "description": "Prepare a 15-minute STEP upload. For no-signup quoting, pass the project_key from begin_project so the file belongs to that project. Upload raw file bytes to upload_url using upload_headers, or show browser_upload_url to the user. Never put STEP bytes or base64 in tool arguments. Then call inspect_design with design_id. This server cannot read your local file path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Create a short-lived, owner-bound upload capability for one STEP file.",
+            "properties": {
+              "filename": {
+                "description": "STEP/STP basename, without directories.",
+                "maxLength": 255,
+                "minLength": 5,
+                "title": "Filename",
+                "type": "string"
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "pattern": "^[a-fA-F0-9]{64}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Sha256"
+              },
+              "size_bytes": {
+                "anyOf": [
+                  {
+                    "maximum": 52428800,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size Bytes"
+              }
+            },
+            "required": [
+              "filename"
+            ],
+            "title": "V1DesignUploadRequest",
+            "type": "object"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "request",
+          "operation_key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inspect_design",
+      "description": "Get analyzed parts, hole IDs, thicknesses, images and optional weld contact boundaries. Resumes queued analysis without re-uploading. For a temporary project, pass project_key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "include_weld_candidates": {
+            "type": "boolean",
+            "default": false
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "preview_design",
+      "description": "Return an actual rendered image as MCP image content. Supply dfm_id with part_id for corrected production geometry, otherwise design_id for original geometry. The 3D model renders shortly after analysis; this waits up to wait_seconds for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "dfm_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "part_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "iso",
+              "top",
+              "bottom",
+              "front",
+              "back",
+              "left",
+              "right",
+              "flat"
+            ],
+            "default": "iso"
+          },
+          "labels": {
+            "type": "string",
+            "enum": [
+              "all",
+              "holes",
+              "bends",
+              "none"
+            ],
+            "default": "all"
+          },
+          "hole_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 100
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 1600,
+            "default": 1000
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "configure_design",
+      "description": "Optional detailed DFM/capability check with full typed configuration and production preparation. For pricing, use quote_designs directly. accepted_risks must reflect explicit customer approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "configuration": {
+                "$ref": "#/$defs/V1ManufacturingConfiguration"
+              },
+              "design_id": {
+                "title": "Design Id",
+                "type": "string"
+              },
+              "generate_production_files": {
+                "default": true,
+                "title": "Generate Production Files",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "design_id",
+              "configuration"
+            ],
+            "title": "V1DFMRequest",
+            "type": "object"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          }
+        },
+        "required": [
+          "request",
+          "operation_key"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "V1CountersinkOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "enum": [
+                  82,
+                  90
+                ],
+                "title": "Angle",
+                "type": "integer"
+              },
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "outer_diameter_mm": {
+                "description": "Countersink major diameter in mm (finite; at most 100). See GET /v1/countersinks for sizes.",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Outer Diameter Mm",
+                "type": "number"
+              },
+              "side": {
+                "description": "Sheet face the countersink is cut into.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "outer_diameter_mm",
+              "angle",
+              "side"
+            ],
+            "title": "V1CountersinkOperation",
+            "type": "object"
+          },
+          "V1DefaultSelection": {
+            "additionalProperties": false,
+            "description": "Part-agnostic choices applied to every compatible part.\n\n`material_id` applies to sheet-metal parts only and `tube_profile_id` to\ntube-laser parts only; the other fields apply to every part. Hole-level\noperations are never defaults because hole IDs are scoped to one part.",
+            "properties": {
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "title": "V1DefaultSelection",
+            "type": "object"
+          },
+          "V1ManufacturingConfiguration": {
+            "additionalProperties": false,
+            "description": "Canonical manufacturing intent used by both DFM and quotes.\n\nPrecedence is part override, then defaults, then unset. Process is owned\nby the analyzer and is intentionally absent from this request model.\nParts connected by located welds with the same powder-coat color are\ncoated as a weldment and may share a hanging opening. Disconnected parts\nand groups with different colors must each have their own opening.",
+            "properties": {
+              "accepted_risks": {
+                "description": "Findings the customer accepts responsibility for. Holes or countersinks near a bend may distort when the part is formed, and holes or cutouts narrower than half the sheet or tube wall thickness (`feature_too_small_for_thickness`) are hard to laser cut cleanly, and a bend with no relief at its end (`no_bend_relief`) may bulge or tear slightly there; listing the code here turns that finding into a warning (`accepted: true`) so the part can be quoted and ordered. `countersink_hole_enlarged` records that the customer accepted through holes cut larger so the screw passes (a notice, never blocking; see `GET /v1/countersinks`).",
+                "items": {
+                  "enum": [
+                    "hole_too_close_to_bend",
+                    "countersink_too_close_to_bend",
+                    "feature_too_small_for_thickness",
+                    "no_bend_relief",
+                    "countersink_hole_enlarged"
+                  ],
+                  "type": "string"
+                },
+                "title": "Accepted Risks",
+                "type": "array"
+              },
+              "assembly_operations": {
+                "items": {
+                  "$ref": "#/$defs/V1WeldingOperation"
+                },
+                "title": "Assembly Operations",
+                "type": "array"
+              },
+              "defaults": {
+                "$ref": "#/$defs/V1DefaultSelection"
+              },
+              "excluded_part_ids": {
+                "description": "Parts left out of this DFM report, quote and any cart or order made from it. Tubes without a matching active catalog profile and parts whose `analysis_error.excludable` is true can be excluded (otherwise `part_exclusions_unavailable`), and at least one part must remain. An excluded part is not evaluated, priced or made, and it cannot appear in `parts` or in a welding operation. Without this, a design with a failed part is `blocked`.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Part Ids",
+                "type": "array"
+              },
+              "parts": {
+                "items": {
+                  "$ref": "#/$defs/V1PartConfiguration"
+                },
+                "title": "Parts",
+                "type": "array"
+              },
+              "recommended_finish": {
+                "default": false,
+                "description": "Give every part that sets no `finish_id` (and no powder coat) the finish RMFG recommends for the design: deburring, else tumbling, when every part and its material are eligible; otherwise As Cut. Each part's `finish_id` and `finish_recommended` in the DFM report show what was applied. An explicit `finish_id`, including null for As Cut, is always kept.",
+                "title": "Recommended Finish",
+                "type": "boolean"
+              }
+            },
+            "title": "V1ManufacturingConfiguration",
+            "type": "object"
+          },
+          "V1NutOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "nut_id": {
+                "description": "`id` from GET /v1/hardware/nuts.",
+                "title": "Nut Id",
+                "type": "string"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face left clear. The nut's body sits on the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "nut_id"
+            ],
+            "title": "V1NutOperation",
+            "type": "object"
+          },
+          "V1PartConfiguration": {
+            "additionalProperties": false,
+            "description": "Choices for one unique part.\n\nA field that is present overrides the matching default for this part;\nan explicit `null` clears the default. Operation arrays are per part and\nare never inherited: an omitted or empty array means no operations.",
+            "properties": {
+              "countersinks": {
+                "items": {
+                  "$ref": "#/$defs/V1CountersinkOperation"
+                },
+                "title": "Countersinks",
+                "type": "array"
+              },
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "nuts": {
+                "items": {
+                  "$ref": "#/$defs/V1NutOperation"
+                },
+                "title": "Nuts",
+                "type": "array"
+              },
+              "part_id": {
+                "title": "Part Id",
+                "type": "string"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "standoffs": {
+                "items": {
+                  "$ref": "#/$defs/V1StandoffOperation"
+                },
+                "title": "Standoffs",
+                "type": "array"
+              },
+              "studs": {
+                "items": {
+                  "$ref": "#/$defs/V1StudOperation"
+                },
+                "title": "Studs",
+                "type": "array"
+              },
+              "taps": {
+                "items": {
+                  "$ref": "#/$defs/V1TapOperation"
+                },
+                "title": "Taps",
+                "type": "array"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "required": [
+              "part_id"
+            ],
+            "title": "V1PartConfiguration",
+            "type": "object"
+          },
+          "V1StandoffOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the standoff's barrel stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "standoff_id": {
+                "description": "`id` from GET /v1/hardware/standoffs.",
+                "title": "Standoff Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "standoff_id"
+            ],
+            "title": "V1StandoffOperation",
+            "type": "object"
+          },
+          "V1StitchWeldPattern": {
+            "additionalProperties": false,
+            "description": "Repeat beads along the guide's arc length; clip the last bead at its end.\n\nPitch is start-to-start spacing, not the unwelded gap. Reversing the guide\nchanges the starting end. A closed guide is traversed once, without wrapping.",
+            "properties": {
+              "length_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Length Mm",
+                "type": "number"
+              },
+              "offset_mm": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Offset Mm",
+                "type": "number"
+              },
+              "pitch_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Pitch Mm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "pitch_mm"
+            ],
+            "title": "V1StitchWeldPattern",
+            "type": "object"
+          },
+          "V1StudOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the stud's thread stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "stud_id": {
+                "description": "`id` from GET /v1/hardware/studs.",
+                "title": "Stud Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "stud_id"
+            ],
+            "title": "V1StudOperation",
+            "type": "object"
+          },
+          "V1TapOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "tap_id": {
+                "description": "`id` from GET /v1/hardware/taps.",
+                "title": "Tap Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "tap_id"
+            ],
+            "title": "V1TapOperation",
+            "type": "object"
+          },
+          "V1WeldPoint": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "z": {
+                "title": "Z",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "V1WeldPoint",
+            "type": "object"
+          },
+          "V1WeldingOperation": {
+            "additionalProperties": false,
+            "description": "A welded seam. `part_instance_ids` with one entry is a seam on that\ninstance (for example a rolled edge); two or more entries join them.",
+            "properties": {
+              "joint_access": {
+                "default": "open",
+                "enum": [
+                  "open",
+                  "tight",
+                  "blind"
+                ],
+                "title": "Joint Access",
+                "type": "string"
+              },
+              "method": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "mig",
+                  "tig"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "part_instance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Part Instance Ids",
+                "type": "array"
+              },
+              "path_points_mm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/V1WeldPoint"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ordered seam polyline in millimetres, in the analyzed assembly model's Z-up coordinate frame (before GLTF axis conversion or viewer scaling). GET the design's weld_candidates_url for located paths. Its length must match weld_length_mm within 0.01 mm or one part per million for a continuous weld. Required for a ready DFM report or quote. Omitting it returns a blocking weld_path_required finding; no location is invented. With stitch, this is the full guide; only the repeated beads are welded and priced.",
+                "title": "Path Points Mm"
+              },
+              "stitch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1StitchWeldPattern"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type": {
+                "const": "weld",
+                "default": "weld",
+                "title": "Type",
+                "type": "string"
+              },
+              "weld_finish": {
+                "default": "none",
+                "enum": [
+                  "none",
+                  "rough",
+                  "fine"
+                ],
+                "title": "Weld Finish",
+                "type": "string"
+              },
+              "weld_length_mm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Total deposited weld length, excluding stitch gaps. Calculated from the path and optional stitch pattern when omitted; if supplied it must match.",
+                "title": "Weld Length Mm"
+              }
+            },
+            "required": [
+              "part_instance_ids"
+            ],
+            "title": "V1WeldingOperation",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "quote_designs",
+      "description": "Run DFM and pricing together. No signup is required: pass project_key from begin_project, or use a connected account. Returns compact price, configuration, decisions, production status and review links. Only include accepted_risks after explicit customer approval. New inputs or fresh pricing need a new operation_key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Create one quote for one or more configured designs.",
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/V1QuoteItemRequest"
+                },
+                "minItems": 1,
+                "title": "Items",
+                "type": "array"
+              },
+              "ship_to": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1ShipTo"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "title": "V1QuoteRequest",
+            "type": "object"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          }
+        },
+        "required": [
+          "request",
+          "operation_key"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "V1CountersinkOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "enum": [
+                  82,
+                  90
+                ],
+                "title": "Angle",
+                "type": "integer"
+              },
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "outer_diameter_mm": {
+                "description": "Countersink major diameter in mm (finite; at most 100). See GET /v1/countersinks for sizes.",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Outer Diameter Mm",
+                "type": "number"
+              },
+              "side": {
+                "description": "Sheet face the countersink is cut into.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "outer_diameter_mm",
+              "angle",
+              "side"
+            ],
+            "title": "V1CountersinkOperation",
+            "type": "object"
+          },
+          "V1DefaultSelection": {
+            "additionalProperties": false,
+            "description": "Part-agnostic choices applied to every compatible part.\n\n`material_id` applies to sheet-metal parts only and `tube_profile_id` to\ntube-laser parts only; the other fields apply to every part. Hole-level\noperations are never defaults because hole IDs are scoped to one part.",
+            "properties": {
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "title": "V1DefaultSelection",
+            "type": "object"
+          },
+          "V1ManufacturingConfiguration": {
+            "additionalProperties": false,
+            "description": "Canonical manufacturing intent used by both DFM and quotes.\n\nPrecedence is part override, then defaults, then unset. Process is owned\nby the analyzer and is intentionally absent from this request model.\nParts connected by located welds with the same powder-coat color are\ncoated as a weldment and may share a hanging opening. Disconnected parts\nand groups with different colors must each have their own opening.",
+            "properties": {
+              "accepted_risks": {
+                "description": "Findings the customer accepts responsibility for. Holes or countersinks near a bend may distort when the part is formed, and holes or cutouts narrower than half the sheet or tube wall thickness (`feature_too_small_for_thickness`) are hard to laser cut cleanly, and a bend with no relief at its end (`no_bend_relief`) may bulge or tear slightly there; listing the code here turns that finding into a warning (`accepted: true`) so the part can be quoted and ordered. `countersink_hole_enlarged` records that the customer accepted through holes cut larger so the screw passes (a notice, never blocking; see `GET /v1/countersinks`).",
+                "items": {
+                  "enum": [
+                    "hole_too_close_to_bend",
+                    "countersink_too_close_to_bend",
+                    "feature_too_small_for_thickness",
+                    "no_bend_relief",
+                    "countersink_hole_enlarged"
+                  ],
+                  "type": "string"
+                },
+                "title": "Accepted Risks",
+                "type": "array"
+              },
+              "assembly_operations": {
+                "items": {
+                  "$ref": "#/$defs/V1WeldingOperation"
+                },
+                "title": "Assembly Operations",
+                "type": "array"
+              },
+              "defaults": {
+                "$ref": "#/$defs/V1DefaultSelection"
+              },
+              "excluded_part_ids": {
+                "description": "Parts left out of this DFM report, quote and any cart or order made from it. Tubes without a matching active catalog profile and parts whose `analysis_error.excludable` is true can be excluded (otherwise `part_exclusions_unavailable`), and at least one part must remain. An excluded part is not evaluated, priced or made, and it cannot appear in `parts` or in a welding operation. Without this, a design with a failed part is `blocked`.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Part Ids",
+                "type": "array"
+              },
+              "parts": {
+                "items": {
+                  "$ref": "#/$defs/V1PartConfiguration"
+                },
+                "title": "Parts",
+                "type": "array"
+              },
+              "recommended_finish": {
+                "default": false,
+                "description": "Give every part that sets no `finish_id` (and no powder coat) the finish RMFG recommends for the design: deburring, else tumbling, when every part and its material are eligible; otherwise As Cut. Each part's `finish_id` and `finish_recommended` in the DFM report show what was applied. An explicit `finish_id`, including null for As Cut, is always kept.",
+                "title": "Recommended Finish",
+                "type": "boolean"
+              }
+            },
+            "title": "V1ManufacturingConfiguration",
+            "type": "object"
+          },
+          "V1NutOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "nut_id": {
+                "description": "`id` from GET /v1/hardware/nuts.",
+                "title": "Nut Id",
+                "type": "string"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face left clear. The nut's body sits on the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "nut_id"
+            ],
+            "title": "V1NutOperation",
+            "type": "object"
+          },
+          "V1PartConfiguration": {
+            "additionalProperties": false,
+            "description": "Choices for one unique part.\n\nA field that is present overrides the matching default for this part;\nan explicit `null` clears the default. Operation arrays are per part and\nare never inherited: an omitted or empty array means no operations.",
+            "properties": {
+              "countersinks": {
+                "items": {
+                  "$ref": "#/$defs/V1CountersinkOperation"
+                },
+                "title": "Countersinks",
+                "type": "array"
+              },
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "nuts": {
+                "items": {
+                  "$ref": "#/$defs/V1NutOperation"
+                },
+                "title": "Nuts",
+                "type": "array"
+              },
+              "part_id": {
+                "title": "Part Id",
+                "type": "string"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "standoffs": {
+                "items": {
+                  "$ref": "#/$defs/V1StandoffOperation"
+                },
+                "title": "Standoffs",
+                "type": "array"
+              },
+              "studs": {
+                "items": {
+                  "$ref": "#/$defs/V1StudOperation"
+                },
+                "title": "Studs",
+                "type": "array"
+              },
+              "taps": {
+                "items": {
+                  "$ref": "#/$defs/V1TapOperation"
+                },
+                "title": "Taps",
+                "type": "array"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "required": [
+              "part_id"
+            ],
+            "title": "V1PartConfiguration",
+            "type": "object"
+          },
+          "V1QuoteItemRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "client_reference_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Client Reference Id"
+              },
+              "configuration": {
+                "$ref": "#/$defs/V1ManufacturingConfiguration"
+              },
+              "design_id": {
+                "title": "Design Id",
+                "type": "string"
+              },
+              "generate_production_files": {
+                "default": false,
+                "description": "Prepare production files asynchronously from this same manufacturing evaluation.",
+                "title": "Generate Production Files",
+                "type": "boolean"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Completed units of this design.",
+                "maximum": 1000000,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "quantity_options": {
+                "description": "Up to ten alternative quantities to price alongside `quantity`. Each is returned in `quantity_options[]` with its unit and total price for this exact configuration; the quote's own totals and fulfillment still use `quantity`.",
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 10,
+                "title": "Quantity Options",
+                "type": "array"
+              }
+            },
+            "required": [
+              "design_id",
+              "configuration"
+            ],
+            "title": "V1QuoteItemRequest",
+            "type": "object"
+          },
+          "V1ShipTo": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "City",
+                "type": "string"
+              },
+              "company": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Company"
+              },
+              "country": {
+                "const": "US",
+                "default": "US",
+                "title": "Country",
+                "type": "string"
+              },
+              "email": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Email"
+              },
+              "liftgate": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Freight only. true when the receiver has no loading dock or forklift and needs a liftgate truck; false when they can unload from the trailer. Omit to let RMFG assume from the address type (verified commercial: no liftgate; residential or unverified: liftgate).",
+                "title": "Liftgate"
+              },
+              "name": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "phone": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Phone"
+              },
+              "postal_code": {
+                "maxLength": 10,
+                "minLength": 5,
+                "title": "Postal Code",
+                "type": "string"
+              },
+              "state": {
+                "maxLength": 2,
+                "minLength": 2,
+                "title": "State",
+                "type": "string"
+              },
+              "street1": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Street1",
+                "type": "string"
+              },
+              "street2": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Street2"
+              }
+            },
+            "required": [
+              "name",
+              "street1",
+              "city",
+              "state",
+              "postal_code"
+            ],
+            "title": "V1ShipTo",
+            "type": "object"
+          },
+          "V1StandoffOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the standoff's barrel stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "standoff_id": {
+                "description": "`id` from GET /v1/hardware/standoffs.",
+                "title": "Standoff Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "standoff_id"
+            ],
+            "title": "V1StandoffOperation",
+            "type": "object"
+          },
+          "V1StitchWeldPattern": {
+            "additionalProperties": false,
+            "description": "Repeat beads along the guide's arc length; clip the last bead at its end.\n\nPitch is start-to-start spacing, not the unwelded gap. Reversing the guide\nchanges the starting end. A closed guide is traversed once, without wrapping.",
+            "properties": {
+              "length_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Length Mm",
+                "type": "number"
+              },
+              "offset_mm": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Offset Mm",
+                "type": "number"
+              },
+              "pitch_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Pitch Mm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "pitch_mm"
+            ],
+            "title": "V1StitchWeldPattern",
+            "type": "object"
+          },
+          "V1StudOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the stud's thread stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "stud_id": {
+                "description": "`id` from GET /v1/hardware/studs.",
+                "title": "Stud Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "stud_id"
+            ],
+            "title": "V1StudOperation",
+            "type": "object"
+          },
+          "V1TapOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "tap_id": {
+                "description": "`id` from GET /v1/hardware/taps.",
+                "title": "Tap Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "tap_id"
+            ],
+            "title": "V1TapOperation",
+            "type": "object"
+          },
+          "V1WeldPoint": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "z": {
+                "title": "Z",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "V1WeldPoint",
+            "type": "object"
+          },
+          "V1WeldingOperation": {
+            "additionalProperties": false,
+            "description": "A welded seam. `part_instance_ids` with one entry is a seam on that\ninstance (for example a rolled edge); two or more entries join them.",
+            "properties": {
+              "joint_access": {
+                "default": "open",
+                "enum": [
+                  "open",
+                  "tight",
+                  "blind"
+                ],
+                "title": "Joint Access",
+                "type": "string"
+              },
+              "method": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "mig",
+                  "tig"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "part_instance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Part Instance Ids",
+                "type": "array"
+              },
+              "path_points_mm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/V1WeldPoint"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ordered seam polyline in millimetres, in the analyzed assembly model's Z-up coordinate frame (before GLTF axis conversion or viewer scaling). GET the design's weld_candidates_url for located paths. Its length must match weld_length_mm within 0.01 mm or one part per million for a continuous weld. Required for a ready DFM report or quote. Omitting it returns a blocking weld_path_required finding; no location is invented. With stitch, this is the full guide; only the repeated beads are welded and priced.",
+                "title": "Path Points Mm"
+              },
+              "stitch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1StitchWeldPattern"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type": {
+                "const": "weld",
+                "default": "weld",
+                "title": "Type",
+                "type": "string"
+              },
+              "weld_finish": {
+                "default": "none",
+                "enum": [
+                  "none",
+                  "rough",
+                  "fine"
+                ],
+                "title": "Weld Finish",
+                "type": "string"
+              },
+              "weld_length_mm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Total deposited weld length, excluding stitch gaps. Calculated from the path and optional stitch pattern when omitted; if supplied it must match.",
+                "title": "Weld Length Mm"
+              }
+            },
+            "required": [
+              "part_instance_ids"
+            ],
+            "title": "V1WeldingOperation",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Resume an existing quote or inspect full pricing/DFM details. Does not create another quote. For a temporary project, pass project_key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "full_details": {
+            "type": "boolean",
+            "default": false
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_dfm",
+      "description": "Read manufacturing findings, capabilities, transformations and production-file status for a saved report. For a temporary project, pass project_key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dfm_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "dfm_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_delivery_options",
+      "description": "Price delivery for a ready quote to a US address: standard and expedited production with ship dates and surcharge, and each carrier option with shipping cost, estimated delivery date and delivery_total_cents (shipping plus expedite surcharge, before tax). Pass the chosen id to create_checkout as shipping_option_id with the same ship_to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "ship_to": {
+            "$ref": "#/$defs/V1ShipTo"
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 10,
+            "description": "Bounded polling window. Pending resources return an ID to resume without repeating a write."
+          }
+        },
+        "required": [
+          "quote_id",
+          "ship_to"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "V1CountersinkOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "enum": [
+                  82,
+                  90
+                ],
+                "title": "Angle",
+                "type": "integer"
+              },
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "outer_diameter_mm": {
+                "description": "Countersink major diameter in mm (finite; at most 100). See GET /v1/countersinks for sizes.",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Outer Diameter Mm",
+                "type": "number"
+              },
+              "side": {
+                "description": "Sheet face the countersink is cut into.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "outer_diameter_mm",
+              "angle",
+              "side"
+            ],
+            "title": "V1CountersinkOperation",
+            "type": "object"
+          },
+          "V1DefaultSelection": {
+            "additionalProperties": false,
+            "description": "Part-agnostic choices applied to every compatible part.\n\n`material_id` applies to sheet-metal parts only and `tube_profile_id` to\ntube-laser parts only; the other fields apply to every part. Hole-level\noperations are never defaults because hole IDs are scoped to one part.",
+            "properties": {
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "title": "V1DefaultSelection",
+            "type": "object"
+          },
+          "V1ManufacturingConfiguration": {
+            "additionalProperties": false,
+            "description": "Canonical manufacturing intent used by both DFM and quotes.\n\nPrecedence is part override, then defaults, then unset. Process is owned\nby the analyzer and is intentionally absent from this request model.\nParts connected by located welds with the same powder-coat color are\ncoated as a weldment and may share a hanging opening. Disconnected parts\nand groups with different colors must each have their own opening.",
+            "properties": {
+              "accepted_risks": {
+                "description": "Findings the customer accepts responsibility for. Holes or countersinks near a bend may distort when the part is formed, and holes or cutouts narrower than half the sheet or tube wall thickness (`feature_too_small_for_thickness`) are hard to laser cut cleanly, and a bend with no relief at its end (`no_bend_relief`) may bulge or tear slightly there; listing the code here turns that finding into a warning (`accepted: true`) so the part can be quoted and ordered. `countersink_hole_enlarged` records that the customer accepted through holes cut larger so the screw passes (a notice, never blocking; see `GET /v1/countersinks`).",
+                "items": {
+                  "enum": [
+                    "hole_too_close_to_bend",
+                    "countersink_too_close_to_bend",
+                    "feature_too_small_for_thickness",
+                    "no_bend_relief",
+                    "countersink_hole_enlarged"
+                  ],
+                  "type": "string"
+                },
+                "title": "Accepted Risks",
+                "type": "array"
+              },
+              "assembly_operations": {
+                "items": {
+                  "$ref": "#/$defs/V1WeldingOperation"
+                },
+                "title": "Assembly Operations",
+                "type": "array"
+              },
+              "defaults": {
+                "$ref": "#/$defs/V1DefaultSelection"
+              },
+              "excluded_part_ids": {
+                "description": "Parts left out of this DFM report, quote and any cart or order made from it. Tubes without a matching active catalog profile and parts whose `analysis_error.excludable` is true can be excluded (otherwise `part_exclusions_unavailable`), and at least one part must remain. An excluded part is not evaluated, priced or made, and it cannot appear in `parts` or in a welding operation. Without this, a design with a failed part is `blocked`.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Part Ids",
+                "type": "array"
+              },
+              "parts": {
+                "items": {
+                  "$ref": "#/$defs/V1PartConfiguration"
+                },
+                "title": "Parts",
+                "type": "array"
+              },
+              "recommended_finish": {
+                "default": false,
+                "description": "Give every part that sets no `finish_id` (and no powder coat) the finish RMFG recommends for the design: deburring, else tumbling, when every part and its material are eligible; otherwise As Cut. Each part's `finish_id` and `finish_recommended` in the DFM report show what was applied. An explicit `finish_id`, including null for As Cut, is always kept.",
+                "title": "Recommended Finish",
+                "type": "boolean"
+              }
+            },
+            "title": "V1ManufacturingConfiguration",
+            "type": "object"
+          },
+          "V1NutOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "nut_id": {
+                "description": "`id` from GET /v1/hardware/nuts.",
+                "title": "Nut Id",
+                "type": "string"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face left clear. The nut's body sits on the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "nut_id"
+            ],
+            "title": "V1NutOperation",
+            "type": "object"
+          },
+          "V1PartConfiguration": {
+            "additionalProperties": false,
+            "description": "Choices for one unique part.\n\nA field that is present overrides the matching default for this part;\nan explicit `null` clears the default. Operation arrays are per part and\nare never inherited: an omitted or empty array means no operations.",
+            "properties": {
+              "countersinks": {
+                "items": {
+                  "$ref": "#/$defs/V1CountersinkOperation"
+                },
+                "title": "Countersinks",
+                "type": "array"
+              },
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "nuts": {
+                "items": {
+                  "$ref": "#/$defs/V1NutOperation"
+                },
+                "title": "Nuts",
+                "type": "array"
+              },
+              "part_id": {
+                "title": "Part Id",
+                "type": "string"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "standoffs": {
+                "items": {
+                  "$ref": "#/$defs/V1StandoffOperation"
+                },
+                "title": "Standoffs",
+                "type": "array"
+              },
+              "studs": {
+                "items": {
+                  "$ref": "#/$defs/V1StudOperation"
+                },
+                "title": "Studs",
+                "type": "array"
+              },
+              "taps": {
+                "items": {
+                  "$ref": "#/$defs/V1TapOperation"
+                },
+                "title": "Taps",
+                "type": "array"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "required": [
+              "part_id"
+            ],
+            "title": "V1PartConfiguration",
+            "type": "object"
+          },
+          "V1QuoteItemRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "client_reference_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Client Reference Id"
+              },
+              "configuration": {
+                "$ref": "#/$defs/V1ManufacturingConfiguration"
+              },
+              "design_id": {
+                "title": "Design Id",
+                "type": "string"
+              },
+              "generate_production_files": {
+                "default": false,
+                "description": "Prepare production files asynchronously from this same manufacturing evaluation.",
+                "title": "Generate Production Files",
+                "type": "boolean"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Completed units of this design.",
+                "maximum": 1000000,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "quantity_options": {
+                "description": "Up to ten alternative quantities to price alongside `quantity`. Each is returned in `quantity_options[]` with its unit and total price for this exact configuration; the quote's own totals and fulfillment still use `quantity`.",
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 10,
+                "title": "Quantity Options",
+                "type": "array"
+              }
+            },
+            "required": [
+              "design_id",
+              "configuration"
+            ],
+            "title": "V1QuoteItemRequest",
+            "type": "object"
+          },
+          "V1ShipTo": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "City",
+                "type": "string"
+              },
+              "company": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Company"
+              },
+              "country": {
+                "const": "US",
+                "default": "US",
+                "title": "Country",
+                "type": "string"
+              },
+              "email": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Email"
+              },
+              "liftgate": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Freight only. true when the receiver has no loading dock or forklift and needs a liftgate truck; false when they can unload from the trailer. Omit to let RMFG assume from the address type (verified commercial: no liftgate; residential or unverified: liftgate).",
+                "title": "Liftgate"
+              },
+              "name": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "phone": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Phone"
+              },
+              "postal_code": {
+                "maxLength": 10,
+                "minLength": 5,
+                "title": "Postal Code",
+                "type": "string"
+              },
+              "state": {
+                "maxLength": 2,
+                "minLength": 2,
+                "title": "State",
+                "type": "string"
+              },
+              "street1": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Street1",
+                "type": "string"
+              },
+              "street2": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Street2"
+              }
+            },
+            "required": [
+              "name",
+              "street1",
+              "city",
+              "state",
+              "postal_code"
+            ],
+            "title": "V1ShipTo",
+            "type": "object"
+          },
+          "V1StandoffOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the standoff's barrel stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "standoff_id": {
+                "description": "`id` from GET /v1/hardware/standoffs.",
+                "title": "Standoff Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "standoff_id"
+            ],
+            "title": "V1StandoffOperation",
+            "type": "object"
+          },
+          "V1StitchWeldPattern": {
+            "additionalProperties": false,
+            "description": "Repeat beads along the guide's arc length; clip the last bead at its end.\n\nPitch is start-to-start spacing, not the unwelded gap. Reversing the guide\nchanges the starting end. A closed guide is traversed once, without wrapping.",
+            "properties": {
+              "length_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Length Mm",
+                "type": "number"
+              },
+              "offset_mm": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Offset Mm",
+                "type": "number"
+              },
+              "pitch_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Pitch Mm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "pitch_mm"
+            ],
+            "title": "V1StitchWeldPattern",
+            "type": "object"
+          },
+          "V1StudOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the stud's thread stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "stud_id": {
+                "description": "`id` from GET /v1/hardware/studs.",
+                "title": "Stud Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "stud_id"
+            ],
+            "title": "V1StudOperation",
+            "type": "object"
+          },
+          "V1TapOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "tap_id": {
+                "description": "`id` from GET /v1/hardware/taps.",
+                "title": "Tap Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "tap_id"
+            ],
+            "title": "V1TapOperation",
+            "type": "object"
+          },
+          "V1WeldPoint": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "z": {
+                "title": "Z",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "V1WeldPoint",
+            "type": "object"
+          },
+          "V1WeldingOperation": {
+            "additionalProperties": false,
+            "description": "A welded seam. `part_instance_ids` with one entry is a seam on that\ninstance (for example a rolled edge); two or more entries join them.",
+            "properties": {
+              "joint_access": {
+                "default": "open",
+                "enum": [
+                  "open",
+                  "tight",
+                  "blind"
+                ],
+                "title": "Joint Access",
+                "type": "string"
+              },
+              "method": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "mig",
+                  "tig"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "part_instance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Part Instance Ids",
+                "type": "array"
+              },
+              "path_points_mm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/V1WeldPoint"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ordered seam polyline in millimetres, in the analyzed assembly model's Z-up coordinate frame (before GLTF axis conversion or viewer scaling). GET the design's weld_candidates_url for located paths. Its length must match weld_length_mm within 0.01 mm or one part per million for a continuous weld. Required for a ready DFM report or quote. Omitting it returns a blocking weld_path_required finding; no location is invented. With stitch, this is the full guide; only the repeated beads are welded and priced.",
+                "title": "Path Points Mm"
+              },
+              "stitch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1StitchWeldPattern"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type": {
+                "const": "weld",
+                "default": "weld",
+                "title": "Type",
+                "type": "string"
+              },
+              "weld_finish": {
+                "default": "none",
+                "enum": [
+                  "none",
+                  "rough",
+                  "fine"
+                ],
+                "title": "Weld Finish",
+                "type": "string"
+              },
+              "weld_length_mm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Total deposited weld length, excluding stitch gaps. Calculated from the path and optional stitch pattern when omitted; if supplied it must match.",
+                "title": "Weld Length Mm"
+              }
+            },
+            "required": [
+              "part_instance_ids"
+            ],
+            "title": "V1WeldingOperation",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "create_review_link",
+      "description": "Create a human review link on a connected RMFG account. Supply dfm_id and its exact configuration for a quote-specific review. Read user edits with get_review_link, then quote the saved configuration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "configuration": {
+                "$ref": "#/$defs/V1ManufacturingConfiguration",
+                "description": "Starting configuration shown on the page; may be empty."
+              },
+              "design_id": {
+                "title": "Design Id",
+                "type": "string"
+              },
+              "dfm_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Attach the link to a DFM report so the page opens that report's exact configuration.",
+                "title": "Dfm Id"
+              }
+            },
+            "required": [
+              "design_id"
+            ],
+            "title": "V1ReviewLinkCreateRequest",
+            "type": "object"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "request",
+          "operation_key"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "V1CountersinkOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "enum": [
+                  82,
+                  90
+                ],
+                "title": "Angle",
+                "type": "integer"
+              },
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "outer_diameter_mm": {
+                "description": "Countersink major diameter in mm (finite; at most 100). See GET /v1/countersinks for sizes.",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Outer Diameter Mm",
+                "type": "number"
+              },
+              "side": {
+                "description": "Sheet face the countersink is cut into.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "outer_diameter_mm",
+              "angle",
+              "side"
+            ],
+            "title": "V1CountersinkOperation",
+            "type": "object"
+          },
+          "V1DefaultSelection": {
+            "additionalProperties": false,
+            "description": "Part-agnostic choices applied to every compatible part.\n\n`material_id` applies to sheet-metal parts only and `tube_profile_id` to\ntube-laser parts only; the other fields apply to every part. Hole-level\noperations are never defaults because hole IDs are scoped to one part.",
+            "properties": {
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "title": "V1DefaultSelection",
+            "type": "object"
+          },
+          "V1ManufacturingConfiguration": {
+            "additionalProperties": false,
+            "description": "Canonical manufacturing intent used by both DFM and quotes.\n\nPrecedence is part override, then defaults, then unset. Process is owned\nby the analyzer and is intentionally absent from this request model.\nParts connected by located welds with the same powder-coat color are\ncoated as a weldment and may share a hanging opening. Disconnected parts\nand groups with different colors must each have their own opening.",
+            "properties": {
+              "accepted_risks": {
+                "description": "Findings the customer accepts responsibility for. Holes or countersinks near a bend may distort when the part is formed, and holes or cutouts narrower than half the sheet or tube wall thickness (`feature_too_small_for_thickness`) are hard to laser cut cleanly, and a bend with no relief at its end (`no_bend_relief`) may bulge or tear slightly there; listing the code here turns that finding into a warning (`accepted: true`) so the part can be quoted and ordered. `countersink_hole_enlarged` records that the customer accepted through holes cut larger so the screw passes (a notice, never blocking; see `GET /v1/countersinks`).",
+                "items": {
+                  "enum": [
+                    "hole_too_close_to_bend",
+                    "countersink_too_close_to_bend",
+                    "feature_too_small_for_thickness",
+                    "no_bend_relief",
+                    "countersink_hole_enlarged"
+                  ],
+                  "type": "string"
+                },
+                "title": "Accepted Risks",
+                "type": "array"
+              },
+              "assembly_operations": {
+                "items": {
+                  "$ref": "#/$defs/V1WeldingOperation"
+                },
+                "title": "Assembly Operations",
+                "type": "array"
+              },
+              "defaults": {
+                "$ref": "#/$defs/V1DefaultSelection"
+              },
+              "excluded_part_ids": {
+                "description": "Parts left out of this DFM report, quote and any cart or order made from it. Tubes without a matching active catalog profile and parts whose `analysis_error.excludable` is true can be excluded (otherwise `part_exclusions_unavailable`), and at least one part must remain. An excluded part is not evaluated, priced or made, and it cannot appear in `parts` or in a welding operation. Without this, a design with a failed part is `blocked`.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Part Ids",
+                "type": "array"
+              },
+              "parts": {
+                "items": {
+                  "$ref": "#/$defs/V1PartConfiguration"
+                },
+                "title": "Parts",
+                "type": "array"
+              },
+              "recommended_finish": {
+                "default": false,
+                "description": "Give every part that sets no `finish_id` (and no powder coat) the finish RMFG recommends for the design: deburring, else tumbling, when every part and its material are eligible; otherwise As Cut. Each part's `finish_id` and `finish_recommended` in the DFM report show what was applied. An explicit `finish_id`, including null for As Cut, is always kept.",
+                "title": "Recommended Finish",
+                "type": "boolean"
+              }
+            },
+            "title": "V1ManufacturingConfiguration",
+            "type": "object"
+          },
+          "V1NutOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "nut_id": {
+                "description": "`id` from GET /v1/hardware/nuts.",
+                "title": "Nut Id",
+                "type": "string"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face left clear. The nut's body sits on the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "nut_id"
+            ],
+            "title": "V1NutOperation",
+            "type": "object"
+          },
+          "V1PartConfiguration": {
+            "additionalProperties": false,
+            "description": "Choices for one unique part.\n\nA field that is present overrides the matching default for this part;\nan explicit `null` clears the default. Operation arrays are per part and\nare never inherited: an omitted or empty array means no operations.",
+            "properties": {
+              "countersinks": {
+                "items": {
+                  "$ref": "#/$defs/V1CountersinkOperation"
+                },
+                "title": "Countersinks",
+                "type": "array"
+              },
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "nuts": {
+                "items": {
+                  "$ref": "#/$defs/V1NutOperation"
+                },
+                "title": "Nuts",
+                "type": "array"
+              },
+              "part_id": {
+                "title": "Part Id",
+                "type": "string"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "standoffs": {
+                "items": {
+                  "$ref": "#/$defs/V1StandoffOperation"
+                },
+                "title": "Standoffs",
+                "type": "array"
+              },
+              "studs": {
+                "items": {
+                  "$ref": "#/$defs/V1StudOperation"
+                },
+                "title": "Studs",
+                "type": "array"
+              },
+              "taps": {
+                "items": {
+                  "$ref": "#/$defs/V1TapOperation"
+                },
+                "title": "Taps",
+                "type": "array"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "required": [
+              "part_id"
+            ],
+            "title": "V1PartConfiguration",
+            "type": "object"
+          },
+          "V1StandoffOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the standoff's barrel stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "standoff_id": {
+                "description": "`id` from GET /v1/hardware/standoffs.",
+                "title": "Standoff Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "standoff_id"
+            ],
+            "title": "V1StandoffOperation",
+            "type": "object"
+          },
+          "V1StitchWeldPattern": {
+            "additionalProperties": false,
+            "description": "Repeat beads along the guide's arc length; clip the last bead at its end.\n\nPitch is start-to-start spacing, not the unwelded gap. Reversing the guide\nchanges the starting end. A closed guide is traversed once, without wrapping.",
+            "properties": {
+              "length_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Length Mm",
+                "type": "number"
+              },
+              "offset_mm": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Offset Mm",
+                "type": "number"
+              },
+              "pitch_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Pitch Mm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "pitch_mm"
+            ],
+            "title": "V1StitchWeldPattern",
+            "type": "object"
+          },
+          "V1StudOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the stud's thread stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "stud_id": {
+                "description": "`id` from GET /v1/hardware/studs.",
+                "title": "Stud Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "stud_id"
+            ],
+            "title": "V1StudOperation",
+            "type": "object"
+          },
+          "V1TapOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "tap_id": {
+                "description": "`id` from GET /v1/hardware/taps.",
+                "title": "Tap Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "tap_id"
+            ],
+            "title": "V1TapOperation",
+            "type": "object"
+          },
+          "V1WeldPoint": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "z": {
+                "title": "Z",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "V1WeldPoint",
+            "type": "object"
+          },
+          "V1WeldingOperation": {
+            "additionalProperties": false,
+            "description": "A welded seam. `part_instance_ids` with one entry is a seam on that\ninstance (for example a rolled edge); two or more entries join them.",
+            "properties": {
+              "joint_access": {
+                "default": "open",
+                "enum": [
+                  "open",
+                  "tight",
+                  "blind"
+                ],
+                "title": "Joint Access",
+                "type": "string"
+              },
+              "method": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "mig",
+                  "tig"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "part_instance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Part Instance Ids",
+                "type": "array"
+              },
+              "path_points_mm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/V1WeldPoint"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ordered seam polyline in millimetres, in the analyzed assembly model's Z-up coordinate frame (before GLTF axis conversion or viewer scaling). GET the design's weld_candidates_url for located paths. Its length must match weld_length_mm within 0.01 mm or one part per million for a continuous weld. Required for a ready DFM report or quote. Omitting it returns a blocking weld_path_required finding; no location is invented. With stitch, this is the full guide; only the repeated beads are welded and priced.",
+                "title": "Path Points Mm"
+              },
+              "stitch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1StitchWeldPattern"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type": {
+                "const": "weld",
+                "default": "weld",
+                "title": "Type",
+                "type": "string"
+              },
+              "weld_finish": {
+                "default": "none",
+                "enum": [
+                  "none",
+                  "rough",
+                  "fine"
+                ],
+                "title": "Weld Finish",
+                "type": "string"
+              },
+              "weld_length_mm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Total deposited weld length, excluding stitch gaps. Calculated from the path and optional stitch pattern when omitted; if supplied it must match.",
+                "title": "Weld Length Mm"
+              }
+            },
+            "required": [
+              "part_instance_ids"
+            ],
+            "title": "V1WeldingOperation",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_review_link",
+      "description": "Read the current saved configuration from a human review on a connected RMFG account. Quote this configuration again if it changed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "review_link_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "review_link_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_checkout",
+      "description": "Prepare checkout from a ready quote, including a temporary project. Copies every part, operation, quantity and accepted risk from the stored quote. Pass ship_to and the customer's chosen shipping_option_id from get_delivery_options to preselect delivery and expedite level. Reprices and returns totals plus cart_url. Give the customer cart_url. It opens their quote on rmfg.com with every part configured as quoted: they check or change the parts, enter or confirm delivery, and continue to checkout, where they sign in and pay or save the parts for later. A ship_to and shipping_option_id you pass are filled in for them. Either saves a temporary project to their account. Does not charge a card or place an order. An optional promotion_code is applied to the cart totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "operation_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Unique name for this operation. Reuse exactly for retries; use a new key when inputs change or requesting a fresh price."
+          },
+          "ship_to": {
+            "$ref": "#/$defs/V1ShipTo"
+          },
+          "shipping_option_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "id from get_delivery_options for the same ship_to. Selects carrier service and standard or expedited production."
+          },
+          "promotion_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Promotion (coupon) code the customer gave you. Invalid codes fail with invalid_promotion_code."
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "quote_id",
+          "operation_key"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "V1CountersinkOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "enum": [
+                  82,
+                  90
+                ],
+                "title": "Angle",
+                "type": "integer"
+              },
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "outer_diameter_mm": {
+                "description": "Countersink major diameter in mm (finite; at most 100). See GET /v1/countersinks for sizes.",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Outer Diameter Mm",
+                "type": "number"
+              },
+              "side": {
+                "description": "Sheet face the countersink is cut into.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "outer_diameter_mm",
+              "angle",
+              "side"
+            ],
+            "title": "V1CountersinkOperation",
+            "type": "object"
+          },
+          "V1DefaultSelection": {
+            "additionalProperties": false,
+            "description": "Part-agnostic choices applied to every compatible part.\n\n`material_id` applies to sheet-metal parts only and `tube_profile_id` to\ntube-laser parts only; the other fields apply to every part. Hole-level\noperations are never defaults because hole IDs are scoped to one part.",
+            "properties": {
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "title": "V1DefaultSelection",
+            "type": "object"
+          },
+          "V1ManufacturingConfiguration": {
+            "additionalProperties": false,
+            "description": "Canonical manufacturing intent used by both DFM and quotes.\n\nPrecedence is part override, then defaults, then unset. Process is owned\nby the analyzer and is intentionally absent from this request model.\nParts connected by located welds with the same powder-coat color are\ncoated as a weldment and may share a hanging opening. Disconnected parts\nand groups with different colors must each have their own opening.",
+            "properties": {
+              "accepted_risks": {
+                "description": "Findings the customer accepts responsibility for. Holes or countersinks near a bend may distort when the part is formed, and holes or cutouts narrower than half the sheet or tube wall thickness (`feature_too_small_for_thickness`) are hard to laser cut cleanly, and a bend with no relief at its end (`no_bend_relief`) may bulge or tear slightly there; listing the code here turns that finding into a warning (`accepted: true`) so the part can be quoted and ordered. `countersink_hole_enlarged` records that the customer accepted through holes cut larger so the screw passes (a notice, never blocking; see `GET /v1/countersinks`).",
+                "items": {
+                  "enum": [
+                    "hole_too_close_to_bend",
+                    "countersink_too_close_to_bend",
+                    "feature_too_small_for_thickness",
+                    "no_bend_relief",
+                    "countersink_hole_enlarged"
+                  ],
+                  "type": "string"
+                },
+                "title": "Accepted Risks",
+                "type": "array"
+              },
+              "assembly_operations": {
+                "items": {
+                  "$ref": "#/$defs/V1WeldingOperation"
+                },
+                "title": "Assembly Operations",
+                "type": "array"
+              },
+              "defaults": {
+                "$ref": "#/$defs/V1DefaultSelection"
+              },
+              "excluded_part_ids": {
+                "description": "Parts left out of this DFM report, quote and any cart or order made from it. Tubes without a matching active catalog profile and parts whose `analysis_error.excludable` is true can be excluded (otherwise `part_exclusions_unavailable`), and at least one part must remain. An excluded part is not evaluated, priced or made, and it cannot appear in `parts` or in a welding operation. Without this, a design with a failed part is `blocked`.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Part Ids",
+                "type": "array"
+              },
+              "parts": {
+                "items": {
+                  "$ref": "#/$defs/V1PartConfiguration"
+                },
+                "title": "Parts",
+                "type": "array"
+              },
+              "recommended_finish": {
+                "default": false,
+                "description": "Give every part that sets no `finish_id` (and no powder coat) the finish RMFG recommends for the design: deburring, else tumbling, when every part and its material are eligible; otherwise As Cut. Each part's `finish_id` and `finish_recommended` in the DFM report show what was applied. An explicit `finish_id`, including null for As Cut, is always kept.",
+                "title": "Recommended Finish",
+                "type": "boolean"
+              }
+            },
+            "title": "V1ManufacturingConfiguration",
+            "type": "object"
+          },
+          "V1NutOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "nut_id": {
+                "description": "`id` from GET /v1/hardware/nuts.",
+                "title": "Nut Id",
+                "type": "string"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face left clear. The nut's body sits on the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "nut_id"
+            ],
+            "title": "V1NutOperation",
+            "type": "object"
+          },
+          "V1PartConfiguration": {
+            "additionalProperties": false,
+            "description": "Choices for one unique part.\n\nA field that is present overrides the matching default for this part;\nan explicit `null` clears the default. Operation arrays are per part and\nare never inherited: an omitted or empty array means no operations.",
+            "properties": {
+              "countersinks": {
+                "items": {
+                  "$ref": "#/$defs/V1CountersinkOperation"
+                },
+                "title": "Countersinks",
+                "type": "array"
+              },
+              "finish_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Finish Id"
+              },
+              "material_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Material Id"
+              },
+              "nuts": {
+                "items": {
+                  "$ref": "#/$defs/V1NutOperation"
+                },
+                "title": "Nuts",
+                "type": "array"
+              },
+              "part_id": {
+                "title": "Part Id",
+                "type": "string"
+              },
+              "powder_coat_color_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Powder Coat Color Id"
+              },
+              "standoffs": {
+                "items": {
+                  "$ref": "#/$defs/V1StandoffOperation"
+                },
+                "title": "Standoffs",
+                "type": "array"
+              },
+              "studs": {
+                "items": {
+                  "$ref": "#/$defs/V1StudOperation"
+                },
+                "title": "Studs",
+                "type": "array"
+              },
+              "taps": {
+                "items": {
+                  "$ref": "#/$defs/V1TapOperation"
+                },
+                "title": "Taps",
+                "type": "array"
+              },
+              "tube_profile_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tube Profile Id"
+              }
+            },
+            "required": [
+              "part_id"
+            ],
+            "title": "V1PartConfiguration",
+            "type": "object"
+          },
+          "V1QuoteItemRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "client_reference_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Client Reference Id"
+              },
+              "configuration": {
+                "$ref": "#/$defs/V1ManufacturingConfiguration"
+              },
+              "design_id": {
+                "title": "Design Id",
+                "type": "string"
+              },
+              "generate_production_files": {
+                "default": false,
+                "description": "Prepare production files asynchronously from this same manufacturing evaluation.",
+                "title": "Generate Production Files",
+                "type": "boolean"
+              },
+              "quantity": {
+                "default": 1,
+                "description": "Completed units of this design.",
+                "maximum": 1000000,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "quantity_options": {
+                "description": "Up to ten alternative quantities to price alongside `quantity`. Each is returned in `quantity_options[]` with its unit and total price for this exact configuration; the quote's own totals and fulfillment still use `quantity`.",
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 10,
+                "title": "Quantity Options",
+                "type": "array"
+              }
+            },
+            "required": [
+              "design_id",
+              "configuration"
+            ],
+            "title": "V1QuoteItemRequest",
+            "type": "object"
+          },
+          "V1ShipTo": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "City",
+                "type": "string"
+              },
+              "company": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Company"
+              },
+              "country": {
+                "const": "US",
+                "default": "US",
+                "title": "Country",
+                "type": "string"
+              },
+              "email": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Email"
+              },
+              "liftgate": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Freight only. true when the receiver has no loading dock or forklift and needs a liftgate truck; false when they can unload from the trailer. Omit to let RMFG assume from the address type (verified commercial: no liftgate; residential or unverified: liftgate).",
+                "title": "Liftgate"
+              },
+              "name": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "phone": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Phone"
+              },
+              "postal_code": {
+                "maxLength": 10,
+                "minLength": 5,
+                "title": "Postal Code",
+                "type": "string"
+              },
+              "state": {
+                "maxLength": 2,
+                "minLength": 2,
+                "title": "State",
+                "type": "string"
+              },
+              "street1": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Street1",
+                "type": "string"
+              },
+              "street2": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Street2"
+              }
+            },
+            "required": [
+              "name",
+              "street1",
+              "city",
+              "state",
+              "postal_code"
+            ],
+            "title": "V1ShipTo",
+            "type": "object"
+          },
+          "V1StandoffOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the standoff's barrel stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "standoff_id": {
+                "description": "`id` from GET /v1/hardware/standoffs.",
+                "title": "Standoff Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "standoff_id"
+            ],
+            "title": "V1StandoffOperation",
+            "type": "object"
+          },
+          "V1StitchWeldPattern": {
+            "additionalProperties": false,
+            "description": "Repeat beads along the guide's arc length; clip the last bead at its end.\n\nPitch is start-to-start spacing, not the unwelded gap. Reversing the guide\nchanges the starting end. A closed guide is traversed once, without wrapping.",
+            "properties": {
+              "length_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Length Mm",
+                "type": "number"
+              },
+              "offset_mm": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Offset Mm",
+                "type": "number"
+              },
+              "pitch_mm": {
+                "exclusiveMinimum": 0,
+                "title": "Pitch Mm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "pitch_mm"
+            ],
+            "title": "V1StitchWeldPattern",
+            "type": "object"
+          },
+          "V1StudOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "side": {
+                "default": "top",
+                "description": "Face the stud's thread stands out of. Its head is pressed flush into the opposite face.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Side",
+                "type": "string"
+              },
+              "stud_id": {
+                "description": "`id` from GET /v1/hardware/studs.",
+                "title": "Stud Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "stud_id"
+            ],
+            "title": "V1StudOperation",
+            "type": "object"
+          },
+          "V1TapOperation": {
+            "additionalProperties": false,
+            "properties": {
+              "hole_id": {
+                "maximum": 1000000,
+                "minimum": 0,
+                "title": "Hole Id",
+                "type": "integer"
+              },
+              "tap_id": {
+                "description": "`id` from GET /v1/hardware/taps.",
+                "title": "Tap Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hole_id",
+              "tap_id"
+            ],
+            "title": "V1TapOperation",
+            "type": "object"
+          },
+          "V1WeldPoint": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "z": {
+                "title": "Z",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "V1WeldPoint",
+            "type": "object"
+          },
+          "V1WeldingOperation": {
+            "additionalProperties": false,
+            "description": "A welded seam. `part_instance_ids` with one entry is a seam on that\ninstance (for example a rolled edge); two or more entries join them.",
+            "properties": {
+              "joint_access": {
+                "default": "open",
+                "enum": [
+                  "open",
+                  "tight",
+                  "blind"
+                ],
+                "title": "Joint Access",
+                "type": "string"
+              },
+              "method": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "mig",
+                  "tig"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "part_instance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Part Instance Ids",
+                "type": "array"
+              },
+              "path_points_mm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/V1WeldPoint"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ordered seam polyline in millimetres, in the analyzed assembly model's Z-up coordinate frame (before GLTF axis conversion or viewer scaling). GET the design's weld_candidates_url for located paths. Its length must match weld_length_mm within 0.01 mm or one part per million for a continuous weld. Required for a ready DFM report or quote. Omitting it returns a blocking weld_path_required finding; no location is invented. With stitch, this is the full guide; only the repeated beads are welded and priced.",
+                "title": "Path Points Mm"
+              },
+              "stitch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/V1StitchWeldPattern"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type": {
+                "const": "weld",
+                "default": "weld",
+                "title": "Type",
+                "type": "string"
+              },
+              "weld_finish": {
+                "default": "none",
+                "enum": [
+                  "none",
+                  "rough",
+                  "fine"
+                ],
+                "title": "Weld Finish",
+                "type": "string"
+              },
+              "weld_length_mm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Total deposited weld length, excluding stitch gaps. Calculated from the path and optional stitch pattern when omitted; if supplied it must match.",
+                "title": "Weld Length Mm"
+              }
+            },
+            "required": [
+              "part_instance_ids"
+            ],
+            "title": "V1WeldingOperation",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_checkout",
+      "description": "Read current checkout totals, shipping and status without recreating the cart. After the customer pays, status is checked_out and order_id is set. For a temporary project, saved_to_account turns true once the customer pays or saves the cart; the key can still read its own carts then, and new work needs begin_project or connect_account. Does not pay or place an order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "project_key": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 160,
+            "description": "Temporary project key from begin_project. Required for hosted no-signup quoting when this connection has no Authorization bearer. Keep it private. If this client later signs in to an RMFG account, keep passing it once more: the project is then saved to that account and its IDs keep working."
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List the customer's paid RMFG orders, newest first, with status, expedite, estimated ship date and tracking. Orders exist only after the customer pays on rmfg.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Read one order: status (received, in_production, ready_for_pickup, shipped, delivered, cancelled, refunded), expedited, estimated_ship_date, tracking, line items and status history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

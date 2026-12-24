@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/toolordie/fab/schema/shops.schema.json",
+  "title": "Tool or Die Manufacturing MCP Directory Schema",
+  "description": "Schema for shops.yaml — official MCP endpoints for instant-quote physical manufacturing and hardware supply shops.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "units", "shops"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "units": {
+      "type": "string",
+      "const": "mm",
+      "description": "All physical dimensions and tolerances are stored in SI millimeters (ISO 80000 / NIST)."
+    },
+    "shops": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shop"
+      }
+    }
+  },
+  "$defs": {
+    "isoCountry": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "not": { "const": "UK" },
+      "description": "ISO 3166-1 alpha-2 country code (e.g. US, CA, DE, GB, JP). Quote 'NO' for Norway in YAML."
+    },
+    "isoSubdivision": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
+      "description": "ISO 3166-1 alpha-2 country or ISO 3166-2 subdivision code (e.g. US, US-UT, CA-ON)."
+    },
+    "shipRegion": {
+      "type": "string",
+      "pattern": "^(GLOBAL|EU|NA|APAC|[A-Z]{2}(-[A-Z0-9]{1,3})?)$",
+      "not": { "const": "UK" },
+      "description": "Controlled region token (GLOBAL, EU, NA, APAC) or ISO 3166-1/3166-2 code (use GB, not UK)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "sheet-metal",
+        "cnc",
+        "casting",
+        "3d-printing",
+        "multi-process",
+        "pcb-electronics",
+        "wire-harness",
+        "enclosures",
+        "laser-nonmetal",
+        "cots-components",
+        "packaging",
+        "stickers-labels",
+        "commercial-print"
+      ]
+    },
+    "processSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_formats"],
+      "properties": {
+        "file_formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "STEP",
+              "IGES",
+              "DXF",
+              "SVG",
+              "AI",
+              "EPS",
+              "PDF",
+              "PSD",
+              "TIFF",
+              "STL",
+              "3MF",
+              "OBJ",
+              "PLY",
+              "GLB",
+              "USDZ",
+              "SLDPRT",
+              "FPD",
+              "OpenSCAD",
+              "CadQuery",
+              "build123d",
+              "Gerber",
+              "ODB++",
+              "IPC-2581",
+              "KiCad",
+              "BOM",
+              "CSV",
+              "HTML",
+              "PNG",
+              "JPG",
+              "WebP",
+              "ZIP",
+              "spec-only"
+            ]
+          }
+        },
+        "materials": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tolerance_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_build_mm": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "description": "[X, Y, Z] maximum build envelope in mm."
+        },
+        "max_thickness_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_od_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_file_mb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "shop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "website",
+        "official",
+        "type",
+        "category",
+        "mcp",
+        "processes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,48}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "website": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "docs_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "llms_txt": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "official": {
+          "type": "boolean",
+          "const": true,
+          "description": "Directory currently lists official vendor-operated MCP servers only."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "broker", "distributor"],
+          "description": "direct = in-house manufacturing; broker = multi-shop network/marketplace; distributor = COTS parts supplier."
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "incorporated_in": {
+          "$ref": "#/$defs/isoCountry",
+          "description": "ISO 3166-1 alpha-2 country of incorporation. Omit if unverified; never guess."
+        },
+        "manufactured_in": {
+          "type": "object",
+          "description": "Verified country/countries of physical manufacturing, keyed by process slug. Omit unknown processes; never guess.",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/isoCountry" }
+          }
+        },
+        "locations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/isoSubdivision" },
+          "description": "Verified HQ or factory regions (ISO 3166-1/3166-2)."
+        },
+        "ships_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/shipRegion" }
+        },
+        "ships_to_exclude": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/isoCountry" }
+        },
+        "certifications": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["ISO-9001", "ISO-13485", "AS9100", "ITAR", "RoHS", "REACH", "UL", "IATF-16949", "FSC", "IPC-A-620"]
+          }
+        },
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["transport", "auth", "checkout"],
+          "anyOf": [
+            { "required": ["url"] },
+            { "required": ["package"] }
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "assistant_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "package": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140,
+              "pattern": "^[^;&|`$<>\\n]+$",
+              "description": "Command or package identifier for stdio/local-app MCP servers (e.g. 'npx -y @atlaspcb/mcp-server')."
+            },
+            "transport": {
+              "type": "string",
+              "enum": ["streamable-http", "sse", "stdio", "local-app"]
+            },
+            "registry_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "auth": {
+              "type": "string",
+              "enum": ["none", "guest-token", "tiered", "api-key", "oauth"]
+            },
+            "auth_note": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "checkout": {
+              "type": "string",
+              "enum": ["cart-url", "direct-order", "human-quote", "rfq", "catalog-only"]
+            },
+            "poll_capability_tools": {
+              "type": "array",
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "description": "Optional zero-arg read-only MCP tool names for the poller to invoke (e.g. list_materials, get_capabilities)."
+            }
+          }
+        },
+        "processes": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,32}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/processSpec"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280
+        }
+      }
+    }
+  }
+}

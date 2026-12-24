@@ -1,0 +1,1380 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "x3d-studios",
+  "url": "https://x3dstudios.com/api/mcp",
+  "server_info": {
+    "name": "x3dstudios",
+    "title": "X3D Studios",
+    "version": "2.3.0",
+    "websiteUrl": "https://x3dstudios.com",
+    "icons": [
+      {
+        "src": "https://x3dstudios.com/logo-512.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      },
+      {
+        "src": "https://x3dstudios.com/icon.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_materials",
+      "description": "Everything needed to price a print at X3D Studios: each stock material with its all-in USD-per-gram rate, each material's own stock colours, what an off-palette colour or a named custom filament costs, the quality multipliers, the quantity discounts, the least a part costs, the website cart's small cart fee and bulk order discount, US and international postage with the free-postage thresholds, and the largest build plate in the fleet. Read live from the same tables that charge the card, so the figures are today's. Call this before quoting anything; never quote a rate from memory. These rates plus estimate_price get you a good arithmetic estimate with no account at all. A MEASURED quote of a real file, and anything that can be ordered, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "estimate_price",
+      "description": "Arithmetic on a weight YOU supply: grams per part, material, quality and quantity in, a full USD breakdown out. It is the price quote_print and create_print_order use for a print of that weight, postage to a US address included. The website's cart and quote_cart can come to a different total for the same print, because they add the small cart fee and take off any sale or discount: list_materials has those rules. It does NOT look at a model: it has no idea what your part weighs, and a weight guessed from a picture produces a confidently wrong price. Use this when the weight is already known (from a slicer, or from a previous quote) or to explore what a change of material or quantity would do. A REAL MEASURED QUOTE needs quote_print, which slices the actual file and requires a free X3D API key; the figure here is only as good as the weight you gave it, and it cannot be used to place an order. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grams"
+        ],
+        "properties": {
+          "grams": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 50000,
+            "description": "Filament weight of ONE part, in grams. Not the whole batch."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "abs",
+              "asa",
+              "tpu",
+              "tpu-85a",
+              "tpu-75a"
+            ],
+            "default": "pla",
+            "description": "Stock material. tpu is TPU 95A; tpu-85a and tpu-75a are the softer TPUs. Defaults to pla."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "premium"
+            ],
+            "default": "standard",
+            "description": "Layer height: standard is 0.2mm layers; premium is 0.1mm and costs more per gram."
+          },
+          "nozzle": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "premium"
+            ],
+            "default": "standard",
+            "description": "Nozzle size: standard is 0.4mm; premium is 0.2mm. With the layer height: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1
+          },
+          "color": {
+            "type": "string",
+            "description": "Colour name or hex. Any colour prints at the material's own rate; one we do not stock adds $20 once for its spool. An order needs one: quote_print requires it. Call list_materials for the shelf."
+          }
+        }
+      }
+    },
+    {
+      "name": "check_printability",
+      "description": "Downloads a mesh from an https link and measures it: size in millimetres, whether it is watertight, how many holes and how wide, non-manifold and degenerate geometry, whether it fits the largest plate in the fleet, and the shallowest overhang. Accepts STL, OBJ, GLB and glTF, up to 25 MB, from a public direct download link (no sign in, no viewer page). It reports what it can measure and says plainly what it cannot: there is no wall thickness number here, because nothing in the farm computes one. It does not price the file and does not keep it.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model_url"
+        ],
+        "properties": {
+          "model_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Direct https link to an .stl, .obj, .glb or .gltf file, 25 MB or under."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_lead_time",
+      "description": "How soon an order placed now ships. A custom print ships in 4 to 5 business days, or 1 to 2 business days with Priority print; postage time comes on top. Also returns the queue as it stands this minute (printers available for orders, orders already queued, throughput) and says when 1, 10, 100 or 1000 orders would take longer than that window. Give grams and quantity and an 'order' becomes your job; leave them out and it is the farm's standard order. Quote the window to a customer, never an earlier day worked out from the queue.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "grams": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 50000,
+            "description": "Filament weight of one part. Heavier parts occupy a printer for longer."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Parts in one order. Defaults to 1."
+          }
+        }
+      }
+    },
+    {
+      "name": "track_order",
+      "description": "The stage an existing X3D order has reached, and its tracking number once there is one. Needs BOTH the order code and the email it was placed with (or one of the addresses the order copies on its emails): the code alone is not enough, and a code with the wrong email is indistinguishable from a code that does not exist. Returns the stage, a short description of what was ordered, tracking, and the days it ships by and should arrive, never an address or any other personal detail. Checks both order stores, so a code from the print API and one from the web checkout are equally findable.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_code",
+          "email"
+        ],
+        "properties": {
+          "order_code": {
+            "type": "string",
+            "description": "The code from the confirmation: an order number like 2610014 (or #2610014) from the website, X3D-K7M2QPA4RT (X3D- and ten letters or numbers, six on an older order) from the print API, or an older CART- / ORD- / STORE- code from the web checkout."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address the order was placed with."
+          }
+        }
+      }
+    },
+    {
+      "name": "search_store",
+      "description": "Search the X3D Studios store of printed products by the person's own words, with price, colours, options and how soon they ship. With no query it lists everything, and the sections that have something in them today. Needs no key. Buy one by adding it to quote_cart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for, e.g. 'clock' or 'a desk gift for my dad'. Empty lists everything."
+          },
+          "category": {
+            "type": "string",
+            "description": "One section of the store, as this tool returns them in categories."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_product",
+      "description": "One store product in full: description, every colour or set choice, options, size, weight and shipping time, with the exact cart line to buy it. Needs no key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "The id or handle search_store returned."
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_plans",
+      "description": "X3D's monthly plans (AI credits and print credit each month) and packs of credits bought once, with prices. Needs no key. Buy one with buy_plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_community",
+      "description": "The newest designs people shared to the X3D gallery, with who made them and their prompt. Needs no key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_print",
+      "description": "Price one 3D print at X3D Studios, in one colour. Downloads the model, slices it for real on the farm's printer with supports on, prices that measured weight, and returns the weight, print time, dimensions, the full price breakdown and a quote_id. Free, and nothing is ordered or charged. The quote_id holds that price for 24 hours and is what create_print_order needs. Use this for one file on the card on file, and for several copies of it: the price per copy falls from 5 copies up. Use quote_cart instead for several items together, a payment link, a promo code or gift card, resin, or a model printed in its own colours; a cart also has the website's own fees and offers. Accepts a model_url X3D returned (get_generation, import_model, list_my_models or an upload), or a direct HTTPS link to an .stl, .3mf or .glb file on raw.githubusercontent.com (GitHub's raw file link) or storage.googleapis.com (Google Cloud Storage). A model on any other site is downloaded by the person and uploaded first. G-code is not accepted (.gcode, .gcode.3mf, or a .3mf holding a sliced plate): send the .3mf project file instead. A file on the person's own disk is uploaded first with POST https://x3dstudios.com/api/print/uploads (the same API key, multipart field file: STL or 3MF up to 30 MB), which returns that model_url. Pass the delivery country: the total includes postage, which differs by destination, and an order to a country the quote was not priced for is refused rather than charged at the wrong rate. Each call slices the model for real, so there is an hourly limit on quotes for each account: hold the quote_id rather than asking twice. Also gives the day it ships by and, in the US and Canada, the days it should arrive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_url": {
+            "type": "string",
+            "description": "A model_url X3D returned (get_generation, import_model, list_my_models, upload_model or POST https://x3dstudios.com/api/print/uploads), or a direct HTTPS link to an .stl, .3mf or .glb file on raw.githubusercontent.com (GitHub's raw file link) or storage.googleapis.com (Google Cloud Storage). G-code (.gcode or .gcode.3mf) is not accepted: send the .3mf project file instead."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "abs",
+              "asa",
+              "tpu",
+              "tpu-85a",
+              "tpu-75a"
+            ],
+            "default": "pla"
+          },
+          "color": {
+            "type": "string",
+            "description": "Required. Filament colour: a colour we stock in that material (PLA: White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG: White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS: White, Black, Red and Desert Sand CF; ASA: White, Black, Silver, Red, Yellow and Teal Green; TPU 95A: White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A: White and Black; list_materials gives each one's codes, 28 in PLA), or a colour code such as \"#00AE42\". Any colour prints at the material's own rate; one we do not stock (a name we do not carry, or a code that is not one of ours) adds $20 once for the spool we buy."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "premium"
+            ],
+            "default": "standard",
+            "description": "Layer height: standard is 0.2mm, premium is 0.1mm."
+          },
+          "nozzle": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "premium"
+            ],
+            "default": "standard",
+            "description": "Nozzle size: standard is 0.4mm, premium is 0.2mm. Priced with the layer height: 0.2mm layers on 0.4mm 1x, on 0.2mm 4.5x; 0.1mm layers on 0.4mm 1.8x, on 0.2mm 5x. A sliced file prints on the nozzle it was sliced for."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 1
+          },
+          "infill": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100,
+            "default": 15,
+            "description": "Infill percent. Default 15, as on the website; each 5% step moves the price."
+          },
+          "priority_print": {
+            "type": "boolean",
+            "default": false,
+            "description": "Priority print: printed ahead of the queue and shipped in 1 to 2 business days instead of 4 to 5. 10% of the print, at least $15, added to the total."
+          },
+          "shipping_speed": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "express",
+              "overnight"
+            ],
+            "default": "standard",
+            "description": "How fast it travels once posted, and part of the total. In the US all three, at the rates under country. To Canada standard, or express at C$21.00 up to 500 g, C$35.00 up to 2 kg and C$70.00 up to 5 kg, then C$8.40 for each kg or part over 5 kg. Anywhere else standard only."
+          },
+          "nozzle_flow": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "high"
+            ],
+            "default": "standard",
+            "description": "high pushes plastic through faster, which shortens the print time and does not change the price. Not offered on an order to Canada."
+          },
+          "support_removal": {
+            "type": "boolean",
+            "default": false,
+            "description": "Have the supports taken off and the marks cleaned up before it ships: $10, added to the total. Otherwise it ships with its supports on."
+          },
+          "country": {
+            "type": "string",
+            "default": "US",
+            "description": "2 letter ISO code of the delivery address. Postage is part of the total: in the US it goes by the order's weight and shipping_speed (Standard is $7 up to 500 g, $10 up to 2 kg and $25 up to 5 kg, then $3 for each kg or part over 5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $15, $25 or $50, then $6 for each kg or part over 5 kg, 2 to 3 business days; Overnight is $50, $80 or $100, then $12 for each kg or part over 5 kg, 1 to 2 business days), and abroad it is $30 up to 2 kg, then $10 for each kg or part over 2 kg, free from $500 of items up to 2 kg. So a quote is only valid for the country it was priced for. CA is a Canada order: priced and charged in Canadian dollars, standard shipping C$13.00 anywhere in Canada, one colour, up to 20 copies. Defaults to US; create_print_order refuses an address in any other country against a US quote."
+          }
+        },
+        "required": [
+          "model_url",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_print_order",
+      "description": "PLACES A REAL ORDER AND CHARGES THE CARD ON FILE IMMEDIATELY. Only call this after quote_print, after the person has seen that exact price, and after they have said yes. Pass confirm: true to record that they did. The price, the file and the print options all come from the quote_id; a quote works once, belongs to one account and expires after 24 hours. The country must match the one the quote was priced for, because postage is part of the total. Returns the order code, whether the card paid, the amount and a status URL. A declined card still leaves a real order, and comes back as a normal result with a payment link, not something to retry. When paid is false, read charge_outcome before saying anything about the money: \"not-charged\" is proven, \"unknown\" means the charge may have gone through and only the confirmation was lost. email is the main contact. To copy other people on the order emails (confirmation, printed, shipped with tracking, delivered), pass them in notify_emails, up to 4 addresses. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "From quote_print. Fixes the price, the file and the print options."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be exactly true, and only after the person has seen the price and agreed to be charged."
+          },
+          "recipient_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "description": "The order's main contact, one address. It gets the confirmation and every update: printed, shipped with tracking, delivered."
+          },
+          "notify_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "description": "Optional. Up to 4 more addresses, one per entry, that get a copy of every email about this order. Use it when someone else is waiting on the part. Leave out the address already in email."
+          },
+          "phone": {
+            "type": "string"
+          },
+          "street1": {
+            "type": "string"
+          },
+          "street2": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "State or province code. Required for US, AU, CA, ES, IN, IT, JP, MX. Leave it out for any other country, and never make one up."
+          },
+          "zip": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string",
+            "description": "2 letter ISO code. REQUIRED, and it must be the country the quote was priced for: postage differs by destination, so there is no safe default. For CA, state is the province code (ON, QC, BC and so on) and phone, a 10 digit number, is required."
+          },
+          "note": {
+            "type": "string",
+            "description": "Anything the operator should know, up to 1000 characters."
+          }
+        },
+        "required": [
+          "quote_id",
+          "confirm",
+          "recipient_name",
+          "email",
+          "street1",
+          "city",
+          "zip",
+          "country"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_my_orders",
+      "description": "This account's orders, newest first, a page at a time, from every X3D order store: print API orders, website carts, store items and Etsy. Returns code, date, what was ordered, amount, stage, tracking, and the days it ships by and should arrive. When next_cursor comes back, call again with it for the page after. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Orders in one page."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor of the page before. Leave out for the newest orders."
+          },
+          "stage": {
+            "type": "string",
+            "description": "Only orders at this stage, spelled as the stage field gives it: placed, printing, printed, shipped, delivered or cancelled."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "One order on this account by its code (an order number like 2610014 from the website, or X3D-…, CART-…, ORD-…, STORE-…, MAN-… or ETSY-…): stage, amount, what was ordered, tracking, and the days it ships by and should arrive. An order belonging to anyone else reports as not found. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The order code: a number like 2610014 (or #2610014) for a website order, or X3D-… for a print API order."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_model",
+      "description": "SPENDS AI CREDITS from this account: a draft costs 1 AI credit and hifi costs 2 AI credits. Turns a text description, or a picture made with generate_image (image_task_id), into a printable 3D model. Only call it after the person has heard what it costs and asked for it. Pass confirm: true to record that. Generation is asynchronous: this returns a job_id, and get_generation reports progress and the finished model. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What to build, in up to 500 characters. Optional with a picture."
+          },
+          "image_task_id": {
+            "type": "string",
+            "description": "Build it from a picture this account made: the task_id of generate_image or edit_image."
+          },
+          "image_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 0,
+            "description": "Which picture of that task."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be exactly true. Spending credits needs the person's yes."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "hifi"
+            ],
+            "default": "draft",
+            "description": "draft is fast; hifi runs the full pipeline. In credits, a draft costs 1 AI credit and hifi costs 2 AI credits."
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_generation",
+      "description": "Status of a generation started by generate_model. Once it is done, returns the model_url to pass to quote_print and X3D's printability verdict on the finished model. Free, and safe to poll. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "From generate_model."
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "import_model",
+      "description": "Bring a 3D model into this account from a direct STL or 3MF link on GitHub or Google Cloud Storage, and get a model_url to quote. Most model sites keep their files behind a sign in, so a link to a model's page there usually fails: the person downloads the file and uploads it at x3dstudios.com/print. Charges nothing. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "A direct link to the STL or 3MF file itself."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_my_models",
+      "description": "This account's models, newest first, as the Design Studio lists them: designs made with generate_model, edits and recolours, and files uploaded or imported. Each has a model_id for edit_model, recolour_model, model_colours and share_model, and a model_url for quote_print. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edit_model",
+      "description": "Make an exact change to one of this account's models, as the Design Studio's exact edit does: flatten the base, taper, scale one or more directions, drill a hole of a size, or cut it in half. The part not named stays untouched. Free. The edited copy is a new model; the original is kept. Example instruction: \"drill a 6 mm hole through the top\". Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+          },
+          "instruction": {
+            "type": "string",
+            "description": "The exact change, in words, with sizes in mm."
+          }
+        },
+        "required": [
+          "model_id",
+          "instruction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "model_colours",
+      "description": "How many colours one of this account's models is made of, and which, as the website reads them, and whether it can be quoted in them yet (quote_cart with color \"multi-color\"). Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+          }
+        },
+        "required": [
+          "model_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "recolour_model",
+      "description": "Paint new colours and finish onto one of this account's models without changing its shape, as the Design Studio's recolour does. Spends one AI credit (refunded if it fails) and needs confirm: true. Asynchronous: returns a job_id to follow with get_generation. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "The colours and finish, e.g. \"matte navy body, brass trim\"."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person agreed to the credits it spends."
+          }
+        },
+        "required": [
+          "model_id",
+          "prompt",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_image",
+      "description": "Make a reference picture from words, the cheap first step of the Design Studio: settle the look here, then turn the picture into a model with generate_model (image_task_id). Spends 1 AI credit a picture (2 at 4K), refunded if it fails, and needs confirm: true. Returns a task_id for get_image. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "What the picture shows."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "default": "1K"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person agreed to the credits it spends."
+          }
+        },
+        "required": [
+          "prompt",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_image",
+      "description": "The pictures of a generate_image or edit_image task on this account, once made: links to show the person (each works for about an hour; call again for fresh ones), each with the image_index generate_model and edit_image take. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edit_image",
+      "description": "Change a picture this account made, by describing the change; the whole picture is redrawn, keeping what the instruction does not contradict. Spends 1 AI credit (2 at 4K), refunded if it fails, and needs confirm: true. Returns a task_id for get_image. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_task_id": {
+            "type": "string",
+            "description": "The task_id of the picture to change."
+          },
+          "image_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 0
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "default": "1K"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person agreed to the credits it spends."
+          }
+        },
+        "required": [
+          "image_task_id",
+          "instruction",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_model",
+      "description": "Remove one of this account's models from the Design Studio, as its delete button does. Cannot be undone; needs confirm: true. Orders already placed are not affected. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person said to delete it."
+          }
+        },
+        "required": [
+          "model_id",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_cart",
+      "description": "Price a cart of anything the site sells, exactly as the website's checkout does: store products, custom filament prints and resin prints (models on this account; resin has a $10 order minimum), with a promo code, a gift card, X3D credits, the bulk order discount, any sale running on the site, shipping speed, Priority print and every fee. An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. quote_print has none of the website's own fees and offers, so for one print in one colour the two totals can differ: quote both if the price matters, and say which one the person is agreeing to. Charges nothing and holds nothing. Returns the lines, the total and a quote_id for checkout. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "product",
+                    "print",
+                    "resin_print"
+                  ],
+                  "description": "product: a store item. print: a custom filament print of a model. resin_print: a resin print of a model."
+                },
+                "product_id": {
+                  "type": "string",
+                  "description": "product: the id or handle from search_store."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "product: a colour (or set choice) get_product lists. print: a colour name, a colour code, or multi-color to print a model in its own colours when model_colours says it has several. Required for a print, and for a product with more than one."
+                },
+                "options": {
+                  "type": "object",
+                  "description": "product: the options get_product lists, e.g. { \"Face\": \"Flat Face\" }. Required when an option has more than one value.",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "model_url": {
+                  "type": "string",
+                  "description": "print / resin_print: a model on this account, from import_model, get_generation, list_my_models, POST https://x3dstudios.com/api/print/uploads, or upload_model where your client has it."
+                },
+                "generation_id": {
+                  "type": "string",
+                  "description": "print / resin_print: instead of model_url, an AI model's job id."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "A name for the line, e.g. the file name."
+                },
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "pla",
+                    "petg",
+                    "abs",
+                    "asa",
+                    "tpu",
+                    "tpu-85a",
+                    "tpu-75a"
+                  ],
+                  "description": "print: the plastic. Default pla."
+                },
+                "quality": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "premium"
+                  ],
+                  "description": "print: 0.2 mm or 0.1 mm layers."
+                },
+                "nozzle": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "premium"
+                  ],
+                  "description": "print: 0.4 mm or 0.2 mm nozzle."
+                },
+                "infill": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100,
+                  "description": "print: infill percent. Default 15."
+                },
+                "scale_percent": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 300,
+                  "description": "print / resin_print: size. Default 100."
+                },
+                "note": {
+                  "type": "string",
+                  "description": "A note for the person printing it."
+                },
+                "spool_link": {
+                  "type": "string",
+                  "description": "print: a link to the spool to buy, for a colour we do not stock."
+                },
+                "resin_colour": {
+                  "type": "string",
+                  "enum": [
+                    "grey",
+                    "white",
+                    "black",
+                    "clear"
+                  ],
+                  "description": "resin_print: the resin colour."
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "promo_code": {
+            "type": "string"
+          },
+          "gift_card_code": {
+            "type": "string",
+            "description": "A gift card to pay with (check_gift_card shows its balance)."
+          },
+          "use_credits": {
+            "type": "boolean",
+            "description": "Pay part with X3D credits (up to 25%)."
+          },
+          "shipping_speed": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "express",
+              "overnight"
+            ],
+            "default": "standard"
+          },
+          "country": {
+            "type": "string",
+            "description": "2 letter code it ships to. Default US. A Canadian address is not a cart: use quote_print with country CA.",
+            "default": "US"
+          },
+          "print_speed": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "priority"
+            ],
+            "default": "normal",
+            "description": "priority: prints ship sooner, for a fee."
+          },
+          "support_removal": {
+            "type": "boolean",
+            "description": "We remove print supports, for a fee."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_gift_card",
+      "description": "Price an X3D Studios gift card from $10 to $500: emailed to someone (now or on a date) or printed and posted in the US. Charges nothing. Returns the total and a quote_id for checkout. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount_usd": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 500
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "email",
+              "physical"
+            ],
+            "default": "email"
+          },
+          "recipient_email": {
+            "type": "string",
+            "description": "email delivery: who receives it."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Required for a posted card."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "send_on": {
+            "type": "string",
+            "description": "email delivery: YYYY-MM-DD to send it later."
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "classic",
+              "birthday",
+              "festive",
+              "thanks",
+              "layers"
+            ]
+          }
+        },
+        "required": [
+          "amount_usd"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "checkout",
+      "description": "Pay for a quote_cart or quote_gift_card quote. pay \"link\" (the default) returns a Stripe page the person pays on and charges nothing now. pay \"card_on_file\" charges the saved card the exact quoted total and places the order at once: only after the person has seen the total and said yes, with confirm: true and ship_to. Each quote pays once. If the outcome comes back unknown, do not call it again: call list_my_orders. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string"
+          },
+          "pay": {
+            "type": "string",
+            "enum": [
+              "link",
+              "card_on_file"
+            ],
+            "default": "link"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "card_on_file only: true once the person approved the total."
+          },
+          "ship_to": {
+            "type": "object",
+            "description": "Where it ships. Only for pay card_on_file (a pay link asks on Stripe's page).",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "line1": {
+                "type": "string"
+              },
+              "line2": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region; required in the US."
+              },
+              "postal_code": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string",
+                "description": "2 letter code. Default US."
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "line1",
+              "city",
+              "postal_code"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_gift_card",
+      "description": "How much an X3D Studios gift card code has left to spend. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_credits",
+      "description": "This account's X3D credits: how many are free to spend, how many are held by an open checkout, and when earned ones expire. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "open_ticket",
+      "description": "Open a support ticket for this account: a return, a refund, a reprint, a missing or damaged part, or a question. Give order_number for a problem with an order (it must be one of this account's). The team decides refunds and reprints and replies by email; this tool never refunds anything. Send only what the person asked to send, and pass confirm: true once they agreed to the words. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_number": {
+            "type": "string",
+            "description": "The order it is about, like 2610042 or X3D-AB12CD. Leave out for a general question."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "quality",
+              "missing",
+              "not_arrived",
+              "arrived_late",
+              "changed_mind",
+              "cancel",
+              "address",
+              "other"
+            ],
+            "description": "damaged: It arrived damaged or broken; wrong_item: It is not what I ordered; quality: There is a print quality problem; missing: Part of my order is missing; not_arrived: My order has not arrived; arrived_late: It arrived late; changed_mind: I want to return it; cancel: I want to cancel my order; address: I need to change the delivery address; other: Something else"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "refund",
+              "reprint",
+              "unsure"
+            ],
+            "description": "What the person would like: a refund, a reprint, or unsure."
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Needed when there is no order_number."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 4000,
+            "description": "What happened, in the person's words."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person has seen this exact message and agreed to send it."
+          }
+        },
+        "required": [
+          "message",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_tickets",
+      "description": "The return, refund and support tickets this account has opened, newest first, with their status. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_ticket",
+      "description": "One of this account's tickets: its status, every message with the team, and any refund, plus the private page link. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "The ticket number, like T1042."
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reply_to_ticket",
+      "description": "Add the person's reply to one of this account's tickets; the team is told. Pass confirm: true once the person agreed to the words. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person has seen this exact message and agreed to send it."
+          }
+        },
+        "required": [
+          "number",
+          "message",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_messages",
+      "description": "The latest messages between this account and the X3D team (the Messages chat on the website), oldest first, with the team's new replies marked. Reading does not mark them read, so the person still sees them waiting on the website: once you have shown them the replies, call again with mark_read: true. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mark_read": {
+            "type": "boolean",
+            "default": false,
+            "description": "true only after the person has been shown the team's new replies: the website then stops showing them as unread."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Send a message to the X3D team in this account's Messages chat, for a question that is not a return or refund. The team answers in the same chat. Send only what the person asked to send, and pass confirm: true once they agreed to the words. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person has seen this exact message and agreed to send it."
+          }
+        },
+        "required": [
+          "message",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_invoice",
+      "description": "The invoice PDF for one of this account's paid website orders, as the Download invoice button on /orders gives it: a private link that works for one hour. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The order code, like 2610014 (or #2610014), CART-… or X3D-…."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_statement",
+      "description": "This account's statement of orders and payments as a PDF, for every order or between two dates, as /orders/statement gives it: a private link that works for one hour. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "to": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "leave_review",
+      "description": "Publish the person's review of one of this account's delivered orders on x3dstudios.com, as the review link in the delivery email does: 1 to 5 stars and their words. Published at once, shown with first name and last initial; another review of the same order replaces it. Needs confirm: true after the person approved the exact words. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The order code, like 2610014 (or #2610014), CART-… or X3D-…."
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": "string",
+            "description": "The review, 10 to 2000 characters, in the person's own words."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "The name to show. Default: the name the order shipped to."
+          },
+          "product": {
+            "type": "string",
+            "description": "A store product handle this order held, to review that product."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person approved the words and stars."
+          }
+        },
+        "required": [
+          "code",
+          "rating",
+          "text",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_account",
+      "description": "This account's name, username, email, plan, AI credits and plan print credit, as /profile shows them. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_username",
+      "description": "Change this account's username (3 to 20 letters, numbers or underscores), shown publicly on reviews and gallery designs, as /profile does. Needs confirm: true once the person agreed to the new name. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person agreed to this exact username."
+          }
+        },
+        "required": [
+          "username",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "stop_emails",
+      "description": "Stop one kind of optional email to this account, as each email's unsubscribe link does: quote_follow_ups (reminders about saved quotes), recommendations (product picks inside order emails), or review_requests. Order and receipt emails always continue. start_again: true turns one back on after this tool or the unsubscribe link stopped it. Either way it needs confirm: true. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "which": {
+            "type": "string",
+            "enum": [
+              "quote_follow_ups",
+              "recommendations",
+              "review_requests"
+            ]
+          },
+          "start_again": {
+            "type": "boolean",
+            "default": false,
+            "description": "true to turn this kind back on instead of stopping it."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true once the person asked for this."
+          }
+        },
+        "required": [
+          "which",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "buy_plan",
+      "description": "A Stripe payment page for a monthly plan (maker or pro, with an optional trial_code) or a pack of credits bought once (small, medium, large), as /pricing gives it. Charges nothing itself: the person pays on the page. Show the price from list_plans first. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "maker",
+              "pro"
+            ]
+          },
+          "credit_pack": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "trial_code": {
+            "type": "string",
+            "description": "A free trial code for a plan, if the person has one."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "manage_billing",
+      "description": "A link to this account's Stripe billing page, to change or cancel the plan, update the card or see invoices, as /profile's Manage billing does. The person opens it. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_payments",
+      "description": "This account's card payments for plans and credits on its billing record, newest first, with refunds and Stripe receipts. Free. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "share_model",
+      "description": "Offer one of this account's models to the public gallery, with its prompt and the account's username, as the Design Studio's Share button does. Our team looks at it first and it is public once they approve it; every tenth one approved earns a credit. Only a model made with credits that passed its print check can be shared, up to 10 a day. Needs confirm: true. Requires an X3D API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "model_id from list_my_models."
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model_id",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

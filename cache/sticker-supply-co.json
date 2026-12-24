@@ -1,0 +1,378 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "sticker-supply-co",
+  "url": "https://www.thestickersupply.com/api/mcp",
+  "server_info": {
+    "name": "sticker-supply-co",
+    "title": "Sticker Supply Co.",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.thestickersupply.com",
+    "icons": [
+      {
+        "src": "https://www.thestickersupply.com/images/logo-mark.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_product_options",
+      "description": "Products, shapes, materials, add-ons, size limits, quantity minimums, shipping, tax and payment terms for custom stickers and labels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Price one or more items (same prices as thestickersupply.com, including multi-item bulk discounts), with shipping and tax. Use before create_order and show the customer the breakdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "string",
+                  "enum": [
+                    "stickers",
+                    "labels",
+                    "decals",
+                    "bumper-stickers"
+                  ],
+                  "description": "stickers, labels, decals, or bumper-stickers"
+                },
+                "width_in": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Width in inches"
+                },
+                "height_in": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Height in inches"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "die-cut",
+                    "circle",
+                    "square",
+                    "rectangle",
+                    "oval"
+                  ],
+                  "description": "Default die-cut (cut around the artwork). Bumper stickers are always rectangle."
+                },
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "glossy",
+                    "clear",
+                    "metallic",
+                    "glitter"
+                  ],
+                  "description": "Default glossy"
+                },
+                "rounded_corners": {
+                  "type": "boolean",
+                  "description": "Square and rectangle only"
+                },
+                "job_name": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "description": "Short name for this design, e.g. \"Cactus logo\""
+                }
+              },
+              "required": [
+                "product",
+                "width_in",
+                "height_in",
+                "quantity"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "fulfillment": {
+            "type": "string",
+            "enum": [
+              "ship",
+              "pickup"
+            ],
+            "description": "'ship' ($12 under $100, free at $100+) or 'pickup' (free local pickup)"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "upload_artwork",
+      "description": "Save the customer's artwork for their order: an image you generated in this conversation or a file they attached. Returns an artwork_id for create_order. Accepts PNG, JPEG, WebP, GIF, SVG, PDF, AI, EPS or PSD. If you can't pass the file, use get_artwork_upload_link instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string",
+                "description": "An https download URL or a data: URI of the file"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url"
+            ],
+            "additionalProperties": false,
+            "description": "The artwork file"
+          },
+          "width_in": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Intended print width in inches, to check resolution"
+          },
+          "height_in": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Intended print height in inches, to check resolution"
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_artwork_upload_link",
+      "description": "Create a link where the customer uploads their artwork on thestickersupply.com (for when you can't pass the file, or upload_artwork failed). Give the customer the link; once they say it's uploaded, use the artwork_id in create_order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Create an unpaid order and Stripe checkout session after the customer has confirmed the quote and details. Moves the uploaded artwork into the order and consumes its artwork_id; do not repeat this call after an uncertain response. Returns checkout_url and tracking_url. The customer completes payment at checkout (card pre-authorized, charged when the order goes to print). A designer's proof must be approved first, unless the customer doesn't respond to it within 7 days: then it is printed as shown and shipped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 254,
+                "description": "Proofs and order updates are emailed here"
+              },
+              "phone": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "company": {
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "name",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "fulfillment": {
+            "type": "string",
+            "enum": [
+              "ship",
+              "pickup"
+            ],
+            "description": "'ship' ($12 under $100, free at $100+) or 'pickup' (free local pickup)"
+          },
+          "shipping_address": {
+            "type": "object",
+            "properties": {
+              "line1": {
+                "type": "string"
+              },
+              "line2": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "2-letter US state"
+              },
+              "postal_code": {
+                "type": "string",
+                "description": "US ZIP code"
+              }
+            },
+            "required": [
+              "line1",
+              "city",
+              "state",
+              "postal_code"
+            ],
+            "additionalProperties": false,
+            "description": "Required when fulfillment is 'ship' (US only)"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product": {
+                  "type": "string",
+                  "enum": [
+                    "stickers",
+                    "labels",
+                    "decals",
+                    "bumper-stickers"
+                  ],
+                  "description": "stickers, labels, decals, or bumper-stickers"
+                },
+                "width_in": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Width in inches"
+                },
+                "height_in": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Height in inches"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "die-cut",
+                    "circle",
+                    "square",
+                    "rectangle",
+                    "oval"
+                  ],
+                  "description": "Default die-cut (cut around the artwork). Bumper stickers are always rectangle."
+                },
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "glossy",
+                    "clear",
+                    "metallic",
+                    "glitter"
+                  ],
+                  "description": "Default glossy"
+                },
+                "rounded_corners": {
+                  "type": "boolean",
+                  "description": "Square and rectangle only"
+                },
+                "job_name": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "description": "Short name for this design, e.g. \"Cactus logo\""
+                },
+                "artwork_id": {
+                  "type": "string",
+                  "description": "From upload_artwork or get_artwork_upload_link"
+                }
+              },
+              "required": [
+                "product",
+                "width_in",
+                "height_in",
+                "quantity",
+                "artwork_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Anything the designer should know"
+          }
+        },
+        "required": [
+          "customer",
+          "fulfillment",
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_checkout_link",
+      "description": "Get a fresh Stripe checkout link for an unpaid order (links expire after 23 hours). Replaces and invalidates any previous open checkout link. Pass the tracking link or token. Use when the customer asks to resume checkout.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tracking": {
+            "type": "string",
+            "description": "Tracking link or tracking token from create_order"
+          }
+        },
+        "required": [
+          "tracking"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Status of an order (payment, proofs, production, shipping) from its tracking link or token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tracking": {
+            "type": "string",
+            "description": "Tracking link or tracking token"
+          }
+        },
+        "required": [
+          "tracking"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "capabilities": {}
+}

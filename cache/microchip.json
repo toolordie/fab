@@ -1,0 +1,123 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "microchip",
+  "url": "https://api.microchip.com/mcp/resources",
+  "server_info": {
+    "name": "ProductInfoMcpServer",
+    "version": "1.0.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search for Microchip products using flexible text search across part numbers, descriptions, and base part numbers. Supports pagination and filtering. ⚡ PARALLEL-SAFE: This tool is read-only and stateless. It can and should be called simultaneously with SearchProducts, SearchProductPhysicalSpecs, SearchProductComplianceInfo, and SearchProductInventoryInfo when fetching full product details for the same partNumber.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchTerm": {
+            "description": "Search term to find products (searches part numbers, descriptions, and base part numbers)",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (default: 20, max: 60)",
+            "type": "integer",
+            "default": 20
+          },
+          "offset": {
+            "description": "Number of results to skip for pagination (default: 0)",
+            "type": "integer",
+            "default": 0
+          }
+        },
+        "required": [
+          "searchTerm"
+        ]
+      }
+    },
+    {
+      "name": "search_product_inventory_info",
+      "description": "Get inventory and supply chain information for Microchip parts including stock levels, lead times, and logistics details. ⚡ PARALLEL-SAFE: This tool is read-only and stateless. It can and should be called simultaneously with SearchProducts, SearchProductPhysicalSpecs, SearchProductComplianceInfo, and SearchProductInventoryInfo when fetching full product details for the same partNumber.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partNumber": {
+            "description": "Retrieves Microchip inventory information for a specific part or base part.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partNumber"
+        ]
+      }
+    },
+    {
+      "name": "search_product_physical_specs",
+      "description": "Get physical specifications and technical characteristics for Microchip parts including package details, dimensions, and technical documentation links. ⚡ PARALLEL-SAFE: This tool is read-only and stateless. It can and should be called simultaneously with SearchProducts, SearchProductPhysicalSpecs, SearchProductComplianceInfo, and SearchProductInventoryInfo when fetching full product details for the same partNumber.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partNumber": {
+            "description": "Retrieves Microchip physical specifications for a specific part or base part.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partNumber"
+        ]
+      }
+    },
+    {
+      "name": "search_microchip_product_documents",
+      "description": "Search and retrieve information from Microchip Technology's technical documentation, product data, including datasheets, web pages, and support FAQs. Returns structured JSON with title, content, URL, and keywords for each document. Useful for finding detailed documentation for Microchip products (e.g., PIC, AVR, SAM MCUs, dsPIC, MPLAB tools, and analog components).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "A natural language or keyword-based search query describing the information needed from Microchip's Product documentation.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of document search results to return (default: 30 , maximum: 30).",
+            "type": "integer",
+            "default": 30
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_full_product_profile",
+      "description": "Fetches complete product details for a Microchip part in one call — combines SearchProducts, SearchProductPhysicalSpecs, and SearchProductComplianceInfo results into a single unified response. Preferred over calling individual endpoints separately when full product details are needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partNumber": {
+            "description": "Microchip part number to fetch complete product details for",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partNumber"
+        ]
+      }
+    },
+    {
+      "name": "search_product_compliance_info",
+      "description": "Get compliance and export control information for Microchip parts including RoHS, export classifications, and country-specific requirements. ⚡ PARALLEL-SAFE: This tool is read-only and stateless. It can and should be called simultaneously with SearchProducts, SearchProductPhysicalSpecs, SearchProductComplianceInfo, and SearchProductInventoryInfo when fetching full product details for the same partNumber.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partNumber": {
+            "description": "Retrieves Microchip inventory compliance information for a specific part or base part.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partNumber"
+        ]
+      }
+    }
+  ],
+  "capabilities": {}
+}

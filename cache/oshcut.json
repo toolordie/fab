@@ -1,0 +1,729 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "oshcut",
+  "url": "https://app.oshcut.com/api/mcp",
+  "server_info": {
+    "name": "oshcut",
+    "title": "OSH Cut",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.oshcut.com/mcp"
+  },
+  "tools": [
+    {
+      "name": "add_parts_to_cart",
+      "description": "Uploads one or more CAD files into a cart and returns its `cart_url`: the cart named by `order_guid`, or a new one. Each part is processed, configured with the given options, and checked for manufacturability. Prices, lead times, and checkout are on the cart page, as are per-hole options (tapping, countersinking, hardware). Upload bent parts as 3D files (e.g. STEP); bends are detected automatically. Per-file failures are reported in the response's `parts` array rather than failing the whole request. Over MCP, stage each file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parts": {
+            "type": "string",
+            "description": "Optional JSON array of per-file options, matched by filename, e.g. [{\"file\": \"bracket.step\", \"qty\": 5, \"name\": \"Bracket\", \"material_sheet_id\": 47, \"finishing\": \"deburring\"}]. Tube parts take material_tube_id instead of material_sheet_id. Other options: part_type ('sheetMetal' | 'tube', a hint for ambiguous parts), units ('in' | 'mm', DXF only), finishing ('none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling'), finish_grain_direction ('vertical' | 'horizontal', for brushed), grain_direction ('vertical' | 'horizontal' | 'none', for materials with grain), and powder coating via powder_id (from list_powder_colors) with powder_zinc_plated / powder_clear_coat booleans, which excludes finishing. Upload tubes that join other tubes as 3D models with their copes modeled: the tube laser cuts copes, notches, holes and slots before bending. Only a round bent tube with plain square ends and no cutouts can be built from coordinates instead: give an entry a \"tube\" and a material_tube_id (round stock that can be bent), and upload no file for it: {\"file\": \"frame\", \"material_tube_id\": 12, \"tube\": {\"lra\": [{\"length\": 10, \"rotation\": 0, \"angle\": 90}, {\"length\": 6, \"rotation\": 0, \"angle\": 0}]}}. lra rows are each straight's length (inches), then the rotation of the next bend's plane and its bend angle (degrees), 0 on the last row. Or give \"points\": the centerline's start, the intersections of its straights, and its end, as {x, y, z} in inches. The bend radius comes from the material."
+          },
+          "order_guid": {
+            "type": "string",
+            "description": "An existing cart (draft order) to add the files to, from an earlier call; omit to start a new cart"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "description": "File name including its extension, which sets the file type"
+                },
+                "upload_id": {
+                  "type": "string",
+                  "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Prefer this for any file over a few KB: the file never passes through you. A cart uses the upload up; a check does not"
+                },
+                "content_base64": {
+                  "type": "string",
+                  "description": "The file contents, base64-encoded. Only for a file of a few KB, or when you cannot make HTTP requests: every character costs output tokens"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "description": "Give exactly one of upload_id and content_base64"
+            },
+            "description": "The CAD files, in any format get_capabilities lists"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "check_manufacturability",
+      "description": "Runs OSH Cut's design-for-manufacturing checks on a sheet metal or tube CAD file (STEP, DXF, SolidWorks, Inventor, etc.) in a given material, without saving anything. Give exactly one of materialId, for a sheet metal part, and materialTubeId, for a tube. Errors must be fixed before the part can be ordered; warnings are advisory. Upload tubes and bent parts as 3D files. Over MCP, stage the file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB. The check leaves the upload unused, so the same `upload_id` can be checked again in another material and then given to add_parts_to_cart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "materialId": {
+            "type": "integer",
+            "description": "For a sheet metal part: the material_sheet_id to check against, from list_materials"
+          },
+          "materialTubeId": {
+            "type": "integer",
+            "description": "For a tube: the material_tube_id to check against, from list_materials"
+          },
+          "bendDieId": {
+            "type": "integer",
+            "description": "Press brake die to bend a sheet metal part with; chosen automatically when omitted"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "Return the findings (with the website's wording), part size, and bend count instead of the full processed part",
+            "default": false
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "in",
+              "mm"
+            ],
+            "description": "Units for dimensions in the summary",
+            "default": "in"
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "description": "File name including its extension, which sets the file type"
+              },
+              "upload_id": {
+                "type": "string",
+                "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Prefer this for any file over a few KB: the file never passes through you. A cart uses the upload up; a check does not"
+              },
+              "content_base64": {
+                "type": "string",
+                "description": "The file contents, base64-encoded. Only for a file of a few KB, or when you cannot make HTTP requests: every character costs output tokens"
+              }
+            },
+            "required": [
+              "filename"
+            ],
+            "description": "The CAD file. Give exactly one of upload_id and content_base64"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    },
+    {
+      "name": "create_asset_upload",
+      "description": "Starts the upload of a file from disk, so its bytes never pass through you: use it for any file over a few KB, in place of base64, which costs output tokens for every character. Returns an `uploadId` and a one-time `uploadUrl`. Send the file with an HTTP PUT (the `curl` in the response does it), then name the file by its `uploadId`: as `upload_id` in check_manufacturability's `file` or add_parts_to_cart's `files`, or as a tube design context model's `uploadId`. The URL takes one file, within the hour; the file is then kept for a day, until a cart or a saved design takes it. At most 50 of your uploads can be waiting at once: a file that was only reviewed or checked still waits, so call delete_asset_upload when you are done with one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "The file's name with its extension, e.g. \"motor.step\""
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "context-model",
+              "cart-part"
+            ],
+            "description": "What the file is for, which sets its size limit: \"context-model\" (a tube design's STEP file, up to 48 MB) or \"cart-part\" (a CAD file for check_manufacturability or add_parts_to_cart, up to 100 MB, the default)"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Optional: the file's size in bytes. A file of another size is then refused"
+          },
+          "sha256": {
+            "type": "string",
+            "description": "Optional: the file's SHA-256, in lowercase hex. A file with another hash is then refused"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "fileName"
+        ]
+      }
+    },
+    {
+      "name": "create_tube_design",
+      "description": "(Beta) Saves a new tube design. Returns its id and revision, a link that opens it in the editor for the person you are helping, and a summary of its review. Review the design first: one with errors is still saved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design": {
+            "type": "object",
+            "description": "The design, as get_tube_designer_guide describes it"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "delete_asset_upload",
+      "description": "Gives up an upload you are done with, so it stops counting toward the 50 you can have waiting: a file you only reviewed a design with or sent to check_manufacturability, or a URL you never used. Only the staged copy is deleted (`deleted: true`). A file that a cart, an order or a saved design has taken is not touched: they keep their own copy, the upload already counts as used, and the call answers `deleted: false`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "description": "The uploadId from create_asset_upload"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "uploadId"
+        ]
+      }
+    },
+    {
+      "name": "get_asset_upload",
+      "description": "Reads the state of an upload from create_asset_upload: \"pending\" until its file has been received, then \"uploaded\" with the file's `sha256` and `size`, and \"consumed\" once a cart or a saved design has taken it. Use it to check that a PUT arrived when you no longer have its response.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "description": "The uploadId from create_asset_upload"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "uploadId"
+        ]
+      }
+    },
+    {
+      "name": "get_capabilities",
+      "description": "Summary of what OSH Cut makes: processes, finishing options, accepted CAD file types, material families, and size limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_cart",
+      "description": "Lists the parts in a cart (draft order) or order, with each one's part_id, name, and quantity. Use get_part for a part's material and holes, and each entry's `guid` with update_cart_part and remove_cart_parts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_guid": {
+            "type": "string",
+            "description": "The order guid: the last path segment of the cart link, e.g. O-1c1b0983-9560-48d9-89e7"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "order_guid"
+        ]
+      }
+    },
+    {
+      "name": "get_part",
+      "description": "Gets a part's processed geometry. With `summary`, returns what process_part can change: its material, size, the sheet thickness of its 3D model, finishing, powder, notes, and every contour with its id (round holes with their tapping, countersink, or hardware; bends with their angle; and other lines with their cutting method), in inches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partId": {
+            "type": "string",
+            "description": "The part_id from get_cart"
+          },
+          "version": {
+            "type": "string",
+            "description": "Which version to read: 'latest' for the current one"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "Return a summary instead of the full geometry, which is large",
+            "default": false
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "partId"
+        ]
+      }
+    },
+    {
+      "name": "get_tube_design",
+      "description": "(Beta) Reads a saved tube design, with its revision and editor link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The design id from create_tube_design"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "get_tube_design_schema",
+      "description": "(Beta) Looks up part of the JSON Schema of a tube assembly design, to settle an exact field name or limit. The guide's topics describe the same fields with examples, and are enough to write a design. With no part it lists the parts of a design and the size of each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "form": {
+            "type": "string",
+            "enum": [
+              "shorthand"
+            ],
+            "description": "\"shorthand\" for the form agents write; leave out for the full form the server expands it to"
+          },
+          "part": {
+            "type": "string",
+            "description": "The parts wanted, separated by commas, e.g. \"tubes,joints\". \"all\" is the whole schema, about 20,000 tokens in shorthand and 30,000 in full"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_tube_designer_guide",
+      "description": "(Beta) Reads the Tube Assembly Designer guide. Call it with no arguments first: the quick start it returns is enough to design a welded tube frame (corners, copes, bends, feet), and it lists the topics that cover the rest (sheet metal parts, holes, bolting, components and more). Read a topic only when the design needs it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "A topic id from the quick start's list, or several separated by commas, e.g. \"copes,tabs\""
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_hardware",
+      "description": "Lists the PEM self-clinching hardware (nuts, studs, standoffs) that can be pressed into sheet parts, with the sheet thickness range, hole size, and edge distance each needs. Dimensions are in inches. Pass a material_sheet_id to list only the hardware that can be installed in that sheet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material_sheet_id": {
+            "type": "integer",
+            "description": "Only hardware that fits this sheet material and thickness (a material_sheet_id)"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "Lists every sheet and tube material, with thickness, size limits, and the processes (bending, tapping, countersinking, finishing) each one allows. Dimensions are in inches. `materialSheets[].id` is a material_sheet_id and `materialTubes[].id` a material_tube_id; `material_id` joins either to its entry in `materialTypes`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_powder_colors",
+      "description": "Lists the powder coat colors, with finish, texture, and hex color. Only `enabled` colors can be ordered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_taps",
+      "description": "Lists the threads OSH Cut can tap (inch and metric), for process_part's holeThread. Which ones suit a hole depends on its diameter and the sheet thickness; check_manufacturability or dfmChecks reports a thread that does not fit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_tube_design_issue_codes",
+      "description": "(Beta) Explains the codes a tube design review can report: what each means and how to fix it. A review already gives the fix for each code it reports, so call this for the fuller meaning of a code. Always pass code: the whole list is about 10,000 tokens.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Codes separated by commas; one ending in a dot matches every code that starts with it, e.g. \"cope.shallow-angle,tabs.\""
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "process_part",
+      "description": "Changes a part in a cart by running a recipe, then saves it as the part's new latest version: its material, hole features (tapping, countersinking, PEM hardware), bends and other lines, finishing and powder coating, and notes. The recipes are listed under `recipe`. Run dfmChecks afterwards to see whether the part can still be made.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partId": {
+            "type": "string",
+            "description": "The part_id from get_cart"
+          },
+          "version": {
+            "type": "string",
+            "description": "The version to start from: 'latest'"
+          },
+          "recipe": {
+            "type": "object",
+            "description": "The change to make, as {\"name\": <recipe>, ...args}. contourIds come from get_part; lengths are in the part's own units unless noted (get_part's native_units_per_inch converts). Material: setMaterialComplete {materialId: material_sheet_id}. Holes: setHoleFeature {contourIds, holeType: HOLE_TYPE_TAP | HOLE_TYPE_COUNTERSINK | HOLE_TYPE_HARDWARE | HOLE_TYPE_STANDARD (removes the feature), hardwareId (from list_hardware, with HOLE_TYPE_HARDWARE)}, then setHoleProperty {contourIds, propertyName, propertyValue} for holeThread (a thread from list_taps), hardwareId, hardwareInsertionSide ('top' | 'bottom'), countersinkOutsideDiameter, countersinkAngle (degrees), or countersinkSide ('top' | 'bottom' | 'both'). Lines: setCuttingMethodComplete {contourIds, cuttingMethod: CUTTING_METHOD_CUT | CUTTING_METHOD_ENGRAVE | CUTTING_METHOD_IGNORE | CUTTING_METHOD_BEND | CUTTING_METHOD_STITCH}; setBendAngleComplete {contourIds, angle (degrees, negative to bend the other way)}; setStitchProperty {contourIds, propertyName: stitchTabLength | stitchPatternLength, propertyValue}; setBendDieIdSource {bendDieIdSource: 'auto' | 'manual'} and setBendDieIdManualValue {bendDieIdManualValue: a die_id from get_part's bend_die.options}. Finishing: setPartProperties {properties: {finishingOption: 'none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling' | 'powder', finishingUserSelected: true}}; for powder, also setPowder {powder: <a color object from list_powder_colors>, powderOptions: {zincPlated, clearCoat}}. setPartProperties also sets grainDirection ('horizontal' | 'vertical' | 'none'), finishGrainDirection (for brushed), and notes (to OSH Cut, max 200 characters). Tubes: setMaterialTube {materialTubeId}; setTubeCenterline {lra: [{length (inches), rotation, angle (degrees)}]} or {points: [{x, y, z} (inches)]} reshapes a round bent tube created from coordinates (not one from a 3D model, which keeps its cutouts), as in add_parts_to_cart; changing setPartProperties {properties: {bendRadius}} (inches) needs setTubeCenterline again to keep the shape. Part: setMirrorOption {mirrored} (cut upside down), setScaleComplete {scaleFactor}, setUnitsComplete {unit: 'in' | 'mm'}, setPartType {partType: 'sheetMetal' | 'tube'}, newPart {} (resets every change). Checks: dfmChecks {} returns the design-for-manufacturing findings; run it after changes."
+          },
+          "description": {
+            "type": "string",
+            "description": "Recorded in the part's history"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "Return the part's operation errors and design-for-manufacturing findings (with the website's wording) instead of the operation results. Findings come only from a recipe that runs them, such as dfmChecks.",
+            "default": false
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "in",
+              "mm"
+            ],
+            "description": "Units for dimensions in the summary",
+            "default": "in"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "partId",
+          "version",
+          "recipe"
+        ]
+      }
+    },
+    {
+      "name": "quote_cart",
+      "description": "Prices a whole cart: its total for every available lead time, with the ship date. Parts are priced only as an order, since they share material and setup. Every part needs a material first. Shipping, tax, and coupons are added at checkout on the cart page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_guid": {
+            "type": "string",
+            "description": "The cart's order_guid"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "Return the order total in dollars per lead time, instead of the website's raw quote",
+            "default": false
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "order_guid"
+        ]
+      }
+    },
+    {
+      "name": "remove_cart_parts",
+      "description": "Removes parts from a cart, e.g. the old copy of a part whose file was uploaded again with new geometry. Results are reported per part.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The order_part guids from get_cart (not part_ids)"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "guids"
+        ]
+      }
+    },
+    {
+      "name": "review_saved_tube_design",
+      "description": "(Beta) Reviews a saved tube design, as review_tube_design does a draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The design id from create_tube_design"
+          },
+          "modelFeatures": {
+            "type": "string",
+            "description": "Context models whose features to list in `models[].features`: model ids separated by commas, or \"all\""
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "review_tube_design",
+      "description": "(Beta) Checks a tube design without saving it: solves every joint and reports what OSH Cut cannot make (each issue with a code, and the usual fix for it), where every joint ended up, parts, cut lengths and weights. Fills in left-out settings and says what it filled. Fast, and stores nothing: review after each change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design": {
+            "type": "object",
+            "description": "The design, as get_tube_designer_guide describes it"
+          },
+          "returnDesign": {
+            "type": "boolean",
+            "description": "Also return the design with everything filled in"
+          },
+          "modelFeatures": {
+            "type": "string",
+            "description": "Context models whose features to list in `models[].features`, for joining to them: model ids separated by commas, or \"all\". Without it each model has only `read` and `featureCount`"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "search_tube_designer_catalog",
+      "description": "(Beta) Searches the tube, sheet and tap stock a tube design can use, and with kind=hardware the hardware that can be pressed into sheet metal parts. With no arguments it returns a summary of what is stocked (shapes, sizes, materials, thicknesses) to choose filters from. Each filter narrows the result; give kind and at least one more, since a whole list is tens of thousands of tokens. A design names stock by its tubeId or sheetId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "profiles",
+              "sheets",
+              "taps",
+              "hardware"
+            ],
+            "description": "Only this kind of stock"
+          },
+          "shape": {
+            "type": "string",
+            "description": "Tube shape, e.g. \"Round Tube\", \"Square\", \"Rectangular\", \"Pipe\""
+          },
+          "family": {
+            "type": "string",
+            "description": "Material family: \"Steel\", \"Stainless Steel\", \"Aluminum\" or \"Copper\""
+          },
+          "material": {
+            "type": "string",
+            "description": "Material code"
+          },
+          "size": {
+            "type": "number",
+            "description": "Either outer size of a tube, in inches"
+          },
+          "wall": {
+            "type": "number",
+            "description": "Tube wall, in inches"
+          },
+          "thickness": {
+            "type": "number",
+            "description": "Sheet thickness, in inches"
+          },
+          "bendable": {
+            "type": "boolean",
+            "description": "Only tubes OSH Cut can bend"
+          },
+          "forTube": {
+            "type": "string",
+            "description": "Comma-separated tube ids: only the sheets that can flange those tubes, best first"
+          },
+          "forSheet": {
+            "type": "integer",
+            "description": "A sheetId: with kind=hardware, only the hardware that can be pressed into that sheet"
+          },
+          "type": {
+            "type": "string",
+            "description": "With kind=hardware: stud, pin, standoff or nut"
+          },
+          "thread": {
+            "type": "string",
+            "description": "With kind=hardware: thread size, e.g. \"6-32\" or \"M4\""
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "update_cart_part",
+      "description": "Changes a part's quantity or name in a cart. Leave out a field to keep it as is. Notes to OSH Cut are set on the part with process_part.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "description": "The order_part guid from get_cart (not the part_id)"
+          },
+          "qty": {
+            "type": "integer",
+            "description": "How many to make"
+          },
+          "name": {
+            "type": "string",
+            "description": "The part's name in the cart"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "guid"
+        ]
+      }
+    },
+    {
+      "name": "update_tube_design",
+      "description": "(Beta) Replaces a saved tube design with a new revision. Fails if someone saved it since baseRevision: read it again with get_tube_design and reapply your change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The design id from create_tube_design"
+          },
+          "baseRevision": {
+            "type": "integer",
+            "description": "The revision your change is based on"
+          },
+          "design": {
+            "type": "object",
+            "description": "The whole new design, as get_tube_designer_guide describes it"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "id",
+          "baseRevision",
+          "design"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_capabilities": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"company\":\"OSH Cut\",\"processes\":{\"sheet_laser_cutting\":true,\"tube_laser_cutting\":true,\"press_brake_bending\":true,\"tube_bending\":true,\"tapping\":true,\"countersinking\":true,\"hardware_insertion\":true,\"engraving\":true,\"finishing\":{\"deburring\":true,\"tumbling\":true,\"brushed\":true,\"bead_blasting\":true,\"powder_coating\":true}},\"accepted_file_types\":{\"flat\":[\".dxf\",\".svg\",\".ai\",\".oshtube\"],\"three_d\":[\".step\",\".stp\",\".sldprt\",\".catpart\",\".prt\",\".ipt\",\".f3d\",\".igs\",\".iges\",\".par\",\".psm\",\".3dm\",\".x_t\",\".x_b\",\".sat\",\".sab\"],\"note\":\"Upload bent sheet metal and tube parts as 3D files; bends and tube profiles are detected automatically. The tube laser cuts copes (fishmouths), notches, holes and slots before bending, so model them in the 3D file. A round bent tube with plain square ends and no cutouts can also be built from coordinates (add_parts_to_cart).\"},\"materials\":{\"sheet_material_families\":[\"Stainless Steel\",\"Brass and Bronze\",\"Steel\",\"Aluminum\",\"Copper\",\"Nickel\"],\"sheet_thickness_range_in\":[0.003,1],\"tube_shapes\":[\"Square\",\"Rectangular\",\"Round Tube\",\"Pipe\"],\"bendable_tube_shapes\":[\"Round Tube\"]},\"limits_in\":{\"max_sheet_part_size\":[119,59],\"max_tube_length\":235,\"max_part_size_with_hardware\":[36,48]}}"
+        }
+      ]
+    },
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"note\":\"The response is 624603 characters, too large to return. To read it, call a read-only tool (or this one, if it only reads) again with a narrower \\\"jmespath\\\" expression, e.g. filtering an array with [?field==`value`] or picking fields with .{a: a, b: b}. Do not repeat a call that changed something, such as adding parts to a cart; read the cart back with get_cart instead.\",\"values\":{},\"shape\":{\"materialSheets\":{\"array_length\":389,\"item\":{\"availability_date\":\"number\",\"bead_blasting_allowed\":\"number\",\"bead_blasting_requires_finishing\":\"number\",\"bending_allowed\":\"number\",\"brushed_finishing_allowed\":\"number\",\"consignment_facility_id\":\"null\",\"countersinking_allowed\":\"number\",\"customer_id\":\"null\",\"enabled\":\"number\",\"engrave_allowed\":\"number\",\"flat_finishing_allowed\":\"number\",\"fragile_feature_aspect_ratio\":\"number\",\"fragile_feature_threshold\":\"number\",\"has_film\":\"number\",\"id\":\"number\",\"image\":\"string\",\"k_factor\":\"null\",\"kerf_width\":\"number\",\"material_id\":\"number\",\"max_aspect_ratio\":\"number\",\"max_size_x\":\"number\",\"max_size_y\":\"number\",\"min_countersink_hole_diameter\":\"number\",\"min_finish_area\":\"number\",\"min_finish_feed_length\":\"number\",\"min_finish_single_dimension\":\"number\",\"min_hole_size\":\"number\",\"min_part_single_dimension\":\"number\",\"min_rec_channel_gap\":\"number\",\"min_rec_hole_size\":\"number\",\"min_rec_wall_thickness\":\"number\",\"powder_coating_allowed\":\"number\",\"powder_requires_finishing\":\"number\",\"sheet_name\":\"string\",\"standby_lead_allowed\":\"number\",\"stocked\":\"number\",\"tapping_allowed\":\"number\",\"tapping_thread_depth\":\"number\",\"thickness_tolerance\":\"string\",\"thickness\":\"number\",\"tumbling_allowed\":\"number\"}},\"materialTypes\":{\"array_length\":66,\"item\":{\"alloy\":\"string\",\"brinell_hardness\":\"number\",\"density_in3\":\"number\",\"description\":\"string\",\"details\":\"string\",\"display_order\":\"number\",\"elastic_modulus\":\"number\",\"elongation_at_break\":\"number\",\"fatigue_strength\":\"number\",\"finish\":\"string\",\"has_grain\":\"number\",\"has_mirror_finish\":\"number\",\"heat_capacity\":\"number\",\"material_id\":\"number\",\"name\":\"string\",\"poissons_ratio\":\"number\",\"shear_modulus\":\"number\",\"shear_strength\":\"number\",\"short_code\":\"string\",\"similar_material_ids\":{\"array_length\":0},\"supertype\":\"string\",\"thermal_conductivity\":\"number\",\"type_image\":\"string\",\"type\":\"string\",\"ultimate_tensile\":\"number\",\"yield_tensile\":\"number\"}},\"materialTubes\":{\"array_length\":367,\"item\":{\"availability_date\":\"number\",\"bead_blasting_allowed\":\"number\",\"consignment_facility_id\":\"null\",\"corner_radius\":\"number\",\"countersinking_allowed\":\"number\",\"customer_id\":\"null\",\"enabled\":\"number\",\"has_weld_seam\":\"number\",\"id\":\"number\",\"material_id\":\"number\",\"max_bevel_degrees\":\"null\",\"max_corner_radius\":\"number\",\"max_length_in\":\"number\",\"min_corner_radius\":\"number\",\"nominal_pipe_size\":\"null\",\"pipe_schedule\":\"null\",\"powder_coating_allowed\":\"number\",\"profile_size_x\":\"number\",\"profile_size_y\":\"number\",\"shape\":\"string\",\"tumbling_allowed\":\"number\",\"wall_thickness\":\"number\"}},\"tubeBendMaterial\":{\"array_length\":57,\"item\":{\"id\":\"number\",\"material_tube_id\":\"number\",\"tube_bend_stack_id\":\"number\",\"bending_enabled\":\"number\",\"wiper_die\":\"number\",\"tube_machine_id\":\"number\"}},\"tubeBendStacks\":{\"array_length\":11,\"item\":{\"id\":\"number\",\"name\":\"string\",\"tube_diameter_in\":\"number\",\"bend_radius_in\":\"number\",\"min_bend_dist_in\":\"number\",\"level\":\"number\",\"file_name\":\"string\"}}}}"
+        }
+      ]
+    },
+    "list_hardware": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"note\":\"The response is 877330 characters, too large to return. To read it, call a read-only tool (or this one, if it only reads) again with a narrower \\\"jmespath\\\" expression, e.g. filtering an array with [?field==`value`] or picking fields with .{a: a, b: b}. Do not repeat a call that changed something, such as adding parts to a cart; read the cart back with get_cart instead.\",\"shape\":{\"array_length\":595,\"item\":{\"id\":\"number\",\"length_in\":\"number\",\"hardware_type\":\"string\",\"thread_size\":\"string\",\"min_sheet_thickness_in\":\"number\",\"max_sheet_thickness_in\":\"null\",\"min_length_from_sheet_edge_in\":\"number\",\"model_attachment_id\":\"number\",\"thumbnail_attachment_id\":\"number\",\"transform_matrix4_json\":\"string\",\"hole_size_x_in\":\"number\",\"hole_size_y_in\":\"null\",\"hole_size_x_outer_tolerance_in\":\"number\",\"hole_size_x_inner_tolerance_in\":\"number\",\"hole_size_y_outer_tolerance_in\":\"number\",\"hole_size_y_inner_tolerance_in\":\"number\",\"bounding_box_x_in\":\"number\",\"bounding_box_y_in\":\"null\",\"disabled\":\"number\",\"max_sheet_hardness_brinell\":\"number\",\"head_shape\":\"string\",\"material\":\"string\",\"compatible_material_supertypes\":\"string\",\"head_od_in\":\"null\",\"head_height_in\":\"number\",\"hardware_tool_id\":\"number\",\"pem_part_number\":\"string\",\"bounding_box_z_min_in\":\"number\",\"bounding_box_z_max_in\":\"number\",\"installation_force_lb_aluminum\":\"null\",\"installation_force_lb_steel\":\"null\",\"installation_force_lb_stainless_steel\":\"null\",\"installation_force_lb_aluminum_min\":\"number\",\"installation_force_lb_aluminum_max\":\"null\",\"installation_force_lb_steel_min\":\"number\",\"installation_force_lb_steel_max\":\"null\",\"installation_force_lb_stainless_steel_min\":\"null\",\"installation_force_lb_stainless_steel_max\":\"null\",\"deleted\":\"number\",\"end_type\":\"string\",\"threading\":\"string\",\"blind\":\"number\",\"flush\":\"number\",\"locking\":\"number\",\"floating\":\"number\",\"miniature\":\"number\",\"keyhole\":\"number\",\"snaptop\":\"number\",\"broaching\":\"number\",\"plug\":\"number\",\"nylon_insert\":\"number\"}}}"
+        }
+      ]
+    },
+    "list_powder_colors": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"result\":[{\"model\":\"powder\",\"operation\":\"get\",\"data\":[{\"id\":11,\"vendor_name\":\"Ink Black\",\"oshcut_name\":null,\"vendor_id\":\"PSS-0106\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#080808\",\"enabled\":1,\"display_order\":10,\"imageUrl\":\"/images/powders/ink-black.png\"},{\"id\":10,\"vendor_name\":\"Stone Black\",\"oshcut_name\":null,\"vendor_id\":\"PSS-1168\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":null,\"hex_color\":\"#0e0e0e\",\"enabled\":1,\"display_order\":20,\"imageUrl\":\"/images/powders/stone-black.png\"},{\"id\":16,\"vendor_name\":\"Black Satin Texture\",\"oshcut_name\":null,\"vendor_id\":\"PTB-7102\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":\"sandpaper\",\"hex_color\":\"#3c3c3e\",\"enabled\":1,\"display_order\":30,\"imageUrl\":\"/images/powders/black-satin-texture.png\"},{\"id\":15,\"vendor_name\":\"Black Bronze II\",\"oshcut_name\":null,\"vendor_id\":\"PMB-2749\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":null,\"hex_color\":\"#3e342b\",\"enabled\":1,\"display_order\":40,\"imageUrl\":\"/images/powders/black-bronze-ii.png\"},{\"id\":17,\"vendor_name\":\"RAL 7012\",\"oshcut_name\":\"Basalt Grey (RAL 7012)\",\"vendor_id\":\"RAL-7012\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#7b7e7c\",\"enabled\":1,\"display_order\":50,\"imageUrl\":\"/images/powders/ral-7012-basalt-gray.png\"},{\"id\":18,\"vendor_name\":\"RAL 7001\",\"oshcut_name\":\"Silver Grey (RAL 7001)\",\"vendor_id\":\"RAL-7001\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#bbbec3\",\"enabled\":1,\"display_order\":60,\"imageUrl\":\"/images/powders/ral-7001-silver-gray.png\"},{\"id\":6,\"vendor_name\":\"Vibrant Silver Vein\",\"oshcut_name\":null,\"vendor_id\":\"PVB-5825\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":\"hammertone\",\"hex_color\":\"#9e968e\",\"enabled\":1,\"display_order\":70,\"imageUrl\":\"/images/powders/vibrant-silver-vein.png\"},{\"id\":7,\"vendor_name\":\"Alien Silver\",\"oshcut_name\":null,\"vendor_id\":\"PMS-2569\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#e1e2dc\",\"enabled\":1,\"display_order\":80,\"imageUrl\":\"/images/powders/alien-silver.png\"},{\"id\":19,\"vendor_name\":\"RAL 7035\",\"oshcut_name\":\"Light Grey (RAL 7035)\",\"vendor_id\":\"RAL-7035\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#e2e1dc\",\"enabled\":1,\"display_order\":90,\"imageUrl\":\"/images/powders/ral-7035-light-grey.png\"},{\"id\":9,\"vendor_name\":\"Cloud White\",\"oshcut_name\":null,\"vendor_id\":\"PSS-0408\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#f2efea\",\"enabled\":1,\"display_order\":100,\"imageUrl\":\"/images/powders/cloud-white.png\"},{\"id\":22,\"vendor_name\":\"Soft Satin White\",\"oshcut_name\":null,\"vendor_id\":\"PSS-1353\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":null,\"hex_color\":\"#fefcf7\",\"enabled\":1,\"display_order\":105,\"imageUrl\":\"/images/powders/soft-satin-white.png\"},{\"id\":5,\"vendor_name\":\"Very Red\",\"oshcut_name\":null,\"vendor_id\":\"PSS-4971\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#ff342c\",\"enabled\":1,\"display_order\":110,\"imageUrl\":\"/images/powders/very-red.png\"},{\"id\":4,\"vendor_name\":\"RAL 3011\",\"oshcut_name\":\"Brown Red (RAL 3011)\",\"vendor_id\":\"RAL-3011\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#a10319\",\"enabled\":1,\"display_order\":120,\"imageUrl\":\"/images/powders/ral-3011-brown-red.png\"},{\"id\":3,\"vendor_name\":\"Orange Madness\",\"oshcut_name\":null,\"vendor_id\":\"PMB-10639\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#ff3d00\",\"enabled\":1,\"display_order\":130,\"imageUrl\":\"/images/powders/orange-madness.png\"},{\"id\":8,\"vendor_name\":\"Tractor Green\",\"oshcut_name\":null,\"vendor_id\":\"PSS-4517\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#067204\",\"enabled\":1,\"display_order\":140,\"imageUrl\":\"/images/powders/tractor-green.png\"},{\"id\":13,\"vendor_name\":\"Camo Green FED\",\"oshcut_name\":null,\"vendor_id\":\"PSS-11240\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"matt\",\"texture\":null,\"hex_color\":\"#3E4B39\",\"enabled\":1,\"display_order\":150,\"imageUrl\":\"/images/powders/camo-green-fed.png\"},{\"id\":2,\"vendor_name\":\"RAL 5002\",\"oshcut_name\":\"Ultramarine Blue (RAL 5002)\",\"vendor_id\":\"RAL-5002\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#1d3485\",\"enabled\":1,\"display_order\":160,\"imageUrl\":\"/images/powders/ral-5002-ultramarine-blue.png\"},{\"id\":20,\"vendor_name\":\"RAL 5005\",\"oshcut_name\":\"Signal Blue (RAL 5005)\",\"vendor_id\":\"RAL-5005\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#016da4\",\"enabled\":1,\"display_order\":170,\"imageUrl\":\"/images/powders/ral-5005-signal-blue.png\"},{\"id\":21,\"vendor_name\":\"RAL 5012\",\"oshcut_name\":\"Light Blue (RAL 5012)\",\"vendor_id\":\"RAL-5012\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"gloss\",\"texture\":null,\"hex_color\":\"#4e89d2\",\"enabled\":1,\"display_order\":180,\"imageUrl\":\"/images/powders/ral-5012-light-blue.png\"},{\"id\":1,\"vendor_name\":\"UPS Brown\",\"oshcut_name\":null,\"vendor_id\":\"PSB-6302\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#492a15\",\"enabled\":1,\"display_order\":190,\"imageUrl\":\"/images/powders/ups-brown.png\"},{\"id\":12,\"vendor_name\":\"Hot Yellow\",\"oshcut_name\":null,\"vendor_id\":\"PSS-1623\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#ffd701\",\"enabled\":1,\"display_order\":200,\"imageUrl\":\"/images/powders/hot-yellow.png\"},{\"id\":14,\"vendor_name\":\"Anodized Bronze\",\"oshcut_name\":null,\"vendor_id\":\"PMB-4158\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"satin\",\"texture\":null,\"hex_color\":\"#45331d\",\"enabled\":0,\"display_order\":210,\"imageUrl\":\"/images/powders/anodized-bronze.png\"},{\"id\":23,\"vendor_name\":\"RAL 1015\",\"oshcut_name\":\"Light Ivory (RAL 1015)\",\"vendor_id\":\"RAL-1015\",\"vendor\":\"Prismatic Powders\",\"type\":\"powder coat\",\"finish\":\"high gloss\",\"texture\":null,\"hex_color\":\"#f8e7cc\",\"enabled\":1,\"display_order\":220,\"imageUrl\":\"/images/powders/ral-1015-light-ivory.png\"}]}]}"
+        }
+      ]
+    },
+    "list_taps": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"result\":[{\"model\":\"taps\",\"operation\":\"get\",\"data\":[{\"thread\":\"#3-48\",\"major\":0.099,\"pitch\":0.020833333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":9.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#4-40\",\"major\":0.112,\"pitch\":0.025,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":4.7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#4-48\",\"major\":0.112,\"pitch\":0.020833333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":5.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#5-40\",\"major\":0.125,\"pitch\":0.025,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":5.2,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#6-32\",\"major\":0.138,\"pitch\":0.03125,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":5.8,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#6-40\",\"major\":0.138,\"pitch\":0.025,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#8-32\",\"major\":0.164,\"pitch\":0.03125,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":6.4,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#8-36\",\"major\":0.164,\"pitch\":0.027777777777778,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":7.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#10-24\",\"major\":0.19,\"pitch\":0.041666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":6.6,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#10-32\",\"major\":0.19,\"pitch\":0.03125,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":7.8,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#12-24\",\"major\":0.216,\"pitch\":0.041666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":8.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"#12-28\",\"major\":0.216,\"pitch\":0.03571428571,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":8.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1/4-20\",\"major\":0.25,\"pitch\":0.05,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":10.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1/4-28\",\"major\":0.25,\"pitch\":0.03571428571,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":10.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"5/16-18\",\"major\":0.3125,\"pitch\":0.055555555555556,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":10.6,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"5/16-24\",\"major\":0.3125,\"pitch\":0.041666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":12,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"3/8-16\",\"major\":0.375,\"pitch\":0.0625,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":13.8,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"3/8-24\",\"major\":0.375,\"pitch\":0.041666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":15,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"7/16-14\",\"major\":0.4375,\"pitch\":0.071428571428571,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":14.7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"7/16-20\",\"major\":0.4375,\"pitch\":0.05,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":15.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1/2-13\",\"major\":0.5,\"pitch\":0.076923076923077,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":13.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1/2-20\",\"major\":0.5,\"pitch\":0.05,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":16.2,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"9/16-12\",\"major\":0.5625,\"pitch\":0.083333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":17.7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"9/16-18\",\"major\":0.5625,\"pitch\":0.055555555555556,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":18.4,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"5/8-11\",\"major\":0.625,\"pitch\":0.090909090909091,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"5/8-18\",\"major\":0.625,\"pitch\":0.055555555555556,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"3/4-10\",\"major\":0.75,\"pitch\":0.1,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"3/4-16\",\"major\":0.75,\"pitch\":0.0625,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"7/8-9\",\"major\":0.875,\"pitch\":0.11111111111111,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"7/8-14\",\"major\":0.875,\"pitch\":0.071428571428571,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1-8\",\"major\":1,\"pitch\":0.125,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1-12\",\"major\":1,\"pitch\":0.08333333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/8-7\",\"major\":1.125,\"pitch\":0.14285714285714,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/8-12\",\"major\":1.125,\"pitch\":0.08333333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/4-7\",\"major\":1.25,\"pitch\":0.14285714285714,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/4-12\",\"major\":1.25,\"pitch\":0.08333333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 3/8-6\",\"major\":1.375,\"pitch\":0.16666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 3/8-12\",\"major\":1.375,\"pitch\":0.08333333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/2-6\",\"major\":1.5,\"pitch\":0.16666666666667,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"1 1/2-12\",\"major\":1.5,\"pitch\":0.08333333333333333,\"direction\":\"right\",\"leads\":1,\"type\":\"inch\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M3 x 0.5\",\"major\":0.11811023622047,\"pitch\":0.019685039370079,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":3.2,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M3.5 x 0.6\",\"major\":0.13779527559055,\"pitch\":0.023622047244094,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":4.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M4 x 0.7\",\"major\":0.15748031496063,\"pitch\":0.02755905511811,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":5.6,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M5 x 0.8\",\"major\":0.19685039370079,\"pitch\":0.031496062992126,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":6.9,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M6 x 1.0\",\"major\":0.23622047244094,\"pitch\":0.039370078740157,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":9.2,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M6 x 0.75\",\"major\":0.23622047244094,\"pitch\":0.029527559055118,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":9.2,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M7 x 1.0\",\"major\":0.2755905511811,\"pitch\":0.039370078740157,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":7.7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M8 x 1.25\",\"major\":0.31496062992126,\"pitch\":0.049212598425197,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":10.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M8 x 1.0\",\"major\":0.31496062992126,\"pitch\":0.039370078740157,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":10.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M10 x 1.5\",\"major\":0.39370078740157,\"pitch\":0.059055118110236,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":12.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M10 x 1.25\",\"major\":0.39370078740157,\"pitch\":0.049212598425197,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":12.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M12 x 1.75\",\"major\":0.47244094488189,\"pitch\":0.068897637795276,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":14.3,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M12 x 1.5\",\"major\":0.47244094488189,\"pitch\":0.059055118110236,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":13.4,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M14 x 2.0\",\"major\":0.5511811023622,\"pitch\":0.078740157480315,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":16.7,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M14 x 1.5\",\"major\":0.5511811023622,\"pitch\":0.059055118110236,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":16.5,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M16 x 2.0\",\"major\":0.62992125984252,\"pitch\":0.078740157480315,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M16 x 1.5\",\"major\":0.62992125984252,\"pitch\":0.059055118110236,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"fine\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M18 x 2.5\",\"major\":0.70866141732283,\"pitch\":0.098425196850394,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M20 x 2.5\",\"major\":0.78740157480315,\"pitch\":0.098425196850394,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M22 x 2.5\",\"major\":0.86614173228346,\"pitch\":0.098425196850394,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M24 x 3.0\",\"major\":0.94488188976378,\"pitch\":0.11811023622047,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M27 x 3.0\",\"major\":1.0629921259843,\"pitch\":0.11811023622047,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M30 x 3.5\",\"major\":1.1811023622047,\"pitch\":0.13779527559055,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M33 x 3.5\",\"major\":1.2992125984252,\"pitch\":0.13779527559055,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0},{\"thread\":\"M36 x 4.0\",\"major\":1.4173228346457,\"pitch\":0.15748031496063,\"direction\":\"right\",\"leads\":1,\"type\":\"metric\",\"pitch_type\":\"coarse\",\"taper_length_mm\":null,\"deleted\":0,\"tool_price_cents\":0,\"lifetime_hard_inches\":0,\"lifetime_medium_inches\":0,\"lifetime_soft_inches\":0}]}]}"
+        }
+      ]
+    }
+  }
+}

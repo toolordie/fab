@@ -1,0 +1,1525 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "printedsimply",
+  "url": "https://printedsimply.com/api/mcp",
+  "server_info": {
+    "name": "printedsimply",
+    "title": "PrintedSimply",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_catalog",
+      "description": "Search the catalog of what our own plant makes: stickers, decals, magnets and posters. Returns products with SKUs, names and prices — an order adds shipping, with no platform or card processing fee. PrintedSimply also absorbs carrier peak postage costs. Use a SKU with get_product, estimate_pricing, quote_order and create_order. Every row carries minimum_quantity: 1; quote_order confirms whether the basket passes the cost floor and current plant availability. quantity_breaks gives what an order charges from one unit up. A sticker of our sticker catalog (die-cut or kiss-cut, in white, clear, glitter or holographic) is priced as a pack: its quantity_breaks sit at the pack quantities from 1 to 2,500, each with total_cents, and price_interpolation says how the total runs between them (linear between list_total_cents, rounded half up; never under min_unit_cents a unit where the row states one); its options.variant_skus are the SKUs a line may name for each shape and finish, none changing the price. A wall decal of our catalog (36 sizes, in film or fabric, both indoor rated: wall-decal-24x36, wall-decal-fabric-24x36), and a poster (46 sizes of matte paper, 8x10 to 36x54: poster-18x24), is one price each at any quantity: one quantity_breaks entry, price_interpolation none. A magnet of our catalog (in its listed sizes, for example magnet-3x3) is its own price list's total at every quantity: quantity_breaks at 12 quantities from 1 to 10,000, each with total_cents, and price_interpolation formula, so between two of them quote_order gives the total; the bulk discount continues at 250 and above without a unit-price jump at 250. A row with not_orderable_code plant_unmapped is listed but refused live (422 sku_not_orderable_yet) until our plant carries it; a test key orders it now. Filter by keyword (`search`) or by `category` (stickers | decals | magnets | posters), `size` and `finish` (which also matches a sticker's material, clear or holographic, and the finishes it offers); wi…",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Optional keyword to filter products."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional category facet, e.g. 'stickers', 'decals', 'magnets', 'posters'."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "printedsimply"
+            ],
+            "description": "Which catalog to browse: always our own plant's here. Omit it, or send `printedsimply`."
+          },
+          "size": {
+            "type": "string",
+            "description": "Optional size facet, matched as a substring of the SKU or name, e.g. '3x3' or '18x24'."
+          },
+          "finish": {
+            "type": "string",
+            "description": "Optional finish facet, e.g. 'glossy', 'matte', 'holographic'."
+          },
+          "orderable": {
+            "type": "boolean",
+            "description": "Use true for products available to order now or false for unavailable products. Omit to include all rows."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, after filtering. Without `cursor` there is no default — every match comes back — and at most 200, so set it to keep the result small; with `cursor`, 20 by default and 100 at most. The whole catalog is walked, so a search that finds nothing on every page found nothing."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The previous result's meta.next_cursor, passed back unchanged, for the page after it. Omit it for the first page. A cursor works only on the tool that returned it, sent with the same filters as the call that returned it (only `limit` may change): with other filters it is refused."
+          },
+          "dedupe": {
+            "type": "boolean",
+            "description": "Collapse rows that list one product under two SKUs to one canonical row per product. Default false."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_product",
+      "description": "Get one product by SKU: its print-area geometry (what the artwork has to fit) and its price, with the same facts search_catalog gives each row. 404s when the catalog has no such SKU; a sticker, wall decal, poster or magnet our catalog lists (a row, or one of a sticker's options.variant_skus) is answered from the catalog, with not_orderable_code plant_unmapped while our plant does not carry it.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sku"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "The product SKU, e.g. sticker-die-cut-3x3."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "printedsimply"
+            ],
+            "description": "Which catalog to ask: always our own plant's here. Omit it, or send `printedsimply`."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_product_options",
+      "description": "What a custom size of each of our plant's configurable products may be, before you build a SKU for one: die-cut and kiss-cut stickers, vinyl and wall decals, magnets and posters. Each entry gives `sku_template` (a stem and `{width}x{height}` in decimal inches: `sticker-die-cut-4x6`), the largest size (`max_width_in` × `max_height_in`, either way round), the smallest (`min_area_sq_in`, the least width × height the price book prices for a custom size; null when every size is; every size in `sizes` is orderable whatever its area; where `price_book` is null the book prices no custom size, and these bounds are the artwork spec's only), the step (none), the quantity one line may carry, the artwork DPI the order grades at (`min_dpi` recommended, refused below `refuse_below_dpi` on a live order) and bleed, the finishes on offer (a sticker's: glossy and matte) and the book's list price for one unit (`base_cents` + width × height × `cents_per_sq_in`, before quantity breaks; quote_order is the price charged). For stickers, wall decals, posters and magnets it also lists the sizes, materials and shapes our catalog sells (`sizes`, each with the SKU of every material, `materials` and `shapes`; a magnet names none of the three), at the catalog's own prices rather than the book's (search_catalog's quantity_breaks for each row); stickers, wall decals and posters are sold at those sizes, and any other size of one only where our plant's own catalog prices it: the book prices none of them, so their price_book is null, where a magnet's other sizes are still the book's. A live order also asks our plant for the exact SKU: a sticker, wall-decal, poster or magnet SKU the catalog lists that the plant does not carry yet is refused sku_not_orderable_yet before anything is charged (a test key orders it now), and any other size the plant's catalog does not carry is refused pricing_error; search_catalog lists the sizes it carries now. Takes no input. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "estimate_shipping",
+      "description": "Estimate shipping options and costs for a destination and a set of items. Lists only the methods on offer: standard always; priority (UPS 2nd Day Air) and express (UPS Next Day Air) once priced, each charged the larger of its base price and a fifth over the carrier's live rate for the parcel to the zip given (listed only when a zip is given, its state taken from the zip when none is, and that rate was read), and left out when the state or zip given is Alaska, Hawaii, a US territory or a military code. The estimate reads no street or city, so a PO box or an APO/FPO/DPO address is refused an air method at the quote and the order. Each cost is what an order of these items is charged for that method, standard per parcel by its weight class — the same figure an order placed within five minutes is charged. Our own plant ships to US addresses only: a destination outside the US is refused 422 destination_unavailable. A SKU our plant does not make is refused 422 sku_not_available.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": "[{ sku, quantity }] — what is being shipped."
+          },
+          "address_to": {
+            "type": "object",
+            "description": "Destination; only { zip, state?, country?, address1?, city? } is read (the street and city refine the carrier's air rate)."
+          },
+          "destination_country": {
+            "type": "string",
+            "description": "ISO-3166 alpha-2 destination, when a full address is not known yet."
+          },
+          "deliver_by": {
+            "type": "string",
+            "format": "date",
+            "description": "Optional day the order should arrive by, YYYY-MM-DD (UTC). The answer's deliver_by_check says whether the estimated window's LATEST day is on or before it (meets) and which shipping method on offer ends soonest when one does (earliest_method, null when none does), and the last UTC day an order could be placed and still be estimated to arrive by then (latest_order_day, null when none placed today or later is); status is meets, misses, or at_risk when a carrier advisory touches the destination (listed in advisories), and meets is then false. An estimate: production and transit days are estimates, and federal holidays and the plant's closure days are not counted. A day before today is 400 validation_error."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_calendar",
+      "description": "List the days no delivery estimate counts, for the twelve months from today: the federal holidays, each on the weekday it is observed, and any day the plant is closed, each with its date, kind (federal_holiday or plant_closure), reason and source. Saturdays and Sundays are never counted either (weekly). estimated_delivery on quote_order and estimate_shipping skips every one of these days, so this is how to say which holiday moved a date and where that holiday comes from. Buying for a date, call this first: order_by gives, for each shipping method on offer, the last day to order and still be estimated to arrive by Christmas Eve, Christmas Day, New Year's Eve and the next federal holiday (latest_order_day, null once too late), from the same estimate quote_order dates an order with, dated for the goods the plant takes longest to make (wall decals, 3 production days), so any of our own plant's goods ordered by then is estimated to arrive. Goods made sooner can often be ordered later, even once a day reads null: send deliver_by to quote_order, as for any other day, and read deliver_by_check.latest_order_day for the goods quoted. peak is the carrier's informational peak cost window (from, through, in_window, its additional postage cost per qualifying parcel in cents, the methods and carrier zones it touches, and its source), null once it has ended. PrintedSimply absorbs that cost; it is not an added customer fee. advisories lists every carrier advisory not yet over (a delay the carrier posted: carrier, states and zip_prefixes it touches, both empty for every US destination, from, through, active, extra_days as the carrier estimates them, message and source); a quote into a destination one touches answers deliver_by_check.status at_risk instead of meets. One document (from, through, timezone, weekly, days, order_by, peak, advisories), never paged. Every date is UTC and every order-by day an estimate. Needs no scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_order",
+      "description": "Price an order and get a signed, expiring quote: item costs and shipping at their published prices, the total, and margin at a suggested retail price. PrintedSimply absorbs card processing and carrier peak postage costs, so no fee is added for either and platform_fee reads $0.00. Returns a quote_token: pass it to create_order and the order is charged exactly the quoted total. The quote may carry a non-binding delivery_risk advisory. Buying for a date: get_calendar's order_by lists the last day to order by each method for the holidays, dated for the goods our plant takes longest to make, and deliver_by here answers for the goods quoted, and for any other day, with deliver_by_check.latest_order_day. When a carrier advisory touches the destination, delivery_risk carries it and deliver_by_check.status reads at_risk rather than meets. Our own plant ships to US addresses only: a destination outside the US is refused 422 destination_unavailable.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "variable_data": {
+                  "type": "object",
+                  "required": [
+                    "slots"
+                  ],
+                  "description": "A different name, number or QR payload on every unit of this line. Accepted only on flat goods made at our own plant (stickers, decals, magnets, posters); an order carrying it is produced there. Declare the named slots of the line's design, then give every unit a value for every slot: from `units` (one entry per unit, so its length must equal `quantity`), from a `sequence` that fills one slot, or both. An optional `qr.template` builds each unit's QR payload from its values. Preflighted before anything is priced or charged: a value longer than its slot, a `units` array of the wrong length, an undeclared slot, a missing value or another plant's SKU is refused with 422 `variable_data_invalid`, naming each problem by item, unit and slot. Never changes the price. Live orders and quotes carrying it are refused with 422 `variable_data_unavailable` until production is switched on; sandbox (ps_test_*) orders accept it end to end.",
+                  "properties": {
+                    "slots": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "description": "The named text slots of the line's design, each with the most characters it holds.",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "max_length"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                            "description": "Lower-case letters, digits and underscores, starting with a letter, e.g. name or serial. Each name once."
+                          },
+                          "max_length": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "description": "The longest value this slot prints. A longer value is refused as `overflow`, not shrunk or cut."
+                          }
+                        }
+                      }
+                    },
+                    "units": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10000,
+                      "description": "One object per unit, in print order: { slot name: value }. Its length must equal the line's quantity. Values are strings or numbers, with no line breaks. Omit it when a `sequence` fills every slot.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        }
+                      }
+                    },
+                    "sequence": {
+                      "type": "object",
+                      "required": [
+                        "slot"
+                      ],
+                      "description": "Numbers one slot per unit: prefix + (start + (unit - 1) × step), zero-padded to `pad` digits, e.g. A-0001, A-0002. A unit may not also set that slot.",
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "description": "A declared slot."
+                        },
+                        "prefix": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "description": "Printed before the number. Default empty."
+                        },
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000,
+                          "description": "The first unit's number. Default 1."
+                        },
+                        "step": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000000,
+                          "description": "Added per unit. Default 1."
+                        },
+                        "pad": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 12,
+                          "description": "Zero-pad the number to this many digits. Default 0 (no padding)."
+                        }
+                      }
+                    },
+                    "qr": {
+                      "type": "object",
+                      "required": [
+                        "template"
+                      ],
+                      "description": "Each unit's QR payload, built from its values.",
+                      "properties": {
+                        "template": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000,
+                          "description": "Text with {slot} placeholders, e.g. https://example.com/t/{serial}. Every placeholder must name a declared slot."
+                        },
+                        "max_length": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000,
+                          "description": "The longest payload accepted, for a small sticker whose code must stay scannable. Default 1000."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "[{ sku, quantity, variable_data? }]. variable_data puts a different name, number or QR payload on every unit; the quote preflights it (422 variable_data_invalid names each problem by item, unit and slot) and returns `variable_data` with the first, last and longest unit as proofs. It never changes the price."
+          },
+          "shipping": {
+            "type": "object",
+            "description": "{ method: standard | priority | express }. priority is UPS 2nd Day Air and express is UPS Next Day Air, offered once priced: each charged the larger of its base price and a fifth over the carrier's live rate for that parcel and address, so the price depends on the parcel and the address, on orders our own plant makes, to street addresses in the contiguous US (not a PO box, an APO/FPO/DPO address, Alaska, Hawaii or a US territory), in transit 2 business days and 1 business day after production, and chosen when the order is placed. Otherwise, or when the carrier's rate cannot be confirmed, a request for either is refused 400 shipping_method_unavailable, with details.offered naming the methods that remain. Leave out carrier and service: the method's own carrier service is used. Sent, they must match the method (carrier \"usps\" for standard, \"ups\" for priority and express, or the service's name; service its id, such as usps_ground_advantage or ups_2nd_day_air), or the order is refused 400 validation_error."
+          },
+          "deadline": {
+            "type": "string",
+            "description": "Optional ISO datetime the order must arrive by; the quote's delivery_risk warns when it may not."
+          },
+          "deliver_by": {
+            "type": "string",
+            "format": "date",
+            "description": "Optional day the order should arrive by, YYYY-MM-DD (UTC). The answer's deliver_by_check says whether the estimated window's LATEST day is on or before it (meets) and which shipping method on offer ends soonest when one does (earliest_method, null when none does), and the last UTC day an order could be placed and still be estimated to arrive by then (latest_order_day, null when none placed today or later is); status is meets, misses, or at_risk when a carrier advisory touches the destination (listed in advisories), and meets is then false. An estimate: production and transit days are estimates, and federal holidays and the plant's closure days are not counted. A day before today is 400 validation_error."
+          },
+          "destination_country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2. Our own plant ships to US addresses only, so any other country is refused 422 destination_unavailable. `address_to.country`, when sent, is the one checked."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Optional. Every order here is priced and charged in US dollars (USD, the default); omit it."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "printedsimply"
+            ],
+            "description": "The lane to price: always our own plant here, which is where create_order makes the order. Omit it, or send `printedsimply`; any other value is refused with 422 provider_not_available before anything is priced."
+          },
+          "address_to": {
+            "type": "object",
+            "required": [
+              "name",
+              "address1",
+              "city",
+              "state",
+              "zip",
+              "country"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The recipient's name, as it prints on the label."
+              },
+              "company": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "address2": {
+                "type": "string",
+                "description": "Apartment, suite or unit."
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region, e.g. TX."
+              },
+              "zip": {
+                "type": "string",
+                "description": "Postal code."
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2, e.g. US. There is no default."
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "The recipient's email, for the carrier's notices."
+              }
+            },
+            "description": "The destination, same shape as create_order's. Optional: our own plant prices shipping from its own table, so only its country is read, and it ships to US addresses only (any other country is refused 422 destination_unavailable)."
+          }
+        }
+      }
+    },
+    {
+      "name": "create_mockup",
+      "description": "Render a product mockup from an artwork URL: the product with the user's artwork on it, to show them before they order. format defaults to svg (a data URI); ask for png or jpeg to get a stored, publicly fetchable image, which also comes back as an image content block after the result when it is small enough to show inline.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "product_type",
+          "artwork_url"
+        ],
+        "properties": {
+          "product_type": {
+            "type": "string",
+            "description": "Product to render on — a SKU or product class. A SKU naming its size is drawn at its proportions."
+          },
+          "artwork_url": {
+            "type": "string",
+            "description": "The artwork: a public http(s) URL, or a data: URI."
+          },
+          "image_url": {
+            "type": "string",
+            "description": "Older spelling of artwork_url, still read when artwork_url is absent. Send artwork_url."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "transparent",
+              "lifestyle"
+            ],
+            "description": "The scene the product sits on."
+          },
+          "angle": {
+            "type": "string",
+            "enum": [
+              "front",
+              "angled",
+              "flat-lay"
+            ],
+            "description": "How the product is turned."
+          },
+          "format": {
+            "type": "string",
+            "description": "svg (default, a data URI) | png | jpeg. png and jpeg are stored and publicly fetchable."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 2000,
+            "description": "Square edge in pixels for png/jpeg, 200–2000. Default 1200."
+          },
+          "cut_line": {
+            "type": "boolean",
+            "description": "Pass true for a print proof showing where the blade cuts: on a die-cut SKU, the artwork's outline offset by the bleed, as a dashed magenta line. Default false, so a product photo is unchanged. The result's cut_line says whether it was drawn."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Place an order. With a test key (ps_test_*) the order runs the time-compressed sandbox lifecycle and never charges a card; with a live key it charges the card on file and goes to production at our own plant. Requires items and address_to (name, address1, city, state, zip, and country, which must be US); shipping is optional and defaults to standard. Pass the quote_token from quote_order to be charged exactly the quoted total, and an idempotency_key so a retry returns the first order instead of placing a second. Artwork on stickers, decals, magnets and posters is read first: a live order whose file is missing, not an image, or too small for its print size is refused (artwork_not_printable) before any charge, and each problem says what the line needs; a live line with no artwork at all is refused first (artwork_required, naming the line). A test key is never refused for either, and artwork_check.would_refuse says whether a live order would be. A product our plant does not make is refused 422 sku_not_available before anything is priced. When a live card's bank asks the cardholder to approve the payment, the order is refused 402 authentication_required with nothing charged: this connection cannot run the bank's check, so hand the order to the person, who places the same order on the dashboard's order page (/dashboard/order), where the check runs in their browser. To follow the order once it is placed, call get_order_events with its order_id and wait_seconds, and again with since set to the result's meta.since: each call returns when the order next moves. Set approval: \"required\" to have a person approve the order before anything is charged: it answers 202 with status pending_approval and approval_url, a signed page the person opens with no account to approve or decline the order within 72 hours. Nothing is charged or made until they approve; declined or unanswered, it is cancelled. Hand them approval_url, then read approval.status with get_order_status.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "items",
+          "address_to"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "artwork_url": {
+                  "type": "string",
+                  "description": "The artwork as a public http(s) URL. Printed when set; otherwise print_file is."
+                },
+                "print_file": {
+                  "type": "string",
+                  "description": "Used when artwork_url is not set: an artwork URL, or the ast_… id of a file uploaded to this account on the dashboard. An id that is not this account's fails exactly as a missing one: 400."
+                },
+                "variable_data": {
+                  "type": "object",
+                  "required": [
+                    "slots"
+                  ],
+                  "description": "A different name, number or QR payload on every unit of this line. Accepted only on flat goods made at our own plant (stickers, decals, magnets, posters); an order carrying it is produced there. Declare the named slots of the line's design, then give every unit a value for every slot: from `units` (one entry per unit, so its length must equal `quantity`), from a `sequence` that fills one slot, or both. An optional `qr.template` builds each unit's QR payload from its values. Preflighted before anything is priced or charged: a value longer than its slot, a `units` array of the wrong length, an undeclared slot, a missing value or another plant's SKU is refused with 422 `variable_data_invalid`, naming each problem by item, unit and slot. Never changes the price. Live orders and quotes carrying it are refused with 422 `variable_data_unavailable` until production is switched on; sandbox (ps_test_*) orders accept it end to end.",
+                  "properties": {
+                    "slots": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "description": "The named text slots of the line's design, each with the most characters it holds.",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "max_length"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                            "description": "Lower-case letters, digits and underscores, starting with a letter, e.g. name or serial. Each name once."
+                          },
+                          "max_length": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "description": "The longest value this slot prints. A longer value is refused as `overflow`, not shrunk or cut."
+                          }
+                        }
+                      }
+                    },
+                    "units": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10000,
+                      "description": "One object per unit, in print order: { slot name: value }. Its length must equal the line's quantity. Values are strings or numbers, with no line breaks. Omit it when a `sequence` fills every slot.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        }
+                      }
+                    },
+                    "sequence": {
+                      "type": "object",
+                      "required": [
+                        "slot"
+                      ],
+                      "description": "Numbers one slot per unit: prefix + (start + (unit - 1) × step), zero-padded to `pad` digits, e.g. A-0001, A-0002. A unit may not also set that slot.",
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "description": "A declared slot."
+                        },
+                        "prefix": {
+                          "type": "string",
+                          "maxLength": 40,
+                          "description": "Printed before the number. Default empty."
+                        },
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000,
+                          "description": "The first unit's number. Default 1."
+                        },
+                        "step": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000000,
+                          "description": "Added per unit. Default 1."
+                        },
+                        "pad": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 12,
+                          "description": "Zero-pad the number to this many digits. Default 0 (no padding)."
+                        }
+                      }
+                    },
+                    "qr": {
+                      "type": "object",
+                      "required": [
+                        "template"
+                      ],
+                      "description": "Each unit's QR payload, built from its values.",
+                      "properties": {
+                        "template": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000,
+                          "description": "Text with {slot} placeholders, e.g. https://example.com/t/{serial}. Every placeholder must name a declared slot."
+                        },
+                        "max_length": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000,
+                          "description": "The longest payload accepted, for a small sticker whose code must stay scannable. Default 1000."
+                        }
+                      }
+                    }
+                  }
+                },
+                "artwork": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "Optional: how this line's artwork was made, and who approved it and when. A declaration you state, stored on the line as sent (approved_by sanitized, approved_at in UTC), echoed on the order's reads (`line_items[].artwork`) and on its `order.created` webhook. It never changes the price, the routing or the artwork check, and a line without it is placed exactly as before. Strict: an unknown key is a 400 validation_error.",
+                  "properties": {
+                    "provenance": {
+                      "type": "string",
+                      "enum": [
+                        "human",
+                        "ai_assisted",
+                        "ai_generated"
+                      ],
+                      "description": "How the artwork was made: `human` (made by a person), `ai_assisted` (a person made it with a model's help) or `ai_generated` (a model made it)."
+                    },
+                    "approved_by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "description": "Who approved the artwork for print: a name or an email address, at most 200 characters. Control and invisible formatting characters are removed and whitespace collapsed before it is stored. Send it with approved_at."
+                    },
+                    "approved_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the artwork was approved: an ISO 8601 date-time with a time zone, not in the future. Stored and echoed in UTC. Send it with approved_by."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "[{ sku, quantity, artwork_url or print_file, variable_data?, artwork? }] — artwork_url is a public URL of the line's artwork and is printed when set; otherwise print_file is. A run of one is an order: quantity may be 1. artwork is optional: { provenance: human | ai_assisted | ai_generated, approved_by, approved_at } says how the artwork was made and which person approved it when; the order records it, get_order_status echoes it on line_items and the order.created webhook carries it, and it never changes the price or the artwork check. variable_data prints a different name, number or QR payload on every unit: declare the design's slots, then give `units` (one per unit of quantity), a `sequence`, or both. It is preflighted before anything is charged (422 variable_data_invalid), never changes the price, and with a live key is refused with 422 variable_data_unavailable until production is switched on; a test key runs it end to end."
+          },
+          "address_to": {
+            "type": "object",
+            "required": [
+              "name",
+              "address1",
+              "city",
+              "state",
+              "zip",
+              "country"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The recipient's name, as it prints on the label."
+              },
+              "company": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "address2": {
+                "type": "string",
+                "description": "Apartment, suite or unit."
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region, e.g. TX."
+              },
+              "zip": {
+                "type": "string",
+                "description": "Postal code."
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2, e.g. US. There is no default."
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "The recipient's email, for the carrier's notices."
+              }
+            },
+            "description": "Where the order ships: the recipient's name and postal address. Our own plant ships to US addresses only: a destination outside the US is refused 422 destination_unavailable."
+          },
+          "shipping": {
+            "type": "object",
+            "description": "{ method: standard | priority | express }. priority is UPS 2nd Day Air and express is UPS Next Day Air, offered once priced: each charged the larger of its base price and a fifth over the carrier's live rate for that parcel and address, so the price depends on the parcel and the address, on orders our own plant makes, to street addresses in the contiguous US (not a PO box, an APO/FPO/DPO address, Alaska, Hawaii or a US territory), in transit 2 business days and 1 business day after production, and chosen when the order is placed. Otherwise, or when the carrier's rate cannot be confirmed, a request for either is refused 400 shipping_method_unavailable, with details.offered naming the methods that remain. Leave out carrier and service: the method's own carrier service is used. Sent, they must match the method (carrier \"usps\" for standard, \"ups\" for priority and express, or the service's name; service its id, such as usps_ground_advantage or ups_2nd_day_air), or the order is refused 400 validation_error."
+          },
+          "quote_token": {
+            "type": "string",
+            "description": "Optional signed token from quote_order. When present, the order is charged the exact quoted total (items + shipping must match the quote)."
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Your own identifier for this order (at most 200 characters), echoed back on reads and on webhooks. Set it and you can ask list_orders whether an order already exists for it — the safe way to recover from a create whose response you did not receive. One reference is one order: while another order of the account (last 30 days, same key mode, not cancelled) carries it, this is refused 409 duplicate_reference before anything is charged, and details.order_id names the order that has it — read that one instead of placing again."
+          },
+          "allow_duplicate_reference": {
+            "type": "boolean",
+            "description": "Place the order even when another order already carries its reference. Only for a reference that is not unique on your side; leave it unset to have a duplicate refused."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "printedsimply"
+            ],
+            "description": "Where the order is made: always our own plant here. Omit it, or send `printedsimply`; any other value is refused with 422 provider_not_available before anything is priced or charged."
+          },
+          "address_from": {
+            "type": "object",
+            "required": [
+              "name",
+              "address1",
+              "city",
+              "state",
+              "zip",
+              "country"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The recipient's name, as it prints on the label."
+              },
+              "company": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "address2": {
+                "type": "string",
+                "description": "Apartment, suite or unit."
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region, e.g. TX."
+              },
+              "zip": {
+                "type": "string",
+                "description": "Postal code."
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2, e.g. US. There is no default."
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "The recipient's email, for the carrier's notices."
+              }
+            },
+            "description": "Optional return address for the parcel."
+          },
+          "vat": {
+            "type": "string",
+            "description": "Optional VAT/tax identifier to carry on a cross-border shipment's customs paperwork."
+          },
+          "approval": {
+            "type": "string",
+            "enum": [
+              "required"
+            ],
+            "description": "Optional. required: hold the order for a person's approval. It is checked and priced, then answered 202 with status pending_approval and approval_url, the page the person approves or declines it on (no account, 72 hours). Nothing is charged until they approve; approval charges the total they were shown."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "reorder",
+      "description": "Place an order again: the same lines (SKU, quantity, artwork, variable data), to the same address, by the same shipping method, priced at today's price and placed exactly as create_order places them. With a test key it reorders a test order into a new $0 sandbox order; with a live key it reorders a live order and charges the card on file, held to the key's spend caps. Change a line's quantity in items (name the line by its line_item_id from get_order_status's line_items, or by sku when one line carries it), the address in address_to, or the method in shipping; address_from sets a return address. The answer is create_order's, with reordered_from naming the source order. The reference is never copied: send a new one to find the order later with list_orders. Refused as create_order refuses: a product no longer made, artwork that no longer passes the check (artwork_not_printable on a live key), an address outside the US; 422 artwork_required for a line whose source order kept no artwork, 404 order_not_found for an id this key cannot see, and 409 invalid_state when every line of the source was cancelled.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order to place again: its order_id or portal_order_id, as create_order or list_orders returned it."
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "quantity"
+              ],
+              "properties": {
+                "line_item_id": {
+                  "type": "string",
+                  "description": "The line's id, from get_order_status's line_items. Send this or sku."
+                },
+                "sku": {
+                  "type": "string",
+                  "description": "The line's SKU, when exactly one line carries it. Send this or line_item_id."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              }
+            },
+            "description": "Quantities to change: [{ line_item_id or sku, quantity }]. A line not named keeps its quantity."
+          },
+          "address_to": {
+            "type": "object",
+            "required": [
+              "name",
+              "address1",
+              "city",
+              "state",
+              "zip",
+              "country"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The recipient's name, as it prints on the label."
+              },
+              "company": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "address2": {
+                "type": "string",
+                "description": "Apartment, suite or unit."
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region, e.g. TX."
+              },
+              "zip": {
+                "type": "string",
+                "description": "Postal code."
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2, e.g. US. There is no default."
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "The recipient's email, for the carrier's notices."
+              }
+            },
+            "description": "Optional: ship to this address instead of the source order's."
+          },
+          "address_from": {
+            "type": "object",
+            "required": [
+              "name",
+              "address1",
+              "city",
+              "state",
+              "zip",
+              "country"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The recipient's name, as it prints on the label."
+              },
+              "company": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string",
+                "description": "Street address."
+              },
+              "address2": {
+                "type": "string",
+                "description": "Apartment, suite or unit."
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "State or region, e.g. TX."
+              },
+              "zip": {
+                "type": "string",
+                "description": "Postal code."
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2, e.g. US. There is no default."
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "description": "The recipient's email, for the carrier's notices."
+              }
+            },
+            "description": "Optional return address, as on create_order. An order does not store one; without it your saved branding return address applies."
+          },
+          "shipping": {
+            "type": "object",
+            "description": "Optional: ship by this method instead of the source order's. { method: standard | priority | express }. priority is UPS 2nd Day Air and express is UPS Next Day Air, offered once priced: each charged the larger of its base price and a fifth over the carrier's live rate for that parcel and address, so the price depends on the parcel and the address, on orders our own plant makes, to street addresses in the contiguous US (not a PO box, an APO/FPO/DPO address, Alaska, Hawaii or a US territory), in transit 2 business days and 1 business day after production, and chosen when the order is placed. Otherwise, or when the carrier's rate cannot be confirmed, a request for either is refused 400 shipping_method_unavailable, with details.offered naming the methods that remain. Leave out carrier and service: the method's own carrier service is used. Sent, they must match the method (carrier \"usps\" for standard, \"ups\" for priority and express, or the service's name; service its id, such as usps_ground_advantage or ups_2nd_day_air), or the order is refused 400 validation_error."
+          },
+          "vat": {
+            "type": "string",
+            "description": "Optional VAT/tax identifier for this order's customs paperwork, as on create_order. Without it, the source order's goes again."
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Your own identifier for the new order, as on create_order: one reference is one order, so one another order carries is refused 409 duplicate_reference before anything is charged."
+          },
+          "allow_duplicate_reference": {
+            "type": "boolean",
+            "description": "As on create_order: place it even when another order carries its reference."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Get an order's current status, totals, tracking and details by its order id. tracking carries the carrier, tracking number, carrier link and the hosted tracking page (page_url), which exists before the order ships. line_items[] lists the order's lines, each with its id. On an issue_flagged order, issue_reason says why (artwork_unprintable, address_undeliverable, shipment_exception, on_hold or cancellation_pending), or is null when the plant gave no reason. actions says what the order still takes, each true or false: cancel (cancel_order), update_address (update_order_address), update_shipping (update_order_shipping), add_item (add_order_item), update_item (update_order_item) and cancel_item (cancel_order_item). All are true only before production (pending_payment, paid or accepted); after that the order is made and shipped as placed. An order held for a person's approval (pending_approval) takes a cancel and no other change. Read actions instead of guessing from status. An order placed with approval: \"required\" carries approval: its status (pending, approving, approved, declined, expired, cancelled or failed, with failure saying why nothing was charged), the url to hand the person while it still decides, expires_at, and the person's decision (decided_at, decided_by). estimated_delivery is when it should arrive, as an estimate: { earliest, latest, ships_by, is_estimate: true }, UTC dates counted from when the order was placed, the same estimate quote_order gives; null before the order is placed, once it is delivered, cancelled or flagged, and on a lane that sets its own times. delivery_risk is null while that estimate stands; otherwise it says why it no longer does (reasons: production_overrun, the order has not left the plant by ships_by or left after it; carrier_advisory, a carrier advisory touches the destination; no_tracking_movement, nothing has been recorded about the shipped parcel for 10 business days), with estimated_delivery as it now stands (an estimate;…",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order_id create_order returned, or the order's portal_order_id; either resolves the same order."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_order_events",
+      "description": "Read an order's event history — every recorded transition in chronological order, oldest first, with what changed and when. A delivery_estimate_changed event (the order's estimated delivery moved) is the exception to when: it is dated just after the order's newest event when it was written, not when the change was found, so following with since still reads what is listed after it; its details open with the UTC day it was found (As of YYYY-MM-DD: …). This is what tells you WHY an order is where it is: which step it reached, when it moved, and whether it stalled. get_order_status returns only the current state; the history lives here. meta.total is the order's full event count. Paged: the result's meta.has_more says whether more rows follow; to read them, call again with `cursor` set to meta.next_cursor, and stop when meta.has_more is false. To follow an order as it moves, keep meta.since from each result and call again with since set to it and wait_seconds (up to 25): the call returns as soon as the order has a new event, or after wait_seconds with no events and the same meta.since — rather than calling get_order_status over and over.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Events to return. Without `cursor`, 500 by default and 1,000 at most, which is nearly every order's whole history in one call; with `cursor`, 20 by default and 100 at most."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The previous result's meta.next_cursor, passed back unchanged, for the page after it. Omit it for the first page. A cursor works only on the tool that returned it, sent with the same filters as the call that returned it (only `limit` may change): with other filters it is refused."
+          },
+          "since": {
+            "type": "string",
+            "description": "Return only events after this position: meta.since from an earlier get_order_events result for the same order, passed back unchanged. Omit it to read from the first event. Do not send it with cursor."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25,
+            "description": "Seconds to wait for an event when there is none to return yet (0, the default, returns at once; at most 25). The call returns as soon as one arrives, or after this long with no events."
+          }
+        }
+      }
+    },
+    {
+      "name": "track_order",
+      "description": "Get tracking information and delivery status for an order: tracking.number, tracking.carrier and tracking.url once it ships (null before), and tracking.page_url, the hosted tracking page to give a customer, from the moment it is placed. estimated_delivery says when it should arrive, as an estimate (earliest, latest and ships_by, UTC dates), or is null once it is delivered, cancelled or flagged. delivery_risk is null while that estimate stands; otherwise its reasons (production_overrun, carrier_advisory or no_tracking_movement) say why it no longer does, and its estimated_delivery is the estimate now (null when none stands). The hosted tracking page says the same to the customer.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order_id create_order returned, or the order's portal_order_id; either resolves the same order."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List recent orders for the authenticated account, newest first. Filter by status, by your own `reference`, or by a created-at window. Each row's items[] carries the id of every line. Paged: the result's meta.has_more says whether more rows follow; to read them, call again with `cursor` set to meta.next_cursor, and stop when meta.has_more is false. Without a cursor this tool can only ever see the newest page, which is not enough to reconcile a day's orders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_approval",
+              "pending_payment",
+              "paid",
+              "accepted",
+              "in_production",
+              "quality_check",
+              "shipped",
+              "delivered",
+              "cancelled",
+              "issue_flagged",
+              "rerouting",
+              "pending",
+              "processing",
+              "on-hold",
+              "completed",
+              "refunded",
+              "failed"
+            ],
+            "description": "Exact order status to filter by. Omit for all statuses. `quality_check`, `issue_flagged` and `rerouting` are the states the order.quality_check, order.issue and order.rerouted events announce — this is how you find the order one of them was about. The trailing values are historical and appear only on orders older than the current vocabulary."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Your own identifier, as passed when the order was created. Matched exactly, so this is how you check whether an order you may have already placed exists — without paging the whole list."
+          },
+          "from": {
+            "type": "string",
+            "description": "ISO datetime lower bound on created-at, inclusive. An unparseable bound is refused, never ignored."
+          },
+          "to": {
+            "type": "string",
+            "description": "ISO datetime upper bound on created-at, inclusive. An unparseable bound is refused, never ignored."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows per page: 20 by default, 100 at most."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The previous result's meta.next_cursor, passed back unchanged. Walks by keyset, so orders placed while you page cannot make you miss or repeat one."
+          }
+        }
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an order and refund what was charged for it: the way to take back a create_order. A test order, and an order held for a person's approval (pending_approval), is marked cancelled with nothing to refund. Only an order not yet in production can be cancelled: one that is pending_payment, paid or accepted. From in_production on it is refused 409 not_cancellable without asking the plant, and the order is made and shipped as placed. Within that window a live order is cancelled with our plant FIRST and refunded only if the plant accepts, so a 502 cancellation_failed means the order is still live and still yours, not that a refund silently failed. Irreversible: a cancelled order cannot be un-cancelled, only placed again as a new one (reorder).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "update_order_address",
+      "description": "Correct the shipping address on an order that has not gone into production — the commonest fix after an order is placed — instead of cancelling it and placing it again. Send the WHOLE address: it replaces the destination outright rather than patching the field you changed. Our own plant ships to US addresses only: a destination outside the US is refused 422 destination_unavailable. An order shipping by an air service (priority, UPS 2nd Day Air, or express, UPS Next Day Air) is refused 400 shipping_method_unavailable, with details.offered, for a PO box, an APO/FPO/DPO address, Alaska, Hawaii or a US territory: change its method with update_order_shipping first, or cancel it and place it again. Its price was read from the carrier's rate to the address it was placed to, and a change of address moves no money, so a move to another street, city or ZIP code whose carrier rate the shipping it was charged no longer covers as the air price requires, or whose rate cannot be confirmed, is refused the same way and nothing is changed. Moves no money. Refused with 409 order_not_modifiable once the order has gone into production or later (only a pending_payment, paid or accepted order takes a change or a cancel).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "name",
+          "address1",
+          "city",
+          "zip",
+          "country"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "company": {
+            "type": "string"
+          },
+          "address1": {
+            "type": "string"
+          },
+          "address2": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "State, province, or region."
+          },
+          "zip": {
+            "type": "string",
+            "description": "Postal code."
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code, e.g. US or CA."
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "description": "Recipient email for carrier notifications."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "update_order_shipping",
+      "description": "Change the shipping service on an order that has not gone into production, to another method on offer: method's enum lists every method on offer, and only those are accepted (any other is 400 shipping_method_unavailable). When it lists only the method the order already ships by, there is nothing to change to. priority is UPS 2nd Day Air and express is UPS Next Day Air, offered once priced: each charged the larger of its base price and a fifth over the carrier's live rate for that parcel and address, so the price depends on the parcel and the address, on orders our own plant makes, to street addresses in the contiguous US (not a PO box, an APO/FPO/DPO address, Alaska, Hawaii or a US territory), in transit 2 business days and 1 business day after production, and chosen when the order is placed. Otherwise, or when the carrier's rate cannot be confirmed, a request for either is refused 400 shipping_method_unavailable, with details.offered naming the methods that remain. So a live order at our own plant is not moved up to an air service here, from standard or letter mail to either or from priority to express (501 not_supported_by_provider, nothing charged or changed, whatever the difference in price), and an air method is refused 400 shipping_method_unavailable for an order whose address it does not go to. A move down from an air service to standard refunds the air price the order paid less today's standard rate; where standard costs more for the parcel (a heavy one) the move would charge, and a live order at our own plant is refused it the same way. THIS MOVES MONEY on a live key: the difference between the current shipping rate and the new one settles at once, charged on an upgrade and refunded on a downgrade. Naming the method the order already ships by moves nothing. An upgrade past the key's per-order or daily spend cap is refused 402 spend_cap_exceeded before anything is charged or changed; a declined card is 402 payment_failed and no card on file 402 no_payment_m…",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "priority",
+              "express"
+            ],
+            "description": "The service to move the order to. This is the field that prices the change — omit it and nothing settles, because the rate is derived from the method and not from the carrier."
+          },
+          "carrier": {
+            "type": "string",
+            "description": "For PrintedSimply, omit or name the method's carrier (USPS for standard and letter, UPS for priority and express) or its service name. Conflicting carrier instructions are refused; carrier-only changes retain the saved paid method."
+          },
+          "service": {
+            "type": "string",
+            "description": "Optional service matching the priced method: usps_ground_advantage, ups_2nd_day_air, ups_next_day_air, usps_first_class_mail. Omit for the method default. Naming a service does not enable an unoffered method."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "add_order_item",
+      "description": "Add a line to an order that has not gone into production, so a forgotten size or an extra unit ships with the order already paid for instead of becoming a second order with its own shipping. THIS MOVES MONEY on a live key: the new line's cost, and what it adds to the order's shipping (its parcels re-priced, each by its weight class: one parcel, or several where our plant's flat goods pass 70 lb), is charged to the card on file before the plant is told, and an add past the key's spend caps is refused 402 spend_cap_exceeded having charged nothing. A live line with no artwork, or artwork too small for its print size, is refused as create_order refuses it. The answer's shipping says what the order's parcels became (shipping_class.parcels counts them) and total_delta_cents what was charged. If the plant then refuses the line the charge is refunded and the call fails: retry with a FRESH idempotency_key, never the sealed one, and a fresh key too after a 402 whose details.code is idempotency_key_repriced. Returns the new line's id, which update_order_item and cancel_order_item take. Refused with 409 order_not_modifiable once the order has gone into production or later.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "sku",
+          "quantity"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "sku": {
+            "type": "string",
+            "description": "Catalog SKU for the new line — from search_catalog or get_product."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Units on the new line, at most 10,000. An order holds at most 100 lines."
+          },
+          "print_file": {
+            "type": "string",
+            "description": "Artwork URL for the new line: a public https URL. Unlike create_order, an ast_… id of a file uploaded on the dashboard is refused here with a 400; send that file's URL instead."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "update_order_item",
+      "description": "Change how many units one line of an order not yet in production carries. Quantity only: the SKU and artwork of a placed line cannot be edited, so a wrong product is cancel_order_item plus add_order_item. THIS MOVES MONEY on a live key in whichever direction the quantity moved: an increase charges the difference (402 spend_cap_exceeded past the key's caps, having charged nothing), a decrease refunds it. The difference is the goods and what the new quantity does to the order's shipping, its parcels re-priced, each by its weight class (one parcel, or several where our plant's flat goods pass 70 lb); the answer's shipping and total_delta_cents say what moved. Get order_item_id from get_order_status's line_items[] or list_orders' items[]. Refused with 409 order_not_modifiable once the order has gone into production or later.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "order_item_id",
+          "quantity"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "order_item_id": {
+            "type": "string",
+            "description": "The line's id from get_order_status's line_items[] or list_orders' items[]."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "The line's NEW total quantity, not a delta. 1 to 10,000 — to remove the line entirely use cancel_order_item."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "cancel_order_item",
+      "description": "Remove one line from an order not yet in production and refund its full cost, leaving the rest of the order as it is: the scalpel next to cancel_order, so one wrong line does not cost the whole order. On a live order the line is removed with our plant FIRST and refunded only once the plant accepts, so a 502 means the line is still being made and still yours, not that a refund silently failed. Irreversible: a removed line cannot be restored, only added again with add_order_item at the price in force then, under a new id. Get order_item_id from get_order_status's line_items[] or list_orders' items[]. Refused with 409 order_not_modifiable once the order has gone into production or later; the line is then made and shipped with the rest of the order.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "order_item_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order id returned by create_order."
+          },
+          "order_item_id": {
+            "type": "string",
+            "description": "The line's id from get_order_status's line_items[] or list_orders' items[]."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "whoami",
+      "description": "Describe the API key you are holding — before you spend it. Returns test-vs-live mode (a live key charges a real card), the scopes you hold, the requests left in this minute and today, and the spend controls on the key: per-order cap, daily cap, spent so far today, and what remains. Call it once at the start of a session, and again before a large create_order — those are the exact numbers that decide whether it is accepted or refused. Needs no scope. A null cap means no cap is set; a null remaining budget means the ledger could not be read, which is unknown, not zero — do not treat it as room to spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "check_setup",
+      "description": "What the account still needs before THIS credential's orders are accepted, with the dashboard page a person completes each step on. Answered for the caller: on a live credential (a ps_live_ key, or an OAuth sign-in, which is always live) the one required step is a card on file, ready.live_orders says whether a live order would be accepted now, and next_action is the card step or null; on a test key nothing is required, since its orders are $0, so next_action is null and ready.live_orders describes the account's own live key. steps lists the dashboard home's whole checklist with what is done either way. Call it when whoami says the credential is live, before create_order, rather than learning the step from a no_payment_method refusal. Needs no scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "upload_asset",
+      "description": "Host an artwork file you already have — a generated image, a customer's logo, a print-ready PDF — and get back its asset id and a hosted URL, so you can order it without hosting it anywhere yourself. Send the bytes base64-encoded in `data`. create_order takes EITHER the id or the url as a line's print_file, and validate_artwork and create_mockup take the url. Run validate_artwork with the SKU being ordered before a live order: a file too small for its print size is refused when the order is placed. The file is private to this account and moves no money.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "filename",
+          "content_type",
+          "data"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Name to keep the file under, e.g. 'team-crest.png'. 1–255 characters. The stored object is renamed from this; the name you send is what reads back."
+          },
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/svg+xml",
+              "application/pdf"
+            ],
+            "description": "What the bytes actually ARE. The upload is sniffed and a declaration that disagrees with the content is refused with a 400 naming both — so this is not a label you may pick, and 'image/png' on a JPEG fails."
+          },
+          "data": {
+            "type": "string",
+            "description": "The file, base64-encoded — not a URL and not raw bytes. The 50 MB limit is on the DECODED file. Base64 is about 4/3 the size of what it encodes, so this string may run to about 67 MB (69,905,068 characters) for a 50 MB file. An SVG carrying scripts, event handlers, external references, or entity declarations is refused whatever its size."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_assets",
+      "description": "List the files this account has uploaded, newest first, each with its id, filename, content type, size, hosted url and `source` (where the bytes came from: a fact to read, not a filter to send). This is how you recover a file uploaded in an earlier session, or one whose upload response was lost, instead of uploading a second copy. `pagination.total` counts every file. Paged: the result's meta.has_more says whether more rows follow; to read them, call again with `cursor` set to meta.next_cursor, and stop when meta.has_more is false.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows per page: 20 by default, 100 at most."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The previous result's meta.next_cursor, passed back unchanged, for the page after it. Omit it for the first page. A cursor works only on the tool that returned it, sent with the same filters as the call that returned it (only `limit` may change): with other filters it is refused."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_asset",
+      "description": "Read one uploaded file's record back: filename, content type, size in bytes, hosted url, its `source`, and when it was stored. The size is the DECODED size, which is what the 50 MB limit is measured against, not the length of the base64 you sent.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "asset_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "description": "The id returned by upload_asset or list_assets."
+          }
+        }
+      }
+    },
+    {
+      "name": "delete_asset",
+      "description": "Permanently delete an uploaded file, from storage as well as from your list. It cannot be undone: uploading the same bytes again gives a new id and url. An order's print file is the file's url copied when the order was placed, so deleting a file an order not yet shipped still prints from leaves that order pointing at a url that no longer answers, and our plant fetches print files from it. Nothing refuses or warns: check list_orders first.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "asset_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "description": "The id of the file to delete."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    },
+    {
+      "name": "estimate_pricing",
+      "description": "Total cost for a set of items — item subtotal, shipping at its published price and the total, with no added platform, card processing or peak postage fee — without creating an order or charging anything. Our own plant ships to US addresses only: a destination outside the US is refused 422 destination_unavailable. A live key gets 503 provider_unavailable when the plant cannot price the items; a test key gets a $0 breakdown flagged pricing_degraded. For a signed price an order can be charged, use quote_order — this is the fast read.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              }
+            },
+            "description": "[{ sku, quantity }] — what to price: 1 to 100 lines of 1 to 10,000 units each, as create_order takes them."
+          },
+          "shipping_method": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "priority",
+              "express"
+            ],
+            "description": "Shipping tier to price. Default: standard. This tool takes no address, so priority (UPS 2nd Day Air) and express (UPS Next Day Air), priced from the carrier's rate to the address, are refused 400 shipping_method_unavailable here: price them with quote_order and an address_to."
+          },
+          "destination_country": {
+            "type": "string",
+            "description": "ISO-3166 alpha-2 destination. Our own facilities ship to US addresses only, so anything else is refused 422 destination_unavailable."
+          }
+        }
+      }
+    },
+    {
+      "name": "recommend_products",
+      "description": "Catalog products ranked for a described need. Free text in query scores against name, SKU, description, and category; use_case, size, indoor_outdoor, quantity, and budget narrow and re-rank. Returns SKUs you can pass straight to estimate_pricing, quote_order, or create_order, each with estimated_delivery: when an order of it placed now is estimated to arrive by standard shipping, the date quote_order would give a one-line order of it, or null where the product pages state no date (one whose live ordering awaits our plant, among others). Buying for a date, send deliver_by: each dated recommendation answers deliver_by_check as that quote would with no address, and those estimated to arrive by then come first. Use it when the user describes what they want ('weatherproof stickers for a laptop', 'something cheap for a conference') rather than naming a SKU — search_catalog is the keyword lookup, this is the recommender.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text describing what is needed."
+          },
+          "use_case": {
+            "type": "string",
+            "enum": [
+              "branding",
+              "packaging",
+              "events",
+              "marketing",
+              "decor"
+            ],
+            "description": "Intended use."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "Desired size class."
+          },
+          "indoor_outdoor": {
+            "type": "string",
+            "enum": [
+              "indoor",
+              "outdoor",
+              "both"
+            ],
+            "description": "Where it will live; outdoor prefers weatherproof materials."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "How many are needed — affects which products and price breaks are recommended."
+          },
+          "budget": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "premium"
+            ],
+            "description": "Price sensitivity."
+          },
+          "deliver_by": {
+            "type": "string",
+            "format": "date",
+            "description": "Optional day the order should arrive by, YYYY-MM-DD (UTC). The deliver_by_check of each recommendation with an estimated_delivery says whether its standard-shipping estimate's LATEST day is on or before it (meets), which shipping method on offer ends soonest when one does (earliest_method), and the last UTC day an order could be placed and still be estimated to arrive by then (latest_order_day, null when none is); with no address every carrier advisory on the way touches it, so status reads at_risk rather than meets while one is posted (quote_order with address_to narrows that). One whose estimated_delivery is null carries none and comes after those estimated to arrive by then. Recommendations estimated to arrive by then come first; it scores no point. An estimate: production and transit days are estimates, and federal holidays and the plant's closure days are not counted. A day before today is 400 validation_error."
+          }
+        }
+      }
+    },
+    {
+      "name": "validate_artwork",
+      "description": "The order's own artwork check, before the order: reads the file and grades it against the SKU exactly as create_order will — resolution at the SKU's print size (effective_dpi), colour space, a die-cut sticker's transparent background — and says would_refuse when a live order of this SKU with this file would be refused (artwork_not_printable). A file sharp on a 3-inch sticker can be too small for an 18x24 poster, so pass the SKU being ordered; to ask how large a file prints before a product is chosen, send neither sku nor product_type: the one read is graded at a fixed set of sizes in each family (stickers, decals, magnets, posters), up to the largest our plant prints. fits gives each size's SKU, status, effective_dpi and would_refuse, as the call naming that sku answers, and largest_passing the largest of them per family whose status is passed; without a sku, the top-level valid and status measure nothing at a size. Name the file as exactly one of file_url or asset_id (the ast_… id of a file uploaded to this account on the dashboard). A test key gets the same verdict. Only when the file cannot be read just now is the answer built from the width_px, height_px and dpi you declare (verified: false); create_order reads the file again, and on a test key its $0 order's artwork_check.would_refuse says whether a live one would be refused. Bleed, margin and outline are measured from the file's own pixels (no_bleed, content_in_bleed, no_cutline); send auto_fix: true with the sku to have them fixed and the fixed file stored as a new asset (auto_fix.asset_id, for create_order's print_file). Stores nothing without auto_fix.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_url": {
+            "type": "string",
+            "description": "URL of the artwork file to validate. Send this or asset_id."
+          },
+          "asset_id": {
+            "type": "string",
+            "description": "An uploaded asset's id (ast_…), as an order line's print_file names it. Send this or file_url."
+          },
+          "sku": {
+            "type": "string",
+            "description": "The SKU the file is for, e.g. sticker-die-cut-3x3: graded at its print size, as the order grades its line."
+          },
+          "size": {
+            "type": "string",
+            "description": "The line's free-text size (e.g. '4 x 2 in'), read when the SKU names no size."
+          },
+          "product_type": {
+            "type": "string",
+            "description": "Used when sku is not sent: a SKU, graded at its print size, or a product type (sticker-die-cut, sticker-kiss-cut, sticker-bumper, sticker-sheet, sticker-sheet-pack, sticker-label-roll, sticker-uv-dtf, sticker-roll, decal-vinyl, decal-wall, magnet, poster), which names no print size, so its file's resolution is graded on the dpi you declare."
+          },
+          "width_px": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Image width in pixels; read only when the file cannot be."
+          },
+          "height_px": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Image height in pixels; read only when the file cannot be."
+          },
+          "dpi": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Image resolution in dots per inch; graded when the file cannot be read, or when neither sku nor size names a print size (a product_type such as poster)."
+          },
+          "file_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "File size in bytes, if known."
+          },
+          "auto_fix": {
+            "type": "boolean",
+            "description": "Fix the bleed findings (extend a rectangle's edges past the trim; widen a die-cut's transparent margin; join a die-cut's separate shapes with a white border), store the result as a new asset, and grade it again. Needs sku and the assets:write scope. Your file is never changed. Default false."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional key that makes this call exactly-once. Send the SAME key when retrying a call that timed out or failed with a transport error — you get the original result back instead of a second order and a second charge. Use a fresh key (e.g. a UUID) for a genuinely new request. Keys are remembered for 24 hours."
+          }
+        }
+      }
+    }
+  ],
+  "capabilities": {}
+}

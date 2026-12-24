@@ -1,0 +1,507 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "slant3d",
+  "url": "https://www.slant3d.com/mcp",
+  "server_info": {
+    "name": "slant-3d-homepage",
+    "version": "0.4.0",
+    "title": "Slant 3D Homepage"
+  },
+  "tools": [
+    {
+      "name": "quote_upload_part",
+      "description": "Upload one STL part to Slant 3D and get pricing at 1, 100 and 1000 units. Provide the model as base64 file_content, or an https file_url hosted on GitHub, Dropbox, Google Drive, OneDrive, Printables, Thingiverse or MakerWorld. Returns a quote_id used by the other quoting tools. No survey questions required. Call again with the same quote_id to add more parts to one quote. Also returns experimental print_feedback: printability issues (open mesh, not flat on the bed, missing bottom chamfer, text on the bottom, thin walls, thin stalks, spidery parts, excessive support, requires support) with suggested fixes.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "File name, e.g. 'bracket.stl'."
+          },
+          "file_url": {
+            "description": "Public https URL of a binary or ASCII STL file (max 40 MB).",
+            "type": "string",
+            "format": "uri"
+          },
+          "file_content": {
+            "description": "Base64-encoded STL bytes. Use instead of file_url.",
+            "type": "string",
+            "minLength": 100
+          },
+          "material": {
+            "description": "Material, e.g. 'PLA', 'PETG', 'OPM'. Defaults to PLA.",
+            "type": "string"
+          },
+          "color": {
+            "description": "Filament color. Defaults to Black.",
+            "type": "string"
+          },
+          "filament_id": {
+            "description": "Exact filament id from list_materials; overrides material/color.",
+            "type": "string"
+          },
+          "quote_id": {
+            "description": "Add this part to an existing quote instead of starting a new one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_name"
+        ]
+      }
+    },
+    {
+      "name": "quote_upload_part_raw",
+      "description": "Same as quote_upload_part, but additionally returns the raw, unmodified Slant 3D pricing API response for the uploaded part (and optionally at extra quantities). Use this when you need the exact API payload — per-unit price, subtotal, slicer data and any other fields the API returns — alongside the normal quote values. Includes the same experimental print_feedback as quote_upload_part.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "File name, e.g. 'bracket.stl'."
+          },
+          "file_url": {
+            "description": "Public https URL of a binary or ASCII STL file (max 40 MB).",
+            "type": "string",
+            "format": "uri"
+          },
+          "file_content": {
+            "description": "Base64-encoded STL bytes. Use instead of file_url.",
+            "type": "string",
+            "minLength": 100
+          },
+          "material": {
+            "description": "Material, e.g. 'PLA', 'PETG', 'OPM'. Defaults to PLA.",
+            "type": "string"
+          },
+          "color": {
+            "description": "Filament color. Defaults to Black.",
+            "type": "string"
+          },
+          "filament_id": {
+            "description": "Exact filament id from list_materials; overrides material/color.",
+            "type": "string"
+          },
+          "quote_id": {
+            "description": "Add this part to an existing quote instead of starting a new one.",
+            "type": "string"
+          },
+          "raw_quantities": {
+            "description": "Extra quantities to request raw API estimates for, e.g. [100, 1000]. Each one is a live API call.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        },
+        "required": [
+          "file_name"
+        ]
+      }
+    },
+    {
+      "name": "quote_raw_pricing",
+      "description": "Returns the raw, unmodified Slant 3D pricing API response for every part on an existing quote, at each requested quantity, alongside the normal computed quote values (unit price, setup fee, subtotal, lead time). Use when you need the exact API payload rather than the summarized quote.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 8,
+            "description": "quote_id from quote_upload_part or quote_upload_part_raw."
+          },
+          "quantities": {
+            "description": "Quantities to price. Defaults to [1, 100, 1000]. Each is a live API call.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        },
+        "required": [
+          "quote_id"
+        ]
+      }
+    },
+    {
+      "name": "quote_set_quantity",
+      "description": "Set the order quantity on an existing quote — one of the standard volumes (1, 100, 1000) or any custom number — and get the resulting unit price, setup fee, subtotal and lead time.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 8,
+            "description": "quote_id from quote_upload_part."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "Units of the full set of uploaded parts."
+          }
+        },
+        "required": [
+          "quote_id",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "quote_shipping_options",
+      "description": "Rate shipping for an existing quote to a delivery address and return the available carrier services with prices. Saves the address on the quote for checkout.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 8,
+            "description": "quote_id from quote_upload_part."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Recipient name."
+          },
+          "street1": {
+            "type": "string",
+            "minLength": 1
+          },
+          "street2": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "description": "State or province (2-letter code for the US)."
+          },
+          "postal_code": {
+            "type": "string",
+            "minLength": 3
+          },
+          "country": {
+            "default": "US",
+            "description": "2-letter country code.",
+            "type": "string",
+            "minLength": 2
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "description": "Where the order confirmation is sent.",
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          }
+        },
+        "required": [
+          "quote_id",
+          "name",
+          "street1",
+          "city",
+          "state",
+          "postal_code"
+        ]
+      }
+    },
+    {
+      "name": "quote_checkout",
+      "description": "Create a Stripe checkout link for an existing quote. Requires a delivery address (set via quote_shipping_options), a chosen shipping_option_id and a customer email. Once paid, the order is submitted to the Slant 3D print farm automatically and the customer is emailed a confirmation.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "minLength": 8,
+            "description": "quote_id from quote_upload_part."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+            "description": "Customer email for the receipt and order updates."
+          },
+          "shipping_option_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "shipping_option_id from quote_shipping_options."
+          },
+          "quantity": {
+            "description": "Override the quantity saved on the quote.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "quote_id",
+          "email",
+          "shipping_option_id"
+        ]
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "List the 3D printing materials (PLA, PETG, CF PETG, OPM) and the filament colors Slant 3D currently offers. Optionally filter by material.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "material": {
+            "description": "Filter to one material, e.g. 'PLA', 'PETG', or 'OPM'.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "list_blog_posts",
+      "description": "List published Slant 3D blog posts and video posts, newest first. Optionally filter by a search term matching the title.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Filter posts whose title contains this text.",
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "description": "Maximum number of posts to return (default 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      }
+    },
+    {
+      "name": "get_blog_post",
+      "description": "Read the full content of one published Slant 3D blog post by its id.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The blog post id, as returned by list_blog_posts."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "get_service_info",
+      "description": "Get a description and link for a Slant 3D service (API, Teleport, Batch Production, SlantBox, quoter, contact). Omit the argument to list them all.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "service": {
+            "description": "Which service to describe. Omit to return all services.",
+            "type": "string",
+            "enum": [
+              "api",
+              "teleport",
+              "batch-production",
+              "slantbox",
+              "quoter",
+              "contact"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "[\n  {\n    \"id\": \"77c82139-d1e9-4a41-829d-cbce8aaa7b3c\",\n    \"material\": \"OPM\",\n    \"color\": \"black\",\n    \"hex\": \"#0c0c0c\"\n  },\n  {\n    \"id\": \"12942da6-d9d3-4825-bf9a-9497182a9007\",\n    \"material\": \"OPM\",\n    \"color\": \"red\",\n    \"hex\": \"#ee4b2b\"\n  },\n  {\n    \"id\": \"2f51dafc-503a-4e3a-8df8-8e210efdd973\",\n    \"material\": \"OPM\",\n    \"color\": \"yellow\",\n    \"hex\": \"#ffea00\"\n  },\n  {\n    \"id\": \"350b02a1-908c-4d1e-8f55-dc5517866775\",\n    \"material\": \"PETG\",\n    \"color\": \"black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"e6698108-a606-401c-8cea-d26f79d83db4\",\n    \"material\": \"PETG\",\n    \"color\": \"cf black\",\n    \"hex\": \"#2b2a2a\"\n  },\n  {\n    \"id\": \"22b9dfcc-84be-4f64-a6ee-7fff5bc36961\",\n    \"material\": \"PETG\",\n    \"color\": \"orange\",\n    \"hex\": \"#ff7300\"\n  },\n  {\n    \"id\": \"b5ec75aa-3942-401c-9023-2a4b9529a3ae\",\n    \"material\": \"PETG\",\n    \"color\": \"red\",\n    \"hex\": \"#ff0000\"\n  },\n  {\n    \"id\": \"21645f56-3744-4fdf-ad3c-b1f83cdd2452\",\n    \"material\": \"PETG\",\n    \"color\": \"white\",\n    \"hex\": \"#f6efef\"\n  },\n  {\n    \"id\": \"76fe1f79-3f1e-43e4-b8f4-61159de5b93c\",\n    \"material\": \"PLA\",\n    \"color\": \"black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"8cfbf30a-2995-486e-a1e8-8f7d41488f1e\",\n    \"material\": \"PLA\",\n    \"color\": \"blue\",\n    \"hex\": \"#0000cc\"\n  },\n  {\n    \"id\": \"195d4a9e-c06b-470b-bf6e-4ca15b862221\",\n    \"material\": \"PLA\",\n    \"color\": \"brown\",\n    \"hex\": \"#6b430a\"\n  },\n  {\n    \"id\": \"b7c9212d-742f-42d0-88e6-f78ba21892d5\",\n    \"material\": \"PLA\",\n    \"color\": \"clear\",\n    \"hex\": \"#ffffff\"\n  },\n  {\n    \"id\": \"278023e9-62e8-4657-b6c4-577fbffe7487\",\n    \"material\": \"PLA\",\n    \"color\": \"gold\",\n    \"hex\": \"#d5b510\"\n  },\n  {\n    \"id\": \"d7977dd2-9dc4-433a-9d9c-a9cc09bc165f\",\n    \"material\": \"PLA\",\n    \"color\": \"gray\",\n    \"hex\": \"#666666\"\n  },\n  {\n    \"id\": \"6484baac-fcf4-4e1d-a1a4-7480b89c7e07\",\n    \"material\": \"PLA\",\n    \"color\": \"green\",\n    \"hex\": \"#26a269\"\n  },\n  {\n    \"id\": \"bb405c27-451b-4783-8c01-81945b4a4ba7\",\n    \"material\": \"PLA\",\n    \"color\": \"light marble\",\n    \"hex\": \"#b9b4b1\"\n  },\n  {\n    \"id\": \"97e187cd-3051-4463-9f0c-59e361afc10e\",\n    \"material\": \"PLA\",\n    \"color\": \"matte black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"e3023238-9d59-4bf0-a0f0-223708c8e6b9\",\n    \"material\": \"PLA\",\n    \"color\": \"matte blue\",\n    \"hex\": \"#4ddbd4\"\n  },\n  {\n    \"id\": \"b5a59cee-48fc-461b-ae5f-8d9ead9ce411\",\n    \"material\": \"PLA\",\n    \"color\": \"matte muted red\",\n    \"hex\": \"#ff5f2e\"\n  },\n  {\n    \"id\": \"50b13324-63a0-4c06-a02b-8c1c15a3acd5\",\n    \"material\": \"PLA\",\n    \"color\": \"orange\",\n    \"hex\": \"#ff7300\"\n  },\n  {\n    \"id\": \"1ffdded1-56ed-42aa-b07f-9e5f25a93fce\",\n    \"material\": \"PLA\",\n    \"color\": \"pink\",\n    \"hex\": \"#ea5dcb\"\n  },\n  {\n    \"id\": \"16cc520a-c5f6-4337-95a7-14f7f8d95e0f\",\n    \"material\": \"PLA\",\n    \"color\": \"purple\",\n    \"hex\": \"#9c0cdf\"\n  },\n  {\n    \"id\": \"92b84110-6e43-4fc9-88aa-8f63967bb2d5\",\n    \"material\": \"PLA\",\n    \"color\": \"red\",\n    \"hex\": \"#f91010\"\n  },\n  {\n    \"id\": \"11572791-2e31-45d4-9fce-e27d4405e995\",\n    \"material\": \"PLA\",\n    \"color\": \"tan\",\n    \"hex\": \"#d49459\"\n  },\n  {\n    \"id\": \"8f598975-6fdd-45a5-80a7-aafaa9b9015e\",\n    \"material\": \"PLA\",\n    \"color\": \"white\",\n    \"hex\": \"#ffffff\"\n  },\n  {\n    \"id\": \"a72a0ac4-d957-47ee-ac82-c55ac34b0780\",\n    \"material\": \"PLA\",\n    \"color\": \"yellow\",\n    \"hex\": \"#f5c211\"\n  }\n]"
+        }
+      ],
+      "structuredContent": {
+        "materials": [
+          {
+            "id": "77c82139-d1e9-4a41-829d-cbce8aaa7b3c",
+            "material": "OPM",
+            "color": "black",
+            "hex": "#0c0c0c"
+          },
+          {
+            "id": "12942da6-d9d3-4825-bf9a-9497182a9007",
+            "material": "OPM",
+            "color": "red",
+            "hex": "#ee4b2b"
+          },
+          {
+            "id": "2f51dafc-503a-4e3a-8df8-8e210efdd973",
+            "material": "OPM",
+            "color": "yellow",
+            "hex": "#ffea00"
+          },
+          {
+            "id": "350b02a1-908c-4d1e-8f55-dc5517866775",
+            "material": "PETG",
+            "color": "black",
+            "hex": "#000000"
+          },
+          {
+            "id": "e6698108-a606-401c-8cea-d26f79d83db4",
+            "material": "PETG",
+            "color": "cf black",
+            "hex": "#2b2a2a"
+          },
+          {
+            "id": "22b9dfcc-84be-4f64-a6ee-7fff5bc36961",
+            "material": "PETG",
+            "color": "orange",
+            "hex": "#ff7300"
+          },
+          {
+            "id": "b5ec75aa-3942-401c-9023-2a4b9529a3ae",
+            "material": "PETG",
+            "color": "red",
+            "hex": "#ff0000"
+          },
+          {
+            "id": "21645f56-3744-4fdf-ad3c-b1f83cdd2452",
+            "material": "PETG",
+            "color": "white",
+            "hex": "#f6efef"
+          },
+          {
+            "id": "76fe1f79-3f1e-43e4-b8f4-61159de5b93c",
+            "material": "PLA",
+            "color": "black",
+            "hex": "#000000"
+          },
+          {
+            "id": "8cfbf30a-2995-486e-a1e8-8f7d41488f1e",
+            "material": "PLA",
+            "color": "blue",
+            "hex": "#0000cc"
+          },
+          {
+            "id": "195d4a9e-c06b-470b-bf6e-4ca15b862221",
+            "material": "PLA",
+            "color": "brown",
+            "hex": "#6b430a"
+          },
+          {
+            "id": "b7c9212d-742f-42d0-88e6-f78ba21892d5",
+            "material": "PLA",
+            "color": "clear",
+            "hex": "#ffffff"
+          },
+          {
+            "id": "278023e9-62e8-4657-b6c4-577fbffe7487",
+            "material": "PLA",
+            "color": "gold",
+            "hex": "#d5b510"
+          },
+          {
+            "id": "d7977dd2-9dc4-433a-9d9c-a9cc09bc165f",
+            "material": "PLA",
+            "color": "gray",
+            "hex": "#666666"
+          },
+          {
+            "id": "6484baac-fcf4-4e1d-a1a4-7480b89c7e07",
+            "material": "PLA",
+            "color": "green",
+            "hex": "#26a269"
+          },
+          {
+            "id": "bb405c27-451b-4783-8c01-81945b4a4ba7",
+            "material": "PLA",
+            "color": "light marble",
+            "hex": "#b9b4b1"
+          },
+          {
+            "id": "97e187cd-3051-4463-9f0c-59e361afc10e",
+            "material": "PLA",
+            "color": "matte black",
+            "hex": "#000000"
+          },
+          {
+            "id": "e3023238-9d59-4bf0-a0f0-223708c8e6b9",
+            "material": "PLA",
+            "color": "matte blue",
+            "hex": "#4ddbd4"
+          },
+          {
+            "id": "b5a59cee-48fc-461b-ae5f-8d9ead9ce411",
+            "material": "PLA",
+            "color": "matte muted red",
+            "hex": "#ff5f2e"
+          },
+          {
+            "id": "50b13324-63a0-4c06-a02b-8c1c15a3acd5",
+            "material": "PLA",
+            "color": "orange",
+            "hex": "#ff7300"
+          },
+          {
+            "id": "1ffdded1-56ed-42aa-b07f-9e5f25a93fce",
+            "material": "PLA",
+            "color": "pink",
+            "hex": "#ea5dcb"
+          },
+          {
+            "id": "16cc520a-c5f6-4337-95a7-14f7f8d95e0f",
+            "material": "PLA",
+            "color": "purple",
+            "hex": "#9c0cdf"
+          },
+          {
+            "id": "92b84110-6e43-4fc9-88aa-8f63967bb2d5",
+            "material": "PLA",
+            "color": "red",
+            "hex": "#f91010"
+          },
+          {
+            "id": "11572791-2e31-45d4-9fce-e27d4405e995",
+            "material": "PLA",
+            "color": "tan",
+            "hex": "#d49459"
+          },
+          {
+            "id": "8f598975-6fdd-45a5-80a7-aafaa9b9015e",
+            "material": "PLA",
+            "color": "white",
+            "hex": "#ffffff"
+          },
+          {
+            "id": "a72a0ac4-d957-47ee-ac82-c55ac34b0780",
+            "material": "PLA",
+            "color": "yellow",
+            "hex": "#f5c211"
+          }
+        ]
+      }
+    }
+  }
+}

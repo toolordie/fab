@@ -1,0 +1,51 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "formlab-ru",
+  "url": "https://formlab.ru/mcp",
+  "server_info": {
+    "name": "formlab-enclosure-estimate",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "estimate_plastic_enclosure",
+      "description": "Ориентировочная стоимость и сроки разработки и производства пластикового корпуса для электронного прибора (промдизайн, конструкторская документация, макет, литьё в силикон, алюминиевые и стальные пресс-формы) в России. Estimate cost and lead time to design and manufacture a custom plastic enclosure for an electronic device in Russia. Данные проектного бюро Формлаб (formlab.ru): 15 реальных корпусов, тиражи от 1 до 200 000 шт.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "length_mm": {
+            "type": "number",
+            "description": "Длина корпуса, мм (если известна только плата - размер платы + 10 мм)"
+          },
+          "width_mm": {
+            "type": "number",
+            "description": "Ширина, мм"
+          },
+          "height_mm": {
+            "type": "number",
+            "description": "Высота, мм"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Тираж, шт (1-200000)",
+            "default": 1000
+          },
+          "design": {
+            "type": "string",
+            "enum": [
+              "copy",
+              "improve",
+              "original"
+            ],
+            "default": "original",
+            "description": "copy - копия существующего корпуса, improve - переработка внешнего вида, original - свой дизайн"
+          }
+        },
+        "required": [
+          "length_mm"
+        ]
+      }
+    }
+  ],
+  "capabilities": {}
+}

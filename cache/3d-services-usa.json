@@ -1,0 +1,307 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "3d-services-usa",
+  "url": "https://3dservicesusa.com/mcp",
+  "server_info": {
+    "name": "3dservicesusa-quotes",
+    "title": "3D Services USA quotes",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "list_printing_options",
+      "description": "The choices a quote is made from: FDM and SLA materials with their colors and what each is used for, the FDM infill choices and the three speeds. Use it to help the customer choose a material, color and infill before estimate_print_price; if they do not know which material, ask what the part is for and use suggest_materials.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "explain_materials",
+      "description": "Explain one material, or compare up to six side by side: what each is, its strength, heat resistance, flexibility and chemical resistance, what it is used for, its colors and its page on our site. Use it when the customer asks about a material or is choosing between a few.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "materials": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            },
+            "description": "Material names as list_printing_options gives them, e.g. [\"PETG\", \"ASA\"]."
+          }
+        },
+        "required": [
+          "materials"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "suggest_materials",
+      "description": "Suggest the materials that fit what a part has to do, with the reasons each one fits. Use it when the customer does not know which material to choose: first ask what the part is for, where it lives (indoors or outdoors), how hot it gets, whether it must flex, carry load, take knocks or meet chemicals, and whether looks or fine detail matter. Pass what they tell you; leave out what they do not know.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "type": "string",
+            "description": "What the part is and does, in the customer's words, e.g. \"drone arm\" or \"sensor housing on a boat\"."
+          },
+          "outdoors": {
+            "type": "boolean",
+            "description": "True when the part lives outdoors, in sun and weather."
+          },
+          "maxTemperatureC": {
+            "type": "number",
+            "description": "The hottest the part gets in use, in °C."
+          },
+          "flexibility": {
+            "type": "string",
+            "enum": [
+              "rigid",
+              "some",
+              "rubbery"
+            ],
+            "description": "rigid, some (bends without cracking), or rubbery (gaskets, grips, seals)."
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "light",
+              "everyday",
+              "high"
+            ],
+            "description": "How much load the part carries: light (display), everyday (handled, light duty) or high (brackets, mounts, structural)."
+          },
+          "impact": {
+            "type": "boolean",
+            "description": "True when the part gets dropped, struck or snapped."
+          },
+          "chemicals": {
+            "type": "boolean",
+            "description": "True when the part meets oils, fuels, solvents or strong cleaners."
+          },
+          "fineDetail": {
+            "type": "boolean",
+            "description": "True when small features or a very smooth surface matter most."
+          },
+          "transparent": {
+            "type": "boolean",
+            "description": "True when the part must be clear or let light through."
+          },
+          "flameRetardant": {
+            "type": "boolean",
+            "description": "True when the part needs a flame-retardant material, e.g. an electrical enclosure."
+          },
+          "lightweight": {
+            "type": "boolean",
+            "description": "True when low weight matters, e.g. RC aircraft."
+          },
+          "foodContact": {
+            "type": "boolean",
+            "description": "True when the part would touch food or drink."
+          },
+          "budget": {
+            "type": "string",
+            "enum": [
+              "lowest",
+              "balanced",
+              "performance"
+            ],
+            "description": "Optional. lowest favors economical materials; performance puts the best fit first whatever it costs."
+          },
+          "technology": {
+            "type": "string",
+            "enum": [
+              "FDM",
+              "SLA"
+            ],
+            "description": "Optional. Only suggest FDM (filament) or SLA (resin) materials."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "estimate_print_price",
+      "description": "Estimate the price of 3D printing parts in the USA from their size. First ask the customer which material, color and (for FDM) infill they want; if they do not know the material, ask what the part is for and use suggest_materials. Give each part's bounding box in millimeters and, from the CAD tool if you can, its volume in mm³ and surface area in mm². Without a volume the answer is a range; without an infill it is priced solid (100%). Returns the Standard, Priority and Express prices with ship-by dates, plus the link where the customer uploads the file for the exact price they can pay. Excludes shipping and tax.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "technology": {
+            "type": "string",
+            "enum": [
+              "FDM",
+              "SLA"
+            ],
+            "description": "FDM (plastic filament) or SLA (resin)."
+          },
+          "material": {
+            "type": "string",
+            "description": "A material name from list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional. A color from list_printing_options for that material."
+          },
+          "infill": {
+            "type": "integer",
+            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Ask them. Without it the part is priced solid (100)."
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "lengthMm": {
+                  "type": "number",
+                  "description": "Bounding box length in mm."
+                },
+                "widthMm": {
+                  "type": "number",
+                  "description": "Bounding box width in mm."
+                },
+                "heightMm": {
+                  "type": "number",
+                  "description": "Bounding box height in mm."
+                },
+                "volumeMm3": {
+                  "type": "number",
+                  "description": "Optional. The part's solid volume in mm³, from the CAD tool. Without it the answer is a range."
+                },
+                "surfaceAreaMm2": {
+                  "type": "number",
+                  "description": "Optional. The part's surface area in mm², from the CAD tool."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "Copies of this part (default 1)."
+                }
+              },
+              "required": [
+                "lengthMm",
+                "widthMm",
+                "heightMm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "technology",
+          "material",
+          "parts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "email_quote",
+      "description": "Email an estimate to the customer and pass it to our team, who may reply about the part. Offer it after estimate_print_price, once the customer likes the price. Ask for their name and email (company and phone are optional) and call it only when they have asked for the email and agreed to share those details; then pass customerAgreed: true. Pass the same part details as the estimate; the price is worked out again here. The email holds the Standard, Priority and Express prices and the link to upload the file for the exact price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The customer's name."
+          },
+          "email": {
+            "type": "string",
+            "description": "Where to send the estimate."
+          },
+          "company": {
+            "type": "string",
+            "description": "Optional. The customer's company."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Optional. A phone number for our team."
+          },
+          "customerAgreed": {
+            "type": "boolean",
+            "const": true,
+            "description": "True only when the customer asked for the email and agreed to share these details."
+          },
+          "technology": {
+            "type": "string",
+            "enum": [
+              "FDM",
+              "SLA"
+            ],
+            "description": "FDM (plastic filament) or SLA (resin)."
+          },
+          "material": {
+            "type": "string",
+            "description": "A material name from list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional. A color from list_printing_options for that material."
+          },
+          "infill": {
+            "type": "integer",
+            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Ask them. Without it the part is priced solid (100)."
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "lengthMm": {
+                  "type": "number",
+                  "description": "Bounding box length in mm."
+                },
+                "widthMm": {
+                  "type": "number",
+                  "description": "Bounding box width in mm."
+                },
+                "heightMm": {
+                  "type": "number",
+                  "description": "Bounding box height in mm."
+                },
+                "volumeMm3": {
+                  "type": "number",
+                  "description": "Optional. The part's solid volume in mm³, from the CAD tool. Without it the answer is a range."
+                },
+                "surfaceAreaMm2": {
+                  "type": "number",
+                  "description": "Optional. The part's surface area in mm², from the CAD tool."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "Copies of this part (default 1)."
+                }
+              },
+              "required": [
+                "lengthMm",
+                "widthMm",
+                "heightMm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "customerAgreed",
+          "technology",
+          "material",
+          "parts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

@@ -1,0 +1,2071 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "miniproto",
+  "url": "https://www.miniproto.com/api/mcp",
+  "server_info": {
+    "name": "miniproto",
+    "title": "MiniProto Wire Harness Pricing",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_connectors",
+      "description": "Find MiniProto catalog connectors for a wire harness or cable assembly by manufacturer part number, connector family, pin count, or search text. Supply an MPN when known; otherwise use family, pinCount, or q. Returns catalog IDs and housing/contact details for validation and pricing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mpn": {
+            "description": "Optional manufacturer part number filter: case-insensitive exact match, then contains if the exact page is empty (min 2 characters).",
+            "type": "string",
+            "minLength": 2
+          },
+          "family": {
+            "description": "Optional case-insensitive family name contains filter (min 2 characters).",
+            "type": "string",
+            "minLength": 2
+          },
+          "pinCount": {
+            "description": "Optional cavity/pin count filter. Coerced from the query string.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "q": {
+            "description": "Optional free-text search across MPN and description (min 2 characters).",
+            "type": "string",
+            "minLength": 2
+          },
+          "limit": {
+            "default": 25,
+            "description": "Page size, 1–100. Defaults to 25. Coerced from the query string.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of matching connectors to skip before the page. Defaults to 0. Coerced from the query string.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false,
+        "description": "GET /api/v1/connectors query parameters."
+      }
+    },
+    {
+      "name": "get_connector",
+      "description": "Look up one MiniProto connector by catalog UUID or manufacturer part number while planning a connector pinout or harness. Returns cavity count and available housing/contact roles. Does not supply application signal assignments or a pinout drawing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "find_mating_connectors",
+      "description": "Find stocked MiniProto catalog counterpart connector candidates by catalog UUID or exact manufacturer part number, using family, pin-count, and published contact-role metadata only. Also returns linked stocked crimps and accessories. Does not certify mechanical keying, PCB footprint, or electrical compatibility.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "connectorId": {
+            "description": "MiniProto catalog component UUID of the connector to look up counterparts for. Supply exactly one of connectorId or mpn.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mpn": {
+            "description": "Exact manufacturer part number of the connector to look up counterparts for (e.g. DT06-2S). Supply exactly one of connectorId or mpn.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          }
+        },
+        "additionalProperties": false,
+        "description": "Input for catalog counterpart connector lookup. Supply exactly one of connectorId or mpn."
+      }
+    },
+    {
+      "name": "list_connector_families",
+      "description": "Find connector families available for MiniProto instant harness pricing, including manufacturer, category, and recorded AWG range. No inputs required. Use family names to narrow connector searches.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_wires",
+      "description": "Find available wire families, AWG gauges, and colors for a custom wire harness or cable assembly. No inputs required. Copy returned family, gauge, and color values into each conductor’s specification.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_lead_times",
+      "description": "Get current MiniProto manufacturing lead-time tiers for wire harnesses and cable assemblies. No inputs required. Returns business-day ranges; shipping transit is separate. The pricing tool currently uses the default tier.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_capabilities",
+      "description": "Check whether MiniProto can manufacture a proposed wire harness or cable assembly, including processes, materials, workmanship practices, testing, and excluded work. No inputs required. Catalog availability and instant-price eligibility are checked separately.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "validate_harness",
+      "description": "Check a proposed harness’s connector references, supplied pin-to-pin wiring, wire selections, lengths, and manufacturability. Supply spec with connector MPNs or IDs, connector sides, wires, and quantity. Returns actionable errors; creates no saved design, quote, or order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "spec": {
+            "description": "Harness specification to validate for manufacturability.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "gauge",
+                        "color",
+                        "wireFamily",
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "not": {}
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires"
+                ],
+                "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "type": "string",
+                    "const": "standard-automotive",
+                    "description": "Opt into the standard automotive wire profile. Only with this exact value may individual wires omit wireFamily, gauge, or color; each omitted selection resolves deterministically (\"GXL\" family, \"18 AWG\" gauge, and a stable color cycle by zero-based wire index). Explicit values always win."
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires",
+                  "wireProfile"
+                ],
+                "description": "Harness specification opted into the standard automotive wire profile."
+              }
+            ]
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "description": "POST /api/v1/validations request body."
+      }
+    },
+    {
+      "name": "export_harness_artifact",
+      "description": "Validate a harness specification against the stocked catalog and export committable WireViz YAML plus a structured per-unit bill of materials (connectors, crimps, required accessories, and cut wire lengths). Performs zero saved-design, quote, harness-spec, or PII persistence (uses the shared public read rate-limit bucket), and does not perform application-level electrical verification.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "spec": {
+            "description": "Harness specification to validate for manufacturability.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "gauge",
+                        "color",
+                        "wireFamily",
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "not": {}
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires"
+                ],
+                "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "type": "string",
+                    "const": "standard-automotive",
+                    "description": "Opt into the standard automotive wire profile. Only with this exact value may individual wires omit wireFamily, gauge, or color; each omitted selection resolves deterministically (\"GXL\" family, \"18 AWG\" gauge, and a stable color cycle by zero-based wire index). Explicit values always win."
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires",
+                  "wireProfile"
+                ],
+                "description": "Harness specification opted into the standard automotive wire profile."
+              }
+            ]
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "description": "POST /api/v1/validations request body."
+      }
+    },
+    {
+      "name": "price_harness",
+      "description": "Get current MiniProto pricing, quantity breaks, and active lead-time pricing tiers for a custom wire harness or cable assembly. Supply spec with connector MPNs or IDs, sides, pin-to-pin wiring, lengths in millimeters, wire selections, and quantity; optionally provide quantities for comparison. Creates an anonymous saved design with a seven-day continuation link. Returns prices across active lead-time tiers, assumptions, and a link for human review and checkout on miniproto.com; places no order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "spec": {
+            "description": "Harness specification to price.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "gauge",
+                        "color",
+                        "wireFamily",
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "not": {}
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires"
+                ],
+                "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "type": "string",
+                    "const": "standard-automotive",
+                    "description": "Opt into the standard automotive wire profile. Only with this exact value may individual wires omit wireFamily, gauge, or color; each omitted selection resolves deterministically (\"GXL\" family, \"18 AWG\" gauge, and a stable color cycle by zero-based wire index). Explicit values always win."
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires",
+                  "wireProfile"
+                ],
+                "description": "Harness specification opted into the standard automotive wire profile."
+              }
+            ]
+          },
+          "quantities": {
+            "description": "Optional extra quantities to include in priceBreaks (1–20 positive integers). The spec.quantity break is always included.",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 1000
+            }
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "description": "POST /api/v1/price-snapshots request body."
+      }
+    },
+    {
+      "name": "list_my_quotes",
+      "description": "List quotes and drafts belonging to the signed-in MiniProto customer account. Supports optional limit and offset pagination. Returns customer-safe status and login-gated review links on miniproto.com; creates no quote and places no order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "default": 25,
+            "description": "Page size, 1–100. Defaults to 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of records to skip before the page. Defaults to 0.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "description": "Pagination query parameters for authenticated customer account lists."
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Look up one quote or draft belonging to the signed-in MiniProto customer account by quote UUID. Returns customer-safe status and a login-gated review link on miniproto.com; returns not found for quotes owned by other accounts.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "MiniProto quote UUID belonging to the signed-in customer."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_my_orders",
+      "description": "List sales orders belonging to the signed-in MiniProto customer account. Supports optional limit and offset pagination. Returns customer-safe order status, optional target delivery date when scheduled, and login-gated order and requote links on miniproto.com; places no order.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "default": 25,
+            "description": "Page size, 1–100. Defaults to 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of records to skip before the page. Defaults to 0.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "description": "Pagination query parameters for authenticated customer account lists."
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Look up status for one sales order belonging to the signed-in MiniProto customer account by order UUID. Returns customer-safe production or shipping status, optional target delivery date when scheduled, and login-gated order and requote links on miniproto.com; returns not found for orders owned by other accounts.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "MiniProto sales order UUID belonging to the signed-in customer."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_quote",
+      "description": "Create only a draft quote from price_harness or an engineer-review RFQ after explicit customer confirmation. Never places an order, approves a quote, commits a ship date or promises an RFQ price. Reference existingQuoteNumber for revisions instead of duplicating a quote.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "projectName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "turnId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "assemblies": {
+            "minItems": 1,
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "Customer assembly title. Never include quantity in the name."
+                },
+                "customerPartNumber": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "quantities": {
+                  "description": "Unique requested quantities. Omit for standard engineering breaks.",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "ends": {
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "manufacturer": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "mpn": {
+                        "description": "Only a known part number. Never infer a look-alike MPN.",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "unknown": {
+                        "type": "boolean"
+                      },
+                      "measurements": {
+                        "type": "object",
+                        "properties": {
+                          "tabWidthMm": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "tabThicknessMm": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "pitchMm": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "pinCount": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "suppliedBy": {
+                        "type": "string",
+                        "enum": [
+                          "miniproto",
+                          "customer",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "pinout": {
+                  "description": "Supplied pin map or to_follow.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10000
+                },
+                "wireGauge": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "insulation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "colors": {
+                  "maxItems": 25,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "branchLengths": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "to": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "lengthMm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to",
+                      "lengthMm"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10000
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "needByDate": {
+            "description": "Requested date only. No delivery commitment.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "shipToCountry": {
+            "description": "Country code or name. Checkout currently supports US destinations only.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "expectedTestsOrCerts": {
+            "description": "Default testing is continuity and visual IPC Class 2 inspection.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "openQuestions": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "existingQuoteNumber": {
+            "description": "Reference an owned quote for revisions instead of creating a duplicate.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "priceToken": {
+            "description": "Send with spec only for a priced draft.",
+            "type": "string",
+            "minLength": 1
+          },
+          "spec": {
+            "description": "A complete custom-harness specification: connectors, wires, optional splices, optional name/notes, and quantity. With wireProfile \"standard-automotive\", omitted wire selections resolve to GXL, 18 AWG, and a stable per-wire-index color cycle. Parsed output always carries explicit wireFamily, gauge, and color on every wire.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "gauge",
+                        "color",
+                        "wireFamily",
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "not": {}
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires"
+                ],
+                "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "projectName": {
+                    "description": "Optional human-readable name for this harness, 1–200 characters after trim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "quantity": {
+                    "default": 1,
+                    "description": "Order quantity for this spec. Defaults to 1. Maximum 1000. Larger runs need engineer review.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "connectors": {
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "componentId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "MiniProto catalog component UUID. Use this when the connector was already resolved via GET /api/v1/connectors."
+                                }
+                              },
+                              "required": [
+                                "componentId"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by MiniProto componentId. Do not include mpn on this object."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "mpn": {
+                                  "type": "string",
+                                  "minLength": 2,
+                                  "maxLength": 120,
+                                  "description": "Manufacturer part number as printed on the housing (e.g. DT06-2S). Exact catalog MPNs are unique; ambiguous search strings return AMBIGUOUS_MPN."
+                                }
+                              },
+                              "required": [
+                                "mpn"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Identify a connector by manufacturer part number. Do not include componentId on this object."
+                            }
+                          ],
+                          "description": "Connector identity: MiniProto component UUID or manufacturer part number, never both."
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right"
+                          ],
+                          "description": "Defines wire direction. Wires run from a left connector (sourceConnector/sourcePin) to a right connector (targetConnector/targetPin). Same-side or right-to-left is 422."
+                        },
+                        "gang": {
+                          "description": "Optional housing gang / cavity-group label when multiple connectors share a shell or should be drawn as a unit.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "side"
+                      ],
+                      "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
+                    },
+                    "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
+                  },
+                  "splices": {
+                    "description": "Optional splice nodes. Maximum 50. Wire ends may reference these by zero-based index.",
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "description": "Splice method. Defaults to solder at build time.",
+                          "type": "string",
+                          "enum": [
+                            "solder",
+                            "crimp"
+                          ]
+                        }
+                      },
+                      "description": "One splice node. Wires reference it by zero-based index in spec.splices."
+                    }
+                  },
+                  "wires": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sourceConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire from-end. 0 is the first connector in the array. Mutually exclusive with sourceSplice; required with sourcePin when the from-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourcePin": {
+                          "description": "1-based cavity/pin number on the source connector. Required with sourceConnector; omit when the from-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetConnector": {
+                          "description": "Zero-based index into spec.connectors for the wire to-end. 0 is the first connector in the array. Mutually exclusive with targetSplice; required with targetPin when the to-end is a connector.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetPin": {
+                          "description": "1-based cavity/pin number on the target connector. Required with targetConnector; omit when the to-end is a splice.",
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceSplice": {
+                          "description": "Zero-based index into spec.splices for the wire from-end. Mutually exclusive with sourceConnector and sourcePin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "targetSplice": {
+                          "description": "Zero-based index into spec.splices for the wire to-end. Mutually exclusive with targetConnector and targetPin.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gauge": {
+                          "description": "Conductor gauge. Canonical form is \"20 AWG\". Also accepted: \"20\", \"20awg\", \"20 gauge\", \"20 ga\", \"#20\", \"AWG20\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"18 AWG\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "color": {
+                          "description": "Insulation color copied verbatim from GET /api/v1/wires wireFamilies[].gauges[].colors, e.g. \"black\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to a stable color cycle by zero-based wire index); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "wireFamily": {
+                          "description": "Wire family identifier copied verbatim from GET /api/v1/wires wireFamilies[].name, e.g. \"UL1007\", \"UL1015\", \"GXL\", or \"EcoWire\". Omittable only when spec.wireProfile is \"standard-automotive\" (defaults to \"GXL\"); otherwise required.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "lengthMm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000,
+                          "description": "Finished conductor length in millimetres, measured pin face to pin face. Maximum 10000 mm (10 m)."
+                        }
+                      },
+                      "required": [
+                        "lengthMm"
+                      ],
+                      "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
+                    }
+                  },
+                  "designNotes": {
+                    "description": "Optional free-text notes (max 10000 characters) for manufacturing or quoting context.",
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "wireProfile": {
+                    "type": "string",
+                    "const": "standard-automotive",
+                    "description": "Opt into the standard automotive wire profile. Only with this exact value may individual wires omit wireFamily, gauge, or color; each omitted selection resolves deterministically (\"GXL\" family, \"18 AWG\" gauge, and a stable color cycle by zero-based wire index). Explicit values always win."
+                  }
+                },
+                "required": [
+                  "connectors",
+                  "wires",
+                  "wireProfile"
+                ],
+                "description": "Harness specification opted into the standard automotive wire profile."
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[ -~]+$"
+          },
+          "customerConfirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Set only after the customer confirms this exact request."
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "customerConfirmed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}
