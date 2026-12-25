@@ -78,7 +78,7 @@
   "tools": [
     {
       "name": "quote_project",
-      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns comparison.mix and comparison.byShop totals including known shipping. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total, or one .zip. Set test=true (or use a pp_test_ key) for made-up prices while building. The buyer checks out directly with the shop. Show each private buy.url and buy.instructions with the total and checks; keep projectAccessToken private.",
+      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns comparison.mix and comparison.byShop totals including known shipping. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Show each private buy.url and buy.instructions with the total and checks; keep projectAccessToken private.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -171,19 +171,16 @@
     },
     {
       "name": "create_quote",
-      "description": "Upload a part and obtain live manufacturing estimates. Files are sent to eligible providers and kept privately for seven days. Only FDM STL in millimeters is currently live. Show comparison.mix and comparison.byShop, including unknown shipping. Give the person private buy links and setup instructions. Buy directly at the shop.",
+      "description": "Price one 3D-printed part from an STL file in millimeters. For circuit boards, sheet metal, STEP files or more than one part, use quote_project. The file goes to the print shops for pricing and is kept privately for seven days. Show comparison.mix and comparison.byShop, including unknown shipping. Give the person private buy links and setup instructions.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "process": {
             "type": "string",
             "enum": [
-              "fdm",
-              "sheet-metal",
-              "tube",
-              "3d-print",
-              "cnc"
-            ]
+              "fdm"
+            ],
+            "description": "3D printing. Use quote_project for boards and sheet metal."
           },
           "material": {
             "type": "string",
@@ -222,7 +219,7 @@
     },
     {
       "name": "request_order_review",
-      "description": "Ask PartPacket for a full price by email within one working day. Get explicit permission to share the person's email, country, postcode and optional note first. Shop price plus shipping and card fee, no markup. No order or payment. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (lowest price including known shipping per priced part, or pass shopId from comparison.byShop for a complete supplier). For one project option also send partId + quoteId.",
+      "description": "Ask PartPacket to email a full price and a Stripe payment link within one working day. Get explicit permission to share the person's email, country, postcode and optional note first. Shop price plus shipping and card fee, no markup. This only asks for the price: nothing is ordered or paid yet. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (lowest price including known shipping per priced part, or pass shopId from comparison.byShop for a complete supplier). NextPCB boards are left out and named in buyDirect; give the person their buy links. For one project option also send partId + quoteId.",
       "inputSchema": {
         "type": "object",
         "properties": {

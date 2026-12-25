@@ -410,7 +410,7 @@
       "content": [
         {
           "type": "text",
-          "text": "BrallyWorks, Orlando, Florida, USA. Ships to: United States only.\nPrinter: Bambu Lab P2S (FDM), build volume 256 × 256 × 256 mm.\nIn stock: ASA (Black, Grey); PETG (Black, Grey, Klein Blue, Red, White); PLA+ (Beige, Black, Bone White, Coffee Brown, Green, Grey, Klein Blue, Olive Green, Orange, Red, White, Yellow).\nPricing: Every quote comes from actually slicing your file, so the price reflects your part's print time and material, plus a small handling fee. The minimum is $4 per printed plate (one or more parts printed together).\nShipping: Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it."
+          "text": "BrallyWorks, Orlando, Florida, USA. Ships to: United States only.\nPrinter: Bambu Lab P2S (FDM), build volume 256 × 256 × 256 mm.\nIn stock: ASA (Black, Grey); PETG (Black, Grey, Klein Blue, Red, White); PLA+ (Beige, Black, Bone White, Coffee Brown, Green, Grey, Klein Blue, Olive Green, Orange, Red, White, Yellow).\nPricing: Every quote comes from actually slicing your file, so the price reflects your part's print time and material, plus a small handling fee. The minimum is $4 per printed plate (one or more parts printed together).\nShipping: Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it. In the Orlando area? You can pick up your order for free. Message us before you pay for shipping and we'll arrange a time and place."
         }
       ],
       "structuredContent": {
@@ -545,7 +545,7 @@
             "Valve part (78 × 78 × 40 mm, PETG, 47 g): $8.39"
           ]
         },
-        "shipping": "Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it.",
+        "shipping": "Shipping is extra and paid after printing: you see the carrier's rate for your US address before you pay it. In the Orlando area? You can pick up your order for free. Message us before you pay for shipping and we'll arrange a time and place.",
         "howToOrder": [
           "Get a quote with quote_print. It returns an order link.",
           "The person opens the link, checks the part, picks colours and options, signs in with a one-time code and pays on brallyworks.com.",
