@@ -1303,8 +1303,8 @@
       "isError": false,
       "structuredContent": {
         "brand": "inkablelabel.com",
-        "version": "inkable-live-2026-12-24",
-        "as_of": "2026-12-24",
+        "version": "inkable-live-2026-12-25",
+        "as_of": "2026-12-25",
         "notice": "Inkable Label Co. Prices are the website's own. The customer orders and pays on inkablelabel.com; our prepress team then emails a proof, and we print after the customer approves it. Typical production times by product are in how_we_work.",
         "data": {
           "products": [
@@ -1416,7 +1416,7 @@
             {
               "product": "embossed_labels",
               "url": "https://www.inkablelabel.com/custom-embossed-labels/",
-              "priced_online": false
+              "priced_online": true
             },
             {
               "product": "foil_stamped_labels",
