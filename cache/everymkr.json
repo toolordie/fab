@@ -7,6 +7,118 @@
     "title": "EveryMkr — Custom Manufacturing Spec & Quote Hub",
     "version": "1.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_blanks",
+      "optional": [
+        "query",
+        "category",
+        "region",
+        "print_methods",
+        "max_landed_usd",
+        "quality_tier",
+        "min_qty",
+        "limit",
+        "cursor",
+        "include_extended"
+      ]
+    },
+    {
+      "name": "get_maker_spec",
+      "required": [
+        "canonical_blank_id"
+      ],
+      "optional": [
+        "method",
+        "include_variants"
+      ]
+    },
+    {
+      "name": "analyze_listing_url",
+      "required": [
+        "url"
+      ],
+      "optional": [
+        "title_hint",
+        "listed_price_usd",
+        "listing_image_url",
+        "region"
+      ]
+    },
+    {
+      "name": "preflight_design",
+      "required": [
+        "file_url",
+        "canonical_blank_id"
+      ],
+      "optional": [
+        "method",
+        "placement",
+        "substrate_color_hex",
+        "page_count",
+        "paper_gsm"
+      ]
+    },
+    {
+      "name": "compare_quotes",
+      "required": [
+        "canonical_blank_id",
+        "qty",
+        "ship_to_country"
+      ],
+      "optional": [
+        "method",
+        "variant",
+        "sku_count",
+        "annual_artwork_revisions",
+        "flexo_color_tier",
+        "ship_to_postal",
+        "speed_tier",
+        "sort_by",
+        "use_case",
+        "target_retail_usd",
+        "preflight_id",
+        "volume_cm3",
+        "bbox_mm",
+        "page_count",
+        "interior",
+        "exclude_business_only"
+      ]
+    },
+    {
+      "name": "report_spec_issue",
+      "required": [
+        "canonical_blank_id",
+        "field_name",
+        "claimed_value"
+      ],
+      "optional": [
+        "supplier_id",
+        "source_url",
+        "notes"
+      ]
+    },
+    {
+      "name": "preflight_packaging",
+      "required": [
+        "internal_dims_in"
+      ],
+      "optional": [
+        "style_code",
+        "flute",
+        "ect_lb_in",
+        "gross_case_weight_lb",
+        "product_weight_lb",
+        "humidity_profile",
+        "stack_pattern",
+        "pallet_standard",
+        "max_pallet_height_in",
+        "is_hazmat",
+        "hazmat_un_marking",
+        "product_contents_category"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_blanks",

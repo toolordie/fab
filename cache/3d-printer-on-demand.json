@@ -7,6 +7,113 @@
     "title": "3D Printer on Demand",
     "version": "1.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_print_quote",
+      "optional": [
+        "model_file",
+        "material",
+        "color",
+        "quantity",
+        "part_description"
+      ]
+    },
+    {
+      "name": "update_print_quote",
+      "required": [
+        "quote_url",
+        "quantity"
+      ],
+      "optional": [
+        "color"
+      ]
+    },
+    {
+      "name": "list_materials"
+    },
+    {
+      "name": "get_service_details"
+    },
+    {
+      "name": "check_printability",
+      "optional": [
+        "model_file",
+        "material",
+        "part_description"
+      ]
+    },
+    {
+      "name": "get_design_guidance",
+      "optional": [
+        "topic",
+        "question"
+      ]
+    },
+    {
+      "name": "recommend_material",
+      "optional": [
+        "environment",
+        "heat_exposure",
+        "impact",
+        "flexibility",
+        "chemical_exposure",
+        "appearance",
+        "cost_sensitivity"
+      ]
+    },
+    {
+      "name": "compare_print_vs_molding",
+      "optional": [
+        "quantity",
+        "printed_unit_cost",
+        "tooling_cost",
+        "molded_unit_cost",
+        "tool_revisions",
+        "revision_cost",
+        "setup_cost"
+      ]
+    },
+    {
+      "name": "size_hole_or_tolerance",
+      "optional": [
+        "fit_type",
+        "hole_diameter_mm",
+        "hole_axis"
+      ]
+    },
+    {
+      "name": "quote_from_link",
+      "required": [
+        "link"
+      ],
+      "optional": [
+        "material",
+        "color",
+        "quantity",
+        "rights_confirmed",
+        "file_key",
+        "part_description"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "order_link"
+      ]
+    },
+    {
+      "name": "reorder_from_order",
+      "required": [
+        "order_link"
+      ]
+    },
+    {
+      "name": "combine_quotes",
+      "required": [
+        "quote_urls"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_print_quote",

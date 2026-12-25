@@ -6,6 +6,353 @@
     "name": "ufp",
     "version": "0.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_fabrication_quote",
+      "optional": [
+        "instant_only",
+        "lazy",
+        "process",
+        "part_number",
+        "share_key",
+        "design_file",
+        "design_data_url",
+        "file_url",
+        "attachment_urls",
+        "ship_to_zip",
+        "quantities",
+        "material",
+        "color",
+        "powder_technology",
+        "powder_finish",
+        "metal_alloy",
+        "metal_technology",
+        "metal_finish",
+        "elastomer_technology",
+        "elastomer_finish",
+        "shore_a",
+        "finish",
+        "thickness_in",
+        "bend_count",
+        "units",
+        "width_in",
+        "height_in",
+        "cut",
+        "product",
+        "size",
+        "paper",
+        "sides",
+        "placement",
+        "bends",
+        "tapping",
+        "inserts",
+        "processes",
+        "ships_from",
+        "vendors",
+        "vendors_exclude",
+        "vendors_exact",
+        "materials",
+        "within_days",
+        "selection",
+        "deadline",
+        "outdoor_rated",
+        "submersible",
+        "high_temp",
+        "food_safe",
+        "requirements",
+        "callouts",
+        "max_budget_usd",
+        "min_vendor_stars",
+        "min_vendor_reviews",
+        "proven_spec_orders"
+      ]
+    },
+    {
+      "name": "refine_quote",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "scenario",
+        "material",
+        "color",
+        "color_shades",
+        "finish",
+        "thickness_in",
+        "bend_count",
+        "bends",
+        "tapping",
+        "inserts",
+        "quantities",
+        "scale",
+        "processes",
+        "ships_from",
+        "vendors_exclude",
+        "vendors_exact",
+        "materials",
+        "within_days",
+        "cart_item_id",
+        "selection",
+        "vendors",
+        "ship_to_zip",
+        "deadline",
+        "outdoor_rated",
+        "submersible",
+        "high_temp",
+        "food_safe",
+        "requirements",
+        "callouts",
+        "max_budget_usd",
+        "min_vendor_stars",
+        "min_vendor_reviews",
+        "proven_spec_orders",
+        "clear",
+        "remove_requirements",
+        "undo_last_step",
+        "sort_by",
+        "sort_direction",
+        "sort_order",
+        "sort_label",
+        "on_behalf_of"
+      ]
+    },
+    {
+      "name": "preview_quote",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "scenario",
+        "material",
+        "color",
+        "color_shades",
+        "finish",
+        "thickness_in",
+        "bend_count",
+        "bends",
+        "tapping",
+        "inserts",
+        "quantities",
+        "scale",
+        "processes",
+        "ships_from",
+        "vendors_exclude",
+        "vendors_exact",
+        "materials",
+        "within_days",
+        "cart_item_id",
+        "selection",
+        "vendors",
+        "ship_to_zip",
+        "deadline",
+        "outdoor_rated",
+        "submersible",
+        "high_temp",
+        "food_safe",
+        "requirements",
+        "callouts",
+        "max_budget_usd",
+        "min_vendor_stars",
+        "min_vendor_reviews",
+        "proven_spec_orders",
+        "clear",
+        "remove_requirements",
+        "undo_last_step",
+        "sort_by",
+        "sort_direction",
+        "sort_order",
+        "sort_label",
+        "on_behalf_of"
+      ]
+    },
+    {
+      "name": "reopen_quote",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "pressed"
+      ]
+    },
+    {
+      "name": "poll_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "finalize_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "create_checkout",
+      "optional": [
+        "offer_id",
+        "shipping_option_id",
+        "quote_id",
+        "selection",
+        "check",
+        "wait_s",
+        "max_total_cents",
+        "return_url",
+        "coupon_code"
+      ]
+    },
+    {
+      "name": "create_cart",
+      "optional": [
+        "items",
+        "ship_to_zip"
+      ]
+    },
+    {
+      "name": "get_cart",
+      "required": [
+        "cart_id"
+      ],
+      "optional": [
+        "reconfirm",
+        "reopen",
+        "pressed"
+      ]
+    },
+    {
+      "name": "add_to_cart",
+      "required": [
+        "cart_id"
+      ],
+      "optional": [
+        "quote_id",
+        "file_id",
+        "file_url",
+        "label"
+      ]
+    },
+    {
+      "name": "fork_cart",
+      "required": [
+        "cart_id"
+      ],
+      "optional": [
+        "item_ids",
+        "for_link",
+        "recheck",
+        "into_cart_id",
+        "on_behalf_of"
+      ]
+    },
+    {
+      "name": "remove_from_cart",
+      "required": [
+        "cart_id",
+        "item_id"
+      ]
+    },
+    {
+      "name": "set_cart_item_quote",
+      "required": [
+        "item_id",
+        "quote_id"
+      ],
+      "optional": [
+        "cart_id"
+      ]
+    },
+    {
+      "name": "checkout_cart",
+      "required": [
+        "cart_id",
+        "idempotency_key"
+      ],
+      "optional": [
+        "only_selected",
+        "coupon",
+        "check",
+        "wait_s",
+        "max_total_cents",
+        "return_url"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "reply_to_maker",
+      "required": [
+        "order_id",
+        "message"
+      ]
+    },
+    {
+      "name": "leave_review",
+      "required": [
+        "order_id",
+        "stars"
+      ],
+      "optional": [
+        "comment",
+        "facets",
+        "claims"
+      ]
+    },
+    {
+      "name": "get_material_guide",
+      "optional": [
+        "material",
+        "process",
+        "question"
+      ]
+    },
+    {
+      "name": "get_network_capabilities",
+      "optional": [
+        "process",
+        "selection"
+      ]
+    },
+    {
+      "name": "get_shop_offerings",
+      "required": [
+        "shop"
+      ],
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "get_shop_gauges",
+      "required": [
+        "shop"
+      ],
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "get_price_curve",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "quantities"
+      ]
+    },
+    {
+      "name": "check_offer",
+      "required": [
+        "quote_id",
+        "offer_id"
+      ],
+      "optional": [
+        "wait_s"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_fabrication_quote",

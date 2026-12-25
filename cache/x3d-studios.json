@@ -24,6 +24,367 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "list_materials"
+    },
+    {
+      "name": "estimate_price",
+      "required": [
+        "grams"
+      ],
+      "optional": [
+        "material",
+        "quality",
+        "nozzle",
+        "quantity",
+        "color"
+      ]
+    },
+    {
+      "name": "check_printability",
+      "required": [
+        "model_url"
+      ]
+    },
+    {
+      "name": "get_lead_time",
+      "optional": [
+        "grams",
+        "quantity"
+      ]
+    },
+    {
+      "name": "track_order",
+      "required": [
+        "order_code",
+        "email"
+      ]
+    },
+    {
+      "name": "search_store",
+      "optional": [
+        "query",
+        "category",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_product",
+      "required": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "list_plans"
+    },
+    {
+      "name": "list_community",
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "quote_print",
+      "required": [
+        "model_url",
+        "color"
+      ],
+      "optional": [
+        "material",
+        "quality",
+        "nozzle",
+        "quantity",
+        "infill",
+        "priority_print",
+        "shipping_speed",
+        "nozzle_flow",
+        "support_removal",
+        "country"
+      ]
+    },
+    {
+      "name": "create_print_order",
+      "required": [
+        "quote_id",
+        "confirm",
+        "recipient_name",
+        "email",
+        "street1",
+        "city",
+        "zip",
+        "country"
+      ],
+      "optional": [
+        "notify_emails",
+        "phone",
+        "street2",
+        "state",
+        "note"
+      ]
+    },
+    {
+      "name": "list_my_orders",
+      "optional": [
+        "limit",
+        "cursor",
+        "stage"
+      ]
+    },
+    {
+      "name": "get_order",
+      "required": [
+        "code"
+      ]
+    },
+    {
+      "name": "generate_model",
+      "required": [
+        "confirm"
+      ],
+      "optional": [
+        "prompt",
+        "image_task_id",
+        "image_index",
+        "quality"
+      ]
+    },
+    {
+      "name": "get_generation",
+      "required": [
+        "job_id"
+      ]
+    },
+    {
+      "name": "import_model",
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "name": "list_my_models",
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "edit_model",
+      "required": [
+        "model_id",
+        "instruction"
+      ]
+    },
+    {
+      "name": "model_colours",
+      "required": [
+        "model_id"
+      ]
+    },
+    {
+      "name": "recolour_model",
+      "required": [
+        "model_id",
+        "prompt",
+        "confirm"
+      ]
+    },
+    {
+      "name": "generate_image",
+      "required": [
+        "prompt",
+        "confirm"
+      ],
+      "optional": [
+        "count",
+        "resolution"
+      ]
+    },
+    {
+      "name": "get_image",
+      "required": [
+        "task_id"
+      ]
+    },
+    {
+      "name": "edit_image",
+      "required": [
+        "image_task_id",
+        "instruction",
+        "confirm"
+      ],
+      "optional": [
+        "image_index",
+        "resolution"
+      ]
+    },
+    {
+      "name": "delete_model",
+      "required": [
+        "model_id",
+        "confirm"
+      ]
+    },
+    {
+      "name": "quote_cart",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "promo_code",
+        "gift_card_code",
+        "use_credits",
+        "shipping_speed",
+        "country",
+        "print_speed",
+        "support_removal"
+      ]
+    },
+    {
+      "name": "quote_gift_card",
+      "required": [
+        "amount_usd"
+      ],
+      "optional": [
+        "delivery",
+        "recipient_email",
+        "recipient_name",
+        "message",
+        "send_on",
+        "style"
+      ]
+    },
+    {
+      "name": "checkout",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "pay",
+        "confirm",
+        "ship_to"
+      ]
+    },
+    {
+      "name": "check_gift_card",
+      "required": [
+        "code"
+      ]
+    },
+    {
+      "name": "get_credits"
+    },
+    {
+      "name": "open_ticket",
+      "required": [
+        "message",
+        "confirm"
+      ],
+      "optional": [
+        "order_number",
+        "reason",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "name": "list_tickets"
+    },
+    {
+      "name": "get_ticket",
+      "required": [
+        "number"
+      ]
+    },
+    {
+      "name": "reply_to_ticket",
+      "required": [
+        "number",
+        "message",
+        "confirm"
+      ]
+    },
+    {
+      "name": "read_messages",
+      "optional": [
+        "mark_read"
+      ]
+    },
+    {
+      "name": "send_message",
+      "required": [
+        "message",
+        "confirm"
+      ]
+    },
+    {
+      "name": "get_invoice",
+      "required": [
+        "code"
+      ]
+    },
+    {
+      "name": "get_statement",
+      "optional": [
+        "from",
+        "to"
+      ]
+    },
+    {
+      "name": "leave_review",
+      "required": [
+        "code",
+        "rating",
+        "text",
+        "confirm"
+      ],
+      "optional": [
+        "title",
+        "name",
+        "product"
+      ]
+    },
+    {
+      "name": "get_account"
+    },
+    {
+      "name": "set_username",
+      "required": [
+        "username",
+        "confirm"
+      ]
+    },
+    {
+      "name": "stop_emails",
+      "required": [
+        "which",
+        "confirm"
+      ],
+      "optional": [
+        "start_again"
+      ]
+    },
+    {
+      "name": "buy_plan",
+      "optional": [
+        "plan",
+        "credit_pack",
+        "trial_code"
+      ]
+    },
+    {
+      "name": "manage_billing"
+    },
+    {
+      "name": "list_payments"
+    },
+    {
+      "name": "share_model",
+      "required": [
+        "model_id",
+        "confirm"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "list_materials",

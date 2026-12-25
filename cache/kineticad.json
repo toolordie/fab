@@ -8,6 +8,56 @@
     "version": "1.0.0",
     "websiteUrl": "https://get.kineticad.ai/agents"
   },
+  "tool_summary": [
+    {
+      "name": "build_part",
+      "required": [
+        "cadquery"
+      ],
+      "optional": [
+        "name",
+        "about"
+      ]
+    },
+    {
+      "name": "view_part",
+      "required": [
+        "part_id"
+      ],
+      "optional": [
+        "view"
+      ]
+    },
+    {
+      "name": "price_part",
+      "required": [
+        "part_id"
+      ],
+      "optional": [
+        "material",
+        "quantity"
+      ]
+    },
+    {
+      "name": "request_order",
+      "required": [
+        "part_id",
+        "name",
+        "email",
+        "street",
+        "city",
+        "state",
+        "zip"
+      ],
+      "optional": [
+        "quantity",
+        "material",
+        "phone",
+        "company",
+        "notes"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "build_part",

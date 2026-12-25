@@ -8,6 +8,128 @@
     "version": "0.1.0",
     "websiteUrl": "https://3dfarmen.no"
   },
+  "tool_summary": [
+    {
+      "name": "get_print_options",
+      "optional": [
+        "country",
+        "material"
+      ]
+    },
+    {
+      "name": "quote_file",
+      "optional": [
+        "url",
+        "file_base64",
+        "file_name",
+        "quantity",
+        "material",
+        "country"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "list_templates",
+      "optional": [
+        "search",
+        "template"
+      ]
+    },
+    {
+      "name": "design_part",
+      "required": [
+        "template"
+      ],
+      "optional": [
+        "params",
+        "material",
+        "quantity",
+        "quote",
+        "country"
+      ]
+    },
+    {
+      "name": "design_from_recipe",
+      "required": [
+        "recipe"
+      ],
+      "optional": [
+        "name"
+      ]
+    },
+    {
+      "name": "revise_design",
+      "required": [
+        "design_id"
+      ],
+      "optional": [
+        "changes",
+        "fit_test"
+      ]
+    },
+    {
+      "name": "estimate_price",
+      "optional": [
+        "design_id",
+        "volume_cm3",
+        "surface_cm2",
+        "size_mm",
+        "material",
+        "quantity"
+      ]
+    },
+    {
+      "name": "quote_design",
+      "required": [
+        "design_id"
+      ],
+      "optional": [
+        "quantity",
+        "material",
+        "country"
+      ]
+    },
+    {
+      "name": "create_checkout",
+      "required": [
+        "quote_id",
+        "material",
+        "quality",
+        "postcode"
+      ],
+      "optional": [
+        "colour",
+        "colours",
+        "quantity",
+        "shipping_code",
+        "accepted_risks",
+        "country"
+      ]
+    },
+    {
+      "name": "request_custom_design",
+      "required": [
+        "description"
+      ],
+      "optional": [
+        "dimensions",
+        "material",
+        "use",
+        "name",
+        "email",
+        "phone",
+        "postcode",
+        "photo_url",
+        "design_id",
+        "country"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_print_options",

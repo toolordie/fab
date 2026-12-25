@@ -14,6 +14,64 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "order_custom_stickers",
+      "required": [
+        "image_url"
+      ]
+    },
+    {
+      "name": "get_sticker_guidance"
+    },
+    {
+      "name": "get_label_specs",
+      "required": [
+        "product"
+      ],
+      "optional": [
+        "size"
+      ]
+    },
+    {
+      "name": "order_label_artwork",
+      "required": [
+        "image_url",
+        "product"
+      ],
+      "optional": [
+        "size",
+        "fit",
+        "position",
+        "orientation",
+        "trim_border"
+      ]
+    },
+    {
+      "name": "upload_sticker_artwork",
+      "optional": [
+        "artwork"
+      ]
+    },
+    {
+      "name": "upload_label_artwork",
+      "required": [
+        "product"
+      ],
+      "optional": [
+        "size",
+        "fit",
+        "orientation",
+        "artwork"
+      ]
+    },
+    {
+      "name": "show_print_tool",
+      "required": [
+        "tool"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "order_custom_stickers",

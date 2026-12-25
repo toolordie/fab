@@ -7,6 +7,39 @@
     "title": "3Descu 3D Printing Quotes (EU)",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_capabilities"
+    },
+    {
+      "name": "list_materials",
+      "optional": [
+        "technology"
+      ]
+    },
+    {
+      "name": "analyze_model",
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "name": "estimate_price",
+      "required": [
+        "material_id",
+        "quantity",
+        "bounding_box_mm",
+        "volume_cm3"
+      ],
+      "optional": [
+        "surface_area_mm2",
+        "infill_percent",
+        "layer_height_mm",
+        "wall_thickness_mm",
+        "destination_country"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_capabilities",

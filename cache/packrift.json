@@ -6,6 +6,130 @@
     "name": "Packrift MCP",
     "version": "2.2.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_products",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "limit",
+        "response_format"
+      ]
+    },
+    {
+      "name": "find_packaging_for_item",
+      "required": [
+        "item_length_in",
+        "item_width_in",
+        "item_depth_in"
+      ],
+      "optional": [
+        "item_weight_lb",
+        "use_case",
+        "packaging",
+        "limit",
+        "response_format"
+      ]
+    },
+    {
+      "name": "get_product",
+      "optional": [
+        "sku",
+        "handle",
+        "quantity",
+        "response_format"
+      ]
+    },
+    {
+      "name": "get_shipping_estimate",
+      "required": [
+        "destination_postal_code",
+        "items"
+      ],
+      "optional": [
+        "destination_state",
+        "response_format"
+      ]
+    },
+    {
+      "name": "create_cart_url",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "discount_code",
+        "response_format"
+      ]
+    },
+    {
+      "name": "get_bulk_quote_link",
+      "required": [
+        "requested_spec"
+      ],
+      "optional": [
+        "quantity",
+        "delivery_zip",
+        "needed_by",
+        "sku",
+        "response_format"
+      ]
+    },
+    {
+      "name": "lookup_uline_crossref",
+      "required": [
+        "uline_code"
+      ],
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "compare_products",
+      "required": [
+        "identifiers"
+      ],
+      "optional": [
+        "quantity"
+      ]
+    },
+    {
+      "name": "get_grade_alternatives",
+      "required": [
+        "sku"
+      ]
+    },
+    {
+      "name": "find_warehouse_hub",
+      "required": [
+        "zip_code"
+      ]
+    },
+    {
+      "name": "calculate_instant_quote",
+      "required": [
+        "zip",
+        "items"
+      ],
+      "optional": [
+        "has_dock"
+      ]
+    },
+    {
+      "name": "track_order",
+      "required": [
+        "order_number",
+        "email"
+      ]
+    },
+    {
+      "name": "get_merchant_policies_and_faq",
+      "optional": [
+        "topic",
+        "faq_query"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_products",

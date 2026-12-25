@@ -5,13 +5,15 @@ on:
     branches: [main]
     paths:
       - shops.yaml
+      - scripts/poll.py
+      - schema/shops.schema.json
   schedule:
     # Run every 6 hours at minute 17 to avoid top-of-hour traffic spikes
     - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       force_write:
-        description: "Force rewrite of status.json, directory.json, and cache/ even without diffs"
+        description: "Force rewrite of status.json, directory.json, index.tsv, categories/, llms.txt, README.md, and cache/ even without diffs"
         type: boolean
         required: false
         default: false
@@ -51,12 +53,12 @@ jobs:
 
       - name: Commit changes if status, tools, or cache changed
         run: |
-          if [ -z "$(git status --porcelain status.json directory.json README.md cache)" ]; then
+          if [ -z "$(git status --porcelain status.json directory.json index.tsv llms.txt README.md categories cache)" ]; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json directory.json README.md cache
+          git add status.json directory.json index.tsv llms.txt README.md categories cache
           git commit -m "chore: refresh live MCP status, tools, and cache"
           git push

@@ -7,6 +7,106 @@
     "version": "0.4.0",
     "title": "Slant 3D Homepage"
   },
+  "tool_summary": [
+    {
+      "name": "quote_upload_part",
+      "required": [
+        "file_name"
+      ],
+      "optional": [
+        "file_url",
+        "file_content",
+        "material",
+        "color",
+        "filament_id",
+        "quote_id"
+      ]
+    },
+    {
+      "name": "quote_upload_part_raw",
+      "required": [
+        "file_name"
+      ],
+      "optional": [
+        "file_url",
+        "file_content",
+        "material",
+        "color",
+        "filament_id",
+        "quote_id",
+        "raw_quantities"
+      ]
+    },
+    {
+      "name": "quote_raw_pricing",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "quantities"
+      ]
+    },
+    {
+      "name": "quote_set_quantity",
+      "required": [
+        "quote_id",
+        "quantity"
+      ]
+    },
+    {
+      "name": "quote_shipping_options",
+      "required": [
+        "quote_id",
+        "name",
+        "street1",
+        "city",
+        "state",
+        "postal_code"
+      ],
+      "optional": [
+        "street2",
+        "country",
+        "phone",
+        "email"
+      ]
+    },
+    {
+      "name": "quote_checkout",
+      "required": [
+        "quote_id",
+        "email",
+        "shipping_option_id"
+      ],
+      "optional": [
+        "quantity"
+      ]
+    },
+    {
+      "name": "list_materials",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "list_blog_posts",
+      "optional": [
+        "search",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_blog_post",
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_service_info",
+      "optional": [
+        "service"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "quote_upload_part",
@@ -336,12 +436,6 @@
   ],
   "capabilities": {
     "list_materials": {
-      "content": [
-        {
-          "type": "text",
-          "text": "[\n  {\n    \"id\": \"77c82139-d1e9-4a41-829d-cbce8aaa7b3c\",\n    \"material\": \"OPM\",\n    \"color\": \"black\",\n    \"hex\": \"#0c0c0c\"\n  },\n  {\n    \"id\": \"12942da6-d9d3-4825-bf9a-9497182a9007\",\n    \"material\": \"OPM\",\n    \"color\": \"red\",\n    \"hex\": \"#ee4b2b\"\n  },\n  {\n    \"id\": \"2f51dafc-503a-4e3a-8df8-8e210efdd973\",\n    \"material\": \"OPM\",\n    \"color\": \"yellow\",\n    \"hex\": \"#ffea00\"\n  },\n  {\n    \"id\": \"350b02a1-908c-4d1e-8f55-dc5517866775\",\n    \"material\": \"PETG\",\n    \"color\": \"black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"e6698108-a606-401c-8cea-d26f79d83db4\",\n    \"material\": \"PETG\",\n    \"color\": \"cf black\",\n    \"hex\": \"#2b2a2a\"\n  },\n  {\n    \"id\": \"22b9dfcc-84be-4f64-a6ee-7fff5bc36961\",\n    \"material\": \"PETG\",\n    \"color\": \"orange\",\n    \"hex\": \"#ff7300\"\n  },\n  {\n    \"id\": \"b5ec75aa-3942-401c-9023-2a4b9529a3ae\",\n    \"material\": \"PETG\",\n    \"color\": \"red\",\n    \"hex\": \"#ff0000\"\n  },\n  {\n    \"id\": \"21645f56-3744-4fdf-ad3c-b1f83cdd2452\",\n    \"material\": \"PETG\",\n    \"color\": \"white\",\n    \"hex\": \"#f6efef\"\n  },\n  {\n    \"id\": \"76fe1f79-3f1e-43e4-b8f4-61159de5b93c\",\n    \"material\": \"PLA\",\n    \"color\": \"black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"8cfbf30a-2995-486e-a1e8-8f7d41488f1e\",\n    \"material\": \"PLA\",\n    \"color\": \"blue\",\n    \"hex\": \"#0000cc\"\n  },\n  {\n    \"id\": \"195d4a9e-c06b-470b-bf6e-4ca15b862221\",\n    \"material\": \"PLA\",\n    \"color\": \"brown\",\n    \"hex\": \"#6b430a\"\n  },\n  {\n    \"id\": \"b7c9212d-742f-42d0-88e6-f78ba21892d5\",\n    \"material\": \"PLA\",\n    \"color\": \"clear\",\n    \"hex\": \"#ffffff\"\n  },\n  {\n    \"id\": \"278023e9-62e8-4657-b6c4-577fbffe7487\",\n    \"material\": \"PLA\",\n    \"color\": \"gold\",\n    \"hex\": \"#d5b510\"\n  },\n  {\n    \"id\": \"d7977dd2-9dc4-433a-9d9c-a9cc09bc165f\",\n    \"material\": \"PLA\",\n    \"color\": \"gray\",\n    \"hex\": \"#666666\"\n  },\n  {\n    \"id\": \"6484baac-fcf4-4e1d-a1a4-7480b89c7e07\",\n    \"material\": \"PLA\",\n    \"color\": \"green\",\n    \"hex\": \"#26a269\"\n  },\n  {\n    \"id\": \"bb405c27-451b-4783-8c01-81945b4a4ba7\",\n    \"material\": \"PLA\",\n    \"color\": \"light marble\",\n    \"hex\": \"#b9b4b1\"\n  },\n  {\n    \"id\": \"97e187cd-3051-4463-9f0c-59e361afc10e\",\n    \"material\": \"PLA\",\n    \"color\": \"matte black\",\n    \"hex\": \"#000000\"\n  },\n  {\n    \"id\": \"e3023238-9d59-4bf0-a0f0-223708c8e6b9\",\n    \"material\": \"PLA\",\n    \"color\": \"matte blue\",\n    \"hex\": \"#4ddbd4\"\n  },\n  {\n    \"id\": \"b5a59cee-48fc-461b-ae5f-8d9ead9ce411\",\n    \"material\": \"PLA\",\n    \"color\": \"matte muted red\",\n    \"hex\": \"#ff5f2e\"\n  },\n  {\n    \"id\": \"50b13324-63a0-4c06-a02b-8c1c15a3acd5\",\n    \"material\": \"PLA\",\n    \"color\": \"orange\",\n    \"hex\": \"#ff7300\"\n  },\n  {\n    \"id\": \"1ffdded1-56ed-42aa-b07f-9e5f25a93fce\",\n    \"material\": \"PLA\",\n    \"color\": \"pink\",\n    \"hex\": \"#ea5dcb\"\n  },\n  {\n    \"id\": \"16cc520a-c5f6-4337-95a7-14f7f8d95e0f\",\n    \"material\": \"PLA\",\n    \"color\": \"purple\",\n    \"hex\": \"#9c0cdf\"\n  },\n  {\n    \"id\": \"92b84110-6e43-4fc9-88aa-8f63967bb2d5\",\n    \"material\": \"PLA\",\n    \"color\": \"red\",\n    \"hex\": \"#f91010\"\n  },\n  {\n    \"id\": \"11572791-2e31-45d4-9fce-e27d4405e995\",\n    \"material\": \"PLA\",\n    \"color\": \"tan\",\n    \"hex\": \"#d49459\"\n  },\n  {\n    \"id\": \"8f598975-6fdd-45a5-80a7-aafaa9b9015e\",\n    \"material\": \"PLA\",\n    \"color\": \"white\",\n    \"hex\": \"#ffffff\"\n  },\n  {\n    \"id\": \"a72a0ac4-d957-47ee-ac82-c55ac34b0780\",\n    \"material\": \"PLA\",\n    \"color\": \"yellow\",\n    \"hex\": \"#f5c211\"\n  }\n]"
-        }
-      ],
       "structuredContent": {
         "materials": [
           {
@@ -504,12 +598,6 @@
       }
     },
     "get_service_info": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"api\": {\n    \"name\": \"Slant 3D Printing API\",\n    \"summary\": \"A REST API that turns 3D printed manufacturing into an endpoint: upload a model, get an instant quote, place orders, and track fulfillment programmatically. Billed per part, no access fee, parts delivered in 2-5 days.\",\n    \"url\": \"https://www.slant3d.com/api\",\n    \"docs\": \"https://slant3dapi.com/\"\n  },\n  \"teleport\": {\n    \"name\": \"Teleport\",\n    \"summary\": \"Connect your ecommerce store and Slant 3D prints and ships orders on demand — no inventory, step-by-step traceability on thousands of parts.\",\n    \"url\": \"https://www.slant3d.com/teleport\"\n  },\n  \"batch-production\": {\n    \"name\": \"Batch Production\",\n    \"summary\": \"High-volume production FDM 3D printing from giant print farms, for companies that need thousands of identical parts without tooling.\",\n    \"url\": \"https://www.slant3d.com/\"\n  },\n  \"slantbox\": {\n    \"name\": \"SlantBox\",\n    \"summary\": \"A managed print box program from Slant 3D.\",\n    \"url\": \"https://www.slant3d.com/slantbox\"\n  },\n  \"quoter\": {\n    \"name\": \"Instant Quoter\",\n    \"summary\": \"Upload an STL, STEP, 3MF, or OBJ file to get instant per-part pricing, choose material and color, pick a shipping method, and check out. Parts must fit a 220x220x220 mm build volume.\",\n    \"url\": \"https://www.slant3d.com/quoter\"\n  },\n  \"contact\": {\n    \"name\": \"Contact\",\n    \"summary\": \"Reach the Slant 3D team about Teleport, the API, Batch Production, SlantBox, Tangled, Portals, or general questions.\",\n    \"url\": \"https://www.slant3d.com/contact\"\n  }\n}"
-        }
-      ],
       "structuredContent": {
         "services": {
           "api": {

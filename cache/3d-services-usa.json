@@ -7,6 +7,65 @@
     "title": "3D Services USA quotes",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "list_printing_options"
+    },
+    {
+      "name": "explain_materials",
+      "required": [
+        "materials"
+      ]
+    },
+    {
+      "name": "suggest_materials",
+      "optional": [
+        "use",
+        "outdoors",
+        "maxTemperatureC",
+        "flexibility",
+        "strength",
+        "impact",
+        "chemicals",
+        "fineDetail",
+        "transparent",
+        "flameRetardant",
+        "lightweight",
+        "foodContact",
+        "budget",
+        "technology"
+      ]
+    },
+    {
+      "name": "estimate_print_price",
+      "required": [
+        "technology",
+        "material",
+        "parts"
+      ],
+      "optional": [
+        "color",
+        "infill"
+      ]
+    },
+    {
+      "name": "email_quote",
+      "required": [
+        "name",
+        "email",
+        "customerAgreed",
+        "technology",
+        "material",
+        "parts"
+      ],
+      "optional": [
+        "company",
+        "phone",
+        "color",
+        "infill"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "list_printing_options",

@@ -8,9 +8,9 @@ A clean, agent-ready directory of **instant-quote physical manufacturing shops**
 
 ## Use It Without Installing Anything (Fastest)
 
-Don't want to install a skill? Just point any AI agent (Claude, ChatGPT, Cursor, Codex, Gemini, Antigravity) straight at this repo or the compact JSON index:
+Don't want to install a skill? Just point any AI agent (Claude, ChatGPT, Cursor, Codex, Gemini, Antigravity) straight at [`llms.txt`](./llms.txt):
 
-> *"Read `https://raw.githubusercontent.com/toolordie/fab/main/directory.json` (and `SKILL.md` for connection steps) and find me the best instant-quote shop for this part."*
+> *"Read `https://raw.githubusercontent.com/toolordie/fab/main/llms.txt` and find me the best instant-quote shop for this part."*
 
 ### Quick MCP Connect
 
@@ -29,19 +29,20 @@ claude mcp add --transport http <shop-id> <mcp-url>
 npx skills add toolordie/fab
 ```
 
-Or copy this repo (`SKILL.md`, `directory.json`, `shops.yaml`, and `cache/`) into your agent's skills directory.
+Or copy this repo (`SKILL.md`, `index.tsv`, `categories/`, `directory.json`, `shops.yaml`, and `cache/`) into your agent's skills directory.
 
 When invoked (`/fab`), your agent will:
-1. Read `directory.json` (~70 KB, one shop per line) to match your part's process, file format, shipping region, ordering status, and domestic-manufacturing needs.
-2. Tell you which matches have a **live official MCP** (and inspect `cache/<shop-id>.json` for their exact schemas) vs. a **web instant-quote URL** (`quote_url`).
-3. Ask before connecting to any remote MCP or uploading CAD files — and either hand you a native `mcp.json` / `claude mcp add` snippet or query open Streamable HTTP endpoints immediately without restarting.
+1. Read `index.tsv` (~10 KB) or the matching `categories/<category>.json` shard (or full `directory.json`, ~70 KB) to match your part's process, file format, shipping region, ordering status, and domestic-manufacturing needs.
+2. Check local file size/format limits first, tell you which matches have a **live official MCP** (reading the compact `tool_summary` in `cache/<shop-id>.json`) vs. a **web instant-quote URL** (`quote_url`).
+3. Ask before connecting to any remote MCP or uploading CAD files — and either hand you a native `mcp.json` / `claude mcp add` snippet or query open Streamable HTTP endpoints in parallel without restarting.
 
 ## How This Repo Works
 
 - **[`shops.yaml`](./shops.yaml)** — Human-edited catalog (instant-quote shops only; official MCPs preferred, web instant-quote shops welcome; ISO 3166 geography, SI `mm` units, never guessing unverified countries).
 - **[`schema/shops.schema.json`](./schema/shops.schema.json)** — JSON Schema Draft 2020-12 enforced in CI on every pull request.
-- **[`directory.json`](./directory.json)** — Compact merged index (~70 KB, one shop per line) combining `shops.yaml` with live MCP status for fast routing on any model.
-- **[`status.json`](./status.json)** & **[`cache/<shop-id>.json`](./cache/)** — Auto-refreshed on every merge to `shops.yaml` and every 6 hours via GitHub Actions (`initialize` → `tools/list` → optional read-only capability tools), committing **only** when status, tools, or capabilities actually change.
+- **[`llms.txt`](./llms.txt)** (~3 KB), **[`index.tsv`](./index.tsv)** (~10 KB), & **[`categories/`](./categories/)** — Auto-generated single-hop routers and per-category JSON shards so agents load only the slice they need.
+- **[`directory.json`](./directory.json)** — Full compact merged index (~70 KB, one shop per line) combining `shops.yaml` with live MCP status.
+- **[`status.json`](./status.json)** & **[`cache/<shop-id>.json`](./cache/)** — Auto-refreshed on every merge to `shops.yaml` and every 6 hours via GitHub Actions (`initialize` → `tools/list` → optional read-only capability tools, deduplicated with top-of-file `tool_summary`), committing **only** when status, tools, or capabilities actually change.
 
 ## Instant-Quote Shop Directory
 

@@ -7,6 +7,298 @@
     "title": "PrintedSimply",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_catalog",
+      "optional": [
+        "search",
+        "category",
+        "provider",
+        "size",
+        "finish",
+        "orderable",
+        "limit",
+        "cursor",
+        "dedupe"
+      ]
+    },
+    {
+      "name": "get_product",
+      "required": [
+        "sku"
+      ],
+      "optional": [
+        "provider"
+      ]
+    },
+    {
+      "name": "get_product_options"
+    },
+    {
+      "name": "estimate_shipping",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "address_to",
+        "destination_country",
+        "deliver_by"
+      ]
+    },
+    {
+      "name": "get_calendar"
+    },
+    {
+      "name": "quote_order",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "shipping",
+        "deadline",
+        "deliver_by",
+        "destination_country",
+        "currency",
+        "provider",
+        "address_to"
+      ]
+    },
+    {
+      "name": "create_mockup",
+      "required": [
+        "product_type",
+        "artwork_url"
+      ],
+      "optional": [
+        "image_url",
+        "background",
+        "angle",
+        "format",
+        "size",
+        "cut_line",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "items",
+        "address_to"
+      ],
+      "optional": [
+        "shipping",
+        "quote_token",
+        "reference",
+        "allow_duplicate_reference",
+        "provider",
+        "address_from",
+        "vat",
+        "approval",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "reorder",
+      "required": [
+        "order_id"
+      ],
+      "optional": [
+        "items",
+        "address_to",
+        "address_from",
+        "shipping",
+        "vat",
+        "reference",
+        "allow_duplicate_reference",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "get_order_events",
+      "required": [
+        "order_id"
+      ],
+      "optional": [
+        "limit",
+        "cursor",
+        "since",
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "track_order",
+      "required": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "status",
+        "reference",
+        "from",
+        "to",
+        "limit",
+        "cursor"
+      ]
+    },
+    {
+      "name": "cancel_order",
+      "required": [
+        "order_id"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "update_order_address",
+      "required": [
+        "order_id",
+        "name",
+        "address1",
+        "city",
+        "zip",
+        "country"
+      ],
+      "optional": [
+        "company",
+        "address2",
+        "state",
+        "phone",
+        "email",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "update_order_shipping",
+      "required": [
+        "order_id"
+      ],
+      "optional": [
+        "method",
+        "carrier",
+        "service",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "add_order_item",
+      "required": [
+        "order_id",
+        "sku",
+        "quantity"
+      ],
+      "optional": [
+        "print_file",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "update_order_item",
+      "required": [
+        "order_id",
+        "order_item_id",
+        "quantity"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "cancel_order_item",
+      "required": [
+        "order_id",
+        "order_item_id"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "whoami"
+    },
+    {
+      "name": "check_setup"
+    },
+    {
+      "name": "upload_asset",
+      "required": [
+        "filename",
+        "content_type",
+        "data"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "list_assets",
+      "optional": [
+        "limit",
+        "cursor"
+      ]
+    },
+    {
+      "name": "get_asset",
+      "required": [
+        "asset_id"
+      ]
+    },
+    {
+      "name": "delete_asset",
+      "required": [
+        "asset_id"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "estimate_pricing",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "shipping_method",
+        "destination_country"
+      ]
+    },
+    {
+      "name": "recommend_products",
+      "optional": [
+        "query",
+        "use_case",
+        "size",
+        "indoor_outdoor",
+        "quantity",
+        "budget",
+        "deliver_by"
+      ]
+    },
+    {
+      "name": "validate_artwork",
+      "optional": [
+        "file_url",
+        "asset_id",
+        "sku",
+        "size",
+        "product_type",
+        "width_px",
+        "height_px",
+        "dpi",
+        "file_size_bytes",
+        "auto_fix",
+        "idempotency_key"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_catalog",

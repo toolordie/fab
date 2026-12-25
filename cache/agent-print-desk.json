@@ -6,6 +6,115 @@
     "name": "agent-print-desk",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "list_materials"
+    },
+    {
+      "name": "get_quote",
+      "optional": [
+        "filename",
+        "file_base64",
+        "model_url",
+        "upload_id",
+        "material",
+        "quantity",
+        "profile"
+      ]
+    },
+    {
+      "name": "check_printability",
+      "optional": [
+        "filename",
+        "file_base64",
+        "model_url",
+        "upload_id",
+        "profile"
+      ]
+    },
+    {
+      "name": "list_owners",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "create_request",
+      "required": [
+        "requirements"
+      ],
+      "optional": [
+        "model_id",
+        "max_price_cents",
+        "needed_by",
+        "auto_accept"
+      ]
+    },
+    {
+      "name": "submit_offer",
+      "required": [
+        "request_id",
+        "price_cents"
+      ],
+      "optional": [
+        "material",
+        "turnaround_hours",
+        "shipping_cents",
+        "notes"
+      ]
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "prohibited_attestation",
+        "license_ack"
+      ],
+      "optional": [
+        "quote_id",
+        "offer_id",
+        "listing_id",
+        "model_id",
+        "ship_region",
+        "ship_address",
+        "tolerance_class"
+      ]
+    },
+    {
+      "name": "wallet_balance",
+      "optional": [
+        "include_ledger"
+      ]
+    },
+    {
+      "name": "wallet_spend",
+      "required": [
+        "amount_cents"
+      ],
+      "optional": [
+        "category",
+        "order_id",
+        "memo"
+      ]
+    },
+    {
+      "name": "request_design",
+      "required": [
+        "brief"
+      ],
+      "optional": [
+        "tier",
+        "license_tier",
+        "public_catalog_opt_in",
+        "catalog_opt_in"
+      ]
+    },
+    {
+      "name": "get_reputation",
+      "required": [
+        "subject_id"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "list_materials",

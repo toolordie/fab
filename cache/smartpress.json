@@ -6,6 +6,265 @@
     "name": "smartpress-mcp-server",
     "version": "0.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_product_config",
+      "required": [
+        "productId"
+      ]
+    },
+    {
+      "name": "find_products",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "get_product_templates",
+      "required": [
+        "productId"
+      ],
+      "optional": [
+        "format",
+        "include"
+      ]
+    },
+    {
+      "name": "create_config_session",
+      "optional": [
+        "productId",
+        "productConfigId",
+        "quantity",
+        "pages",
+        "options",
+        "selections",
+        "fileSessionId"
+      ]
+    },
+    {
+      "name": "update_config_session",
+      "required": [
+        "sessionId"
+      ],
+      "optional": [
+        "productId",
+        "quantity",
+        "pages",
+        "options",
+        "selections"
+      ]
+    },
+    {
+      "name": "get_session_latest",
+      "required": [
+        "sessionId"
+      ]
+    },
+    {
+      "name": "create_file_session",
+      "optional": [
+        "productId",
+        "productConfigSessionId"
+      ]
+    },
+    {
+      "name": "link_file_session",
+      "required": [
+        "sessionId",
+        "fileSessionId"
+      ]
+    },
+    {
+      "name": "clone_file_session",
+      "required": [
+        "fileSessionId"
+      ],
+      "optional": [
+        "productConfigSessionId"
+      ]
+    },
+    {
+      "name": "list_session_files",
+      "required": [
+        "fileSessionId"
+      ]
+    },
+    {
+      "name": "get_file_upload_url",
+      "required": [
+        "fileSessionId",
+        "fileName"
+      ],
+      "optional": [
+        "expiresIn"
+      ]
+    },
+    {
+      "name": "add_to_cart",
+      "required": [
+        "sessionId"
+      ],
+      "optional": [
+        "fileSessionId",
+        "clientKey",
+        "userId",
+        "jobName"
+      ]
+    },
+    {
+      "name": "analyze_file",
+      "required": [
+        "fileSessionId"
+      ],
+      "optional": [
+        "fileName",
+        "waitSeconds"
+      ]
+    },
+    {
+      "name": "get_file_session_analysis",
+      "required": [
+        "fileSessionId"
+      ]
+    },
+    {
+      "name": "recommend_products",
+      "optional": [
+        "fileSessionId",
+        "fileName",
+        "query",
+        "analysis"
+      ]
+    },
+    {
+      "name": "get_file_session_proofs",
+      "required": [
+        "fileSessionId"
+      ]
+    },
+    {
+      "name": "create_proof",
+      "required": [
+        "fileSessionId",
+        "fileName"
+      ]
+    },
+    {
+      "name": "create_file_check",
+      "required": [
+        "fileSessionId",
+        "fileName"
+      ]
+    },
+    {
+      "name": "set_proof_approval",
+      "required": [
+        "fileSessionId",
+        "proofId",
+        "approvalStatus"
+      ],
+      "optional": [
+        "approvalMessage"
+      ]
+    },
+    {
+      "name": "send_feedback",
+      "required": [
+        "type",
+        "message"
+      ],
+      "optional": [
+        "severity",
+        "contactEmail",
+        "productId",
+        "productConfigSessionId",
+        "fileSessionId",
+        "proofId",
+        "relatedTool",
+        "errorMessage"
+      ]
+    },
+    {
+      "name": "get_my_account"
+    },
+    {
+      "name": "get_shipping_options",
+      "optional": [
+        "shippingAddressId"
+      ]
+    },
+    {
+      "name": "submit_order",
+      "required": [
+        "shippingAddressId",
+        "shippingServiceId",
+        "po"
+      ],
+      "optional": [
+        "acceptedTotal",
+        "checkoutAnswers"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "page",
+        "pageSize"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "reorder",
+      "required": [
+        "orderId",
+        "jobNumber",
+        "artwork"
+      ],
+      "optional": [
+        "fileSessionId",
+        "quantity"
+      ]
+    },
+    {
+      "name": "remove_cart_item",
+      "required": [
+        "itemId"
+      ]
+    },
+    {
+      "name": "update_cart_item",
+      "required": [
+        "itemId"
+      ],
+      "optional": [
+        "jobName",
+        "quantity"
+      ]
+    },
+    {
+      "name": "save_cart_item_for_later",
+      "required": [
+        "itemId"
+      ]
+    },
+    {
+      "name": "move_saved_item_to_cart",
+      "required": [
+        "itemId"
+      ]
+    },
+    {
+      "name": "list_saved_items"
+    }
+  ],
   "tools": [
     {
       "name": "get_product_config",

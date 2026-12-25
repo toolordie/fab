@@ -6,6 +6,74 @@
     "name": "HardCopy",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "preview_print_order",
+      "optional": [
+        "job_name",
+        "material",
+        "color",
+        "quantity",
+        "stl_base64",
+        "openscad_source",
+        "parts",
+        "reorder_of",
+        "notes",
+        "replaces_preview_id"
+      ]
+    },
+    {
+      "name": "validate_stl",
+      "optional": [
+        "stl_base64",
+        "quantity",
+        "parts"
+      ]
+    },
+    {
+      "name": "submit_print_job",
+      "required": [
+        "job_name"
+      ],
+      "optional": [
+        "material",
+        "color",
+        "notes",
+        "contact_email",
+        "ship_to",
+        "stl_base64",
+        "openscad_source",
+        "quantity",
+        "parts",
+        "preview_id",
+        "preview_version",
+        "buyer_confirmed"
+      ]
+    },
+    {
+      "name": "check_job_status",
+      "required": [
+        "job_id"
+      ]
+    },
+    {
+      "name": "reorder_print_job",
+      "required": [
+        "job_id"
+      ],
+      "optional": [
+        "ship_to",
+        "quantity",
+        "material",
+        "color",
+        "contact_email",
+        "notes",
+        "preview_id",
+        "preview_version",
+        "buyer_confirmed"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "preview_print_order",

@@ -6,6 +6,194 @@
     "name": "com.fshlabs/fsh-labs",
     "version": "1.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_catalog"
+    },
+    {
+      "name": "quote_laser_file",
+      "required": [
+        "material",
+        "qty"
+      ],
+      "optional": [
+        "file_id",
+        "file_url",
+        "file_text",
+        "file_base64",
+        "file_name",
+        "units",
+        "scale",
+        "ship_zip",
+        "quantity_options",
+        "compare_materials",
+        "file"
+      ]
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "fulfilment"
+      ],
+      "optional": [
+        "kind",
+        "material",
+        "qty",
+        "units",
+        "scale",
+        "template",
+        "values",
+        "product",
+        "variant",
+        "text",
+        "font",
+        "names",
+        "notes",
+        "file_id",
+        "file_url",
+        "file_text",
+        "file_base64",
+        "file_name",
+        "items",
+        "ship_zip",
+        "contact",
+        "file"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "order_id",
+        "status_token"
+      ]
+    },
+    {
+      "name": "request_custom_quote",
+      "required": [
+        "name",
+        "email",
+        "details"
+      ],
+      "optional": [
+        "qty",
+        "material",
+        "needed_by",
+        "company",
+        "phone",
+        "po",
+        "files"
+      ]
+    },
+    {
+      "name": "list_templates"
+    },
+    {
+      "name": "quote_template",
+      "required": [
+        "template",
+        "qty"
+      ],
+      "optional": [
+        "values",
+        "ship_zip",
+        "quantity_options",
+        "material"
+      ]
+    },
+    {
+      "name": "list_products"
+    },
+    {
+      "name": "quote_product",
+      "required": [
+        "product",
+        "text",
+        "qty"
+      ],
+      "optional": [
+        "variant",
+        "font",
+        "names",
+        "notes",
+        "ship_zip",
+        "quantity_options"
+      ]
+    },
+    {
+      "name": "quote_order",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "ship_zip"
+      ]
+    },
+    {
+      "name": "get_proof_image",
+      "required": [
+        "order_id",
+        "status_token",
+        "round"
+      ],
+      "optional": [
+        "full"
+      ]
+    },
+    {
+      "name": "quote_reorder",
+      "required": [
+        "order_id",
+        "reorder_token"
+      ],
+      "optional": [
+        "qty",
+        "ship_zip",
+        "quantity_options"
+      ]
+    },
+    {
+      "name": "create_reorder",
+      "required": [
+        "order_id",
+        "reorder_token",
+        "fulfilment"
+      ],
+      "optional": [
+        "qty",
+        "ship_zip",
+        "contact"
+      ]
+    },
+    {
+      "name": "request_order_change",
+      "required": [
+        "order_id",
+        "status_token",
+        "kind",
+        "message"
+      ]
+    },
+    {
+      "name": "find_order",
+      "required": [
+        "order_id"
+      ],
+      "optional": [
+        "email",
+        "ship_zip"
+      ]
+    },
+    {
+      "name": "submit_feedback",
+      "required": [
+        "message"
+      ],
+      "optional": [
+        "kind",
+        "operation"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_catalog",
@@ -1113,12 +1301,6 @@
   ],
   "capabilities": {
     "get_catalog": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"shop\": \"FSH Labs\",\n  \"what_we_do\": \"Laser cutting in metro Atlanta, Georgia, USA. Send a DXF or SVG, get a price in one call, and hand the person a link to pay by card. No account, no API key.\",\n  \"materials\": [\n    {\n      \"slug\": \"acrylic-clear-063\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.063,\n      \"thickness_mm\": 1.6,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-063\"\n    },\n    {\n      \"slug\": \"acrylic-clear-118\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-118\"\n    },\n    {\n      \"slug\": \"acrylic-clear-177\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.177,\n      \"thickness_mm\": 4.5,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-177\"\n    },\n    {\n      \"slug\": \"acrylic-clear-214\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.214,\n      \"thickness_mm\": 5.44,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-214\"\n    },\n    {\n      \"slug\": \"acrylic-clear-375\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.375,\n      \"thickness_mm\": 9.52,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-375\"\n    },\n    {\n      \"slug\": \"acrylic-clear-500\",\n      \"name\": \"Clear acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.5,\n      \"thickness_mm\": 12.7,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-clear-500\"\n    },\n    {\n      \"slug\": \"acrylic-black-118\",\n      \"name\": \"Black acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-black-118\"\n    },\n    {\n      \"slug\": \"acrylic-white-118\",\n      \"name\": \"White acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-white-118\"\n    },\n    {\n      \"slug\": \"acrylic-red-118\",\n      \"name\": \"Red acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-red-118\"\n    },\n    {\n      \"slug\": \"acrylic-blue-118\",\n      \"name\": \"Blue acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-blue-118\"\n    },\n    {\n      \"slug\": \"acrylic-green-118\",\n      \"name\": \"Green acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-green-118\"\n    },\n    {\n      \"slug\": \"acrylic-yellow-118\",\n      \"name\": \"Yellow acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-yellow-118\"\n    },\n    {\n      \"slug\": \"acrylic-mirror-118\",\n      \"name\": \"Mirror acrylic\",\n      \"family\": \"acrylic\",\n      \"thickness_in\": 0.118,\n      \"thickness_mm\": 3,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-mirror-118\"\n    },\n    {\n      \"slug\": \"birch-125\",\n      \"name\": \"Birch plywood\",\n      \"family\": \"wood\",\n      \"thickness_in\": 0.125,\n      \"thickness_mm\": 3.18,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=birch-125\"\n    },\n    {\n      \"slug\": \"birch-250\",\n      \"name\": \"Birch plywood\",\n      \"family\": \"wood\",\n      \"thickness_in\": 0.25,\n      \"thickness_mm\": 6.35,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=birch-250\"\n    },\n    {\n      \"slug\": \"mdf-125\",\n      \"name\": \"MDF\",\n      \"family\": \"wood\",\n      \"thickness_in\": 0.125,\n      \"thickness_mm\": 3.18,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=mdf-125\"\n    },\n    {\n      \"slug\": \"mdf-250\",\n      \"name\": \"MDF\",\n      \"family\": \"wood\",\n      \"thickness_in\": 0.25,\n      \"thickness_mm\": 6.35,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=mdf-250\"\n    },\n    {\n      \"slug\": \"hardboard-125\",\n      \"name\": \"Hardboard\",\n      \"family\": \"wood\",\n      \"thickness_in\": 0.125,\n      \"thickness_mm\": 3.18,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=hardboard-125\"\n    },\n    {\n      \"slug\": \"delrin-125\",\n      \"name\": \"Delrin (acetal)\",\n      \"family\": \"plastic\",\n      \"thickness_in\": 0.125,\n      \"thickness_mm\": 3.18,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=delrin-125\"\n    },\n    {\n      \"slug\": \"polypropylene-030\",\n      \"name\": \"Polypropylene\",\n      \"family\": \"plastic\",\n      \"thickness_in\": 0.03,\n      \"thickness_mm\": 0.76,\n      \"quote_url\": \"https://www.fshlabs.com/laser-cutting/online-quote?material=polypropylene-030\"\n    }\n  ],\n  \"limits\": {\n    \"file_formats\": [\n      \"dxf\",\n      \"svg\"\n    ],\n    \"max_part_mm\": {\n      \"long\": 904,\n      \"short\": 447\n    },\n    \"max_part_in\": {\n      \"long\": 35.6,\n      \"short\": 17.6\n    },\n    \"min_part_mm\": 6.35,\n    \"min_gap_between_cuts_in\": 0.0625,\n    \"max_file_bytes\": 10485760,\n    \"max_inline_file_bytes\": 4194304,\n    \"qty\": {\n      \"min\": 1,\n      \"max\": 10000\n    }\n  },\n  \"pricing\": {\n    \"currency\": \"usd\",\n    \"order_minimum_cents\": 2500,\n    \"setup_fee_cents\": 0,\n    \"volume_quote_over_qty\": 100,\n    \"sales_tax\": \"Added at checkout where it applies\"\n  },\n  \"design_rules\": {\n    \"kerf_in\": {\n      \"min\": 0.004,\n      \"max\": 0.008,\n      \"thick_acrylic_max\": 0.012\n    },\n    \"kerf_compensation\": \"None. We cut on the drawn line and never offset for kerf, so draw every part at its finished size.\",\n    \"min_gap_between_cuts_in\": 0.0625,\n    \"min_part_short_side_in\": 0.25,\n    \"sheet_thickness\": {\n      \"acrylic\": \"Real sheets run about 10% over or under, so leave room in slots.\",\n      \"wood\": \"Real sheets run a little over or under, so leave room in slots.\",\n      \"plastic\": \"Real sheets run a little over or under, so leave room in slots.\"\n    },\n    \"fits\": \"For press fits and tabs into slots, leave room for a thick sheet instead of drawing the slot at the listed thickness, and order one part to test before a batch.\",\n    \"guide_url\": \"https://www.fshlabs.com/guidelines/laser-cutting\"\n  },\n  \"lead_time\": \"7 - 10 business days, every order. A personalized product whose colour is on back order takes 15 - 20 business days instead; its page says so before you pay. Some jobs can be rushed on request. Ask before you order with the date you need, and we'll tell you whether we can make it. If the sheet isn't on our shelf, ordering it can add time. We tell you before we start.\",\n  \"lead_time_business_days\": {\n    \"min\": 7,\n    \"max\": 10\n  },\n  \"holiday_notice\": \"Orders placed now will be ready after Christmas.\",\n  \"holiday\": {\n    \"name\": \"Christmas\",\n    \"date\": \"2026-12-25\",\n    \"order_by\": \"2026-12-07\",\n    \"in_time\": false\n  },\n  \"fulfilment\": {\n    \"ship\": \"UPS Ground anywhere in the US, priced by weight to your ZIP and shown in your total before you pay\",\n    \"pickup\": \"Free pickup at a meeting spot in metro Atlanta; the shop is not open to visitors\",\n    \"ships_to\": [\n      \"US\"\n    ]\n  },\n  \"policies\": {\n    \"cut_as_sent\": \"Parts are cut exactly as drawn in the file. Fit, tolerances and dimensions are the customer's, so confirm sizes with the person before ordering. Real sheets run a little over or under their listed thickness.\",\n    \"payment\": \"The person pays by card on our Stripe checkout page from the pay link. An agent never handles card details. Nothing is made until the order is paid.\",\n    \"not_cut\": \"Never lasered: PVC, vinyl. Not laser cut: polycarbonate, ABS, HDPE, UHMW, G10, carbon fibre, neoprene, Viton.\",\n    \"customer_items\": \"FSH Labs laser engraves and marks only items it supplies (the personalized products, plates and tags), and laser cuts only its own sheet stock. The one item a customer may send in to be engraved is a Bible. It does not engrave or laser mark phones, tablets, laptops, tumblers, knives, tools, jewelry, keepsakes, parts or any other customer-owned item. UV printing is different: it works on items customers send in or bring, as well as on stock FSH Labs supplies, quoted by a person.\",\n    \"remakes\": \"A part that arrives damaged, doesn't match the file and options on the order, or fails from a manufacturing defect is remade at no charge, or refunded if the person prefers. They tell us within 7 days of delivery or pickup, with photos. A part made faithfully from a file with a design problem in it is not a defect.\",\n    \"files\": \"A file sent for a quote is stored privately and deleted after 30 days. A file on a paid order is kept with the order so it can be made, remade or reordered, and is deleted sooner if the person asks.\",\n    \"terms_url\": \"https://www.fshlabs.com/terms\",\n    \"privacy_url\": \"https://www.fshlabs.com/privacy\"\n  },\n  \"issue_codes\": [\n    {\n      \"code\": \"no-outline\",\n      \"severity\": \"block\",\n      \"meaning\": \"Nothing in the file is a closed outline, so there is no part to cut.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#closed-outlines\"\n    },\n    {\n      \"code\": \"open-outline\",\n      \"severity\": \"review\",\n      \"meaning\": \"A line doesn't close into a shape. Inside a part's closed outline it is priced as a cut line (a slit, a score) and a person checks it before cutting; take it out if it is a guide or fold mark. With no closed outline anywhere it blocks: there is no part to cut (and no-outline comes with it).\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#closed-outlines\"\n    },\n    {\n      \"code\": \"loose-islands\",\n      \"severity\": \"block\",\n      \"meaning\": \"Shapes sit inside a cutout and would fall out (outlined text, usually). That is engraving artwork: a person quotes it.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#text-and-images\"\n    },\n    {\n      \"code\": \"too-large\",\n      \"severity\": \"review\",\n      \"meaning\": \"A part is bigger than the laser bed. It is priced, and a person checks whether it can be made before cutting.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#part-size\"\n    },\n    {\n      \"code\": \"too-small\",\n      \"severity\": \"review\",\n      \"meaning\": \"A part is under 1/4 in on its short side. Priced, and checked by a person.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#part-size\"\n    },\n    {\n      \"code\": \"cleaned-up\",\n      \"severity\": \"review\",\n      \"meaning\": \"Tiny gaps were closed or doubled lines dropped so the outline cuts once.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#closed-outlines\"\n    },\n    {\n      \"code\": \"not-cut\",\n      \"severity\": \"review\",\n      \"meaning\": \"Text, images or unsupported entities in the file are ignored; only outlines are cut.\",\n      \"help_url\": \"https://www.fshlabs.com/guidelines/laser-cutting#text-and-images\"\n    }\n  ],\n  \"order_statuses\": [\n    \"unpaid\",\n    \"quote-sent\",\n    \"needs-proof\",\n    \"proof-sent\",\n    \"changes-requested\",\n    \"approved\",\n    \"shipped\",\n    \"ready\",\n    \"delivered\"\n  ],\n  \"links\": {\n    \"docs\": \"https://www.fshlabs.com/agents\",\n    \"openapi\": \"https://www.fshlabs.com/agents/v1/openapi.json\",\n    \"mcp\": \"https://www.fshlabs.com/mcp\",\n    \"mcp_server_card\": \"https://www.fshlabs.com/mcp/server-card\",\n    \"design_guidelines\": \"https://www.fshlabs.com/guidelines/laser-cutting\",\n    \"quote_page\": \"https://www.fshlabs.com/laser-cutting/online-quote\",\n    \"templates\": \"https://www.fshlabs.com/agents/v1/templates\",\n    \"products\": \"https://www.fshlabs.com/agents/v1/products\",\n    \"custom_quote_form\": \"https://www.fshlabs.com/order\",\n    \"llms_txt\": \"https://www.fshlabs.com/llms.txt\"\n  }\n}"
-        }
-      ],
       "structuredContent": {
         "shop": "FSH Labs",
         "what_we_do": "Laser cutting in metro Atlanta, Georgia, USA. Send a DXF or SVG, get a price in one call, and hand the person a link to pay by card. No account, no API key.",

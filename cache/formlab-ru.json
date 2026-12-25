@@ -6,6 +6,20 @@
     "name": "formlab-enclosure-estimate",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "estimate_plastic_enclosure",
+      "required": [
+        "length_mm"
+      ],
+      "optional": [
+        "width_mm",
+        "height_mm",
+        "quantity",
+        "design"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "estimate_plastic_enclosure",

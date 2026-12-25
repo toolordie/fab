@@ -7,6 +7,376 @@
     "title": "Printlooper",
     "version": "1.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_designs",
+      "optional": [
+        "query",
+        "category",
+        "sort",
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "get_design",
+      "required": [
+        "design_id"
+      ]
+    },
+    {
+      "name": "list_print_shops",
+      "optional": [
+        "query",
+        "material",
+        "state",
+        "max_lead_days",
+        "multi_color",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_print_shop",
+      "required": [
+        "shop"
+      ]
+    },
+    {
+      "name": "list_materials",
+      "optional": [
+        "material",
+        "finish",
+        "color_family",
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "how_to_order_a_print"
+    },
+    {
+      "name": "stage_model_from_url",
+      "optional": [
+        "url",
+        "model_file",
+        "filename"
+      ]
+    },
+    {
+      "name": "start_model_upload",
+      "required": [
+        "filename",
+        "size_bytes"
+      ]
+    },
+    {
+      "name": "complete_model_upload",
+      "required": [
+        "file_id"
+      ]
+    },
+    {
+      "name": "get_staged_file",
+      "required": [
+        "file_id"
+      ]
+    },
+    {
+      "name": "create_print_checkout",
+      "required": [
+        "file_id"
+      ],
+      "optional": [
+        "material",
+        "color_hex",
+        "shop_id",
+        "part_colors",
+        "hardware"
+      ]
+    },
+    {
+      "name": "get_my_account"
+    },
+    {
+      "name": "list_my_listings",
+      "optional": [
+        "limit",
+        "starting_after"
+      ]
+    },
+    {
+      "name": "list_my_orders",
+      "optional": [
+        "limit",
+        "starting_after"
+      ]
+    },
+    {
+      "name": "get_my_earnings"
+    },
+    {
+      "name": "get_my_store"
+    },
+    {
+      "name": "get_listing_options",
+      "required": [
+        "design_id"
+      ],
+      "optional": [
+        "shop",
+        "margin_percent",
+        "material",
+        "color",
+        "finish",
+        "part_colors"
+      ]
+    },
+    {
+      "name": "create_listing_draft",
+      "required": [
+        "file_id",
+        "title"
+      ],
+      "optional": [
+        "description",
+        "price_usd",
+        "tags",
+        "shop_id",
+        "material",
+        "colors"
+      ]
+    },
+    {
+      "name": "update_listing",
+      "required": [
+        "listing_id"
+      ],
+      "optional": [
+        "title",
+        "description",
+        "tags",
+        "price_usd",
+        "compare_at_price_usd"
+      ]
+    },
+    {
+      "name": "pause_listing",
+      "required": [
+        "listing_id"
+      ]
+    },
+    {
+      "name": "resume_listing",
+      "required": [
+        "listing_id"
+      ]
+    },
+    {
+      "name": "add_listing_photos",
+      "required": [
+        "listing_id"
+      ],
+      "optional": [
+        "photo_urls",
+        "photo_files"
+      ]
+    },
+    {
+      "name": "get_marketing_kit",
+      "required": [
+        "listing_id"
+      ],
+      "optional": [
+        "channel"
+      ]
+    },
+    {
+      "name": "search_hardware",
+      "optional": [
+        "query",
+        "category",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_hardware",
+      "required": [
+        "hardware_id"
+      ]
+    },
+    {
+      "name": "list_available_hardware",
+      "optional": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "name": "preview_hardware_pocket",
+      "required": [
+        "hardware_revision_id"
+      ],
+      "optional": [
+        "clearance_mm",
+        "taper_mm",
+        "mount",
+        "count",
+        "columns",
+        "pitch_mm",
+        "floor_hole_mm",
+        "plate_mm"
+      ]
+    },
+    {
+      "name": "get_my_shop"
+    },
+    {
+      "name": "update_shop_profile",
+      "optional": [
+        "description",
+        "default_lead_time_days"
+      ]
+    },
+    {
+      "name": "set_shop_capacity",
+      "optional": [
+        "paused",
+        "daily_order_cap"
+      ]
+    },
+    {
+      "name": "set_material_prices",
+      "required": [
+        "material_id"
+      ],
+      "optional": [
+        "price_per_gram_usd",
+        "min_job_price_usd",
+        "failure_rate_percent",
+        "setup_fee_usd",
+        "post_processing_fee_usd",
+        "lead_time_days"
+      ]
+    },
+    {
+      "name": "add_material",
+      "required": [
+        "type",
+        "price_per_gram_usd"
+      ],
+      "optional": [
+        "min_job_price_usd",
+        "failure_rate_percent",
+        "setup_fee_usd",
+        "post_processing_fee_usd",
+        "default_finish",
+        "lead_time_days"
+      ]
+    },
+    {
+      "name": "add_material_colors",
+      "required": [
+        "material_id",
+        "colors"
+      ]
+    },
+    {
+      "name": "get_pricing_benchmarks"
+    },
+    {
+      "name": "estimate_job_price",
+      "required": [
+        "material_id",
+        "weight_grams"
+      ],
+      "optional": [
+        "quantity"
+      ]
+    },
+    {
+      "name": "list_my_products",
+      "optional": [
+        "limit",
+        "starting_after"
+      ]
+    },
+    {
+      "name": "get_my_product",
+      "required": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "add_product_photos",
+      "required": [
+        "product_id"
+      ],
+      "optional": [
+        "variant_id",
+        "photo_urls",
+        "photo_files"
+      ]
+    },
+    {
+      "name": "update_my_product",
+      "required": [
+        "product_id"
+      ],
+      "optional": [
+        "title",
+        "description",
+        "tags",
+        "material_label",
+        "care_instructions",
+        "warnings"
+      ]
+    },
+    {
+      "name": "preview_catalog_import",
+      "required": [
+        "rows"
+      ]
+    },
+    {
+      "name": "import_catalog",
+      "required": [
+        "rows",
+        "confirm"
+      ]
+    },
+    {
+      "name": "list_open_jobs",
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "list_my_hardware"
+    },
+    {
+      "name": "draft_hardware_from_datasheet",
+      "optional": [
+        "url",
+        "text"
+      ]
+    },
+    {
+      "name": "confirm_hardware_dimensions",
+      "required": [
+        "offering_id",
+        "part_number",
+        "shape",
+        "width_mm",
+        "depth_mm",
+        "height_mm",
+        "tolerance_mm",
+        "evidence"
+      ],
+      "optional": [
+        "source_url"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_designs",
@@ -1705,12 +2075,6 @@
   ],
   "capabilities": {
     "list_materials": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"object\":\"catalog\",\"materials\":[{\"type\":\"PLA\",\"finishes\":[\"matte\",\"smooth\",\"glossy\",\"silk\",\"textured\"],\"supplier_count\":12,\"color_count\":257},{\"type\":\"PETG\",\"finishes\":[\"glossy\",\"smooth\",\"textured\"],\"supplier_count\":12,\"color_count\":136},{\"type\":\"ABS\",\"finishes\":[\"matte\",\"smooth\",\"glossy\"],\"supplier_count\":7,\"color_count\":35},{\"type\":\"TPU\",\"finishes\":[\"matte\",\"smooth\"],\"supplier_count\":4,\"color_count\":10},{\"type\":\"ASA\",\"finishes\":[\"matte\",\"smooth\",\"glossy\"],\"supplier_count\":7,\"color_count\":15},{\"type\":\"RESIN\",\"finishes\":[\"smooth\",\"matte\",\"glossy\"],\"supplier_count\":1,\"color_count\":2},{\"type\":\"NYLON\",\"finishes\":[\"textured\",\"matte\"],\"supplier_count\":3,\"color_count\":5}],\"color_families\":[{\"id\":\"black\",\"label\":\"Black\",\"swatch_hex\":\"#1a1a1a\"},{\"id\":\"white\",\"label\":\"White\",\"swatch_hex\":\"#f5f5f5\"},{\"id\":\"gray\",\"label\":\"Gray\",\"swatch_hex\":\"#8a8a8a\"},{\"id\":\"red\",\"label\":\"Red\",\"swatch_hex\":\"#dc2626\"},{\"id\":\"orange\",\"label\":\"Orange\",\"swatch_hex\":\"#ea580c\"},{\"id\":\"yellow\",\"label\":\"Yellow\",\"swatch_hex\":\"#eab308\"},{\"id\":\"green\",\"label\":\"Green\",\"swatch_hex\":\"#16a34a\"},{\"id\":\"blue\",\"label\":\"Blue\",\"swatch_hex\":\"#2563eb\"},{\"id\":\"purple\",\"label\":\"Purple\",\"swatch_hex\":\"#7c3aed\"},{\"id\":\"pink\",\"label\":\"Pink\",\"swatch_hex\":\"#db2777\"},{\"id\":\"metal\",\"label\":\"Metallic\",\"swatch_hex\":\"#a8a29e\"},{\"id\":\"natural\",\"label\":\"Natural\",\"swatch_hex\":\"#e7e5e4\"}],\"strengths\":[{\"id\":\"display\",\"infill\":0.2},{\"id\":\"functional\",\"infill\":0.4},{\"id\":\"solid\",\"infill\":0.9}],\"hardware_categories\":[{\"id\":\"screws\",\"label\":\"Screws\",\"group\":\"Fasteners\"},{\"id\":\"bolts\",\"label\":\"Bolts\",\"group\":\"Fasteners\"},{\"id\":\"nuts\",\"label\":\"Nuts\",\"group\":\"Fasteners\"},{\"id\":\"washers\",\"label\":\"Washers\",\"group\":\"Fasteners\"},{\"id\":\"spacers\",\"label\":\"Spacers\",\"group\":\"Fasteners\"},{\"id\":\"bearings\",\"label\":\"Bearings\",\"group\":\"Mechanical\"},{\"id\":\"bushings\",\"label\":\"Bushings\",\"group\":\"Mechanical\"},{\"id\":\"springs\",\"label\":\"Springs\",\"group\":\"Mechanical\"},{\"id\":\"connectors\",\"label\":\"Connectors\",\"group\":\"Electrical\"},{\"id\":\"wiring\",\"label\":\"Wiring\",\"group\":\"Electrical\"},{\"id\":\"switches\",\"label\":\"Switches\",\"group\":\"Electrical\"},{\"id\":\"power\",\"label\":\"Power Supplies\",\"group\":\"Electrical\"},{\"id\":\"lights\",\"label\":\"LEDs / Lights\",\"group\":\"Electrical\"},{\"id\":\"adhesives\",\"label\":\"Adhesives / Tape\",\"group\":\"Other\"},{\"id\":\"tools\",\"label\":\"Tools\",\"group\":\"Other\"},{\"id\":\"other\",\"label\":\"Other\",\"group\":\"Other\"}],\"shipping\":{\"countries\":[\"US\"],\"currency\":\"usd\"},\"files\":{\"formats\":[\"stl\",\"3mf\"],\"max_size_bytes\":52428800,\"max_parts\":12},\"generated_at\":\"2026-12-24T22:06:57.515Z\",\"colors_total\":460,\"colors_note\":\"Colors are not listed without a filter. Pass material, finish or color_family to list them.\"}"
-        }
-      ],
       "structuredContent": {
         "object": "catalog",
         "materials": [
@@ -1957,18 +2321,12 @@
           "max_size_bytes": 52428800,
           "max_parts": 12
         },
-        "generated_at": "2026-12-24T22:06:57.515Z",
+        "generated_at": "2026-12-24T22:21:26.131Z",
         "colors_total": 460,
         "colors_note": "Colors are not listed without a filter. Pass material, finish or color_family to list them."
       }
     },
     "how_to_order_a_print": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"order_page_url\":\"https://printlooper.com/print\",\"accepted_files\":{\"formats\":[\"stl\",\"3mf\"],\"max_size_bytes\":52428800,\"max_parts\":12},\"shipping\":{\"countries\":[\"US\"],\"currency\":\"usd\"},\"steps\":[\"Open the order page and upload the model.\",\"Printlooper checks the model, then shows prices from print shops for each material and color.\",\"Pick a shop, material, color and quantity, and pay. The shop prints and ships it.\"]}"
-        }
-      ],
       "structuredContent": {
         "order_page_url": "https://printlooper.com/print",
         "accepted_files": {

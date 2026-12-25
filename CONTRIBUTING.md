@@ -19,15 +19,15 @@ EASIER: email joel@toolordie.com with your MCP URL or instant-quote URL and we w
 ## Field Reference
 
 - **`type`:** `direct` (in-house factory/shop), `broker` (multi-shop network/marketplace), or `distributor` (COTS/stock supplier).
-- **`checkout`:**
+- **`mcp.checkout`:**
   - `cart-url` — MCP returns a web cart/checkout link for human payment.
   - `direct-order` — MCP supports placing orders directly (typically with API key/OAuth/wallet).
-  - `human-quote` — MCP submits files/specs for a human-confirmed price/invoice.
-  - `rfq` — Request-for-quote or enquiry routing without instant deterministic pricing.
-  - `catalog-only` — Specs/pricing/stock lookup only; purchase externally.
+  - `human-quote` — MCP returns live estimates/quotes with human-confirmed order finalization.
+  - `rfq` — Live catalog/stock/landed-cost discovery with RFQ checkout (pure email-only lead-gen forms are excluded).
+  - `catalog-only` — Live specs/pricing/stock lookup only; purchase externally.
 - **`ordering_status`** *(optional)*: `paused` (MCP/quoting is up, live order placement is temporarily closed) or `quote-only` (MCP provides live pricing/estimates without online checkout). Omit when ordering is active; pair with `ordering_status_note` for a short explanation.
 - **`processes.<slug>.quote_url`** *(optional)*: Process-specific web instant-quote URL override for multi-storefront web shops (e.g., `jlccnc.com` vs. `jlc3dp.com`).
-- **`poll_capability_tools`** *(optional, max 6)*: Zero-argument read-only MCP tool names (like `list_materials`, `get_capabilities`, `list_options`) that our poller can cache into `cache/<id>.json`.
+- **`mcp.poll_capability_tools`** *(optional, max 6)*: Zero-argument read-only MCP tool names (like `list_materials`, `get_capabilities`, `list_options`) that our poller can cache into `cache/<id>.json`.
 - **Notes hygiene:** Don't hardcode volatile tool counts in `notes` — `status.json` tracks live tool counts automatically.
 
 ## How to Submit a PR
@@ -39,7 +39,7 @@ EASIER: email joel@toolordie.com with your MCP URL or instant-quote URL and we w
    python scripts/validate.py
    python scripts/poll.py --shop <your-shop-id> --check-only
    ```
-3. Open a pull request! Do **not** manually edit `status.json`, `directory.json`, `cache/`, or the auto-generated table in `README.md` — our GitHub Action refreshes those automatically when merged to `main` (and every 6 hours thereafter).
+3. Open a pull request! Do **not** manually edit `status.json`, `directory.json`, `index.tsv`, `categories/`, `llms.txt`, `cache/`, or the auto-generated table in `README.md` — our GitHub Action refreshes those automatically when merged to `main` (and every 6 hours thereafter).
 
 ## Minimal Shop Template
 

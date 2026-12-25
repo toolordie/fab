@@ -6,6 +6,51 @@
     "name": "ProductInfoMcpServer",
     "version": "1.0.0.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_products",
+      "required": [
+        "searchTerm"
+      ],
+      "optional": [
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "search_product_inventory_info",
+      "required": [
+        "partNumber"
+      ]
+    },
+    {
+      "name": "search_product_physical_specs",
+      "required": [
+        "partNumber"
+      ]
+    },
+    {
+      "name": "search_microchip_product_documents",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "get_full_product_profile",
+      "required": [
+        "partNumber"
+      ]
+    },
+    {
+      "name": "search_product_compliance_info",
+      "required": [
+        "partNumber"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_products",

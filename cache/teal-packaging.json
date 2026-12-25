@@ -6,6 +6,89 @@
     "name": "teal-packaging-commerce",
     "version": "1.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "search_products",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "limit"
+      ]
+    },
+    {
+      "name": "get_product",
+      "required": [
+        "slug"
+      ]
+    },
+    {
+      "name": "request_quote",
+      "required": [
+        "name",
+        "email",
+        "product"
+      ],
+      "optional": [
+        "quantity",
+        "details",
+        "phone",
+        "company",
+        "size",
+        "unit",
+        "timeline",
+        "material",
+        "print",
+        "finishing"
+      ]
+    },
+    {
+      "name": "search_shop_products",
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "get_shop_price",
+      "required": [
+        "slug",
+        "quantity"
+      ]
+    },
+    {
+      "name": "get_shop_checkout_link",
+      "required": [
+        "slug",
+        "quantity"
+      ]
+    },
+    {
+      "name": "request_swag_demo",
+      "required": [
+        "name",
+        "email"
+      ],
+      "optional": [
+        "company",
+        "phone",
+        "occasion",
+        "recipients",
+        "kit_contents",
+        "ship_to",
+        "store",
+        "timeline",
+        "details"
+      ]
+    },
+    {
+      "name": "order_sample_kit",
+      "optional": [
+        "name",
+        "email",
+        "interest"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_products",

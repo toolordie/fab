@@ -8,6 +8,246 @@
     "version": "1.0.0",
     "websiteUrl": "https://www.oshcut.com/mcp"
   },
+  "tool_summary": [
+    {
+      "name": "add_parts_to_cart",
+      "optional": [
+        "parts",
+        "order_guid",
+        "files",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "check_manufacturability",
+      "required": [
+        "file"
+      ],
+      "optional": [
+        "materialId",
+        "materialTubeId",
+        "bendDieId",
+        "summary",
+        "units",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "create_asset_upload",
+      "required": [
+        "fileName"
+      ],
+      "optional": [
+        "purpose",
+        "size",
+        "sha256",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "create_tube_design",
+      "required": [
+        "design"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "delete_asset_upload",
+      "required": [
+        "uploadId"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_asset_upload",
+      "required": [
+        "uploadId"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_capabilities",
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_cart",
+      "required": [
+        "order_guid"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_part",
+      "required": [
+        "partId"
+      ],
+      "optional": [
+        "version",
+        "summary",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_tube_design",
+      "required": [
+        "id"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_tube_design_schema",
+      "optional": [
+        "form",
+        "part",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "get_tube_designer_guide",
+      "optional": [
+        "topic",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_hardware",
+      "optional": [
+        "material_sheet_id",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_materials",
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_powder_colors",
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_taps",
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_tube_design_issue_codes",
+      "optional": [
+        "code",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "process_part",
+      "required": [
+        "partId",
+        "version",
+        "recipe"
+      ],
+      "optional": [
+        "description",
+        "summary",
+        "units",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "quote_cart",
+      "required": [
+        "order_guid"
+      ],
+      "optional": [
+        "summary",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "remove_cart_parts",
+      "required": [
+        "guids"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "review_saved_tube_design",
+      "required": [
+        "id"
+      ],
+      "optional": [
+        "modelFeatures",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "review_tube_design",
+      "required": [
+        "design"
+      ],
+      "optional": [
+        "returnDesign",
+        "modelFeatures",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "search_tube_designer_catalog",
+      "optional": [
+        "kind",
+        "shape",
+        "family",
+        "material",
+        "size",
+        "wall",
+        "thickness",
+        "bendable",
+        "forTube",
+        "forSheet",
+        "type",
+        "thread",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "update_cart_part",
+      "required": [
+        "guid"
+      ],
+      "optional": [
+        "qty",
+        "name",
+        "jmespath"
+      ]
+    },
+    {
+      "name": "update_tube_design",
+      "required": [
+        "id",
+        "baseRevision",
+        "design"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "add_parts_to_cart",

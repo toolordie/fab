@@ -17,6 +17,151 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "get_workbench_capabilities",
+      "optional": [
+        "workbench"
+      ]
+    },
+    {
+      "name": "workbench.prepare",
+      "required": [
+        "workbench"
+      ],
+      "optional": [
+        "configuration",
+        "parameters",
+        "kicadPcb",
+        "quantity",
+        "accessToken"
+      ]
+    },
+    {
+      "name": "workbench.quote",
+      "required": [
+        "workbench",
+        "reviewedRevision",
+        "reviewConfirmed",
+        "idempotencyKey"
+      ],
+      "optional": [
+        "configuration",
+        "parameters",
+        "quantity",
+        "accessToken"
+      ]
+    },
+    {
+      "name": "printing.capabilities.get"
+    },
+    {
+      "name": "printing.sessions.start",
+      "required": [
+        "agentName"
+      ]
+    },
+    {
+      "name": "printing.quotes.create",
+      "required": [
+        "idempotencyKey"
+      ],
+      "optional": [
+        "accessToken",
+        "fileName",
+        "file",
+        "fileBase64",
+        "materialId",
+        "printSettings",
+        "nozzleId",
+        "quantity"
+      ]
+    },
+    {
+      "name": "printing.quotes.get",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "accessToken"
+      ]
+    },
+    {
+      "name": "printing.quotes.update",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "accessToken",
+        "quantity",
+        "materialId",
+        "printSettings",
+        "nozzleId",
+        "productionSpeed",
+        "fulfillmentMethod"
+      ]
+    },
+    {
+      "name": "printing.checkout.create",
+      "required": [
+        "quoteId",
+        "approvalConfirmed",
+        "idempotencyKey"
+      ],
+      "optional": [
+        "accessToken",
+        "materialId",
+        "productionSpeed",
+        "fulfillmentMethod"
+      ]
+    },
+    {
+      "name": "printing.orders.get",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "accessToken"
+      ]
+    },
+    {
+      "name": "printing.uploads.create",
+      "optional": [
+        "accessToken",
+        "materialId",
+        "printSettings",
+        "nozzleId",
+        "quantity",
+        "fileName"
+      ]
+    },
+    {
+      "name": "printing.uploads.get",
+      "required": [
+        "uploadId"
+      ],
+      "optional": [
+        "accessToken"
+      ]
+    },
+    {
+      "name": "printing.quotes.preview",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "accessToken"
+      ]
+    },
+    {
+      "name": "printing.uploads.submit",
+      "required": [
+        "uploadToken",
+        "fileName",
+        "fileBase64"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_workbench_capabilities",
@@ -641,12 +786,6 @@
   ],
   "capabilities": {
     "printing.capabilities.get": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"success\":true,\"service\":\"AIURION Agentic 3D Printing\",\"publicGuestAccess\":{\"tool\":\"printing.sessions.start\",\"manualApprovalRequired\":false,\"durationHours\":24,\"quoteAllowance\":3},\"acceptedFileFormats\":[\"STL\",\"OBJ\",\"STEP\",\"STP\",\"3MF\"],\"maxFileSizeMb\":5,\"maxQuantity\":150,\"materials\":[{\"id\":\"black_pla\",\"name\":\"Black PLA\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"red_pla\",\"name\":\"Red PLA\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"matte_black_pla\",\"name\":\"Matte Black PLA\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"orange_petg\",\"name\":\"Orange PETG Basic\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"white_petg_basic\",\"name\":\"White PETG Basic\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"black_petg_basic\",\"name\":\"Black PETG Basic\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"black_asa\",\"name\":\"Black ASA\",\"sellingCentsPerGram\":8,\"overheadMinutesPerPlate\":31},{\"id\":\"black_pet_cf\",\"name\":\"Black PET-CF\",\"sellingCentsPerGram\":20,\"overheadMinutesPerPlate\":30},{\"id\":\"black_pla_tough_plus\",\"name\":\"Black PLA Tough+\",\"sellingCentsPerGram\":5,\"overheadMinutesPerPlate\":10},{\"id\":\"black_ppa_cf\",\"name\":\"Black PPA-CF carbon fiber nylon (high-temp polyamide)\",\"sellingCentsPerGram\":40,\"overheadMinutesPerPlate\":33},{\"id\":\"black_tpu_85a\",\"name\":\"Black TPU 85A\",\"sellingCentsPerGram\":10,\"overheadMinutesPerPlate\":20},{\"id\":\"black_tpu_95a\",\"name\":\"Black TPU 95A HF\",\"sellingCentsPerGram\":9,\"overheadMinutesPerPlate\":20}],\"sliceContractVersion\":2,\"materialAwareQuoting\":true,\"printPricing\":{\"currency\":\"usd\",\"jobChargeCents\":10000,\"includedMachineMinutes\":60,\"additionalMachineCentsPerMinute\":100,\"materialChargeAdded\":true,\"minimumIncludesMaterial\":true,\"formula\":\"extraMinutes = max(0, billableMachineMinutes - 60); 10000 + round(extraMinutes * 100) + (extraMinutes > 0 ? round(materialValueCents * extraMinutes / billableMachineMinutes) : 0) + hardwareChargeCents\",\"minimumAppliedOncePerBuild\":true,\"quantityAlreadyIncludedInSlice\":true,\"overheadBasis\":\"occupied_plate\",\"samePartMultiMaterial\":\"human_review_required\",\"finalPriceSource\":\"quote_or_build_server_totals\"},\"printSettings\":{\"enabled\":true,\"infillPercent\":{\"min\":10,\"max\":100,\"presets\":[15,25,40,100]},\"wallCount\":{\"min\":2,\"max\":6},\"layerQuality\":{\"default\":\"standard\",\"options\":[{\"id\":\"standard\",\"label\":\"Standard\",\"description\":\"Our usual layer height. Right for most parts.\"},{\"id\":\"fine\",\"label\":\"Fine\",\"description\":\"Thinner layers for smoother curves and slopes. Takes longer, so it costs more.\"},{\"id\":\"eco\",\"label\":\"Eco\",\"description\":\"Thicker layers. Prints faster with more visible layer lines.\"}],\"heightsMmByNozzle\":{\"0.4\":{\"standard\":0.24,\"fine\":0.18,\"eco\":0.28},\"0.6\":{\"standard\":0.3,\"fine\":0.2,\"eco\":0.36}},\"note\":\"Layer height as a level: fine is smoother and takes longer, eco is faster with more visible layer lines. The height depends on the nozzle used; each quote reports it as nozzle.layerHeightMm.\"},\"default\":\"material_standard_profile\",\"note\":\"Omitted values use the material's standard profile. Each quote reports printSettings (what the slice used) and standardPrintSettings. Supports (automatic tree) are fixed. The nozzle is separate: see nozzle.\"},\"nozzle\":{\"enabled\":true,\"default\":\"auto\",\"options\":[{\"id\":\"auto\",\"label\":\"Auto (recommended)\"},{\"id\":\"0.4\",\"label\":\"Detail - 0.4 mm\"},{\"id\":\"0.6\",\"label\":\"General - 0.6 mm\"}],\"note\":\"The nozzle is chosen automatically from the part's size (auto: 0.4 mm for small parts, 0.6 mm otherwise) and can be set with nozzleId. Each quote reports nozzle (the nozzle used, layerHeightMm and, for auto, the reason) and detailWarnings (thin walls the nozzle may not print well; an entry with finerNozzleId prints better on that nozzle). Warnings do not block ordering. PPA-CF, PET-CF and TPU print on the 0.6 mm nozzle only: auto gives 0.6 and nozzleId 0.4 is refused.\"},\"fulfillmentMethods\":[{\"id\":\"shipping\",\"name\":\"US Shipping\",\"amountCents\":2500,\"currency\":\"usd\",\"requiresShippingAddress\":true},{\"id\":\"pickup\",\"name\":\"Local Pickup\",\"amountCents\":0,\"currency\":\"usd\",\"requiresShippingAddress\":false},{\"id\":\"courier\",\"name\":\"Bay Area Courier\",\"amountCents\":3500,\"currency\":\"usd\",\"requiresShippingAddress\":true}],\"quotePrice\":0,\"checkoutRequiresCustomerAction\":true,\"checkoutAvailability\":{\"paused\":true,\"message\":\"Ordering is temporarily paused for the holidays through Jan 4th. Thank you for your patience.\"}}"
-        }
-      ],
       "structuredContent": {
         "success": true,
         "service": "AIURION Agentic 3D Printing",
@@ -859,12 +998,6 @@
       "isError": false
     },
     "get_workbench_capabilities": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"success\":true,\"workbenches\":[{\"id\":\"enclosure\",\"name\":\"Enclosure Workbench\",\"href\":\"/enclosure-workbench\",\"status\":\"agent_enabled\",\"inputs\":[\"kicad_pcb\",\"dimensions\"],\"outputs\":[\"editable_draft\",\"complete_base_and_lid_quote\"],\"tools\":[\"workbench.prepare\",\"workbench.quote\"],\"checkout\":\"customer_reviews_complete_build_in_browser\",\"limits\":{\"kicadVersions\":\"6–9\",\"maximumRestBodyMb\":12,\"maximumMcpBodyMb\":8,\"maximumPcbFileMb\":10,\"maximumQuantity\":150},\"reviewRequired\":[\"mounting_holes\",\"connector_openings\",\"component_height\",\"mating_plug_clearance\",\"material\",\"quantity\"],\"available\":true,\"quotingRequirements\":\"Selected materials and process profiles must be enabled. Preparation and geometry review do not imply manufacturing availability.\"},{\"id\":\"workholding\",\"name\":\"Workholding Workbench\",\"href\":\"/workholding-workbench\",\"status\":\"agent_enabled\",\"inputs\":[\"dimensions\",\"straight_extrusion_stl\"],\"outputs\":[\"editable_draft\",\"complete_fixture_set_quote\"],\"tools\":[\"workbench.prepare\",\"workbench.quote\"],\"limits\":{\"maximumStlFileMb\":5,\"maximumQuantity\":150},\"checkout\":\"customer_reviews_complete_build_in_browser\",\"reviewRequired\":[\"workpiece_fit\",\"mounting_pattern\",\"clamping_setup\",\"material\",\"quantity\"],\"available\":true,\"quotingRequirements\":\"Selected materials and process profiles must be enabled. Preparation and geometry review do not imply manufacturing availability.\"},{\"id\":\"gripper\",\"name\":\"Robot Gripper Lab\",\"href\":\"/end-effector-workbench\",\"status\":\"agent_enabled\",\"inputs\":[\"dimensions\"],\"outputs\":[\"editable_draft\",\"complete_six_piece_gripper_kit_quote\"],\"tools\":[\"workbench.prepare\",\"workbench.quote\"],\"limits\":{\"maximumQuantity\":75},\"checkout\":\"customer_reviews_complete_build_in_browser\",\"reviewRequired\":[\"jaw_fit\",\"mounting\",\"material\",\"prototype_load_test\",\"quantity\"],\"available\":true,\"quotingRequirements\":\"Selected materials and process profiles must be enabled. Preparation and geometry review do not imply manufacturing availability.\"},{\"id\":\"stamping\",\"name\":\"Stamping Lab\",\"href\":\"/stamping-workbench\",\"status\":\"agent_enabled\",\"inputs\":[\"die_parameters\",\"binary_artwork_mask\",\"sheet_assumptions\"],\"outputs\":[\"editable_draft\",\"matched_die_pair_quote\"],\"tools\":[\"workbench.prepare\",\"workbench.quote\"],\"limits\":{\"maximumQuantity\":150,\"simulationToolAvailable\":false},\"checkout\":\"customer_reviews_complete_build_in_browser\",\"reviewRequired\":[\"die_pair\",\"sheet_assumptions\",\"pressing_setup\",\"prototype_limits\",\"quantity\"],\"available\":true,\"quotingRequirements\":\"Selected materials and process profiles must be enabled. Preparation and geometry review do not imply manufacturing availability.\"},{\"id\":\"wheel\",\"name\":\"Wheel Lab\",\"href\":\"/wheel-workbench\",\"status\":\"coming_soon\",\"inputs\":[],\"outputs\":[],\"tools\":[],\"available\":false,\"quotingRequirements\":\"Selected materials and process profiles must be enabled. Preparation and geometry review do not imply manufacturing availability.\"}],\"authentication\":\"Use printing.sessions.start and its Bearer token for prepare and quote. Preparing does not consume a quote; each complete workbench set consumes one allowance. Quotes require enabled materials and process profiles. Check each workbench's available flag before use.\",\"detail\":\"Call get_workbench_capabilities with workbench set to enclosure, workholding, gripper, stamping for that workbench's full constraints and defaults. Each prepare_ and quote_ tool's inputSchema has its field schema.\"}"
-        }
-      ],
       "structuredContent": {
         "success": true,
         "workbenches": [

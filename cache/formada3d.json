@@ -25,6 +25,315 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "search_products",
+      "optional": [
+        "query",
+        "category",
+        "max_price",
+        "digital",
+        "max"
+      ]
+    },
+    {
+      "name": "get_product",
+      "optional": [
+        "id",
+        "product_id",
+        "sku",
+        "url"
+      ]
+    },
+    {
+      "name": "list_categories"
+    },
+    {
+      "name": "cart_permalink",
+      "optional": [
+        "id",
+        "sku",
+        "quantity",
+        "variant",
+        "variant_id"
+      ]
+    },
+    {
+      "name": "start_order",
+      "optional": [
+        "items",
+        "quote_id",
+        "business"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "optional": [
+        "file_url",
+        "file_base64",
+        "file_name",
+        "file",
+        "parts",
+        "material",
+        "colour",
+        "infill",
+        "layer_height",
+        "walls",
+        "supports",
+        "units",
+        "quantity",
+        "lead",
+        "country",
+        "ship_method",
+        "business",
+        "notes",
+        "max_total"
+      ]
+    },
+    {
+      "name": "estimate_quote",
+      "optional": [
+        "shape",
+        "x",
+        "y",
+        "z",
+        "volume_cm3",
+        "material",
+        "colour",
+        "quantity",
+        "infill",
+        "layer_height",
+        "lead",
+        "country",
+        "business",
+        "max_total"
+      ]
+    },
+    {
+      "name": "get_saved_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "prepare_checkout",
+      "required": [
+        "quote_id",
+        "buyer",
+        "person_asked_to_order"
+      ],
+      "optional": [
+        "country",
+        "lead",
+        "ship_method",
+        "company_name",
+        "po",
+        "notes"
+      ]
+    },
+    {
+      "name": "checkout_status",
+      "required": [
+        "checkout_id"
+      ]
+    },
+    {
+      "name": "quote_options"
+    },
+    {
+      "name": "find_or_design",
+      "required": [
+        "description"
+      ],
+      "optional": [
+        "max_price"
+      ]
+    },
+    {
+      "name": "list_design_studios"
+    },
+    {
+      "name": "price_clay_cutter",
+      "optional": [
+        "text",
+        "size_mm",
+        "closed_back"
+      ]
+    },
+    {
+      "name": "price_nfc_tag",
+      "optional": [
+        "text",
+        "size_mm",
+        "thickness_mm",
+        "nfc"
+      ]
+    },
+    {
+      "name": "price_pet_id_tag",
+      "optional": [
+        "two_colour",
+        "nfc"
+      ]
+    },
+    {
+      "name": "price_logo_plaque",
+      "optional": [
+        "size_mm",
+        "colours",
+        "nfc"
+      ]
+    },
+    {
+      "name": "price_stamp",
+      "optional": [
+        "text",
+        "size_mm"
+      ]
+    },
+    {
+      "name": "price_terrain_roller",
+      "optional": [
+        "diameter_mm",
+        "length_mm"
+      ]
+    },
+    {
+      "name": "price_slab_box",
+      "optional": [
+        "nfc"
+      ]
+    },
+    {
+      "name": "price_cookie_cutter",
+      "optional": [
+        "text",
+        "size_mm",
+        "closed_back"
+      ]
+    },
+    {
+      "name": "price_letters",
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "style",
+        "size",
+        "keyhole"
+      ]
+    },
+    {
+      "name": "price_packaging",
+      "optional": [
+        "type",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "file_url",
+        "file_base64",
+        "file_name",
+        "file",
+        "units",
+        "quantity"
+      ]
+    },
+    {
+      "name": "materials_guide",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "list_parts",
+      "optional": [
+        "query",
+        "category",
+        "max"
+      ]
+    },
+    {
+      "name": "get_part",
+      "optional": [
+        "id",
+        "sku",
+        "url",
+        "name"
+      ]
+    },
+    {
+      "name": "order_status",
+      "required": [
+        "order_number",
+        "email"
+      ]
+    },
+    {
+      "name": "shipping_and_lead_times",
+      "optional": [
+        "country"
+      ]
+    },
+    {
+      "name": "policies"
+    },
+    {
+      "name": "business_services"
+    },
+    {
+      "name": "contact"
+    },
+    {
+      "name": "request_custom_quote",
+      "required": [
+        "name",
+        "email",
+        "description",
+        "user_confirmed"
+      ],
+      "optional": [
+        "phone",
+        "company",
+        "quantity",
+        "deadline",
+        "budget",
+        "file_url",
+        "country"
+      ]
+    },
+    {
+      "name": "design_request",
+      "required": [
+        "tier",
+        "description",
+        "name",
+        "email",
+        "user_confirmed"
+      ],
+      "optional": [
+        "measurements",
+        "links",
+        "quantity",
+        "material",
+        "country"
+      ]
+    },
+    {
+      "name": "show_products",
+      "optional": [
+        "query",
+        "category",
+        "max_price",
+        "max"
+      ]
+    },
+    {
+      "name": "show_cart",
+      "required": [
+        "items"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_products",
@@ -1166,12 +1475,6 @@
   ],
   "capabilities": {
     "quote_options": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"materials\":{\"PLA\":\"PLA\",\"PETG\":\"PETG\",\"TPU\":\"TPU 95A\",\"PLA_MATTE\":\"PLA Matte\",\"PLA_SILK\":\"PLA Silk\",\"PLA_METAL\":\"PLA Metal\",\"PLA_GALAXY\":\"PLA Galaxy\",\"PETG_TRANS\":\"PETG Translucent\",\"ABS\":\"ABS\",\"ASA\":\"ASA\",\"PLA_CF\":\"PLA-CF\",\"PETG_CF\":\"PETG-CF\",\"PAHT\":\"PAHT-CF (nylon carbon fibre)\",\"PLA_MARBLE\":\"PLA Marble\",\"PLA_SPARKLE\":\"PLA Sparkle\",\"PLA_GRADIENT\":\"PLA Gradient\",\"PLA_WOOD\":\"PLA Wood\",\"PLA_GLOW\":\"PLA Glow\",\"PLA_TRANS\":\"PLA Translucent\",\"PLA_TOUGH\":\"PLA Tough+\",\"PLA_PURE\":\"PLA Pure\",\"PETG_MATTE\":\"PETG Matte\",\"PC\":\"PC (polycarbonate)\",\"PC_FR\":\"PC-FR (flame-retardant)\",\"PA6_CF\":\"Nylon PA6-CF\",\"PA6_GF\":\"Nylon PA6-GF\",\"PET_CF\":\"PET-CF\",\"PPS_CF\":\"PPS-CF\",\"TPU75\":\"TPU 75A (extra soft)\",\"TPU85\":\"TPU 85A (soft)\",\"TPU90\":\"TPU 90A\",\"MJF_PA12\":\"MJF nylon PA12\",\"SLS_PA12\":\"SLS nylon PA12\",\"SLS_PA12GB\":\"SLS nylon PA12 glass-filled\",\"SLA_WHITE\":\"Resin, white\",\"SLA_GREY\":\"Resin, grey\",\"SLA_BLACK\":\"Resin, black\",\"SS316L\":\"Stainless steel 316L\",\"TI64\":\"Titanium Ti-6Al-4V\",\"PEEK\":\"PEEK\",\"PEKK\":\"PEKK\",\"PA12_CF\":\"Carbon-nylon PA12-CF\",\"ABS_ESD\":\"ESD-safe ABS\"},\"in_stock_colours\":{\"ASA\":[\"Black\"],\"TPU\":[\"Black\",\"White\"],\"PLA_MATTE\":[\"Black\",\"Grey\",\"Red\",\"White\",\"Yellow\"],\"PLA\":[\"Beige\",\"Black\",\"Green\",\"Grey\",\"White\"],\"PETG\":[\"Black\",\"Grey\",\"White\"],\"PETG_MATTE\":[\"Black\"]},\"colour_stock\":{\"version\":\"data/colour_stock.json 2026-11-12.1742 + tpustock-1207 + asastock-1207\",\"by_material\":{\"ASA\":[\"Black\"],\"TPU\":[\"Black\",\"White\"],\"PLA_MATTE\":[\"Black\",\"Grey\",\"Red\",\"White\",\"Yellow\"],\"PLA\":[\"Beige\",\"Black\",\"Green\",\"Grey\",\"White\"],\"PETG\":[\"Black\",\"Grey\",\"White\"],\"PETG_MATTE\":[\"Black\"]},\"special_colour\":{\"enabled\":true,\"fee_each_aud\":2.5,\"free_over_g\":250,\"extra_days\":\"+1-2 days\",\"rule\":\"On our shelf now: ASA: Black; TPU 95A: Black, White; PLA Matte: Black, Grey, Red, White, Yellow; PLA: Beige, Black, Green, Grey, White; PETG: Black, Grey, White; PETG Matte: Black. Any other colour (or a colour in another in-house filament) is a special colour: ordered in for your order (allow +1-2 days), A$2.50 per distinct special colour + material, free when the order uses over 250 g of filament. The quote shows it as price.special_colour_fee.\"}},\"colours\":[\"Black\",\"White\",\"Grey\",\"Silver\",\"Red\",\"Blue\",\"Navy\",\"Green\",\"Yellow\",\"Orange\",\"Purple\",\"Pink\",\"Beige\",\"Brown\",\"Teal\",\"Clear\"],\"infill_percent\":[10,15,25,40,60,100],\"layer_heights_mm\":[0.12,0.16,0.2,0.28],\"printers\":[{\"name\":\"FDM printer, 256 × 256 × 256 mm\",\"build_volume_mm\":[256,256,256]},{\"name\":\"FDM printer, 325 × 320 × 320 mm\",\"build_volume_mm\":[325,320,320]},{\"name\":\"FDM printer, 340 × 320 × 340 mm\",\"build_volume_mm\":[340,320,340]}],\"file_types\":{\"instant_here\":[\"stl\",\"3mf\",\"obj\"],\"instant_on_quote_page\":[\"step\",\"stp\",\"iges\",\"igs\"],\"manual\":[\"3dm\",\"dxf\",\"dwg\",\"pdf\",\"png\",\"jpg\",\"jpeg\",\"heic\",\"heif\",\"webp\"]},\"limits\":{\"here\":\"file_url or file (ChatGPT attachment) 25 MB, file_base64 8 MB, 5 parts per call\",\"quote_page\":\"200 MB per file at https://formada3d.com/quote/\"},\"pricing\":{\"per_gram\":[{\"up_to_g\":100,\"aud_per_g\":0.15},{\"up_to_g\":300,\"aud_per_g\":0.18},{\"up_to_g\":null,\"aud_per_g\":0.22}],\"machine_rate_floor_aud_per_hour\":2.5,\"minimum_order_aud\":8,\"express_surcharge\":0.3,\"economy_discount\":0.15,\"economy_days\":\"8-12 business days\",\"gst\":\"none (not GST-registered)\",\"bulk_discounts\":[[1,0],[10,0.05],[25,0.1],[50,0.12],[100,0.15]]},\"shipping_aud\":{\"AU\":{\"standard\":1000,\"express\":1500},\"NZ\":{\"standard\":1500},\"US\":{\"standard\":2000},\"ROW\":{\"standard\":2500}},\"free_shipping_au_over\":80}"
-        }
-      ],
       "structuredContent": {
         "materials": {
           "PLA": "PLA",
@@ -1441,12 +1744,6 @@
       "isError": false
     },
     "list_categories": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"categories\":[{\"name\":\"Paint racks & storage\",\"url\":\"https://formada3d.com/shop/paint-racks\",\"count\":30,\"price_from\":12.99},{\"name\":\"STL files (print-it-yourself)\",\"url\":\"https://formada3d.com/shop/stl\",\"count\":29,\"price_from\":1.59},{\"name\":\"Desk & home\",\"url\":\"https://formada3d.com/shop/desk-home\",\"count\":23,\"price_from\":5.95},{\"name\":\"Tabletop terrain (folding gothic ruins)\",\"url\":\"https://formada3d.com/shop/terrain\",\"count\":12,\"price_from\":5.49},{\"name\":\"Licensed designs (Hive): Fidgets\",\"url\":\"https://formada3d.com/shop/\",\"count\":10,\"price_from\":10.95},{\"name\":\"Collectibles storage & display\",\"url\":\"https://formada3d.com/shop/collectibles\",\"count\":8,\"price_from\":19.99},{\"name\":\"Wall planters & vases\",\"url\":\"https://formada3d.com/shop/planters\",\"count\":7,\"price_from\":21.99},{\"name\":\"Licensed designs (Hive): Christmas Specials\",\"url\":\"https://formada3d.com/shop/\",\"count\":7,\"price_from\":9.95},{\"name\":\"Robotics parts (open-source robot arms)\",\"url\":\"https://formada3d.com/shop/\",\"count\":4,\"price_from\":14.95},{\"name\":\"Custom letters & signs\",\"url\":\"https://formada3d.com/shop/letters\",\"count\":2,\"price_from\":2.5},{\"name\":\"Clay & Craft Cutters\",\"url\":\"https://formada3d.com/shop/clay-cutters\",\"count\":1,\"price_from\":7.99}],\"shop\":\"https://formada3d.com/shop/\"}"
-        }
-      ],
       "structuredContent": {
         "categories": [
           {

@@ -6,6 +6,160 @@
     "name": "Make Parts Now",
     "version": "1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_capabilities"
+    },
+    {
+      "name": "create_agent_account",
+      "required": [
+        "name",
+        "email",
+        "accept_terms"
+      ],
+      "optional": [
+        "organization",
+        "callback_url",
+        "ship_to"
+      ]
+    },
+    {
+      "name": "get_account"
+    },
+    {
+      "name": "update_account",
+      "optional": [
+        "name",
+        "organization",
+        "email",
+        "ship_to",
+        "callback_url"
+      ]
+    },
+    {
+      "name": "upload_part",
+      "required": [
+        "no_controlled_data"
+      ],
+      "optional": [
+        "url",
+        "content_base64",
+        "filename",
+        "idempotency_key",
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "get_upload_url",
+      "required": [
+        "filename",
+        "no_controlled_data"
+      ]
+    },
+    {
+      "name": "get_part",
+      "required": [
+        "part_id"
+      ],
+      "optional": [
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "create_quote",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "ship_to",
+        "speed",
+        "contact_email",
+        "po_number",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "list_quotes",
+      "optional": [
+        "status",
+        "limit"
+      ]
+    },
+    {
+      "name": "discard_quote",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "update_quote",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "ship_to",
+        "speed",
+        "shipping_option",
+        "contact_email",
+        "po_number",
+        "add_items",
+        "update_items",
+        "remove_item_ids"
+      ]
+    },
+    {
+      "name": "create_checkout_link",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "pay_with_crypto",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "payment_signature",
+        "use_credit",
+        "confirm_credit"
+      ]
+    },
+    {
+      "name": "get_order",
+      "required": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "set_refund_preference",
+      "required": [
+        "order_id",
+        "method"
+      ]
+    },
+    {
+      "name": "request_order_cancellation",
+      "required": [
+        "order_id",
+        "reason"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_capabilities",
@@ -761,12 +915,6 @@
   ],
   "capabilities": {
     "get_capabilities": {
-      "content": [
-        {
-          "text": "{\n  \"rate_set_version\": 41,\n  \"processes\": [\n    {\n      \"id\": \"sls\",\n      \"name\": \"SLS 3D printing\",\n      \"short\": \"SLS\",\n      \"descriptor\": \"Nylon powder fused by laser. Strong, no supports, great for functional parts.\",\n      \"min_production_days\": 2,\n      \"speeds\": [\n        {\n          \"id\": \"economy\",\n          \"label\": \"Economy\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 7,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"standard\",\n          \"label\": \"Standard\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"fast\",\n          \"label\": \"Fast\",\n          \"rush_pct\": 25,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"faster\",\n          \"label\": \"Faster\",\n          \"rush_pct\": 40,\n          \"discount_pct\": 0,\n          \"overnight\": true\n        }\n      ],\n      \"build_volumes_mm\": [\n        {\n          \"machine\": \"Formlabs Fuse 1\",\n          \"size\": [\n            165,\n            165,\n            300\n          ]\n        }\n      ],\n      \"min_wall_mm\": 0.8,\n      \"file_formats\": [\n        \"stl\",\n        \"3mf\",\n        \"obj\",\n        \"step\",\n        \"stp\"\n      ],\n      \"options\": {},\n      \"materials\": [\n        {\n          \"id\": \"sls_pa12\",\n          \"name\": \"PA12 Nylon\",\n          \"category\": \"Nylon (SLS)\",\n          \"descriptor\": \"Strong, stiff, chemical resistant. The go-to engineering plastic.\",\n          \"colors\": [\n            {\n              \"id\": \"natural\",\n              \"hex\": \"#a4a39d\",\n              \"name\": \"Natural gray\",\n              \"metalness\": 0,\n              \"roughness\": 0.92\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"sls_tpu90a\",\n          \"name\": \"TPU 90A\",\n          \"category\": \"Flexible (SLS)\",\n          \"descriptor\": \"Rubber-like, tough and flexible. Gaskets, grips, bumpers.\",\n          \"colors\": [\n            {\n              \"id\": \"natural\",\n              \"hex\": \"#8e8e8a\",\n              \"name\": \"Natural gray\",\n              \"metalness\": 0,\n              \"roughness\": 0.8\n            }\n          ],\n          \"adds_days\": 0\n        }\n      ],\n      \"finishes\": [\n        {\n          \"id\": \"sls_raw\",\n          \"name\": \"Standard (bead blasted)\",\n          \"group\": \"coating\",\n          \"descriptor\": \"Bead blasted to an even matte finish. Included with every SLS part.\",\n          \"default\": true,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": null\n        },\n        {\n          \"id\": \"sls_black_dye\",\n          \"name\": \"Black dye\",\n          \"group\": \"coating\",\n          \"descriptor\": \"Deep matte black, dyed through the surface. Bead blasted before dyeing.\",\n          \"default\": false,\n          \"materials\": [\n            \"sls_pa12\"\n          ],\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": {\n            \"hex\": \"#141414\",\n            \"metalness\": 0,\n            \"roughness\": 0.92\n          }\n        },\n        {\n          \"id\": \"vibratory\",\n          \"name\": \"Vibratory smoothing\",\n          \"group\": \"surface\",\n          \"descriptor\": \"Smoother, softer sheen than the standard bead-blasted finish.\",\n          \"default\": false,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 1,\n          \"appearance\": {\n            \"roughness_delta\": -0.2\n          }\n        }\n      ],\n      \"services\": [\n        {\n          \"id\": \"heat_set_inserts\",\n          \"name\": \"Heat-set threaded inserts\",\n          \"kind\": \"insert\",\n          \"descriptor\": \"Brass inserts installed for strong, reusable threads.\",\n          \"sizes\": [\n            \"M2\",\n            \"M2.5\",\n            \"M3\",\n            \"M4\",\n            \"M5\",\n            \"M6\",\n            \"#4-40\",\n            \"#6-32\",\n            \"#8-32\",\n            \"#10-32\",\n            \"1/4-20\"\n          ],\n          \"params\": {\n            \"count\": \"integer >= 1, number of features per part\",\n            \"size\": \"one of sizes\"\n          },\n          \"adds_days\": 2\n        }\n      ]\n    },\n    {\n      \"id\": \"fdm\",\n      \"name\": \"FDM 3D printing\",\n      \"short\": \"FDM\",\n      \"descriptor\": \"Filament printed layer by layer. Low cost, many colors and materials.\",\n      \"min_production_days\": 1,\n      \"speeds\": [\n        {\n          \"id\": \"economy\",\n          \"label\": \"Economy\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 15,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"standard\",\n          \"label\": \"Standard\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"fast\",\n          \"label\": \"Fast\",\n          \"rush_pct\": 35,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"faster\",\n          \"label\": \"Faster\",\n          \"rush_pct\": 60,\n          \"discount_pct\": 0,\n          \"overnight\": true\n        },\n        {\n          \"id\": \"fastest\",\n          \"label\": \"Fastest\",\n          \"rush_pct\": 100,\n          \"discount_pct\": 0,\n          \"overnight\": true\n        }\n      ],\n      \"build_volumes_mm\": [\n        {\n          \"machine\": \"Bambu Lab P1S\",\n          \"size\": [\n            256,\n            256,\n            256\n          ]\n        },\n        {\n          \"machine\": \"Bambu Lab H2S\",\n          \"size\": [\n            340,\n            320,\n            340\n          ]\n        }\n      ],\n      \"min_wall_mm\": 0.8,\n      \"file_formats\": [\n        \"stl\",\n        \"3mf\",\n        \"obj\",\n        \"step\",\n        \"stp\"\n      ],\n      \"options\": {\n        \"infill_pct\": [\n          15,\n          20,\n          40,\n          60,\n          100\n        ],\n        \"default_infill_pct\": 20,\n        \"layer_heights_mm\": [\n          0.12,\n          0.16,\n          0.2,\n          0.28\n        ],\n        \"default_layer_height_mm\": 0.2\n      },\n      \"materials\": [\n        {\n          \"id\": \"fdm_pla\",\n          \"name\": \"PLA\",\n          \"category\": \"FDM Standard\",\n          \"descriptor\": \"Low cost, crisp detail. Prototypes and display parts.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#1d1d1f\",\n              \"name\": \"Black\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"white\",\n              \"hex\": \"#f2f2ee\",\n              \"name\": \"White\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"gray\",\n              \"hex\": \"#8a8d90\",\n              \"name\": \"Gray\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"red\",\n              \"hex\": \"#c8102e\",\n              \"name\": \"Red\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            },\n            {\n              \"id\": \"blue\",\n              \"hex\": \"#1f4fa3\",\n              \"name\": \"Blue\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            },\n            {\n              \"id\": \"orange\",\n              \"hex\": \"#f26b1d\",\n              \"name\": \"Orange\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_petg\",\n          \"name\": \"PETG\",\n          \"category\": \"FDM Standard\",\n          \"descriptor\": \"Tougher than PLA, handles heat and moisture better.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#1d1d1f\",\n              \"name\": \"Black\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"white\",\n              \"hex\": \"#f2f2ee\",\n              \"name\": \"White\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"gray\",\n              \"hex\": \"#8a8d90\",\n              \"name\": \"Gray\",\n              \"metalness\": 0,\n              \"roughness\": 0.55\n            },\n            {\n              \"id\": \"red\",\n              \"hex\": \"#c8102e\",\n              \"name\": \"Red\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            },\n            {\n              \"id\": \"blue\",\n              \"hex\": \"#1f4fa3\",\n              \"name\": \"Blue\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            },\n            {\n              \"id\": \"orange\",\n              \"hex\": \"#f26b1d\",\n              \"name\": \"Orange\",\n              \"metalness\": 0,\n              \"roughness\": 0.5\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_abs\",\n          \"name\": \"ABS\",\n          \"category\": \"FDM Engineering\",\n          \"descriptor\": \"Impact resistant, heat tolerant, machinable.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#1d1d1f\",\n              \"name\": \"Black\",\n              \"metalness\": 0,\n              \"roughness\": 0.6\n            },\n            {\n              \"id\": \"white\",\n              \"hex\": \"#f2f2ee\",\n              \"name\": \"White\",\n              \"metalness\": 0,\n              \"roughness\": 0.6\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_asa\",\n          \"name\": \"ASA\",\n          \"category\": \"FDM Engineering\",\n          \"descriptor\": \"Like ABS with UV resistance. Outdoor parts.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#1d1d1f\",\n              \"name\": \"Black\",\n              \"metalness\": 0,\n              \"roughness\": 0.6\n            },\n            {\n              \"id\": \"white\",\n              \"hex\": \"#f2f2ee\",\n              \"name\": \"White\",\n              \"metalness\": 0,\n              \"roughness\": 0.6\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_tpu\",\n          \"name\": \"TPU 95A\",\n          \"category\": \"FDM Flexible\",\n          \"descriptor\": \"Flexible filament. Bumpers, feet, sleeves.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#1d1d1f\",\n              \"name\": \"Black\",\n              \"metalness\": 0,\n              \"roughness\": 0.7\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_pa_cf\",\n          \"name\": \"PA-CF (Nylon carbon fiber)\",\n          \"category\": \"FDM Carbon fiber\",\n          \"descriptor\": \"Stiff, strong, heat resistant. Fixtures and brackets.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#232325\",\n              \"name\": \"Matte black\",\n              \"metalness\": 0,\n              \"roughness\": 0.95\n            }\n          ],\n          \"adds_days\": 0\n        },\n        {\n          \"id\": \"fdm_petg_cf\",\n          \"name\": \"PETG-CF\",\n          \"category\": \"FDM Carbon fiber\",\n          \"descriptor\": \"Stiffer PETG with a matte carbon finish.\",\n          \"colors\": [\n            {\n              \"id\": \"black\",\n              \"hex\": \"#26272a\",\n              \"name\": \"Matte black\",\n              \"metalness\": 0,\n              \"roughness\": 0.95\n            }\n          ],\n          \"adds_days\": 0\n        }\n      ],\n      \"finishes\": [\n        {\n          \"id\": \"fdm_as_printed\",\n          \"name\": \"As printed\",\n          \"group\": \"coating\",\n          \"descriptor\": \"Visible layer lines, filament color.\",\n          \"default\": true,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": null\n        }\n      ],\n      \"services\": [\n        {\n          \"id\": \"heat_set_inserts\",\n          \"name\": \"Heat-set threaded inserts\",\n          \"kind\": \"insert\",\n          \"descriptor\": \"Brass inserts installed for strong, reusable threads.\",\n          \"sizes\": [\n            \"M2\",\n            \"M2.5\",\n            \"M3\",\n            \"M4\",\n            \"M5\",\n            \"M6\",\n            \"#4-40\",\n            \"#6-32\",\n            \"#8-32\",\n            \"#10-32\",\n            \"1/4-20\"\n          ],\n          \"params\": {\n            \"count\": \"integer >= 1, number of features per part\",\n            \"size\": \"one of sizes\"\n          },\n          \"adds_days\": 2\n        }\n      ]\n    },\n    {\n      \"id\": \"cnc\",\n      \"name\": \"CNC machining\",\n      \"short\": \"CNC\",\n      \"descriptor\": \"Machined from solid 6061 aluminum or C360 brass. Tight tolerances, metal strength.\",\n      \"min_production_days\": 5,\n      \"speeds\": [\n        {\n          \"id\": \"economy\",\n          \"label\": \"Economy\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 10,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"standard\",\n          \"label\": \"Standard\",\n          \"rush_pct\": 0,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        },\n        {\n          \"id\": \"fast\",\n          \"label\": \"Fast\",\n          \"rush_pct\": 35,\n          \"discount_pct\": 0,\n          \"overnight\": false\n        }\n      ],\n      \"build_volumes_mm\": [\n        {\n          \"machine\": \"Makera Carvera\",\n          \"size\": [\n            360,\n            240,\n            100\n          ]\n        }\n      ],\n      \"min_wall_mm\": 1,\n      \"file_formats\": [\n        \"step\",\n        \"stp\"\n      ],\n      \"options\": {\n        \"max_auto_machine_days\": 5,\n        \"machine_hours_per_day\": 20\n      },\n      \"materials\": [\n        {\n          \"id\": \"al6061\",\n          \"name\": \"6061-T6511 Aluminum\",\n          \"category\": \"Aluminum\",\n          \"descriptor\": \"Strong, light, machines beautifully. Takes powder coat well.\",\n          \"colors\": [\n            {\n              \"id\": \"natural\",\n              \"hex\": \"#c9ccd0\",\n              \"name\": \"Natural aluminum\",\n              \"metalness\": 1,\n              \"roughness\": 0.3\n            }\n          ],\n          \"adds_days\": 2\n        },\n        {\n          \"id\": \"brass_c360\",\n          \"name\": \"C360 Brass\",\n          \"category\": \"Brass\",\n          \"descriptor\": \"Free-machining brass. Fittings, knobs, electrical and decorative parts.\",\n          \"colors\": [\n            {\n              \"id\": \"natural\",\n              \"hex\": \"#c9a24e\",\n              \"name\": \"Natural brass\",\n              \"metalness\": 1,\n              \"roughness\": 0.28\n            }\n          ],\n          \"adds_days\": 2\n        }\n      ],\n      \"finishes\": [\n        {\n          \"id\": \"cnc_as_machined\",\n          \"name\": \"As machined\",\n          \"group\": \"coating\",\n          \"descriptor\": \"Bright aluminum with light tool marks.\",\n          \"default\": true,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": null\n        },\n        {\n          \"id\": \"powder_coat\",\n          \"name\": \"Powder coat\",\n          \"group\": \"coating\",\n          \"descriptor\": \"Durable baked-on color. Includes bead blast prep.\",\n          \"default\": false,\n          \"materials\": [\n            \"al6061\"\n          ],\n          \"requires\": [\n            \"bead_blast\"\n          ],\n          \"colors\": [\n            {\n              \"id\": \"gloss_black\",\n              \"hex\": \"#0e0e10\",\n              \"name\": \"Gloss black\",\n              \"texture\": \"none\",\n              \"metalness\": 0,\n              \"roughness\": 0.18\n            },\n            {\n              \"id\": \"matte_black\",\n              \"hex\": \"#151517\",\n              \"name\": \"Matte black\",\n              \"texture\": \"none\",\n              \"metalness\": 0,\n              \"roughness\": 0.85\n            },\n            {\n              \"id\": \"textured_black\",\n              \"hex\": \"#18181a\",\n              \"name\": \"Textured black\",\n              \"texture\": \"wrinkle\",\n              \"metalness\": 0,\n              \"roughness\": 0.9\n            },\n            {\n              \"id\": \"gloss_white\",\n              \"hex\": \"#f4f4f2\",\n              \"name\": \"Gloss white\",\n              \"texture\": \"none\",\n              \"metalness\": 0,\n              \"roughness\": 0.2\n            },\n            {\n              \"id\": \"safety_red\",\n              \"hex\": \"#b3121a\",\n              \"name\": \"Gloss red\",\n              \"texture\": \"none\",\n              \"metalness\": 0,\n              \"roughness\": 0.22\n            },\n            {\n              \"id\": \"silver_vein\",\n              \"hex\": \"#8c9096\",\n              \"name\": \"Silver vein\",\n              \"texture\": \"vein\",\n              \"metalness\": 0.6,\n              \"roughness\": 0.45\n            }\n          ],\n          \"adds_days\": 2,\n          \"appearance\": null\n        },\n        {\n          \"id\": \"bead_blast\",\n          \"name\": \"Bead blast\",\n          \"group\": \"surface\",\n          \"descriptor\": \"Uniform satin texture, hides tool marks.\",\n          \"default\": false,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": {\n            \"roughness_delta\": 0.25\n          }\n        },\n        {\n          \"id\": \"deburr\",\n          \"name\": \"Deburr\",\n          \"group\": \"surface\",\n          \"descriptor\": \"Sharp edges broken by hand.\",\n          \"default\": false,\n          \"materials\": null,\n          \"requires\": [],\n          \"colors\": [],\n          \"adds_days\": 0,\n          \"appearance\": null\n        }\n      ],\n      \"services\": [\n        {\n          \"id\": \"tapped_holes\",\n          \"name\": \"Tapped holes\",\n          \"kind\": \"tap\",\n          \"descriptor\": \"Threads tapped into existing holes in your model.\",\n          \"sizes\": [\n            \"M3\",\n            \"M4\",\n            \"M5\",\n            \"M6\",\n            \"M8\",\n            \"#4-40\",\n            \"#6-32\",\n            \"#8-32\",\n            \"#10-32\",\n            \"1/4-20\"\n          ],\n          \"params\": {\n            \"count\": \"integer >= 1, number of features per part\",\n            \"size\": \"one of sizes\"\n          },\n          \"adds_days\": 0\n        }\n      ]\n    }\n  ],\n  \"speeds\": [\n    {\n      \"id\": \"economy\",\n      \"label\": \"Economy\",\n      \"rush_pct\": 0,\n      \"discount_pct\": 10,\n      \"overnight\": false\n    },\n    {\n      \"id\": \"standard\",\n      \"label\": \"Standard\",\n      \"rush_pct\": 0,\n      \"discount_pct\": 0,\n      \"overnight\": false\n    },\n    {\n      \"id\": \"fast\",\n      \"label\": \"Fast\",\n      \"rush_pct\": 35,\n      \"discount_pct\": 0,\n      \"overnight\": false\n    },\n    {\n      \"id\": \"faster\",\n      \"label\": \"Faster\",\n      \"rush_pct\": 60,\n      \"discount_pct\": 0,\n      \"overnight\": true\n    },\n    {\n      \"id\": \"fastest\",\n      \"label\": \"Fastest\",\n      \"rush_pct\": 100,\n      \"discount_pct\": 0,\n      \"overnight\": true\n    }\n  ],\n  \"units\": [\n    \"mm\",\n    \"in\"\n  ],\n  \"max_file_mb\": 95,\n  \"file_formats\": [\n    \"stl\",\n    \"3mf\",\n    \"obj\",\n    \"step\",\n    \"stp\"\n  ],\n  \"ship_countries\": [\n    \"US\"\n  ],\n  \"min_order\": 0,\n  \"free_shipping_threshold\": 50,\n  \"quote_valid_days\": 30,\n  \"claim_window_days\": 14,\n  \"unordered_retention_days\": 90,\n  \"anon_retention_days\": 14,\n  \"shopify_policy\": {\n    \"claim_window_days\": 15,\n    \"shopper_retention_days\": 30,\n    \"uninstall_retention_days\": 30,\n    \"inactive_design_purge_days\": 30\n  },\n  \"policy_updated_at\": null,\n  \"order_cutoff\": \"12:00 America/Los_Angeles\",\n  \"payment_methods\": [\n    {\n      \"id\": \"checkout_link\",\n      \"description\": \"POST /quotes/{id}/checkout returns a Stripe Checkout URL for a human to pay by card.\"\n    },\n    {\n      \"id\": \"x402_usdc\",\n      \"description\": \"POST /quotes/{id}/pay returns HTTP 402 with x402 payment requirements (USDC). Retry with the PAYMENT-SIGNATURE header to pay autonomously.\",\n      \"network\": \"eip155:8453\",\n      \"enabled\": true\n    }\n  ],\n  \"config_schema\": {\n    \"units\": \"mm | in (units of the uploaded file)\",\n    \"process\": \"sls | fdm | cnc\",\n    \"material\": \"material id for the process\",\n    \"color\": \"color id for the material (optional; defaults to the material's default color)\",\n    \"infill\": \"FDM only: one of options.infill_pct\",\n    \"layer_height\": \"FDM only: one of options.layer_heights_mm\",\n    \"finishes\": \"list of finish ids; at most one per group (surface, coating). Prerequisites are added automatically.\",\n    \"finish_color\": \"required for powder_coat: color id\",\n    \"services\": \"list of {id, count?, size?, width_mm?, height_mm?, text?}\"\n  },\n  \"limits\": {\n    \"rate_limit_per_min\": 60,\n    \"max_open_quotes\": 50,\n    \"max_files_per_quote\": 25,\n    \"max_uploads_per_hour\": 200,\n    \"max_upload_gb_per_day\": 5,\n    \"max_signups_per_ip_day\": 10,\n    \"spending_limit_order\": null,\n    \"spending_limit_day\": null,\n    \"mcp_base64_max_mb\": 3,\n    \"request_body_max_mb\": 2,\n    \"upload_body_max_mb\": 100,\n    \"json_upload_max_mb\": 16\n  }\n}",
-          "type": "text"
-        }
-      ],
       "isError": false,
       "structuredContent": {
         "rate_set_version": 41,

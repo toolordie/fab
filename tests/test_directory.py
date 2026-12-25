@@ -600,6 +600,129 @@ class TestPollerIntegration(unittest.TestCase):
         self.assertTrue(capped["_truncated"])
         self.assertGreater(capped["_original_bytes"], 512)
 
+    def test_dedupe_capability_payload_and_tool_summary(self) -> None:
+        dup = {
+            "content": [{"type": "text", "text": '{"materials":["PLA","PETG"]}'}],
+            "structuredContent": {"materials": ["PLA", "PETG"]},
+        }
+        deduped = poll.dedupe_capability_payload(dup)
+        self.assertNotIn("content", deduped)
+        self.assertEqual(deduped["structuredContent"], {"materials": ["PLA", "PETG"]})
+
+        prose = {
+            "content": [{"type": "text", "text": "Human-readable note about PLA"}],
+            "structuredContent": {"materials": ["PLA"]},
+        }
+        kept = poll.dedupe_capability_payload(prose)
+        self.assertIn("content", kept)
+
+        # Multi-block content (miniproto pattern): keep prose block, drop JSON duplicate block
+        multi = {
+            "content": [
+                {"type": "text", "text": "Found 2 wires"},
+                {"type": "text", "text": '{"wires":["14AWG","18AWG"]}'},
+            ],
+            "structuredContent": {"wires": ["14AWG", "18AWG"]},
+        }
+        multi_out = poll.dedupe_capability_payload(multi)
+        self.assertEqual(multi_out["content"], [{"type": "text", "text": "Found 2 wires"}])
+
+        # Prose + blank line + JSON (acorn-harness pattern)
+        prefixed = {
+            "content": [{"type": "text", "text": "Options summary.\n\n{\"zones\": [\"US\"]}"}],
+            "structuredContent": {"zones": ["US"]},
+        }
+        prefixed_out = poll.dedupe_capability_payload(prefixed)
+        self.assertEqual(prefixed_out["content"], [{"type": "text", "text": "Options summary."}])
+
+        # Single-key-wrapped structuredContent (slant3d pattern)
+        wrapped = {
+            "content": [{"type": "text", "text": '[{"id": 1}]'}],
+            "structuredContent": {"materials": [{"id": 1}]},
+        }
+        wrapped_out = poll.dedupe_capability_payload(wrapped)
+        self.assertNotIn("content", wrapped_out)
+
+        summary = poll.build_tool_summary(
+            [
+                {
+                    "name": "quote_part",
+                    "inputSchema": {
+                        "type": "object",
+                        "required": ["material"],
+                        "properties": {"material": {"type": "string"}, "qty": {"type": "integer"}},
+                    },
+                }
+            ]
+        )
+        self.assertEqual(summary, [{"name": "quote_part", "required": ["material"], "optional": ["qty"]}])
+
+    def test_v11_index_tsv_category_shards_and_llms_txt(self) -> None:
+        shops = [
+            {
+                "id": "demo-cnc",
+                "name": "Demo\tCNC",
+                "website": "https://example.com",
+                "type": "direct",
+                "category": "cnc",
+                "ships_to": ["US", "CA"],
+                "ordering_status": "paused",
+                "mcp": {"url": "https://example.com/mcp", "transport": "streamable-http", "auth": "none", "checkout": "cart-url"},
+                "processes": {"cnc": {"file_formats": ["STEP", "DXF"]}},
+            },
+            {
+                "id": "demo-multi",
+                "name": "Demo Multi",
+                "website": "https://multi.example.com",
+                "quote_url": "https://multi.example.com/quote",
+                "type": "broker",
+                "category": "multi-process",
+                "ships_to": ["GLOBAL"],
+                "processes": {"cnc": {"file_formats": ["STEP"]}, "fdm": {"file_formats": ["STL"]}},
+            },
+        ]
+        merged = poll.build_merged_directory(
+            {"schema_version": 1, "units": "mm", "shops": shops},
+            {"generated_at": "2026-12-24T00:00:00Z", "shops": {}},
+        )
+        tsv = poll.build_index_tsv(merged)
+        lines = tsv.strip().splitlines()
+        self.assertEqual(len(lines), 3)
+        for line in lines:
+            self.assertEqual(len(line.split("\t")), 11)
+        self.assertEqual(
+            lines[1],
+            "demo-cnc\tDemo CNC\tcnc\tdirect\tcnc\tSTEP,DXF\tUS,CA\tmcp-http\tnone\tpaused\thttps://example.com/mcp",
+        )
+        self.assertEqual(
+            lines[2],
+            "demo-multi\tDemo Multi\tmulti-process\tbroker\tcnc,fdm\tSTEP,STL\tGLOBAL\tweb-quote\t-\tactive\thttps://multi.example.com/quote",
+        )
+
+        llms = poll.build_llms_txt(merged)
+        self.assertIn("index.tsv", llms)
+        self.assertIn("categories/cnc.json", llms)
+        self.assertIn("categories/multi-process.json", llms)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cdir = Path(tmp) / "categories"
+            cdir.mkdir()
+            (cdir / "stale.json").write_text("{}", encoding="utf-8")
+            self.assertTrue(poll.write_category_shards(cdir, merged, force=False))
+            self.assertFalse((cdir / "stale.json").exists())
+            cnc_shard = json.loads((cdir / "cnc.json").read_text(encoding="utf-8"))
+            self.assertEqual(cnc_shard["also_see"], ["categories/multi-process.json"])
+            multi_shard = json.loads((cdir / "multi-process.json").read_text(encoding="utf-8"))
+            self.assertEqual(multi_shard["also_see"], ["categories/cnc.json"])
+            # Re-writing with only timestamp changed must return False
+            merged["generated_at"] = "2026-12-25T00:00:00Z"
+            self.assertFalse(poll.write_category_shards(cdir, merged, force=False))
+
+            # Path traversal category slug must be rejected
+            bad_merged = {**merged, "shops": [{**shops[0], "category": "../escape"}]}
+            with self.assertRaises(ValueError):
+                poll.write_category_shards(cdir, bad_merged, force=False)
+
 
 if __name__ == "__main__":
     unittest.main()

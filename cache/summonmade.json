@@ -15,6 +15,463 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "search_api",
+      "optional": [
+        "process",
+        "layers",
+        "thicknessMm",
+        "copperOz",
+        "innerCopperOz",
+        "productType",
+        "appearanceQuality",
+        "electricalTest",
+        "maskColor",
+        "minViaHoleMm",
+        "edgePlating",
+        "pressFitHoles",
+        "quantity",
+        "finish",
+        "inspectionReport",
+        "buildTime",
+        "material",
+        "words"
+      ]
+    },
+    {
+      "name": "get_account"
+    },
+    {
+      "name": "update_account",
+      "required": [
+        "orderEmails"
+      ]
+    },
+    {
+      "name": "get_catalog"
+    },
+    {
+      "name": "get_catalog_options",
+      "required": [
+        "process"
+      ],
+      "optional": [
+        "layers",
+        "thicknessMm",
+        "copperOz",
+        "innerCopperOz",
+        "productType",
+        "appearanceQuality",
+        "electricalTest",
+        "maskColor",
+        "minViaHoleMm",
+        "edgePlating",
+        "pressFitHoles",
+        "quantity",
+        "finish",
+        "inspectionReport",
+        "buildTime",
+        "material"
+      ]
+    },
+    {
+      "name": "search_catalog_parts",
+      "required": [
+        "q"
+      ],
+      "optional": [
+        "page"
+      ]
+    },
+    {
+      "name": "get_catalog_part",
+      "required": [
+        "number"
+      ],
+      "optional": [
+        "quantity"
+      ]
+    },
+    {
+      "name": "import_catalog_bom",
+      "required": [
+        "title",
+        "shipCountry",
+        "bom"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "status"
+      ]
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "title",
+        "shipCountry"
+      ],
+      "optional": [
+        "process",
+        "material",
+        "finish",
+        "quantity",
+        "board",
+        "stencil",
+        "options",
+        "parts",
+        "notes"
+      ]
+    },
+    {
+      "name": "get_order",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "update_order",
+      "required": [
+        "orderId",
+        "title",
+        "shipCountry"
+      ],
+      "optional": [
+        "process",
+        "material",
+        "finish",
+        "quantity",
+        "board",
+        "stencil",
+        "options",
+        "parts",
+        "notes"
+      ]
+    },
+    {
+      "name": "upload_file",
+      "required": [
+        "orderId",
+        "name",
+        "contentBase64"
+      ],
+      "optional": [
+        "part",
+        "contentType"
+      ]
+    },
+    {
+      "name": "download_file",
+      "required": [
+        "orderId",
+        "name"
+      ]
+    },
+    {
+      "name": "delete_file",
+      "required": [
+        "orderId",
+        "name"
+      ]
+    },
+    {
+      "name": "submit_order",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "pay_order",
+      "required": [
+        "orderId",
+        "totalCents"
+      ]
+    },
+    {
+      "name": "cancel_order",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "post_message",
+      "required": [
+        "orderId",
+        "text"
+      ]
+    },
+    {
+      "name": "get_instructions",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "set_instructions",
+      "required": [
+        "orderId",
+        "markdown"
+      ]
+    },
+    {
+      "name": "search_electronic_parts",
+      "required": [
+        "q"
+      ],
+      "optional": [
+        "package",
+        "inStock",
+        "standard",
+        "page"
+      ]
+    },
+    {
+      "name": "get_electronic_part",
+      "required": [
+        "mpn"
+      ],
+      "optional": [
+        "manufacturer",
+        "package"
+      ]
+    },
+    {
+      "name": "check_bom",
+      "required": [
+        "boards",
+        "lines"
+      ]
+    },
+    {
+      "name": "prepare_layout",
+      "required": [
+        "body"
+      ]
+    },
+    {
+      "name": "filter_catalog_series",
+      "required": [
+        "number"
+      ],
+      "optional": [
+        "attributes",
+        "parameters",
+        "page"
+      ]
+    },
+    {
+      "name": "preview_parts_inquiry",
+      "required": [
+        "mpn",
+        "quantity",
+        "packaging",
+        "targetUnitUsd",
+        "targetLeadDays",
+        "shipCountry"
+      ],
+      "optional": [
+        "manufacturer",
+        "package",
+        "customerPartNumber",
+        "purchaseOrderNumber",
+        "comment"
+      ]
+    },
+    {
+      "name": "find_part_alternatives",
+      "required": [
+        "mpn"
+      ],
+      "optional": [
+        "manufacturer",
+        "package"
+      ]
+    },
+    {
+      "name": "check_consignment",
+      "required": [
+        "mpn"
+      ],
+      "optional": [
+        "page"
+      ]
+    },
+    {
+      "name": "check_loose_parts",
+      "required": [
+        "shipCountry"
+      ],
+      "optional": [
+        "page",
+        "lines",
+        "table"
+      ]
+    },
+    {
+      "name": "check_loose_parts_file",
+      "required": [
+        "shipCountry",
+        "contentBase64"
+      ],
+      "optional": [
+        "page",
+        "contentType"
+      ]
+    },
+    {
+      "name": "search_global_parts",
+      "required": [
+        "mpn"
+      ],
+      "optional": [
+        "page"
+      ]
+    },
+    {
+      "name": "answer_review",
+      "required": [
+        "orderId",
+        "body"
+      ]
+    },
+    {
+      "name": "reorder_order",
+      "required": [
+        "orderId"
+      ]
+    },
+    {
+      "name": "list_designs"
+    },
+    {
+      "name": "create_design",
+      "required": [
+        "title"
+      ],
+      "optional": [
+        "description"
+      ]
+    },
+    {
+      "name": "get_design",
+      "required": [
+        "design_id"
+      ]
+    },
+    {
+      "name": "set_part",
+      "required": [
+        "design_id",
+        "part_id"
+      ],
+      "optional": [
+        "name",
+        "process",
+        "material",
+        "finish",
+        "quantity",
+        "color",
+        "position",
+        "rotation",
+        "code",
+        "label"
+      ]
+    },
+    {
+      "name": "remove_part",
+      "required": [
+        "design_id",
+        "part_id"
+      ]
+    },
+    {
+      "name": "undo_change",
+      "required": [
+        "design_id"
+      ]
+    },
+    {
+      "name": "redo_change",
+      "required": [
+        "design_id"
+      ]
+    },
+    {
+      "name": "set_guide",
+      "required": [
+        "design_id",
+        "markdown"
+      ]
+    },
+    {
+      "name": "order_design",
+      "required": [
+        "design_id",
+        "shipCountry"
+      ],
+      "optional": [
+        "quantity",
+        "parts",
+        "notes"
+      ]
+    },
+    {
+      "name": "open_designer",
+      "optional": [
+        "design_id"
+      ]
+    },
+    {
+      "name": "set_board",
+      "required": [
+        "design_id",
+        "part_id"
+      ],
+      "optional": [
+        "name",
+        "process",
+        "material",
+        "quantity",
+        "position",
+        "rotation",
+        "code",
+        "kicad",
+        "options",
+        "label"
+      ]
+    },
+    {
+      "name": "edit_board",
+      "required": [
+        "design_id",
+        "part_id"
+      ],
+      "optional": [
+        "edits",
+        "options",
+        "label"
+      ]
+    },
+    {
+      "name": "check_board",
+      "required": [
+        "design_id",
+        "part_id"
+      ]
+    },
+    {
+      "name": "look_board",
+      "required": [
+        "design_id",
+        "part_id"
+      ],
+      "optional": [
+        "theme"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_api",
@@ -3023,12 +3480,6 @@
   ],
   "capabilities": {
     "get_catalog": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\"priceVersion\":\"2026-12-12\",\"processes\":[{\"process\":\"pcb\",\"materials\":[\"FR-4\",\"FR-4 high Tg\",\"FR-4 TG140\",\"FR-4 TG170\",\"Flex\",\"Aluminium core\",\"Copper core\",\"Rogers\",\"PTFE Teflon\",\"HDI\"],\"finishes\":[\"HASL lead-free\",\"HASL with lead\",\"ENIG\",\"OSP\"],\"minQuantity\":3,\"files\":\"A .zip with the Gerber and drill files.\"},{\"process\":\"pcb-assembly\",\"materials\":[\"FR-4\",\"FR-4 high Tg\",\"FR-4 TG140\",\"FR-4 TG170\",\"Flex\",\"Aluminium core\",\"HDI\"],\"finishes\":[\"HASL lead-free\",\"HASL with lead\",\"ENIG\",\"OSP\"],\"minQuantity\":2,\"files\":\"A .zip with the Gerber and drill files, a BOM and a placement file (CSV, TSV, XLS or XLSX). The factory matches each BOM row to a part of the factory catalog, with the stock and the price; the manufacturer part number in each row gives the best match.\"},{\"process\":\"3d-print\",\"materials\":[\"Resin (SLA)\",\"PLA (FDM)\",\"ABS (FDM)\",\"Nylon PA12 (MJF)\",\"Aluminium 6061 (SLM)\",\"Stainless steel 316L (SLM)\",\"Black resin (SLA)\",\"Black resin, premium (SLA)\",\"Light green resin (SLA)\",\"Natural white resin (SLA)\",\"Clear resin (SLA)\",\"Pale yellow resin (SLA)\",\"Random resin (SLA)\",\"Smooth black resin (SLA)\",\"Grey resin (SLA)\",\"High-temperature resin (SLA)\",\"White resin B (SLA)\",\"Nylon PAC (MJF)\",\"Nylon PA11 (MJF)\",\"Nylon PA12S (MJF)\",\"Titanium TC4 (SLM)\",\"Nylon, grey-black (SLS)\",\"Nylon, white (SLS)\",\"Nylon, white B (SLS)\",\"Glass-filled nylon (SLS)\",\"Full-color resin (WJP)\",\"Full-color tough resin (WJP)\",\"Stainless steel 316L (BJ)\",\"ASA (FDM)\",\"PA12-CF (FDM)\",\"TPU (FDM)\",\"PEBA (FDM)\",\"PEEK (FDM)\",\"ABS-ESD (FDM)\",\"Rainbow PLA (FDM)\",\"PPA-CF (FDM)\",\"PC-ABS (FDM)\",\"PEKK (FDM)\"],\"finishes\":[\"Standard\",\"As printed\",\"Sanded\",\"Dyed black\"],\"minQuantity\":1,\"files\":\"STL, STEP, OBJ or 3MF. Nylon PAC needs color 3MF. Full-color resin takes color 3MF or a ZIP with OBJ, MTL and PNG textures. For inserts, add a PNG or PDF drawing. For selected faces, add PNG or JPEG pictures. Finishing steps, inserts and packaging go in options.print.\"},{\"process\":\"cnc\",\"materials\":[\"Aluminium 6061\",\"Aluminium 7075\",\"Stainless steel 304\",\"Steel Q235\",\"Steel 1045\",\"Brass H59\",\"Copper T2\",\"POM (Delrin)\",\"POM (Delrin), black\",\"ABS, white\",\"ABS, black\",\"Bakelite, orange\",\"Bakelite, black\",\"Acrylic (PMMA)\",\"FR-4, green\",\"Nylon PA6\",\"Polycarbonate\"],\"finishes\":[\"As machined\",\"Bead blasted\",\"Anodized\",\"Black anodized\",\"Bead blasted, black anodized\",\"Brushed\",\"Passivated\",\"Blackened\",\"Polished\",\"Painted black\",\"Painted white\"],\"minQuantity\":1,\"files\":\"A STEP file for each part. A PDF, DWG or DXF for tolerances and roughness (options.cnc.drawing or options.cnc.drawings), up to five threadFiles, and a DWG or DXF with the artwork for UV printing or laser marking (options.cnc.markingDrawing). Finishing steps and threads go in options.cnc.\"},{\"process\":\"sheet-metal\",\"materials\":[\"Aluminium 5052, 0.5 mm\",\"Aluminium 5052, 0.8 mm\",\"Aluminium 5052, 1 mm\",\"Aluminium 5052, 1.2 mm\",\"Aluminium 5052, 1.5 mm\",\"Aluminium 5052, 2 mm\",\"Aluminium 5052, 2.5 mm\",\"Aluminium 5052, 3 mm\",\"Aluminium 5052, 4 mm\",\"Aluminium 5052, 5 mm\",\"Aluminium 5052, 6 mm\",\"Stainless steel 304, 0.5 mm\",\"Stainless steel 304, 0.8 mm\",\"Stainless steel 304, 1 mm\",\"Stainless steel 304, 1.2 mm\",\"Stainless steel 304, 1.5 mm\",\"Stainless steel 304, 2 mm\",\"Stainless steel 304, 2.5 mm\",\"Stainless steel 304, 3 mm\",\"Stainless steel 304, 4 mm\",\"Stainless steel 304, 5 mm\",\"Stainless steel 304, 6 mm\",\"Stainless steel 201, 0.5 mm\",\"Stainless steel 201, 0.8 mm\",\"Stainless steel 201, 1 mm\",\"Stainless steel 201, 1.2 mm\",\"Stainless steel 201, 1.5 mm\",\"Stainless steel 201, 2 mm\",\"Stainless steel 201, 2.5 mm\",\"Stainless steel 201, 3 mm\",\"Stainless steel 201, 4 mm\",\"Stainless steel 201, 5 mm\",\"Stainless steel 201, 6 mm\",\"Cold-rolled steel, 0.5 mm\",\"Cold-rolled steel, 0.8 mm\",\"Cold-rolled steel, 1 mm\",\"Cold-rolled steel, 1.2 mm\",\"Cold-rolled steel, 1.5 mm\",\"Cold-rolled steel, 2 mm\",\"Cold-rolled steel, 2.5 mm\",\"Cold-rolled steel, 3 mm\",\"Cold-rolled steel, 4 mm\",\"Cold-rolled steel, 5 mm\",\"Cold-rolled steel, 6 mm\",\"Galvanized steel, 0.5 mm\",\"Galvanized steel, 0.8 mm\",\"Galvanized steel, 1 mm\",\"Galvanized steel, 1.2 mm\",\"Galvanized steel, 1.5 mm\",\"Galvanized steel, 2 mm\",\"Galvanized steel, 2.5 mm\",\"Galvanized steel, 3 mm\",\"Galvanized steel, 4 mm\",\"Galvanized steel, 5 mm\",\"Galvanized steel, 6 mm\"],\"finishes\":[\"None\",\"Powder coat black\",\"Powder coat white\",\"Anodized\",\"Black anodized\",\"Conductive anodized\",\"Hard anodized\",\"Brushed\"],\"minQuantity\":1,\"files\":\"A STEP model of each part with a constant sheet thickness; the material name gives the thickness. A PDF, DWG, DXF, JPG or PNG for threads and assemblies (options.sheet.drawing), and a DWG or DXF with the artwork for silkscreen or laser marking (options.sheet.markingDrawing). Finishing steps, threads and welding go in options.sheet.\"},{\"process\":\"stencil\",\"materials\":[\"Stainless steel\"],\"finishes\":[\"Standard\"],\"minQuantity\":1,\"files\":\"A .zip with the Gerber files of the board, with the paste layers. The stencil options go in stencil.\"},{\"process\":\"catalog-part\",\"materials\":[],\"finishes\":[],\"minQuantity\":1,\"files\":\"A catalog part needs no file. In options.catalog.request give a bill of materials or your part number, description and one optional drawing, model or archive.\"},{\"process\":\"flex-heater\",\"materials\":[\"Polyimide\",\"Silicone rubber\"],\"finishes\":[\"Standard\",\"White\"],\"minQuantity\":5,\"files\":\"Upload a Gerber ZIP with the outline or a DXF, DWG, PDF, PNG or JPG drawing. Give drawing dimensions in millimetres or inches in options.heater.\"}],\"countries\":[\"AT\",\"BE\",\"BG\",\"CY\",\"CZ\",\"DE\",\"DK\",\"EE\",\"ES\",\"FI\",\"FR\",\"GR\",\"HR\",\"HU\",\"IE\",\"IT\",\"LT\",\"LU\",\"LV\",\"MT\",\"NL\",\"PL\",\"PT\",\"RO\",\"SE\",\"SI\",\"SK\",\"US\",\"GB\"]}"
-        }
-      ],
       "structuredContent": {
         "priceVersion": "2026-12-12",
         "processes": [

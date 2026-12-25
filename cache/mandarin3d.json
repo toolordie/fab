@@ -8,6 +8,69 @@
     "version": "1.2.0",
     "websiteUrl": "https://mandarin3d.com"
   },
+  "tool_summary": [
+    {
+      "name": "get_service_info"
+    },
+    {
+      "name": "quote_file",
+      "optional": [
+        "file_url",
+        "file_base64",
+        "filename",
+        "color",
+        "qty",
+        "material"
+      ]
+    },
+    {
+      "name": "price_quote",
+      "optional": [
+        "quote_id",
+        "qty",
+        "color",
+        "material",
+        "options",
+        "items"
+      ]
+    },
+    {
+      "name": "create_checkout",
+      "required": [
+        "customer_accepted_terms"
+      ],
+      "optional": [
+        "quote_id",
+        "qty",
+        "color",
+        "material",
+        "options",
+        "items"
+      ]
+    },
+    {
+      "name": "list_catalog"
+    },
+    {
+      "name": "quote_catalog_item",
+      "required": [
+        "slug"
+      ],
+      "optional": [
+        "values",
+        "color",
+        "accent",
+        "qty",
+        "material"
+      ]
+    },
+    {
+      "name": "design_part",
+      "required": [
+        "description"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_service_info",
@@ -512,12 +575,6 @@
   ],
   "capabilities": {
     "get_service_info": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"name\": \"Mandarin 3D\",\n  \"url\": \"https://mandarin3d.com\",\n  \"summary\": \"Mandarin 3D is an online, instant-quote custom 3D printing service that ships anywhere in the US. Upload an STL, 3MF, STEP or USDZ file, see your price in seconds without an account, pay online, and we print it in Jacksonville, Florida and ship it by USPS in 3-5 days.\",\n  \"ships_to\": \"Anywhere in the US (all 50 states) by USPS Ground Advantage\",\n  \"turnaround\": \"3-5 days\",\n  \"material\": \"PLA (default; indoor parts, softens around 55 °C) or PETG (tougher, softens around 70 °C)\",\n  \"materials\": [\n    {\n      \"material\": \"pla\",\n      \"name\": \"PLA\",\n      \"colors\": [\n        \"BLK\",\n        \"WHT\",\n        \"GRY\",\n        \"RED\",\n        \"BLU\",\n        \"GRN\"\n      ],\n      \"print_price_multiplier\": 1,\n      \"extra_business_days\": null,\n      \"rush\": true\n    },\n    {\n      \"material\": \"petg\",\n      \"name\": \"PETG\",\n      \"colors\": [\n        \"BLK\",\n        \"WHT\"\n      ],\n      \"print_price_multiplier\": 1.2,\n      \"extra_business_days\": null,\n      \"rush\": false\n    }\n  ],\n  \"other_materials\": \"We print in PLA and PETG only. PETG is the tougher option.\",\n  \"colors\": [\n    {\n      \"code\": \"BLK\",\n      \"name\": \"Black\"\n    },\n    {\n      \"code\": \"WHT\",\n      \"name\": \"White\"\n    },\n    {\n      \"code\": \"GRY\",\n      \"name\": \"Gray\"\n    },\n    {\n      \"code\": \"RED\",\n      \"name\": \"Red\"\n    },\n    {\n      \"code\": \"BLU\",\n      \"name\": \"Blue\"\n    },\n    {\n      \"code\": \"GRN\",\n      \"name\": \"Green\"\n    }\n  ],\n  \"max_size_mm\": [\n    320,\n    320,\n    320\n  ],\n  \"file_types\": [\n    \"STL\",\n    \"3MF\",\n    \"STEP\",\n    \"USDZ\"\n  ],\n  \"max_upload_mb\": 100,\n  \"price_formula\": \"$3.50 setup + 4.5¢ a gram + 60¢ a print hour + postage\",\n  \"examples_delivered\": [\n    {\n      \"part\": \"Small bracket\",\n      \"size\": \"30 × 30 × 20 mm\",\n      \"total\": 9.42\n    },\n    {\n      \"part\": \"Divided box\",\n      \"size\": \"60 × 40 × 30 mm\",\n      \"total\": 12.18\n    },\n    {\n      \"part\": \"Organizer tray\",\n      \"size\": \"150 × 100 × 40 mm\",\n      \"total\": 18.93\n    }\n  ],\n  \"shipping_tiers\": [\n    {\n      \"up_to_oz\": 2,\n      \"price\": 5.51\n    },\n    {\n      \"up_to_oz\": 4,\n      \"price\": 5.73\n    },\n    {\n      \"up_to_oz\": 8,\n      \"price\": 6.19\n    },\n    {\n      \"up_to_oz\": 12,\n      \"price\": 7.25\n    },\n    {\n      \"up_to_oz\": 16,\n      \"price\": 8.3\n    },\n    {\n      \"up_to_oz\": 32,\n      \"price\": 10.95\n    },\n    {\n      \"up_to_oz\": 80,\n      \"price\": 15.95\n    },\n    {\n      \"up_to_oz\": 160,\n      \"price\": 23.02\n    },\n    {\n      \"up_to_oz\": 240,\n      \"price\": 29.86\n    },\n    {\n      \"up_to_oz\": 320,\n      \"price\": 36.42\n    },\n    {\n      \"up_to_oz\": 352,\n      \"price\": 46.08\n    },\n    {\n      \"up_to_oz\": 400,\n      \"price\": 70.61\n    },\n    {\n      \"up_to_oz\": 480,\n      \"price\": 91.94\n    },\n    {\n      \"up_to_oz\": 640,\n      \"price\": 116.22\n    },\n    {\n      \"up_to_oz\": 800,\n      \"price\": 137.65\n    },\n    {\n      \"up_to_oz\": 1120,\n      \"price\": 171.43\n    }\n  ],\n  \"add_ons\": {\n    \"rush\": \"+50% of the print price, printed within 1 business day\",\n    \"file_check\": \"$5\",\n    \"cleanup\": \"$5\",\n    \"extra_color\": \"$3 each, up to 3\",\n    \"large_order\": \"+15% of the print price, added automatically when the whole order is over 10 printer-hours\"\n  },\n  \"no_account_needed\": true,\n  \"minimum_order\": \"None\",\n  \"not_printed\": \"Weapons, safety-critical, food-contact or medical parts (see /prohibited-items)\",\n  \"how_to_order\": [\n    \"quote_file once per model\",\n    \"for one model, give the customer its order_url; for several, use price_quote with items\",\n    \"show the price and use create_checkout after the customer accepts the terms\"\n  ],\n  \"no_file\": \"list_catalog and quote_catalog_item for ready-made parts (also at /catalog), or design_part / the AI designer at /design\",\n  \"contact\": \"orders@mandarin3d.com\"\n}"
-        }
-      ],
       "structuredContent": {
         "name": "Mandarin 3D",
         "url": "https://mandarin3d.com",

@@ -7,6 +7,95 @@
     "title": "pcb.dog PCB quoting and ordering",
     "version": "1.2.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_pcb_quote",
+      "optional": [
+        "layers",
+        "width_mm",
+        "height_mm",
+        "qty",
+        "thickness_mm",
+        "finish",
+        "mask",
+        "copper_oz",
+        "silk",
+        "min_hole"
+      ]
+    },
+    {
+      "name": "analyze_gerbers",
+      "optional": [
+        "file_url",
+        "file_id",
+        "file_base64"
+      ]
+    },
+    {
+      "name": "find_cost_reductions",
+      "optional": [
+        "layers",
+        "width_mm",
+        "height_mm",
+        "qty",
+        "thickness_mm",
+        "finish",
+        "mask",
+        "copper_oz",
+        "silk",
+        "min_hole",
+        "tier"
+      ]
+    },
+    {
+      "name": "get_capabilities"
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "file_id",
+        "ship_to",
+        "email"
+      ],
+      "optional": [
+        "tier",
+        "qty",
+        "thickness_mm",
+        "finish",
+        "mask",
+        "copper_oz",
+        "silk",
+        "min_hole",
+        "reference",
+        "idempotency_key"
+      ]
+    },
+    {
+      "name": "confirm_order",
+      "required": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "save_quote",
+      "required": [
+        "email"
+      ],
+      "optional": [
+        "tier",
+        "layers",
+        "width_mm",
+        "height_mm",
+        "qty",
+        "thickness_mm",
+        "finish",
+        "mask",
+        "copper_oz",
+        "silk",
+        "min_hole"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_pcb_quote",
@@ -515,12 +604,6 @@
   ],
   "capabilities": {
     "get_capabilities": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"ok\": true,\n  \"limits\": {\n    \"Layers\": \"2, 4, 6\",\n    \"Material\": \"FR-4, Tg 150\",\n    \"Board size\": \"10 × 10 mm – 400 × 500 mm\",\n    \"Thickness\": \"0.6 mm, 0.8 mm, 1.0 mm, 1.2 mm, 1.6 mm, 2.0 mm\",\n    \"Outer copper\": \"1 oz, 2 oz\",\n    \"Inner copper\": \"0.5 oz, 1 oz\",\n    \"Min. trace / space\": \"0.127 / 0.127 mm (5 mil)\",\n    \"Min. hole\": \"0.3 mm, 0.25 mm, 0.2 mm\",\n    \"Max. hole\": \"6.3 mm\",\n    \"Annular ring\": \"0.13 mm\",\n    \"Copper to board edge\": \"0.3 mm\",\n    \"Hole to hole\": \"0.5 mm\",\n    \"Silkscreen to mask\": \"0.15 mm; text stroke at least 0.15 mm\",\n    \"Aspect ratio\": \"10:1 (thickness / plated hole); above 8:1 needs fab confirmation\",\n    \"Vias\": \"Tented, untented, filled\",\n    \"Surface finish\": \"HASL (lead-free), HASL, ENIG\",\n    \"Solder mask\": \"Green, Blue, Red, Black, White, Yellow, Purple\",\n    \"Silkscreen\": \"White, Black\",\n    \"Quantity\": \"5 – 1000 (5, 10, 20, 30, 50, 100 presets)\",\n    \"Delivery format\": \"Single boards; customer panel (V-cuts or tabs in the file)\",\n    \"Castellated edges, gold fingers\": \"Optional; gold fingers require ENIG\",\n    \"Electrical test\": \"Every board, included\",\n    \"Impedance control\": \"Optional; reference stack-up below, confirmed after the order\",\n    \"Files\": \"Gerber RS-274X + Excellon in one .zip; KiCad, Altium and Eagle naming is recognised\"\n  },\n  \"reference_stackups\": [\n    {\n      \"title\": \"4 layers, 1.6 mm\",\n      \"layers\": [\n        \"L1 copper: 35 µm (1 oz)\",\n        \"Prepreg: 0.21 mm\",\n        \"L2 copper: 17.5 µm (0.5 oz)\",\n        \"Core: 1.065 mm\",\n        \"L3 copper: 17.5 µm (0.5 oz)\",\n        \"Prepreg: 0.21 mm\",\n        \"L4 copper: 35 µm (1 oz)\"\n      ]\n    },\n    {\n      \"title\": \"6 layers, 1.6 mm\",\n      \"layers\": [\n        \"L1 copper: 35 µm (1 oz)\",\n        \"Prepreg: 0.21 mm\",\n        \"L2 copper: 17.5 µm (0.5 oz)\",\n        \"Core: 0.40 mm\",\n        \"L3 copper: 17.5 µm (0.5 oz)\",\n        \"Prepreg: 0.21 mm\",\n        \"L4 copper: 17.5 µm (0.5 oz)\",\n        \"Core: 0.40 mm\",\n        \"L5 copper: 17.5 µm (0.5 oz)\",\n        \"Prepreg: 0.21 mm\",\n        \"L6 copper: 35 µm (1 oz)\"\n      ]\n    }\n  ],\n  \"rule_files\": {\n    \"kicad\": \"https://pcb.dog/api/rules/kicad\",\n    \"altium\": \"https://pcb.dog/api/rules/altium\"\n  },\n  \"quote_parameters\": {\n    \"layers\": [\n      2,\n      4,\n      6\n    ],\n    \"width_mm\": {\n      \"min\": 10,\n      \"max\": 400\n    },\n    \"height_mm\": {\n      \"min\": 10,\n      \"max\": 500\n    },\n    \"qty\": {\n      \"min\": 1,\n      \"max\": 1000\n    },\n    \"thickness_mm\": [\n      0.6,\n      0.8,\n      1,\n      1.2,\n      1.6,\n      2\n    ],\n    \"finish\": [\n      \"hasl_lf\",\n      \"hasl\",\n      \"enig\"\n    ],\n    \"mask\": [\n      \"green\",\n      \"blue\",\n      \"red\",\n      \"black\",\n      \"white\",\n      \"yellow\",\n      \"purple\"\n    ],\n    \"copper_oz\": [\n      1,\n      2\n    ],\n    \"silk\": [\n      \"white\",\n      \"black\"\n    ],\n    \"min_hole\": [\n      0.3,\n      0.25,\n      0.2\n    ],\n    \"tier\": [\n      \"economy\",\n      \"standard\",\n      \"express\"\n    ],\n    \"tier_layers\": {\n      \"economy\": [\n        2,\n        4,\n        6\n      ],\n      \"standard\": [\n        6\n      ],\n      \"express\": [\n        2,\n        4,\n        6\n      ]\n    }\n  },\n  \"docs\": \"https://pcb.dog/en/capabilities\"\n}"
-        }
-      ],
       "structuredContent": {
         "ok": true,
         "limits": {

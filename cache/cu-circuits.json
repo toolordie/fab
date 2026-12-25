@@ -7,6 +7,205 @@
     "title": "CU Circuits",
     "version": "0.1.0"
   },
+  "tool_summary": [
+    {
+      "name": "get_options",
+      "required": [
+        "service"
+      ],
+      "optional": [
+        "upload_id",
+        "selection"
+      ]
+    },
+    {
+      "name": "start_upload",
+      "required": [
+        "service",
+        "filename"
+      ],
+      "optional": [
+        "size_bytes"
+      ]
+    },
+    {
+      "name": "get_upload",
+      "required": [
+        "upload_id"
+      ],
+      "optional": [
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "rescale_upload",
+      "required": [
+        "upload_id",
+        "scale",
+        "reason"
+      ]
+    },
+    {
+      "name": "quote",
+      "required": [
+        "upload_id",
+        "selection",
+        "quantity"
+      ],
+      "optional": [
+        "size_choice",
+        "units_choice",
+        "currency",
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "view_basket"
+    },
+    {
+      "name": "add_to_basket",
+      "required": [
+        "quote_id"
+      ],
+      "optional": [
+        "quantity",
+        "notes",
+        "add_another",
+        "confirmations"
+      ]
+    },
+    {
+      "name": "update_basket_item",
+      "required": [
+        "line_id",
+        "quantity"
+      ]
+    },
+    {
+      "name": "remove_from_basket",
+      "required": [
+        "line_id"
+      ]
+    },
+    {
+      "name": "place_for_analysis",
+      "required": [
+        "upload_id",
+        "quantity",
+        "notes"
+      ],
+      "optional": [
+        "selection",
+        "size_choice",
+        "confirmations"
+      ]
+    },
+    {
+      "name": "list_addresses"
+    },
+    {
+      "name": "add_address",
+      "required": [
+        "label",
+        "line_1",
+        "city",
+        "country_code"
+      ],
+      "optional": [
+        "line_2",
+        "district",
+        "state",
+        "postal_code",
+        "set_default",
+        "confirm_geocode_differences"
+      ]
+    },
+    {
+      "name": "get_contact_details"
+    },
+    {
+      "name": "preview_order",
+      "required": [
+        "address_id",
+        "currency"
+      ],
+      "optional": [
+        "build_tier",
+        "discount_code"
+      ]
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "preview_id",
+        "expected_line_ids",
+        "expected_total",
+        "phone"
+      ],
+      "optional": [
+        "company",
+        "gstin",
+        "time_zone"
+      ]
+    },
+    {
+      "name": "create_analysis_order",
+      "required": [
+        "preview_id",
+        "expected_line_ids",
+        "phone"
+      ],
+      "optional": [
+        "company",
+        "gstin",
+        "time_zone"
+      ]
+    },
+    {
+      "name": "cancel_unpaid_order",
+      "required": [
+        "order_ref"
+      ]
+    },
+    {
+      "name": "get_payment_link",
+      "required": [
+        "order_ref"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "status_group",
+        "cursor",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_order",
+      "required": [
+        "order_ref"
+      ]
+    },
+    {
+      "name": "track_order",
+      "required": [
+        "order_ref"
+      ]
+    },
+    {
+      "name": "get_connection"
+    }
+  ],
   "tools": [
     {
       "name": "get_options",

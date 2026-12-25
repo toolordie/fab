@@ -9,6 +9,70 @@
     "version": "1.2.0",
     "websiteUrl": "https://harktech.co.uk"
   },
+  "tool_summary": [
+    {
+      "name": "search_models",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "page"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "model_link"
+      ],
+      "optional": [
+        "material",
+        "quantity"
+      ]
+    },
+    {
+      "name": "quote_my_file",
+      "required": [
+        "file_url"
+      ],
+      "optional": [
+        "material",
+        "quantity",
+        "lead_time"
+      ]
+    },
+    {
+      "name": "get_upload_page"
+    },
+    {
+      "name": "get_service_info"
+    },
+    {
+      "name": "search_repair_services",
+      "required": [
+        "device"
+      ],
+      "optional": [
+        "symptom"
+      ]
+    },
+    {
+      "name": "get_repair_service_info"
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "order_ref",
+        "email"
+      ]
+    },
+    {
+      "name": "get_repair_status",
+      "required": [
+        "booking_ref",
+        "email"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "search_models",

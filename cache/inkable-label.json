@@ -8,6 +8,29 @@
     "version": "1.2.0",
     "websiteUrl": "https://www.inkablelabel.com"
   },
+  "tool_summary": [
+    {
+      "name": "inkable_price",
+      "required": [
+        "request"
+      ]
+    },
+    {
+      "name": "inkable_options",
+      "optional": [
+        "product"
+      ]
+    },
+    {
+      "name": "submit_quote_request",
+      "required": [
+        "request"
+      ]
+    },
+    {
+      "name": "how_we_work"
+    }
+  ],
   "tools": [
     {
       "name": "inkable_price",
@@ -1277,12 +1300,6 @@
   ],
   "capabilities": {
     "inkable_options": {
-      "content": [
-        {
-          "text": "{\n  \"brand\": \"inkablelabel.com\",\n  \"version\": \"inkable-live-2026-12-24\",\n  \"as_of\": \"2026-12-24\",\n  \"notice\": \"Inkable Label Co. Prices are the website's own. The customer orders and pays on inkablelabel.com; our prepress team then emails a proof, and we print after the customer approves it. Typical production times by product are in how_we_work.\",\n  \"data\": {\n    \"products\": [\n      {\n        \"product\": \"roll_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-roll-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"sheet_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-sheet-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"label_printing\",\n        \"url\": \"https://www.inkablelabel.com/custom-label-printing/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"paper_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-paper-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"plastic_film_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-plastic-film-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"clear_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-clear-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"kraft_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-kraft-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"foil_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-foil-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"holographic_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-holographic-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"waterproof_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-waterproof-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"shampoo_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-shampoo-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"confectionery_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-confectionery-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"cannabis_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-cannabis-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"coffee_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-coffee-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"hot_sauce_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-hot-sauce-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"tea_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-tea-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"honey_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-honey-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"candle_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-candle-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"soap_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-soap-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"food_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-food-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"nutraceutical_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-nutraceutical-labels/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"embossed_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-embossed-labels/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"foil_stamped_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-foil-stamped-labels/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"tissue\",\n        \"url\": \"https://www.inkablelabel.com/custom-tissue-paper-printing/\",\n        \"priced_online\": true\n      },\n      {\n        \"product\": \"lotion_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-lotion-labels/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"lip_balm_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-lip-balm-labels/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"spot_uv_labels\",\n        \"url\": \"https://www.inkablelabel.com/custom-spot-uv-labels/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"cannabis_bags\",\n        \"url\": \"https://www.inkablelabel.com/custom-cannabis-bags/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"coffee_bags\",\n        \"url\": \"https://www.inkablelabel.com/custom-coffee-bags/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"pet_treat_bags\",\n        \"url\": \"https://www.inkablelabel.com/custom-pet-treat-bags/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"food_bags\",\n        \"url\": \"https://www.inkablelabel.com/custom-food-stand-up-pouches/\",\n        \"priced_online\": false\n      },\n      {\n        \"product\": \"packing_tape\",\n        \"url\": \"https://www.inkablelabel.com/custom-printed-packing-tape/\",\n        \"priced_online\": false\n      }\n    ],\n    \"quote_urls\": {\n      \"labels\": \"https://www.inkablelabel.com/custom-order/\",\n      \"tissue\": \"https://www.inkablelabel.com/custom-tissue-quote/\",\n      \"bags\": \"https://www.inkablelabel.com/custom-bag-quote/\"\n    }\n  }\n}",
-          "type": "text"
-        }
-      ],
       "isError": false,
       "structuredContent": {
         "brand": "inkablelabel.com",
@@ -1461,12 +1478,6 @@
       }
     },
     "how_we_work": {
-      "content": [
-        {
-          "text": "{\n  \"brand\": \"inkablelabel.com\",\n  \"version\": \"2026-12-20.36dc625b\",\n  \"as_of\": \"2026-12-20\",\n  \"notice\": \"Inkable Label Co. Prices are the website's own. The customer orders and pays on inkablelabel.com; our prepress team then emails a proof, and we print after the customer approves it. Typical production times by product are in how_we_work.\",\n  \"data\": {\n    \"brand\": {\n      \"name\": \"Inkable Label Co.\",\n      \"website\": \"https://www.inkablelabel.com\",\n      \"what_we_make\": \"Custom printed labels (roll and sheet), custom tissue paper and custom printed packing tape.\"\n    },\n    \"how_we_work\": {\n      \"ordering\": \"The customer orders and pays on inkablelabel.com; our prepress team then emails a proof, and we print after the customer approves it.\",\n      \"turnaround\": \"Typical production times, in working days after proof approval and payment: labels on sheets 3 to 7; labels on rolls 5 to 10 (plastic film and waterproof labels on rolls 5 to 12); embossed labels 4 to 9; foil and foil stamped labels 5 to 12; holographic labels 4 to 9; spot UV labels 4 to 10; tissue paper 4 to 12; packing tape 14 to 18; pouches and bags 10 to 15 with digital printing and 20 to 28 with gravure printing. Shipping is on top: 3 to 5 days, or 7 to 9 days for pouches and bags. These are typical times, not a promise.\",\n      \"shipping\": \"Free shipping to the US. Outside the US, ask us before ordering.\",\n      \"prices\": \"Card price, US dollars. PayPal adds a 3% surcharge at checkout.\",\n      \"online_pricing\": \"inkable_price gives the website's own price, worked out by inkablelabel.com when you ask, for every label and custom tissue paper product the website prices online. Anything else returns quote_required with the quote page.\"\n    },\n    \"also_makes\": \"Inkable Label also makes custom printed pouches and bags. Ask for them through our bag quote form at https://www.inkablelabel.com/custom-bag-quote/. For labels outside the online options, use our label quote form at https://www.inkablelabel.com/custom-order/.\",\n    \"quote_forms\": {\n      \"labels\": \"https://www.inkablelabel.com/custom-order/\",\n      \"tissue\": \"https://www.inkablelabel.com/custom-tissue-quote/\",\n      \"bags\": \"https://www.inkablelabel.com/custom-bag-quote/\"\n    },\n    \"contact\": {\n      \"email\": \"service@inkablelabel.com\"\n    }\n  }\n}",
-          "type": "text"
-        }
-      ],
       "isError": false,
       "structuredContent": {
         "brand": "inkablelabel.com",

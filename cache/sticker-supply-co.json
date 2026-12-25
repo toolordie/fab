@@ -17,6 +17,57 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "get_product_options"
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "fulfillment"
+      ]
+    },
+    {
+      "name": "upload_artwork",
+      "required": [
+        "image"
+      ],
+      "optional": [
+        "width_in",
+        "height_in"
+      ]
+    },
+    {
+      "name": "get_artwork_upload_link"
+    },
+    {
+      "name": "create_order",
+      "required": [
+        "customer",
+        "fulfillment",
+        "items"
+      ],
+      "optional": [
+        "shipping_address",
+        "notes"
+      ]
+    },
+    {
+      "name": "get_checkout_link",
+      "required": [
+        "tracking"
+      ]
+    },
+    {
+      "name": "get_order_status",
+      "required": [
+        "tracking"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_product_options",

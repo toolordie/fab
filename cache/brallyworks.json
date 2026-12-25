@@ -18,6 +18,73 @@
       }
     ]
   },
+  "tool_summary": [
+    {
+      "name": "get_service_info"
+    },
+    {
+      "name": "get_design_guidelines",
+      "optional": [
+        "process"
+      ]
+    },
+    {
+      "name": "create_upload_url",
+      "required": [
+        "filename",
+        "size_bytes"
+      ]
+    },
+    {
+      "name": "check_printability",
+      "optional": [
+        "openscad_source",
+        "model_file",
+        "upload_id",
+        "file_url",
+        "file_base64",
+        "filename",
+        "units",
+        "material"
+      ]
+    },
+    {
+      "name": "quote_print",
+      "optional": [
+        "openscad_source",
+        "model_file",
+        "upload_id",
+        "file_url",
+        "file_base64",
+        "filename",
+        "units",
+        "material",
+        "color",
+        "settings"
+      ]
+    },
+    {
+      "name": "get_quote_status",
+      "required": [
+        "quote_ref"
+      ]
+    },
+    {
+      "name": "request_design_help",
+      "required": [
+        "description",
+        "email",
+        "user_confirmed"
+      ],
+      "optional": [
+        "dimensions",
+        "quantity",
+        "material",
+        "deadline",
+        "photo_urls"
+      ]
+    }
+  ],
   "tools": [
     {
       "name": "get_service_info",
