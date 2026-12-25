@@ -64,6 +64,8 @@
         "projectId",
         "projectAccessToken",
         "partId",
+        "needBy",
+        "leaveOutDirect",
         "notes"
       ]
     },
@@ -78,7 +80,7 @@
   "tools": [
     {
       "name": "quote_project",
-      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns comparison.mix and comparison.byShop totals including known shipping. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Show each private buy.url and buy.instructions with the total and checks; keep projectAccessToken private.",
+      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns comparison.mix, comparison.orderable (what PartPacket can order in one go) and comparison.byShop totals including known and estimated shipping. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Show each private buy.url and buy.instructions with the total and checks; keep projectAccessToken private.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -128,7 +130,7 @@
           },
           "manifest": {
             "type": "object",
-            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"cnc\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
+            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A sheet-metal STEP needs its kind. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
           },
           "test": {
             "type": "boolean",
@@ -219,7 +221,7 @@
     },
     {
       "name": "request_order_review",
-      "description": "Ask PartPacket to email a full price and a Stripe payment link within one working day. Get explicit permission to share the person's email, country, postcode and optional note first. Shop price plus shipping and card fee, no markup. This only asks for the price: nothing is ordered or paid yet. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (lowest price including known shipping per priced part, or pass shopId from comparison.byShop for a complete supplier). NextPCB boards are left out and named in buyDirect; give the person their buy links. For one project option also send partId + quoteId.",
+      "description": "Ask PartPacket to email one full delivered price and a Stripe payment link within one working day. Get explicit permission to share the person's email, country, postcode, optional deadline and optional note first. Shop price plus shipping and card fee, no markup. This only asks for the price: nothing is ordered or paid yet. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (every part in comparison.orderable, or pass shopId from comparison.byShop for a complete supplier). We never order from NextPCB: boards come from OSH Park, and a board only NextPCB priced is left out and named in buyDirect, so give the person its buy link. Pass leaveOutDirect=true only if they'd rather buy the mix's NextPCB boards themselves. For one project option also send partId + quoteId.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -253,6 +255,13 @@
           },
           "postcode": {
             "type": "string"
+          },
+          "needBy": {
+            "type": "string",
+            "description": "Date they need it by, like 2027-01-31"
+          },
+          "leaveOutDirect": {
+            "type": "boolean"
           },
           "notes": {
             "type": "string",
