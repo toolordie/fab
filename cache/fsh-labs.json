@@ -1517,13 +1517,8 @@
           "min": 7,
           "max": 10
         },
-        "holiday_notice": "Orders placed now will be ready after Christmas.",
-        "holiday": {
-          "name": "Christmas",
-          "date": "2026-12-25",
-          "order_by": "2026-12-07",
-          "in_time": false
-        },
+        "holiday_notice": null,
+        "holiday": null,
         "fulfilment": {
           "ship": "UPS Ground anywhere in the US, priced by weight to your ZIP and shown in your total before you pay",
           "pickup": "Free pickup at a meeting spot in metro Atlanta; the shop is not open to visitors",
