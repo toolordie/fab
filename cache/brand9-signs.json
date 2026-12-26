@@ -5,7 +5,7 @@
   "server_info": {
     "name": "brand9-signs-shop",
     "title": "Brand 9 Signs Shop",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "websiteUrl": "https://brand9signs.com/shop/"
   },
   "tool_summary": [
@@ -35,7 +35,8 @@
         "quantity",
         "options",
         "setup",
-        "zip"
+        "zip",
+        "country"
       ]
     },
     {
@@ -49,7 +50,8 @@
         "quantity",
         "options",
         "setup",
-        "zip"
+        "zip",
+        "country"
       ]
     },
     {
@@ -63,7 +65,20 @@
         "quantity",
         "options",
         "setup",
-        "zip"
+        "zip",
+        "country"
+      ]
+    },
+    {
+      "name": "print_size_check",
+      "required": [
+        "width_px",
+        "height_px"
+      ],
+      "optional": [
+        "product",
+        "width_in",
+        "height_in"
       ]
     },
     {
@@ -118,6 +133,7 @@
         "phone",
         "artwork_url",
         "design_id",
+        "country",
         "notes"
       ]
     },
@@ -184,7 +200,7 @@
     },
     {
       "name": "get_price",
-      "description": "Returns the exact price of one setup from the brand9signs.com price engine (the same engine the product page, cart and checkout use): price.text (the price as a complete sentence), line_cents (the product), ship_cents (shipping, null when it depends on a ZIP not given), total_cents, each_cents, price_card_url (opens the product page showing exactly this price) and designer_url (opens the designer at this setup). If the setup is not sold, ok is false with the reason and, when there is one, the nearest setup that is sold, with its own price. Prices are fixed and paid at checkout on brand9signs.com.",
+      "description": "Returns the exact price of one setup from the brand9signs.com price engine (the same engine the product page, cart and checkout use): price.text (the price as a complete sentence), line_cents (the product), ship_cents (shipping, null when it depends on a ZIP not given), total_cents, each_cents, price_card_url (opens the product page showing exactly this price) and designer_url (opens the designer at this setup). If the setup is not sold, ok is false with the reason and, when there is one, the nearest setup that is sold, with its own price. Prices are fixed and paid at checkout on brand9signs.com. With country (outside the US), delivery_to gives the price delivered to that country, duties and taxes paid by Brand 9 (international ordering opens January 1, 2027; Canada ships today).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -238,6 +254,11 @@
             "type": "string",
             "pattern": "^[0-9]{5}$",
             "description": "US ship-to ZIP code. Include it for display products, A-frames and house signs, whose shipping depends on the destination; without it their total excludes shipping."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
           }
         },
         "additionalProperties": false
@@ -299,6 +320,11 @@
             "type": "string",
             "pattern": "^[0-9]{5}$",
             "description": "US ship-to ZIP code. Include it for display products, A-frames and house signs, whose shipping depends on the destination; without it their total excludes shipping."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
           }
         },
         "additionalProperties": false
@@ -360,8 +386,56 @@
             "type": "string",
             "pattern": "^[0-9]{5}$",
             "description": "US ship-to ZIP code. Include it for display products, A-frames and house signs, whose shipping depends on the destination; without it their total excludes shipping."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
           }
         },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "print_size_check",
+      "description": "For a customer's own picture or design (for example one made in ChatGPT, often 1024 x 1024, 1024 x 1536 or 1536 x 1024 pixels): the largest sizes it prints at for a product, from the same artwork grading the Brand 9 designer and order check use. Returns sizes_in.great (sharp up close), sizes_in.good (prints clean: the size to recommend) and sizes_in.soft (the largest before it prints visibly soft), in inches; with width_in and height_in, also the grade at that exact size. Vector files (PDF, SVG, EPS, AI) print sharp at any size. Brand 9's designers still check every file for bleed, holes and sharp print before production.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "width_px": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 30000,
+            "description": "Picture width in pixels."
+          },
+          "height_px": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 30000,
+            "description": "Picture height in pixels."
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The product family (e.g. \"aluminum-signs\", \"stickers\", \"vinyl-banners\") or its page_url. Default: a rigid sign read from a few feet away."
+          },
+          "width_in": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1200,
+            "description": "Optional: the print width in inches to grade."
+          },
+          "height_in": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1200,
+            "description": "Optional: the print height in inches to grade."
+          }
+        },
+        "required": [
+          "width_px",
+          "height_px"
+        ],
         "additionalProperties": false
       }
     },
@@ -519,7 +593,7 @@
     },
     {
       "name": "create_order",
-      "description": "WRITE. Creates an order for one printed product (yard signs, banners, aluminum, ACM, PVC, foam board, acrylic and other print products from get_price) with the customer's artwork, ship-to address and email. Nothing is charged: the order is saved unpaid and the result shows the seller, the full price from the price engine (product, shipping, total, and that sales tax applies where required), delivery time and terms (all sales final). Show these to the customer, then call checkout_order to pay. Brand 9 builds the print file from the artwork link before production. Takes the same product, sku, width_in, height_in, quantity and options as get_price.",
+      "description": "WRITE. Creates an order for one printed product (yard signs, banners, aluminum, ACM, PVC, foam board, acrylic and other print products from get_price) with the customer's artwork, ship-to address and email. Nothing is charged: the order is saved unpaid and the result shows the seller, the full price from the price engine (product, shipping, total, and that sales tax applies where required), delivery time and terms (all sales final). Show these to the customer, then call checkout_order to pay. Brand 9 builds the print file from the artwork link before production. Takes the same product, sku, width_in, height_in, quantity and options as get_price. Ship-to outside the US: ship_to.country (Canada today; the other international destinations from January 1, 2027, delivered with import duties and taxes paid by Brand 9).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -599,20 +673,29 @@
               },
               "state": {
                 "type": "string",
-                "maxLength": 2,
-                "description": "2-letter US state."
+                "maxLength": 35,
+                "description": "2-letter US state or Canadian province; outside the US and Canada the region or county, if any."
               },
               "zip": {
                 "type": "string",
-                "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+                "maxLength": 10,
+                "description": "US ZIP code (5 digits), Canadian postal code, or the postal code of the country."
+              },
+              "country": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "2-letter country code; default US. Canada ships today; the other international destinations open January 1, 2027 (get_price with country lists the delivered price)."
+              },
+              "tax_id": {
+                "type": "string",
+                "maxLength": 30,
+                "description": "Brazil: the buyer's CPF or CNPJ; Argentina: CUIL or CUIT (CDI if neither); Chile: RUT. Customs needs it; not used for other countries."
               }
             },
             "required": [
               "name",
               "line1",
-              "city",
-              "state",
-              "zip"
+              "city"
             ],
             "additionalProperties": false
           },
@@ -625,6 +708,11 @@
             "type": "string",
             "maxLength": 40,
             "description": "Instead of artwork_url: the design_id from create_text_design."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Same as ship_to.country (2-letter code); default US."
           },
           "notes": {
             "type": "string",

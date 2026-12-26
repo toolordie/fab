@@ -208,7 +208,7 @@ When invoked (`/fab`), your agent will:
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
-| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Online (10 tools) | `https://brand9signs.com/shop/mcp/` |
+| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Online (11 tools) | `https://brand9signs.com/shop/mcp/` |
 | [Smartpress](https://smartpress.com) | `smartpress` | `direct` | `cart-url` | `commercial-print`, `signage-banners`, `packaging-sleeves` | `tiered` | US / US | US | Online (31 tools) | `https://mcp.smartpress.com/mcp` |
 | [VistaPrint](https://www.vistaprint.com) | `vistaprint` | `direct` | `cart-url` | `commercial-print`, `stickers-labels`, `signage-banners` | `tiered` | IE / ? | GLOBAL | Online (21 tools) | `https://claude.mcp-pod.es.vpsvc.com/mcp` |
 <!-- SHOPS_TABLE:END -->
