@@ -674,7 +674,7 @@
           "country": {
             "type": "string",
             "default": "US",
-            "description": "2 letter ISO code of the delivery address. Postage is part of the total: in the US it goes by the order's weight and shipping_speed (Standard is $7 up to 500 g, $10 up to 2 kg and $25 up to 5 kg, then $3 for each kg or part over 5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $15, $25 or $50, then $6 for each kg or part over 5 kg, 2 to 3 business days; Overnight is $50, $80 or $100, then $12 for each kg or part over 5 kg, 1 to 2 business days), and abroad it is $30 up to 2 kg, then $10 for each kg or part over 2 kg, free from $500 of items up to 2 kg. So a quote is only valid for the country it was priced for. CA is a Canada order: priced and charged in Canadian dollars, standard shipping C$13.00 anywhere in Canada, one colour, up to 20 copies, and tpu (TPU 95A) is its only TPU: tpu-85a and tpu-75a are refused. Defaults to US; create_print_order refuses an address in any other country against a US quote."
+            "description": "2 letter ISO code of the delivery address. Postage is part of the total: in the US it goes by the order's weight and shipping_speed (Standard is $9 up to 500 g, $18 up to 1 kg and $25 up to 1.5 kg, then $7 for each 500 g or part over 1.5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $17, $34 or $49, then $15 for each 500 g or part over 1.5 kg, 2 to 3 business days; Overnight is $50, $100 or $150, then $50 for each 500 g or part over 1.5 kg, 1 to 2 business days), and abroad it is $30 up to 2 kg, then $10 for each kg or part over 2 kg, free from $500 of items up to 2 kg. So a quote is only valid for the country it was priced for. CA is a Canada order: priced and charged in Canadian dollars, standard shipping C$13.00 anywhere in Canada, one colour, up to 20 copies, and tpu (TPU 95A) is its only TPU: tpu-85a and tpu-75a are refused. Defaults to US; create_print_order refuses an address in any other country against a US quote."
           }
         },
         "required": [
@@ -1742,7 +1742,7 @@
       "content": [
         {
           "type": "text",
-          "text": "X3D Studios prints 5 stock materials, TPU in three hardnesses (ids tpu, tpu-85a, tpu-75a), priced all-in per gram (filament and machine time together): PLA $0.12/g, PETG $0.13/g, ABS $0.15/g, ASA $0.15/g, TPU 95A $0.25/g, TPU 85A $0.35/g, TPU 75A $0.50/g. Each plastic is kept in its own colours: PLA in White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG in White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS in White, Black, Red and Desert Sand CF; ASA in White, Black, Silver, Red, Yellow and Teal Green; TPU 95A in White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A in White and Black. Any other colour prints at the material's own rate, and a filament you name for us to buy in is $0.25/g; either adds $20 once for the spool we buy. A print in several colours costs more per gram: +$0.03/g at two colours, +$0.02/g for the third and the fourth and +$0.03/g for each colour from the fifth (PLA $0.15, $0.17 and $0.19 for two, three and four, $0.31 at eight). Layer height and nozzle multiply the rate together: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x. Quantity discounts: 5% from 5, 10% from 10. Minimum $1.00 per part. US postage goes by the order's weight (the items' own grams, every copy): Standard is $7 up to 500 g, $10 up to 2 kg and $25 up to 5 kg, then $3 for each kg or part over 5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $15, $25 or $50, then $6 for each kg or part over 5 kg, 2 to 3 business days; Overnight is $50, $80 or $100, then $12 for each kg or part over 5 kg, 1 to 2 business days; international is $30.00 to 23 countries. On the website a custom print ships in 4 to 5 business days, or 1 to 2 with Priority print ($15, or 10% of the items when that is more, at checkout; offered on orders that need up to 44 hours of printing in all); get_lead_time adds how busy the printers are now. The largest plate in the fleet is 340×320×340mm. quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours. The website's cart, and quote_cart, have rules of their own that quote_print and estimate_price do not: An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both. 5% off everything in your cart until December 31, on top of any other discount. These rates with estimate_price give an arithmetic estimate without an account; a measured quote of a real file, and anything orderable, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print."
+          "text": "X3D Studios prints 5 stock materials, TPU in three hardnesses (ids tpu, tpu-85a, tpu-75a), priced all-in per gram (filament and machine time together): PLA $0.12/g, PETG $0.13/g, ABS $0.15/g, ASA $0.15/g, TPU 95A $0.25/g, TPU 85A $0.35/g, TPU 75A $0.50/g. Each plastic is kept in its own colours: PLA in White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG in White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS in White, Black, Red and Desert Sand CF; ASA in White, Black, Silver, Red, Yellow and Teal Green; TPU 95A in White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A in White and Black. Any other colour prints at the material's own rate, and a filament you name for us to buy in is $0.25/g; either adds $20 once for the spool we buy. A print in several colours costs more per gram: +$0.03/g at two colours, +$0.02/g for the third and the fourth and +$0.03/g for each colour from the fifth (PLA $0.15, $0.17 and $0.19 for two, three and four, $0.31 at eight). Layer height and nozzle multiply the rate together: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x. Quantity discounts: 5% from 5, 10% from 10. Minimum $1.00 per part. US postage goes by the order's weight (the items' own grams, every copy): Standard is $9 up to 500 g, $18 up to 1 kg and $25 up to 1.5 kg, then $7 for each 500 g or part over 1.5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $17, $34 or $49, then $15 for each 500 g or part over 1.5 kg, 2 to 3 business days; Overnight is $50, $100 or $150, then $50 for each 500 g or part over 1.5 kg, 1 to 2 business days; international is $30.00 to 23 countries. On the website a custom print ships in 4 to 5 business days, or 1 to 2 with Priority print ($15, or 10% of the items when that is more, at checkout; offered on orders that need up to 44 hours of printing in all); get_lead_time adds how busy the printers are now. The largest plate in the fleet is 340×320×340mm. quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours. The website's cart, and quote_cart, have rules of their own that quote_print and estimate_price do not: An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both. 5% off everything in your cart until December 31, on top of any other discount. These rates with estimate_price give an arithmetic estimate without an account; a measured quote of a real file, and anything orderable, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print."
         }
       ],
       "structuredContent": {
@@ -2299,21 +2299,25 @@
             {
               "speed": "standard",
               "label": "Standard",
-              "rate": 7,
+              "rate": 9,
               "ratesByWeight": [
                 {
                   "upToGrams": 500,
-                  "rate": 7
+                  "rate": 9
                 },
                 {
-                  "upToGrams": 2000,
-                  "rate": 10
+                  "upToGrams": 1000,
+                  "rate": 18
                 },
                 {
-                  "upToGrams": null,
+                  "upToGrams": 1500,
                   "rate": 25
                 }
               ],
+              "afterThat": {
+                "everyGrams": 500,
+                "add": 7
+              },
               "transitBusinessDays": "4 to 5 business days",
               "freeOver": 150,
               "freeUpToGrams": 2000
@@ -2321,21 +2325,25 @@
             {
               "speed": "express",
               "label": "Express",
-              "rate": 15,
+              "rate": 17,
               "ratesByWeight": [
                 {
                   "upToGrams": 500,
-                  "rate": 15
+                  "rate": 17
                 },
                 {
-                  "upToGrams": 2000,
-                  "rate": 25
+                  "upToGrams": 1000,
+                  "rate": 34
                 },
                 {
-                  "upToGrams": null,
-                  "rate": 50
+                  "upToGrams": 1500,
+                  "rate": 49
                 }
               ],
+              "afterThat": {
+                "everyGrams": 500,
+                "add": 15
+              },
               "transitBusinessDays": "2 to 3 business days",
               "freeOver": null,
               "freeUpToGrams": null
@@ -2350,14 +2358,18 @@
                   "rate": 50
                 },
                 {
-                  "upToGrams": 2000,
-                  "rate": 80
+                  "upToGrams": 1000,
+                  "rate": 100
                 },
                 {
-                  "upToGrams": null,
-                  "rate": 100
+                  "upToGrams": 1500,
+                  "rate": 150
                 }
               ],
+              "afterThat": {
+                "everyGrams": 500,
+                "add": 50
+              },
               "transitBusinessDays": "1 to 2 business days",
               "freeOver": null,
               "freeUpToGrams": null
