@@ -1,0 +1,1027 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "assista-cnc",
+  "url": "https://assistacnc.com/mcp",
+  "server_info": {
+    "name": "assista-cnc-3d-printing-quotes",
+    "title": "Assista CNC: instant 3D printing quotes",
+    "version": "1.5.0",
+    "websiteUrl": "https://assistacnc.com/3d-printing/ai-agents",
+    "icons": [
+      {
+        "src": "https://assistacnc.com/favicon.png",
+        "mimeType": "image/png"
+      }
+    ]
+  },
+  "tool_summary": [
+    {
+      "name": "get_catalog"
+    },
+    {
+      "name": "check_stock",
+      "optional": [
+        "material",
+        "quotable_only"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "material"
+      ],
+      "optional": [
+        "process",
+        "file_url",
+        "file_base64",
+        "file_name",
+        "dimensions_mm",
+        "colours",
+        "infill",
+        "finish",
+        "complexity",
+        "tolerance",
+        "quantity",
+        "rush",
+        "fulfillment",
+        "ship_speed",
+        "ship_to_zip",
+        "client_reference"
+      ]
+    },
+    {
+      "name": "get_quote_status",
+      "required": [
+        "quote_id"
+      ]
+    },
+    {
+      "name": "request_price_match",
+      "required": [
+        "quote_id",
+        "competitor",
+        "price_usd",
+        "shipping_included",
+        "tax_included",
+        "material",
+        "quantity",
+        "lead_time_days"
+      ],
+      "optional": [
+        "shipping_usd",
+        "tax_usd",
+        "process",
+        "proof_url",
+        "proof_pdf_base64"
+      ]
+    },
+    {
+      "name": "get_checkout_link",
+      "required": [
+        "quote_id"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_catalog",
+      "description": "Get Assista CNC's custom 3D printing catalog: the 11 FDM materials (PLA, PETG, ASA, ABS, TPU, Nylon, glass-filled Nylon, PC-ABS, PPA-CF, PPS-CF, PEEK) with their properties and minimum price per part, finishes (layer heights), infill, build volume (340 x 320 x 340 mm), pricing rules, lead times, US shipping and the 5 % price-match offer; and the CNC machining options (metals and plastics, complexity, tolerances). Free, no account or API key. Use it to choose material, infill and finish ids before get_quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_stock",
+      "description": "List the colours Assista CNC can 3D print each material in, with status in_stock, low, special_order (adds restock_days) or out. Call it to pick valid colour names for get_quote. No account needed. Quantities are not published.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "enum": [
+              "petg",
+              "pla",
+              "asa",
+              "ppscf",
+              "ppacf",
+              "peek",
+              "tpu",
+              "abs",
+              "nylon",
+              "nylongf",
+              "pc"
+            ],
+            "description": "Only this material (id from get_catalog), e.g. \"petg\"."
+          },
+          "quotable_only": {
+            "type": "boolean",
+            "description": "Only colours that can be quoted now (not out of stock). Default false."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Get an instant, firm price for a custom 3D-printed part from Assista CNC (US print shop, ships across the USA). Use it whenever a task needs a 3D printing quote, the price or lead time of a custom or replacement plastic part, a prototype or a small production run. No account, sign-up or API key. Send the model as file_url (public https link) or file_base64 (STL or 3MF up to 50 MB, or STEP up to about 1.5 MB), with material and colours. Returns quote_id, the price (parts, sales tax, shipping, total in USD), lead time and warnings; the quote is firm for 14 days. Without a model, send dimensions_mm for an estimate (no checkout). Then use get_checkout_link so your human can pay. For CNC machined metal or plastic parts set process \"cnc\": the answer is an estimate, and get_checkout_link then asks us to confirm the price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "process": {
+            "type": "string",
+            "enum": [
+              "fdm",
+              "cnc"
+            ],
+            "description": "fdm = 3D printing (default), cnc = CNC machining (an estimate a person confirms)."
+          },
+          "file_url": {
+            "type": "string",
+            "description": "Public https URL of the STL, 3MF or STEP model (no IPs or local hosts). Downloaded within 20 s."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The STL, 3MF or STEP file as base64 (a data: prefix is fine). Use with file_name."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "Name of the base64 file, e.g. \"bracket.stl\" (the extension tells the file type)."
+          },
+          "dimensions_mm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3000
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "No model yet: [x, y, z] in mm for an estimate (priced as a solid block; real parts usually cost less)."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "petg",
+              "pla",
+              "asa",
+              "ppscf",
+              "ppacf",
+              "peek",
+              "tpu",
+              "abs",
+              "nylon",
+              "nylongf",
+              "pc",
+              "alu6061",
+              "alu7075",
+              "steel",
+              "ss304",
+              "brass",
+              "delrin",
+              "hdpe"
+            ],
+            "description": "Material id from get_catalog. 3D printing: petg, pla, asa, ppscf, ppacf, peek, tpu, abs, nylon, nylongf, pc, e.g. \"petg\" (tough default) or \"pla\" (most colours). CNC: alu6061, alu7075, steel, ss304, brass, delrin, hdpe, peek."
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Needed for 3D printing: one or more colour names for that material, from check_stock, e.g. [\"Black\"]. More than one colour costs more."
+          },
+          "infill": {
+            "type": "string",
+            "enum": [
+              "light",
+              "standard",
+              "strong",
+              "solid",
+              "full"
+            ],
+            "description": "How solid inside. Default \"standard\" (about 15 %)."
+          },
+          "finish": {
+            "type": "string",
+            "enum": [
+              "ultra",
+              "standard",
+              "quick",
+              "draft",
+              "asmilled",
+              "deburr"
+            ],
+            "description": "3D printing, layer height: ultra 0.1 mm, standard 0.2 mm (default), quick 0.3 mm, draft 0.4 mm. CNC: asmilled or deburr (default)."
+          },
+          "complexity": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "moderate",
+              "complex",
+              "veryhigh"
+            ],
+            "description": "CNC only. simple: plates, blocks; moderate (default); complex: many features; veryhigh: thin walls, deep pockets."
+          },
+          "tolerance": {
+            "type": "string",
+            "enum": [
+              "std",
+              "tight",
+              "precision"
+            ],
+            "description": "CNC only. std 0.05 mm (default), tight 0.02 mm, precision 0.01 mm."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Copies of the part. Default 1. Quantity discounts apply."
+          },
+          "rush": {
+            "type": "boolean",
+            "description": "Rush production (3D printing x1.4, CNC x1.5). Default false."
+          },
+          "fulfillment": {
+            "type": "string",
+            "enum": [
+              "ship",
+              "pickup",
+              "local_delivery"
+            ],
+            "description": "Default \"ship\" (USA). pickup / local_delivery: Apple Valley, CA area."
+          },
+          "ship_speed": {
+            "type": "string",
+            "enum": [
+              "economy",
+              "priority",
+              "express"
+            ],
+            "description": "For ship. Default \"economy\"."
+          },
+          "ship_to_zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "description": "5-digit US ZIP code (needed for local_delivery)."
+          },
+          "client_reference": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Your own reference (PO, job name), echoed back."
+          }
+        },
+        "required": [
+          "material"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote_status",
+      "description": "Read an Assista CNC quote back by quote_id: price, lead time and status (open, checkout_started, paid, expired); for CNC also whether the price is confirmed. Use it to see whether your human has paid. No account needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "The quote_id that get_quote returned (a UUID).",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "request_price_match",
+      "description": "Send Assista CNC a cheaper quote from another shop for the same 3D-printed part and we beat it by 5 % (every material except PEEK). Needs a firm quote_id from get_quote. We compare delivered totals (parts + shipping + tax), like for like: same material family, same or larger quantity, lead time no faster than ours. With proof_url, a page that shows their price, the matched price is given at once, subject to a check, and get_checkout_link then charges it; it holds for 7 days. With a PDF, or without proof, a person answers within 1 business day (read it with get_quote_status). One match per quote. Only send real quotes your human or you received.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "The quote_id that get_quote returned (a UUID).",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+          },
+          "competitor": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Company that made the other quote."
+          },
+          "price_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Their price in US dollars for the whole quantity, not per part."
+          },
+          "shipping_included": {
+            "type": "boolean",
+            "description": "Does price_usd include shipping?"
+          },
+          "shipping_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "What they charge for shipping (0 if free). Required when shipping_included is false."
+          },
+          "tax_included": {
+            "type": "boolean",
+            "description": "Does price_usd include sales tax?"
+          },
+          "tax_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Their sales tax, if stated separately. Left out: both prices are compared before tax."
+          },
+          "material": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Material of the other quote, e.g. \"PETG\"."
+          },
+          "process": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Their process if stated, e.g. \"FDM\", \"SLS\"."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many parts their price covers."
+          },
+          "lead_time_days": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 365,
+            "description": "Days until their parts ship (production, without transit)."
+          },
+          "proof_url": {
+            "type": "string",
+            "description": "Public https link to a page that opens without a login and shows their price. Gives the matched price at once."
+          },
+          "proof_pdf_base64": {
+            "type": "string",
+            "description": "The other quote as a PDF, base64, up to 10 MB. A person reads it and answers within 1 business day."
+          }
+        },
+        "required": [
+          "quote_id",
+          "competitor",
+          "price_usd",
+          "shipping_included",
+          "tax_included",
+          "material",
+          "quantity",
+          "lead_time_days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_checkout_link",
+      "description": "Get the secure Stripe checkout link for an open Assista CNC quote (from get_quote with a model file). Give the checkout_url to your human: they enter shipping and payment there. Never pay on your own. The same link is returned while it is open. Estimates from dimensions and expired or paid quotes have no link. For a CNC quote with a model file this first asks a person to confirm the price (status in_review, within 1 business day); call it again once get_quote_status shows the quote as firm.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "The quote_id that get_quote returned (a UUID).",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {
+    "get_catalog": {
+      "structuredContent": {
+        "api_version": "1",
+        "business": {
+          "name": "Assista CNC",
+          "location": "Apple Valley, California, USA",
+          "website": "https://assistacnc.com",
+          "email": "elijah@assistacnc.com",
+          "phone": "+1-760-907-8615",
+          "customers": "Businesses and individuals. Business and repeat orders welcome."
+        },
+        "endpoints": {
+          "catalog": "https://assistacnc.com/api/v1/catalog",
+          "stock": "https://assistacnc.com/api/v1/stock",
+          "openapi": "https://assistacnc.com/openapi.json",
+          "instant_quote_page": "https://assistacnc.com/quote",
+          "quotes": "https://assistacnc.com/api/v1/quotes",
+          "quotes_note": "POST a model (STL, 3MF or STEP) with material and colours for a firm quote and a checkout link. See openapi.",
+          "price_match": "https://assistacnc.com/api/v1/quotes/{id}/price-match"
+        },
+        "processes": [
+          {
+            "id": "fdm",
+            "name": "FDM 3D printing",
+            "build_volume_mm": {
+              "x": 340,
+              "y": 320,
+              "z": 340
+            },
+            "accepted_files": [
+              "stl",
+              "3mf",
+              "step",
+              "stp"
+            ],
+            "note": "Parts larger than the build volume can be split; ask for a manual quote."
+          },
+          {
+            "id": "cnc",
+            "name": "CNC machining",
+            "max_part_mm": {
+              "x": 400,
+              "y": 400,
+              "z": 110
+            },
+            "accepted_files": [
+              "step",
+              "stp",
+              "stl",
+              "3mf"
+            ],
+            "note": "POST /api/v1/quotes with process \"cnc\" gives an instant estimate; a person confirms the price before anyone pays. Options: see cnc below."
+          }
+        ],
+        "materials": [
+          {
+            "id": "petg",
+            "label": "PETG",
+            "summary": "Tough, food-safe, slight flex. Good for containers.",
+            "description": "Our default all-rounder for functional and durable parts — tough, food-safe, and shrugs off the moisture, heat, and chemicals that soften PLA. Flexes under load instead of cracking, with a clean, glossy finish. Best for containers, brackets, enclosures, and parts that take a real beating.",
+            "popular": true,
+            "properties": {
+              "glass_transition_c": 80,
+              "melting_c": null,
+              "heat_deflection_c": 68,
+              "flexural_modulus_mpa": 1900,
+              "tensile_strength_mpa": 50,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 8.99,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=petg"
+          },
+          {
+            "id": "pla",
+            "label": "PLA Plus",
+            "summary": "Strong, ductile, cost-effective. Widest color range for crisp, colorful, aesthetic prints.",
+            "description": "Our default all-rounder for aesthetic and colorful prints — strong, ductile, affordable, and offered in the widest range of colors. Prints crisp detail and holds tight tolerances. Softens in sustained heat or direct sun (~60°C), so keep it indoors. Best for display pieces, prototypes, toys, and everyday parts.",
+            "popular": true,
+            "properties": {
+              "glass_transition_c": 60,
+              "melting_c": null,
+              "heat_deflection_c": 55,
+              "flexural_modulus_mpa": 2400,
+              "tensile_strength_mpa": 50,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 4.6,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=pla"
+          },
+          {
+            "id": "asa",
+            "label": "ASA",
+            "summary": "Weatherproof, UV-resistant, high-temp. For outdoor parts.",
+            "description": "Built for the outdoors — shrugs off UV, rain, and heat without yellowing or turning brittle. Slightly flexible and impact-tough. The go-to for signage, automotive trim, and enclosures that live outside. Premium material.",
+            "popular": true,
+            "properties": {
+              "glass_transition_c": 98,
+              "melting_c": null,
+              "heat_deflection_c": 103,
+              "flexural_modulus_mpa": 2000,
+              "tensile_strength_mpa": 42,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 10,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=asa"
+          },
+          {
+            "id": "ppscf",
+            "label": "PPS-CF",
+            "summary": "Carbon-fiber PPS — extreme heat & chemical resistance. Under-hood, industrial.",
+            "description": "Carbon-fiber reinforced PPS — a high-performance engineering polymer built for brutal environments. Shrugs off continuous high heat, aggressive chemicals, and fuels while staying stiff and dimensionally stable. Inherently flame-retardant. For under-hood automotive, industrial, and chemical-exposed end-use parts. Matte black finish.",
+            "popular": true,
+            "properties": {
+              "glass_transition_c": null,
+              "melting_c": 280,
+              "heat_deflection_c": 230,
+              "flexural_modulus_mpa": 17000,
+              "tensile_strength_mpa": 110,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 30,
+            "custom_colour_requests": false,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=ppscf"
+          },
+          {
+            "id": "ppacf",
+            "label": "PPA-CF",
+            "summary": "Carbon-fiber engineering polymer. Stiff, light, premium.",
+            "description": "Carbon-fiber reinforced engineering polymer — extremely stiff, dimensionally stable, and light. Handles high heat and heavy load. Our top-tier pick for jigs, drone frames, and functional end-use parts. Matte black finish.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": 85,
+              "melting_c": null,
+              "heat_deflection_c": 225,
+              "flexural_modulus_mpa": 9800,
+              "tensile_strength_mpa": 165,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 30,
+            "custom_colour_requests": false,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=ppacf"
+          },
+          {
+            "id": "peek",
+            "label": "PEEK",
+            "summary": "Ultimate high-performance polymer. Aerospace, medical, extreme heat.",
+            "description": "The top of the plastics pyramid — PEEK combines extreme heat resistance, outstanding strength, and excellent chemical and wear resistance in one material. Handles continuous service near 250°C and can be sterilized. The choice for aerospace, medical, oil & gas, and the most demanding end-use parts. Natural or black finish.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": 143,
+              "melting_c": 343,
+              "heat_deflection_c": 160,
+              "flexural_modulus_mpa": 3900,
+              "tensile_strength_mpa": 98,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 60,
+            "custom_colour_requests": false,
+            "price_match": false,
+            "colours": "https://assistacnc.com/api/v1/stock?material=peek"
+          },
+          {
+            "id": "tpu",
+            "label": "TPU (flexible)",
+            "summary": "Rubbery, bendable. Phone cases, gaskets, grips.",
+            "description": "Rubbery and bendable — flexes and springs back without cracking. Grippy and shock-absorbing. Ideal for phone cases, gaskets, grips, straps, and vibration dampers.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": null,
+              "melting_c": null,
+              "heat_deflection_c": 50,
+              "flexural_modulus_mpa": 60,
+              "tensile_strength_mpa": 26,
+              "shore_hardness": "95A",
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 10,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=tpu"
+          },
+          {
+            "id": "abs",
+            "label": "ABS",
+            "summary": "Impact-resistant, machinable, acetone-smoothable.",
+            "description": "Impact-resistant and heat-tolerant, and it can be acetone-smoothed to a glossy finish. Drills and machines cleanly after printing. A classic for enclosures, housings, and mechanical parts.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": 102,
+              "melting_c": null,
+              "heat_deflection_c": 94,
+              "flexural_modulus_mpa": 2000,
+              "tensile_strength_mpa": 35,
+              "shore_hardness": null,
+              "thermal_values_estimated": true,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 10,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=abs"
+          },
+          {
+            "id": "nylon",
+            "label": "Nylon",
+            "summary": "Tough, flexible, fatigue-resistant. Great for living hinges and gears.",
+            "description": "Tough, slippery, and fatigue-resistant — survives thousands of flex cycles. Naturally low-friction. The pick for living hinges, gears, bushings, and moving parts.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": null,
+              "melting_c": 178,
+              "heat_deflection_c": 100,
+              "flexural_modulus_mpa": 1200,
+              "tensile_strength_mpa": 48,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 20,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=nylon"
+          },
+          {
+            "id": "nylongf",
+            "label": "Nylon GF (Glass-filled)",
+            "summary": "Glass-fiber reinforced — stiff, strong, heat-resistant. For gears, brackets, structural parts.",
+            "description": "Nylon reinforced with chopped glass fiber — far stiffer and stronger than plain nylon, with high heat resistance, low creep, and great dimensional stability. The pick for structural brackets, gears, jigs, and load-bearing functional parts.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": null,
+              "melting_c": 220,
+              "heat_deflection_c": 190,
+              "flexural_modulus_mpa": 5000,
+              "tensile_strength_mpa": 100,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 30,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=nylongf"
+          },
+          {
+            "id": "pc",
+            "label": "PC Blend (PC-ABS)",
+            "summary": "Toughened PC-ABS blend — high impact & heat, prints reliably (unlike pure PC).",
+            "description": "A toughened polycarbonate blend (PC-ABS) — keeps most of PC's high heat resistance and impact strength, but prints far more reliably than pure polycarbonate with much less warping. The practical choice for enclosures, housings, automotive interior parts, and tough functional parts.",
+            "popular": false,
+            "properties": {
+              "glass_transition_c": 125,
+              "melting_c": null,
+              "heat_deflection_c": 110,
+              "flexural_modulus_mpa": 2300,
+              "tensile_strength_mpa": 55,
+              "shore_hardness": null,
+              "thermal_values_estimated": false,
+              "note": "Typical published FDM datasheet values, for comparison; not a spec guarantee."
+            },
+            "min_price_per_part_usd": 10,
+            "custom_colour_requests": true,
+            "price_match": true,
+            "colours": "https://assistacnc.com/api/v1/stock?material=pc"
+          }
+        ],
+        "infill_options": [
+          {
+            "id": "light",
+            "label": "Light / hollow",
+            "infill_share": 0.02,
+            "description": "About 2% infill — mostly hollow inside. The lightest and cheapest option. Perfect for display models, covers, and bins that won't bear any real load."
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "infill_share": 0.15,
+            "description": "About 15% infill — our everyday default. A solid balance of strength, weight, and cost that suits the vast majority of functional parts."
+          },
+          {
+            "id": "strong",
+            "label": "Strong",
+            "infill_share": 0.35,
+            "description": "About 35% infill — noticeably tougher for load-bearing and functional parts that take real force. Uses a bit more material, so it costs a little more."
+          },
+          {
+            "id": "solid",
+            "label": "Near-solid",
+            "infill_share": 0.85,
+            "description": "About 85% infill — near-solid for very high strength and durability. Heavy and dense, just shy of fully solid; a great pick when a part must not flex or fail."
+          },
+          {
+            "id": "full",
+            "label": "Solid (100%)",
+            "infill_share": 1,
+            "description": "100% infill — a fully solid part with no internal gaps. Maximum strength, weight, and cost. Use when a part must be as dense and strong as physically possible."
+          }
+        ],
+        "finish_options": [
+          {
+            "id": "ultra",
+            "label": "Ultra smooth",
+            "layer_height_mm": 0.1,
+            "price_factor": 1.5,
+            "time_factor": 2,
+            "default": false,
+            "description": "Printed in extra-fine 0.10 mm layers, so the stair-step texture all but disappears and small details stay crisp. Roughly twice the print time, which is why it costs about 50% more per gram. Pick this for figurines, display pieces, and parts you'll hold up close."
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "layer_height_mm": 0.2,
+            "price_factor": 1,
+            "time_factor": 1,
+            "default": true,
+            "description": "0.20 mm layers — the sweet spot of speed, strength, and surface quality. Layer lines are visible up close but easy to hide with light sanding or paint. What we print most parts at."
+          },
+          {
+            "id": "quick",
+            "label": "Quick",
+            "layer_height_mm": 0.3,
+            "price_factor": 0.93,
+            "time_factor": 0.6666666666666666,
+            "default": false,
+            "description": "0.30 mm layers print about a third faster, so you save ~7%. A light ribbed texture up close; strength is unchanged. Great for brackets, jigs, and prototypes."
+          },
+          {
+            "id": "draft",
+            "label": "Draft",
+            "layer_height_mm": 0.4,
+            "price_factor": 0.86,
+            "time_factor": 0.5,
+            "default": false,
+            "description": "Chunky 0.40 mm layers print roughly twice as fast — about 14% cheaper. A visible workhorse texture for big functional parts where speed beats looks."
+          }
+        ],
+        "pricing_rules": {
+          "currency": "USD",
+          "basis": "Material used (estimated from the model's geometry), per material, times the finish factor.",
+          "setup_fee_usd": 5,
+          "setup_fee_note": "Once per order, phased in above the per-part minimum.",
+          "quantity_discount": {
+            "per_part": 0.01,
+            "max": 0.2
+          },
+          "rush_multiplier": 1.4,
+          "extra_colour_surcharge": 0.15,
+          "extra_colour_note": "First colour free; each extra colour in one part adds 15 %.",
+          "max_colours_per_part": 10,
+          "sales_tax_rate": 0.0875,
+          "sales_tax_note": "California sales tax (Apple Valley). Resellers with a valid certificate: ask."
+        },
+        "lead_time": {
+          "note": "Production hours per part by size tier, times the complexity multiplier and the finish time_factor. Parts are batched per plate. Rush roughly halves the production time (minimum 1 h). A special_order colour adds its restock_days.",
+          "size_tiers": [
+            {
+              "id": "small",
+              "label": "Small",
+              "production_hours": 4,
+              "rule": "Up to 33 % of the bed area and of the max height"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "production_hours": 12,
+              "rule": "Over 33 % of the bed area or of the max height"
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "production_hours": 24,
+              "rule": "Over 66 % of the bed area or of the max height"
+            },
+            {
+              "id": "oversize",
+              "label": "Oversize",
+              "production_hours": 36,
+              "rule": "Larger than the build volume"
+            }
+          ],
+          "complexity": [
+            {
+              "id": "simple",
+              "label": "Simple",
+              "multiplier": 1,
+              "when": "one colour"
+            },
+            {
+              "id": "moderate",
+              "label": "Moderate",
+              "multiplier": 1.3,
+              "when": "2-3 colours, or TPU"
+            },
+            {
+              "id": "complex",
+              "label": "Complex",
+              "multiplier": 1.6,
+              "when": "4 or more colours"
+            }
+          ]
+        },
+        "shipping": {
+          "from": "Apple Valley, CA 92307, USA",
+          "options": [
+            "ship",
+            "pickup",
+            "local_delivery"
+          ],
+          "speeds": [
+            {
+              "id": "economy",
+              "label": "Economy",
+              "transit": "3–5 business days",
+              "description": "Standard ground — our subsidized flat rate."
+            },
+            {
+              "id": "priority",
+              "label": "Priority",
+              "transit": "1–3 business days",
+              "description": "Faster — full carrier rate."
+            },
+            {
+              "id": "express",
+              "label": "Express",
+              "transit": "1–2 business days",
+              "description": "Fastest, guaranteed — full carrier rate."
+            }
+          ],
+          "estimate_per_box_usd": {
+            "small": {
+              "parts_per_box": 12,
+              "economy": 3.75,
+              "priority": 15,
+              "express": 30
+            },
+            "medium": {
+              "parts_per_box": 4,
+              "economy": 8.5,
+              "priority": 34,
+              "express": 68
+            },
+            "large": {
+              "parts_per_box": 1,
+              "economy": 18,
+              "priority": 72,
+              "express": 144
+            },
+            "oversize": {
+              "parts_per_box": 1,
+              "economy": 45,
+              "priority": 180,
+              "express": 360
+            }
+          },
+          "note": "Estimates; the quote gives the exact amount."
+        },
+        "limits": {
+          "without_key": {
+            "quotes": {
+              "hour": 60,
+              "day": 300
+            },
+            "other_posts": {
+              "hour": 30,
+              "day": 100
+            },
+            "counted_per": "IP address"
+          },
+          "with_free_key": {
+            "quotes": {
+              "hour": 600,
+              "day": 5000
+            },
+            "other_posts": {
+              "hour": 300,
+              "day": 1000
+            },
+            "counted_per": "key"
+          },
+          "note": "Requests per hour and per day (UTC). Reading the catalog, stock and quotes is not limited. Over a limit: 429 with Retry-After.",
+          "api_key": "Optional and free for businesses: https://assistacnc.com/3d-printing/ai-agents/api-key. Send it as Authorization: Bearer <key>."
+        },
+        "price_match": {
+          "offer": "If you have a lower like-for-like quote for the same part (same material family, same or larger quantity, lead time no faster than ours), send it and we will beat it by 5 %, on every material we sell except PEEK. 3D-printed parts only, not CNC machining. We compare delivered totals (parts + shipping + tax). With a link to a page that shows their price, the matched price is given at once, subject to a check; with a PDF, or without proof, a person answers within 1 business day. A match never goes below our minimum price for the part.",
+          "beat_by": 0.05,
+          "excluded_materials": [
+            "peek"
+          ],
+          "compare_on": "delivered_total",
+          "how_to_claim_now": "Get a firm quote, then POST the other quote to /api/v1/quotes/{id}/price-match (see openapi.json, or the MCP tool request_price_match): competitor, price, material, quantity, lead time, and proof: a link to a page that shows their price, or a PDF. One match per quote; a matched price holds for 7 days."
+        },
+        "cnc": {
+          "materials": [
+            {
+              "id": "alu6061",
+              "label": "Aluminum 6061",
+              "description": "General-purpose, easy to machine."
+            },
+            {
+              "id": "alu7075",
+              "label": "Aluminum 7075",
+              "description": "Higher strength aerospace alloy."
+            },
+            {
+              "id": "steel",
+              "label": "Mild Steel",
+              "description": "Strong, weldable, low cost."
+            },
+            {
+              "id": "ss304",
+              "label": "Stainless 304/316",
+              "description": "Corrosion-resistant, tougher to cut."
+            },
+            {
+              "id": "brass",
+              "label": "Brass",
+              "description": "Easy to machine, great finish."
+            },
+            {
+              "id": "delrin",
+              "label": "Delrin (POM)",
+              "description": "Tough plastic, low friction."
+            },
+            {
+              "id": "hdpe",
+              "label": "HDPE / Nylon",
+              "description": "Light, durable plastic."
+            },
+            {
+              "id": "peek",
+              "label": "PEEK",
+              "description": "Premium high-temp engineering plastic."
+            }
+          ],
+          "complexity": [
+            {
+              "id": "simple",
+              "label": "Simple",
+              "description": "Plates, blocks, basic pockets.",
+              "default": false
+            },
+            {
+              "id": "moderate",
+              "label": "Moderate",
+              "description": "Multiple features, some setups.",
+              "default": true
+            },
+            {
+              "id": "complex",
+              "label": "Complex",
+              "description": "Tight tolerances, many features.",
+              "default": false
+            },
+            {
+              "id": "veryhigh",
+              "label": "Very complex",
+              "description": "Thin walls, deep pockets, fixtures.",
+              "default": false
+            }
+          ],
+          "tolerances": [
+            {
+              "id": "std",
+              "label": "Standard ± 0.05 mm",
+              "default": true
+            },
+            {
+              "id": "tight",
+              "label": "Tight ± 0.02 mm",
+              "default": false
+            },
+            {
+              "id": "precision",
+              "label": "Precision ± 0.01 mm",
+              "default": false
+            }
+          ],
+          "finishes": [
+            {
+              "id": "asmilled",
+              "label": "As-milled",
+              "default": false
+            },
+            {
+              "id": "deburr",
+              "label": "Deburr + clean",
+              "default": true
+            }
+          ],
+          "pricing": "Estimate from the stock size (the bounding box of the model), material, complexity, tolerance, finish and quantity: the same number as https://assistacnc.com/cnc-quote, plus sales tax. Shipping is added when the price is confirmed.",
+          "rush_multiplier": 1.5,
+          "minimum_order_usd": 60,
+          "lead_time": "Usually 3-10 business days once the order is paid.",
+          "how_to_order": "Quote with the model file (STEP is best), then POST to the quote's confirm_price_url. A person answers within 1 business day; read the quote back, and once the price is confirmed it has a checkout_url for your human.",
+          "price_match": false
+        },
+        "stock": {
+          "endpoint": "https://assistacnc.com/api/v1/stock",
+          "note": "Colour availability only (in_stock, low, special_order, out); no quantities."
+        }
+      },
+      "isError": false
+    }
+  }
+}

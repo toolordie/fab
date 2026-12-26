@@ -1,0 +1,191 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "brylio",
+  "url": "https://brylio.pl/api/mcp",
+  "server_info": {
+    "name": "brylio",
+    "version": "1.1.0"
+  },
+  "tool_summary": [
+    {
+      "name": "estimate_3d_print",
+      "required": [
+        "country",
+        "material",
+        "quantity"
+      ],
+      "optional": [
+        "colour_code",
+        "language",
+        "example",
+        "geometry"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "estimate_3d_print",
+      "description": "Estimate one FDM part in gross PLN, with 0.2 mm layers and 15% infill. Select an exact grade and optionally its five-digit Bambu Lab colour code. Returns the planned printer and production price separately from delivery. Use one example (tray = housing, stop = jig) or measured mesh geometry. Never infer solid volume from outer dimensions. No files, personal data or order creation. Courier estimate only for Poland. Other EU shipping requires a postcode on brylio.pl. verify_at links to the Brylio calculator with this grade, colour and quantity already chosen. Give it to the person: they add their file there and see the price. Set language to the language they use.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "country",
+          "material",
+          "quantity"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "geometry"
+            ]
+          },
+          {
+            "required": [
+              "example"
+            ]
+          }
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "PL",
+              "AT",
+              "BE",
+              "BG",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EE",
+              "ES",
+              "FI",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IE",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PT",
+              "RO",
+              "SE",
+              "SI",
+              "SK"
+            ]
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "PLA",
+              "PLA_MATTE",
+              "PLA_SILK",
+              "PLA_TRANS",
+              "PLA_PURE",
+              "PLA_TOUGH",
+              "PLA_SPARKLE",
+              "PLA_MARBLE",
+              "PLA_METAL",
+              "PLA_WOOD",
+              "PLA_GALAXY",
+              "PLA_SILK_MULTI",
+              "PETG",
+              "PETG_MATTE",
+              "PETG_TRANS",
+              "ABS",
+              "ASA",
+              "PC",
+              "TPU_AMS",
+              "PETG-CF",
+              "ABS-GF",
+              "ASA-CF",
+              "PC-FR",
+              "PLA-CF"
+            ]
+          },
+          "colour_code": {
+            "type": "string",
+            "pattern": "^[0-9]{5}$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "en",
+              "de",
+              "fr",
+              "es",
+              "it",
+              "nl",
+              "pt",
+              "cs",
+              "sk",
+              "sv"
+            ],
+            "description": "Language of the page behind verify_at. Polish for PL and English elsewhere if omitted."
+          },
+          "example": {
+            "type": "string",
+            "enum": [
+              "tray",
+              "stop"
+            ]
+          },
+          "geometry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x_mm",
+              "y_mm",
+              "z_mm",
+              "volume_mm3",
+              "surface_mm2",
+              "closed"
+            ],
+            "properties": {
+              "x_mm": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5000
+              },
+              "y_mm": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5000
+              },
+              "z_mm": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5000
+              },
+              "volume_mm3": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 125000000000
+              },
+              "surface_mm2": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000
+              },
+              "closed": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "capabilities": {}
+}

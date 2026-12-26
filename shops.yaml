@@ -141,6 +141,35 @@ shops:
         notes: Metal waterjet cutting only (no stone, glass, rubber, or foam).
     notes: Melbourne metal fiber-laser and waterjet cutting shop.
 
+  - id: mvg-frankfurt
+    name: MVG Frankfurt
+    website: https://mvg-frankfurt.de
+    docs_url: https://mvg-frankfurt.de/entwickler
+    llms_txt: https://mvg-frankfurt.de/llms.txt
+    official: true
+    type: direct
+    category: sheet-metal
+    incorporated_in: DE
+    manufactured_in:
+      sheet-metal: [DE]
+    locations: [DE-HE]
+    ships_to: [DE]
+    mcp:
+      url: https://mvg-frankfurt.de/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+    processes:
+      sheet-metal:
+        file_formats: [DXF, STEP, spec-only]
+        materials: [S235JR, Galvanized, "1.4301", AlMg3]
+        notes: Laser cutting, press-brake bending, deburring, and custom sheet plates from qty 1.
+      raw-stock:
+        file_formats: [spec-only]
+        materials: [Steel, Stainless Steel, Aluminum, Copper, Brass]
+        notes: Over 1,000 cut-to-length semi-finished metal profiles and bars.
+    notes: Frankfurt metal fabricator and stockist (est. 1876); instant workshop pricing, DFM checks, and guest checkout links.
+
   # ===========================================================================
   # CNC MACHINING
   # ===========================================================================
@@ -167,6 +196,31 @@ shops:
         materials: ["6061", "7075", "1045", "304", Acetal]
         notes: AI CAM toolpath planner routing to partner US CNC shops (up to 1000 mm); MCP build_part runs CadQuery + math only (STEP upload is web UI only).
     notes: Instant CNC price_part estimates from CadQuery code; order confirmation sent by email within 1 business day.
+
+  - id: vormig
+    name: Vormig
+    website: https://vormig.nl
+    llms_txt: https://vormig.nl/llms.txt
+    official: true
+    type: direct
+    category: cnc
+    incorporated_in: NL
+    manufactured_in:
+      cnc-routing: [NL]
+    locations: [NL-NB]
+    ships_to: [NL]
+    mcp:
+      url: https://vormig.nl/wp-json/vormig-editor/v1/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_materials]
+    processes:
+      cnc-routing:
+        file_formats: [DXF, SVG, spec-only]
+        materials: [MDF, Plywood, Birch Plywood, Betonplex]
+        notes: Custom CNC-milled wood sheet shapes, pockets, holes, and engraving.
+    notes: Dutch CNC wood-routing workshop ('s-Hertogenbosch); binding instant workshop price, preview image, and direct cart URL.
 
   # ===========================================================================
   # METAL CASTING
@@ -736,6 +790,34 @@ shops:
         max_file_mb: 30
     notes: Austin, TX print farm shipping worldwide (India domestic orders use separate x3dstudios.com/in/print portal, not this MCP); supports card-on-file or payment links.
 
+  - id: assista-cnc
+    name: Assista CNC
+    website: https://assistacnc.com
+    quote_url: https://assistacnc.com/quote
+    docs_url: https://assistacnc.com/3d-printing/ai-agents
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: US
+    manufactured_in:
+      fdm: [US]
+    locations: [US-CA]
+    ships_to: [US]
+    mcp:
+      url: https://assistacnc.com/mcp
+      transport: streamable-http
+      registry_id: com.assistacnc/3d-printing-quotes
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [get_catalog]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, STEP]
+        materials: [PLA, PETG, ASA, ABS, TPU, Nylon]
+        max_file_mb: 50
+        notes: 11 FDM materials with live color stock checks and Stripe checkout links.
+    notes: Apple Valley, CA print shop offering keyless instant firm FDM quotes, price-match requests, and Stripe checkout links.
+
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
   # ===========================================================================
@@ -1030,6 +1112,61 @@ shops:
         max_build_mm: [330, 320, 325]
     notes: Ansan, South Korea single- and multi-color FDM shop with slicer-based KRW quoting.
 
+  - id: yhouse-3dfarm
+    name: Y-HOUSE 3DFARM
+    website: https://3dfarm.co.kr
+    docs_url: https://3dfarm.co.kr/ai-agent/
+    llms_txt: https://3dfarm.co.kr/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: KR
+    manufactured_in:
+      fdm: [KR]
+    locations: [KR]
+    ships_to: [KR]
+    mcp:
+      url: https://mcp.3dfarm.co.kr/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [get_service_info, list_materials]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, OBJ]
+        materials: [PLA, PETG, ABS, TPU]
+        max_build_mm: [325, 320, 325]
+        max_file_mb: 100
+        notes: Bambu Lab FDM lineup; submit one confirmed spec via public file_url for SMS payment link.
+    notes: Gimpo, South Korea FDM print farm with keyless KRW instant estimates and print intake.
+
+  - id: brylio
+    name: Brylio
+    website: https://brylio.pl
+    docs_url: https://brylio.pl/en/3d-printing-api
+    official: true
+    type: direct
+    category: 3d-printing
+    ordering_status: quote-only
+    ordering_status_note: MCP returns gross PLN estimates and a pre-filled calculator verify_at link; file upload and checkout happen on brylio.pl.
+    incorporated_in: PL
+    manufactured_in:
+      fdm: [PL]
+    locations: [PL]
+    ships_to: [EU]
+    mcp:
+      url: https://brylio.pl/api/mcp
+      transport: streamable-http
+      registry_id: pl.brylio/3d-printing
+      auth: none
+      checkout: cart-url
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, spec-only]
+        materials: [PLA, PETG, ABS, ASA, TPU]
+        notes: 0.2 mm layers / 15% infill FDM runs made in Warsaw and shipped across the EU.
+    notes: Warsaw, Poland FDM print bureau; keyless gross PLN estimates with pre-filled calculator links.
+
   # ===========================================================================
   # 3D PRINTING — MARKETPLACES & BROKERS
   # ===========================================================================
@@ -1256,6 +1393,64 @@ shops:
         max_file_mb: 25
         notes: 2/4/6-layer bare rigid PCBs (0.6-2.0 mm, qty 1-1000); DDP shipping to US and EU in USD.
     notes: Keyless Gerber analysis (cached 24h), DFM, and draft order links (also accessible at pcb.express).
+
+  - id: leiton
+    name: Leiton GmbH
+    website: https://www.leiton.de
+    docs_url: https://www.leiton.de/mcp-server.html
+    official: true
+    type: direct
+    category: pcb-electronics
+    incorporated_in: DE
+    manufactured_in:
+      pcb: [DE]
+      stencil: [DE]
+    locations: [DE-BE]
+    ships_to: [EU]
+    mcp:
+      url: https://mcp.leiton.de/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+    processes:
+      pcb:
+        file_formats: [Gerber, spec-only]
+        materials: [FR-4, Aluminum, Copper, Flex]
+        notes: Rigid, IMS, flex, rigid-flex, and HF PCBs via stateful calculator sessions.
+      stencil:
+        file_formats: [Gerber, spec-only]
+        notes: SMD solder-paste stencils.
+    notes: Berlin PCB manufacturer with keyless live calculator MCP (call start_calculator_session first).
+
+  - id: ulike-technology
+    name: Ulike Technology
+    website: https://uliketechnology.com
+    official: true
+    type: direct
+    category: pcb-electronics
+    incorporated_in: HK
+    manufactured_in:
+      pcb: [CN]
+      pcba: [CN]
+    locations: [CN-GD, HK]
+    ships_to: [GLOBAL]
+    mcp:
+      url: https://uliketechnology.com/api/mcp
+      transport: streamable-http
+      registry_id: com.uliketechnology/pcb
+      auth: tiered
+      auth_note: Keyless guest sessions for Gerber/KiCad upload, DFM, and quoting; account sign-in for order management.
+      checkout: cart-url
+      poll_capability_tools: [get_capabilities]
+    processes:
+      pcb:
+        file_formats: [Gerber, KiCad, ZIP]
+        materials: [FR-4, Aluminum, Copper, Rogers]
+        notes: Bare rigid, aluminum, copper-core, and Rogers PCBs with automated Gerber/KiCad DFM.
+      pcba:
+        file_formats: [Gerber, KiCad, BOM, CSV, ZIP]
+        notes: Turnkey Shenzhen SMT assembly with live Shenzhen component inventory search and cost optimization.
+    notes: Shenzhen PCBA & bare-board MCP (21 tools) covering guest uploads, DFM auto-fix, BOM swaps, and USD quotes.
 
   # ===========================================================================
   # WIRE HARNESSES & CABLE ASSEMBLIES
@@ -1667,6 +1862,30 @@ shops:
         notes: Custom magnets, posters, and art prints.
     notes: In-house Redmond, WA plant shipping to US addresses only (non-US refused 422); free sandbox test keys.
 
+  - id: stickerapp
+    name: StickerApp
+    website: https://stickerapp.com
+    llms_txt: https://stickerapp.com/llms.txt
+    official: true
+    type: direct
+    category: stickers-labels
+    incorporated_in: SE
+    manufactured_in:
+      stickers-labels: [SE, US]
+    locations: [SE, US]
+    ships_to: [GLOBAL]
+    mcp:
+      url: https://stickerapp.com/mcp
+      transport: streamable-http
+      auth: oauth
+      auth_note: Interactive OAuth sign-in with a StickerApp account (24-hour session).
+      checkout: cart-url
+    processes:
+      stickers-labels:
+        file_formats: [PNG, JPG, PDF, SVG, AI, EPS]
+        notes: Custom die-cut/kiss-cut stickers, labels, decals, and UV DTF transfers with live preview and cart links.
+    notes: Sweden/US sticker manufacturer with OAuth MCP for artwork upload, material/finish selection, live pricing, and cart checkout.
+
   # ===========================================================================
   # COMMERCIAL PRINT, SIGNAGE, DISPLAYS & DIRECT MAIL
   # ===========================================================================
@@ -1700,6 +1919,54 @@ shops:
       packaging-sleeves:
         file_formats: [PDF]
     notes: Chanhassen, MN commercial printer covering manuals, packaging sleeves, kitting, proofing, and cart/account ordering.
+
+  - id: brand9-signs
+    name: Brand 9 Signs
+    website: https://brand9signs.com
+    official: true
+    type: direct
+    category: commercial-print
+    incorporated_in: US
+    manufactured_in:
+      signage-banners: [US]
+    locations: [US-FL]
+    ships_to: [US, CA]
+    mcp:
+      url: https://brand9signs.com/shop/mcp/
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+    processes:
+      signage-banners:
+        file_formats: [PDF, PNG, JPG, SVG, AI, EPS, spec-only]
+        notes: Custom signs, banners, plaques, dimensional letters, decals, and trade show displays.
+    notes: Orange Park, FL sign manufacturer (est. 1986); keyless live pricing, designer links, and order checkout.
+
+  - id: vistaprint
+    name: VistaPrint
+    website: https://www.vistaprint.com
+    official: true
+    type: direct
+    category: commercial-print
+    incorporated_in: IE
+    ships_to: [GLOBAL]
+    mcp:
+      url: https://claude.mcp-pod.es.vpsvc.com/mcp
+      transport: streamable-http
+      auth: tiered
+      auth_note: Open initialize/tools/list; OAuth sign-in required for tool execution and cart/order actions.
+      checkout: cart-url
+    processes:
+      commercial-print:
+        file_formats: [PDF, PNG, JPG, AI, EPS, SVG]
+        notes: Business cards, brochures, flyers, booklets, and marketing print.
+      stickers-labels:
+        file_formats: [PDF, PNG, JPG, AI, EPS, SVG]
+        notes: Custom roll labels, sheet stickers, and die-cut stickers.
+      signage-banners:
+        file_formats: [PDF, PNG, JPG, AI, EPS, SVG]
+        notes: Vinyl banners, yard signs, rigid signs, and displays.
+    notes: Global Cimpress commercial printer with official 21-tool MCP for product configuration, pricing, artwork upload, and cart links.
 
   # ===========================================================================
   # WEB INSTANT-QUOTE SHOPS (NO OFFICIAL MCP YET)

@@ -49,25 +49,27 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**74 instant-quote shops** (**59 with official MCP**, 55 HTTP online + 4 local/stdio; **15 web instant-quote**) across **15 categories**.
+**84 instant-quote shops** (**69 with official MCP**, 65 HTTP online + 4 local/stdio; **15 web instant-quote**) across **15 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
-### Sheet Metal, Tube & Waterjet (5)
+### Sheet Metal, Tube & Waterjet (6)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [Fabworks](https://www.fabworks.com) | `fabworks` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `oauth` | US / US | US, CA | Online (auth) | `https://api.fabworks.com/mcp` |
 | [KERF](https://kerf.au) | `kerf-au` | `direct` | `cart-url` | `sheet-metal`, `waterjet` | `oauth` | AU / AU | AU | Online (auth) | `https://kerf.au/mcp` |
+| [MVG Frankfurt](https://mvg-frankfurt.de) | `mvg-frankfurt` | `direct` | `cart-url` | `sheet-metal`, `raw-stock` | `none` | DE / DE | DE | Online (27 tools) | `https://mvg-frankfurt.de/mcp` |
 | [OSH Cut](https://www.oshcut.com) | `oshcut` | `direct` | `cart-url` | `sheet-metal`, `tube-laser`, `tube-bending` | `none` | US / US | US, CA | Online (25 tools) | `https://app.oshcut.com/api/mcp` |
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
 | [SendCutSend](https://sendcutsend.com) | `sendcutsend` | `direct` | `web-quote` | `sheet-metal`, `waterjet`, `cnc-routing` | — | US / US | US, CA | Web quote ([`llms.txt`](https://sendcutsend.com/llm-search-specs/)) | [Quote page](https://app.sendcutsend.com/) |
 
-### CNC Machining (1)
+### CNC Machining (2)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [KinetiCAD](https://kineticad.ai) | `kineticad` | `broker` | `human-quote` | `cnc` | `none` | ? / US | US | Online (4 tools) | `https://get.kineticad.ai/mcp` |
+| [Vormig](https://vormig.nl) | `vormig` | `direct` | `cart-url` | `cnc-routing` | `none` | NL / NL | NL | Online (4 tools) | `https://vormig.nl/wp-json/vormig-editor/v1/mcp` |
 
 ### Metal Casting (1)
 
@@ -97,7 +99,7 @@ When invoked (`/fab`), your agent will:
 | [Protolabs](https://www.protolabs.com) | `protolabs` | `direct` | `web-quote` | `cnc`, `injection-molding`, `sheet-metal`, `sla`, `sls`, `mjf`, `dmls` | — | US / DE, GB, US | GLOBAL | Web quote | [Quote page](https://www.protolabs.com/upload/) |
 | [Xometry](https://www.xometry.com) | `xometry` | `broker` | `web-quote` | `cnc`, `sheet-metal`, `waterjet`, `injection-molding`, `urethane-casting`, `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | US / ? | GLOBAL | Web quote | [Quote page](https://get.xometry.com/quote) |
 
-### 3D Printing Farms, Bureaus & Brokers (25)
+### 3D Printing Farms, Bureaus & Brokers (28)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -108,7 +110,9 @@ When invoked (`/fab`), your agent will:
 | [3DNow](https://3dnow.uk) | `3dnow-uk` | `direct` | `direct-order` | `fdm` | `oauth` | ? / GB | GB | Online (auth) | `https://3dnow.uk/mcp` |
 | [Agent Print Desk](https://agentprintdesk.com) | `agent-print-desk` | `broker` | `direct-order` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | `tiered` | ? / US | US | Online (11 tools) | `https://agentprintdesk.com/mcp` |
 | [Aiurion](https://aiurion.com) | `aiurion` | `direct` | `cart-url` | `fdm` | `guest-token` | US / US | US | Online (14 tools) | `https://aiurion.com/api/agent/v1/mcp` |
+| [Assista CNC](https://assistacnc.com) | `assista-cnc` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (6 tools) | `https://assistacnc.com/mcp` |
 | [BrallyWorks](https://brallyworks.com) | `brallyworks` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (7 tools) | `https://www.brallyworks.com/mcp` |
+| [Brylio](https://brylio.pl) | `brylio` | `direct` | `cart-url` | `fdm` | `none` | PL / PL | EU | Online (1 tool) (quote-only) | `https://brylio.pl/api/mcp` |
 | [Formada3D](https://formada3d.com) | `formada3d` | `direct` | `cart-url` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | `none` | AU / AU | GLOBAL | Online (35 tools) | `https://mcp.formada3d.com/` |
 | [FormNord](https://formnord.no) | `formnord` | `direct` | `cart-url` | `fdm` | `none` | NO / NO | NO | Online (6 tools) | `https://formnord.no/mcp` |
 | [Foundri Labs](https://www.foundrilabs.com) | `foundri-labs` | `direct` | `cart-url` | `fdm`, `sla` | `none` | US / US | US | Online (3 tools) | `https://www.foundrilabs.com/mcp` |
@@ -124,10 +128,11 @@ When invoked (`/fab`), your agent will:
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
 | [The Creative Parrot](https://www.thecreativeparrot.co.uk) | `creative-parrot` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Online (5 tools) | `https://www.thecreativeparrot.co.uk/mcp/` |
 | [X3D Studios](https://x3dstudios.com) | `x3d-studios` | `direct` | `direct-order` | `fdm`, `sla` | `tiered` | ? / US | GLOBAL | Online (45 tools) | `https://x3dstudios.com/api/mcp` |
+| [Y-HOUSE 3DFARM](https://3dfarm.co.kr) | `yhouse-3dfarm` | `direct` | `cart-url` | `fdm` | `none` | KR / KR | KR | Online (7 tools) | `https://mcp.3dfarm.co.kr/mcp` |
 | [Craftcloud](https://craftcloud3d.com) | `craftcloud` | `broker` | `web-quote` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | DE / ? | GLOBAL | Web quote | [Quote page](https://craftcloud3d.com/) |
 | [JawsTec](https://www.jawstec.com) | `jawstec` | `direct` | `web-quote` | `mjf`, `sls`, `sla`, `dmls` | — | US / US | US | Web quote | [Quote page](https://www.jawstec.com/3d-printing-quote/) |
 
-### PCB Fabrication & PCBA (7)
+### PCB Fabrication & PCBA (9)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -136,7 +141,9 @@ When invoked (`/fab`), your agent will:
 | [CircuitHub](https://circuithub.com) | `circuithub` | `direct` | `cart-url` | `pcba` | `oauth` | US / US | GLOBAL | Online (auth) | `https://mcp.circuithub.com/mcp` |
 | [CircuitNinja](https://circuitninja.com) | `circuitninja` | `direct` | `cart-url` | `pcb` | `oauth` | CZ / CZ | EU | Online (auth) | `https://circuitninja.com/mcp` |
 | [Cu Circuits](https://cucircuits.com) | `cu-circuits` | `direct` | `cart-url` | `pcb`, `3d-printing` | `tiered` | IN / IN | ? | Online (23 tools) | `https://cucircuits.com/mcp` |
+| [Leiton GmbH](https://www.leiton.de) | `leiton` | `direct` | `cart-url` | `pcb`, `stencil` | `none` | DE / DE | EU | Online (3 tools) | `https://mcp.leiton.de/mcp` |
 | [pcb.dog](https://pcb.dog) | `pcb-dog` | `broker` | `cart-url` | `pcb` | `none` | ? / ? | US, EU | Online (7 tools) | `https://pcb.dog/mcp` |
+| [Ulike Technology](https://uliketechnology.com) | `ulike-technology` | `direct` | `cart-url` | `pcb`, `pcba` | `tiered` | HK / CN | GLOBAL | Online (21 tools) | `https://uliketechnology.com/api/mcp` |
 | [OSH Park](https://oshpark.com) | `oshpark` | `direct` | `web-quote` | `pcb` | — | US / US | GLOBAL | Web quote | [Quote page](https://oshpark.com/) |
 
 ### Wire Harnesses & Cable Assemblies (3)
@@ -187,20 +194,23 @@ When invoked (`/fab`), your agent will:
 | [Teal Packaging](https://tealpackaging.com) | `teal-packaging` | `direct` | `human-quote` | `custom-packaging` | `none` | US / AE, CN, PK, US | US, CA, GB, AU, EU | Online (8 tools) (quote-only) | `https://tealpackaging.com/mcp` |
 | [Packlane](https://packlane.com) | `packlane` | `direct` | `web-quote` | `custom-packaging` | — | US / ? | US, CA | Web quote | [Quote page](https://packlane.com/) |
 
-### Custom Stickers & Product Labels (4)
+### Custom Stickers & Product Labels (5)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [Bottle Your Brand](https://www.bottleyourbrand.com) | `bottle-your-brand` | `direct` | `cart-url` | `stickers-labels` | `none` | US / US | GLOBAL | Online (7 tools) | `https://mcp.bottleyourbrand.com/mcp` |
 | [PrintedSimply](https://printedsimply.com) | `printedsimply` | `direct` | `direct-order` | `stickers-labels`, `posters-magnets` | `tiered` | US / US | US | Online (28 tools) | `https://printedsimply.com/api/mcp` |
 | [Sticker Supply Co.](https://www.thestickersupply.com) | `sticker-supply-co` | `direct` | `cart-url` | `stickers-labels` | `none` | US / US | US | Online (7 tools) | `https://www.thestickersupply.com/api/mcp` |
+| [StickerApp](https://stickerapp.com) | `stickerapp` | `direct` | `cart-url` | `stickers-labels` | `oauth` | SE / SE, US | GLOBAL | Online (auth) | `https://stickerapp.com/mcp` |
 | [Sticker Mule](https://www.stickermule.com) | `sticker-mule` | `direct` | `web-quote` | `stickers-labels` | — | US / ? | GLOBAL | Web quote | [Quote page](https://www.stickermule.com/) |
 
-### Manuals, Packaging Sleeves & Commercial Print (1)
+### Manuals, Packaging Sleeves & Commercial Print (3)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
+| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Online (10 tools) | `https://brand9signs.com/shop/mcp/` |
 | [Smartpress](https://smartpress.com) | `smartpress` | `direct` | `cart-url` | `commercial-print`, `signage-banners`, `packaging-sleeves` | `tiered` | US / US | US | Online (31 tools) | `https://mcp.smartpress.com/mcp` |
+| [VistaPrint](https://www.vistaprint.com) | `vistaprint` | `direct` | `cart-url` | `commercial-print`, `stickers-labels`, `signage-banners` | `tiered` | IE / ? | GLOBAL | Online (21 tools) | `https://claude.mcp-pod.es.vpsvc.com/mcp` |
 <!-- SHOPS_TABLE:END -->
 
 ## Standards Followed

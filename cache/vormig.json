@@ -1,0 +1,186 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "vormig",
+  "url": "https://vormig.nl/wp-json/vormig-editor/v1/mcp",
+  "server_info": {
+    "name": "vormig-editor",
+    "title": "Vormig",
+    "version": "0.2.32"
+  },
+  "tool_summary": [
+    {
+      "name": "list_materials"
+    },
+    {
+      "name": "list_shapes"
+    },
+    {
+      "name": "quote_shape",
+      "required": [
+        "type",
+        "material",
+        "thickness"
+      ],
+      "optional": [
+        "diameter",
+        "width",
+        "height",
+        "cornerRadius",
+        "qty",
+        "country",
+        "postcode"
+      ]
+    },
+    {
+      "name": "quote_design",
+      "required": [
+        "material",
+        "thickness"
+      ],
+      "optional": [
+        "dxf",
+        "shapes",
+        "name",
+        "qty",
+        "country",
+        "postcode"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_materials",
+      "description": "Every board (wood sheet material) on offer and the thicknesses each comes in. Offer only these; never invent a material or thickness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_shapes",
+      "description": "The standard shapes that can be ordered made to measure (circle, rectangle, triangle, heart, ...), each with its parameters in millimetres.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_shape",
+      "description": "Price a standard shape cut from a board. Use this for any shape list_shapes has — do not draw your own DXF for a standard shape. Pass the shape's own parameters (e.g. diameter, or width and height) in mm beside type. Returns the workshop's price, shipping options, image_url (a PNG of the milled result) and the link(s) the visitor orders through. You cannot place the order yourself: always give the visitor the link. cart_url puts it straight in the visitor's cart; order_url opens it in the editor, where the size can still be changed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Shape type key from list_shapes, e.g. \"circle\" or \"rectangle\"."
+          },
+          "diameter": {
+            "type": "number",
+            "description": "mm, for a circle."
+          },
+          "width": {
+            "type": "number",
+            "description": "mm, for shapes with a width."
+          },
+          "height": {
+            "type": "number",
+            "description": "mm, for shapes with a height."
+          },
+          "cornerRadius": {
+            "type": "number",
+            "description": "mm, rounded corners of a rectangle (optional)."
+          },
+          "material": {
+            "type": "string",
+            "description": "Board key exactly as list_materials gives it, e.g. \"w-mdf\"."
+          },
+          "thickness": {
+            "type": "number",
+            "description": "Thickness in mm, one that list_materials lists for that board."
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of it (default 1)."
+          },
+          "country": {
+            "type": "string",
+            "description": "Destination country for the shipping rate, ISO code such as \"NL\" (default: the shop's country)."
+          },
+          "postcode": {
+            "type": "string",
+            "description": "Destination postcode for the shipping rate (optional)."
+          }
+        },
+        "additionalProperties": {
+          "type": "number"
+        },
+        "required": [
+          "type",
+          "material",
+          "thickness"
+        ]
+      }
+    },
+    {
+      "name": "quote_design",
+      "description": "Price your own drawing (a silhouette, a logo, a plate with holes or pockets) — only for designs the standard shapes do not cover. Send DXF text in millimetres, or shapes. Every part is a CLOSED outline on layer \"Contour\"; holes, \"Pocket\" (recess) and \"Engrave\" shapes inside it belong to that part. Returns the workshop's price, shipping options, image_url (a PNG of the milled result) and the link(s) the visitor orders through. You cannot place the order yourself: always give the visitor the link. Look at the picture and call again with a corrected drawing until it is right.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dxf": {
+            "type": "string",
+            "description": "The drawing as DXF text (CIRCLE, closed LWPOLYLINE with group 70 = 1, POLYLINE, ARC). An ENTITIES section alone is enough."
+          },
+          "shapes": {
+            "type": "array",
+            "description": "Instead of dxf: [{pts:[{x,y,b?}],closed,layer}]. b is the arc bulge of the segment starting at that point (a circle is two points with b:1).",
+            "items": {
+              "type": "object"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "A short name for the design."
+          },
+          "material": {
+            "type": "string",
+            "description": "Board key exactly as list_materials gives it, e.g. \"w-mdf\"."
+          },
+          "thickness": {
+            "type": "number",
+            "description": "Thickness in mm, one that list_materials lists for that board."
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of it (default 1)."
+          },
+          "country": {
+            "type": "string",
+            "description": "Destination country for the shipping rate, ISO code such as \"NL\" (default: the shop's country)."
+          },
+          "postcode": {
+            "type": "string",
+            "description": "Destination postcode for the shipping rate (optional)."
+          }
+        },
+        "required": [
+          "material",
+          "thickness"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n    \"materials\": [\n        {\n            \"material\": \"w-mdf\",\n            \"label\": \"MDF\",\n            \"thicknesses_mm\": [\n                9,\n                12,\n                16,\n                18,\n                22\n            ]\n        },\n        {\n            \"material\": \"w-hw\",\n            \"label\": \"Hardwood multiplex\",\n            \"thicknesses_mm\": [\n                12,\n                15,\n                18\n            ]\n        },\n        {\n            \"material\": \"w-birch\",\n            \"label\": \"Berken multiplex\",\n            \"thicknesses_mm\": [\n                15,\n                18\n            ]\n        },\n        {\n            \"material\": \"w-bp\",\n            \"label\": \"Berken betonplex\",\n            \"thicknesses_mm\": [\n                12,\n                15,\n                18\n            ]\n        },\n        {\n            \"material\": \"w-birch-2\",\n            \"label\": \"Hardwood betonplex\",\n            \"thicknesses_mm\": [\n                18\n            ]\n        }\n    ],\n    \"note\": \"These are ALL the boards and thicknesses on offer. Do not offer the visitor any other material, thickness or option. Price one with GET /ai/quote.\"\n}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

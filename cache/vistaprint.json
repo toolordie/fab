@@ -1,0 +1,1458 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "vistaprint",
+  "url": "https://claude.mcp-pod.es.vpsvc.com/mcp",
+  "server_info": {
+    "name": "VistaPrint",
+    "title": "VistaPrint",
+    "version": "0.1.1",
+    "description": "Search the VistaPrint product catalog, design custom print products, add them to cart, and check customer orders.",
+    "websiteUrl": "https://www.vistaprint.com/?utm_source=claude&utm_medium=mcp&utm_content=homepage",
+    "icons": [
+      {
+        "src": "https://cms.cloudinary.vpsvc.com/image/upload/vistaPrint%20Logos/VistaPrint_V_Color.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      },
+      {
+        "src": "https://cms.cloudinary.vpsvc.com/image/upload/f_png,c_pad,b_transparent,w_192,h_192/vistaPrint%20Logos/VistaPrint_V_Color.svg",
+        "mimeType": "image/png",
+        "sizes": [
+          "192x192"
+        ]
+      }
+    ]
+  },
+  "tool_summary": [
+    {
+      "name": "search_products",
+      "required": [
+        "query",
+        "locale"
+      ]
+    },
+    {
+      "name": "request_product_selection",
+      "required": [
+        "products",
+        "question",
+        "locale"
+      ]
+    },
+    {
+      "name": "product_details",
+      "required": [
+        "productKey",
+        "productVersion",
+        "locale"
+      ],
+      "optional": [
+        "galleryName",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "refine_product_selections",
+      "required": [
+        "productKey",
+        "productVersion",
+        "locale"
+      ],
+      "optional": [
+        "selections",
+        "pricePivots",
+        "shippingAddress",
+        "galleryName",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "configure_product",
+      "required": [
+        "productKey",
+        "productVersion",
+        "locale"
+      ],
+      "optional": [
+        "selections",
+        "galleryName",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "get_price",
+      "required": [
+        "productKey",
+        "productVersion",
+        "shippingAddress",
+        "locale"
+      ],
+      "optional": [
+        "options",
+        "pivotSelections",
+        "galleryName",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "search_templates",
+      "required": [
+        "product",
+        "productKey",
+        "locale",
+        "productVersion"
+      ],
+      "optional": [
+        "keywords",
+        "selectedOptions",
+        "mpvId",
+        "offset"
+      ]
+    },
+    {
+      "name": "begin_asset_upload",
+      "optional": [
+        "fileName",
+        "locale"
+      ]
+    },
+    {
+      "name": "show_asset_upload_picker",
+      "required": [
+        "uploadId"
+      ]
+    },
+    {
+      "name": "upload_asset",
+      "optional": [
+        "imageUrl",
+        "uploadId",
+        "mimeType",
+        "locale"
+      ]
+    },
+    {
+      "name": "search_assets",
+      "optional": [
+        "limit",
+        "offset",
+        "sort",
+        "createdAfter",
+        "createdBefore",
+        "locale"
+      ]
+    },
+    {
+      "name": "remove_asset_background",
+      "required": [
+        "assetId"
+      ]
+    },
+    {
+      "name": "create_document",
+      "required": [
+        "productKey",
+        "productVersion",
+        "locale",
+        "workName"
+      ],
+      "optional": [
+        "templateToken",
+        "options",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "add_to_cart",
+      "required": [
+        "productKey",
+        "productVersion",
+        "locale",
+        "options",
+        "workId"
+      ],
+      "optional": [
+        "quantity",
+        "sizeQuantities",
+        "mpvId"
+      ]
+    },
+    {
+      "name": "get_order",
+      "required": [
+        "locale"
+      ],
+      "optional": [
+        "orderNumber",
+        "page"
+      ]
+    },
+    {
+      "name": "reorder",
+      "required": [
+        "locale",
+        "orderNumber"
+      ],
+      "optional": [
+        "selectionId",
+        "quantity",
+        "sizeQuantities"
+      ]
+    },
+    {
+      "name": "list_projects",
+      "optional": [
+        "locale",
+        "name",
+        "productKey",
+        "offset"
+      ]
+    },
+    {
+      "name": "get_document",
+      "required": [
+        "workId"
+      ]
+    },
+    {
+      "name": "edit_document",
+      "required": [
+        "workId",
+        "operations"
+      ]
+    },
+    {
+      "name": "render_preview",
+      "required": [
+        "workId",
+        "productKey",
+        "productVersion"
+      ],
+      "optional": [
+        "selectedOptions"
+      ]
+    },
+    {
+      "name": "contact_developers",
+      "required": [
+        "category",
+        "summary"
+      ],
+      "optional": [
+        "workId"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search VistaPrint products by keyword for catalog discovery and downstream tool inputs. This tool returns data without selection UI. Each product url is an absolute product-page link for direct handoff. For multiple viable results when the user is ready to proceed and their preference remains unresolved, request_product_selection is the correct next interaction, naming only each candidate's productKey, productVersion, and a reason it fits; that tool resolves display fields and its own View link from the catalog, so platformUrl need not be carried forward. A prose recommendation does not resolve the required user-input checkpoint. Background research and requests to postpone choosing remain data-only, even with multiple results. Empty results and one exact clear product also bypass selection UI. Returns name, productKey, productVersion, imageUrl, galleryName, mpvId, url, and platformUrl; it carries no price. Carries no default/recommended option configuration; call product_details to resolve one.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search term for products (e.g., 'business cards', 'mugs', 't-shirts')"
+          },
+          "locale": {
+            "type": "string",
+            "description": "User's locale for regional availability (e.g., 'en-AU', 'en-US', 'en-GB')"
+          }
+        },
+        "required": [
+          "query",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "request_product_selection",
+      "description": "Display a focused shortlist of catalog-resolved products and wait for the user to type their choice. This tool is the required user-input checkpoint when multiple viable candidates remain, the user is ready to proceed, and their preference remains unresolved, including requests to see, compare, or choose among candidates. A prose recommendation does not replace this checkpoint. Input is a focused shortlist, preferably 3 to 6 products, naming only each candidate's productKey, productVersion, and a reason it fits; this tool resolves catalog display fields and the View link, and obtains prices at the default quantity or per-unit price ranges from the Pricing Platform, not from caller-supplied data. Candidates the catalog cannot resolve are omitted and reported with their requested position; the remaining products are renumbered consecutively. Background research, requests to postpone choosing, empty results, one exact match, and an already-selected product are outside its scope. This tool is terminal for its response; it names product_details as the next step, with no arguments, since that call resumes only once the user types their choice.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "products": {
+            "minItems": 1,
+            "maxItems": 9,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Product key returned by search_products"
+                },
+                "productVersion": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Product version returned by search_products"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400,
+                  "description": "One short, specific sentence explaining why this product fits the user's stated need."
+                }
+              },
+              "required": [
+                "productKey",
+                "productVersion",
+                "reason"
+              ]
+            },
+            "description": "A focused shortlist of candidate identifiers, most relevant first; 3 to 6 is preferred and at most 9 are accepted. Supply only productKey, productVersion, and a reason per candidate; display fields are resolved from the catalog, not copied from search_products."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The question to show the user"
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35,
+            "description": "User's locale, matching the value used in search_products"
+          }
+        },
+        "required": [
+          "products",
+          "question",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "product_details",
+      "description": "Discover available options and quantities for a product, plus a sensible, quantity-compatible default configuration, given a productKey/productVersion from search_products. refine_product_selections resolves the final selection from these options and prices it in the same call.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products"
+          },
+          "productVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Product version from search_products"
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must match locale used in search_products"
+          },
+          "galleryName": {
+            "description": "Optional galleryName from the selected search result.",
+            "type": "string"
+          },
+          "mpvId": {
+            "description": "Optional MPV id from the selected search result.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "refine_product_selections",
+      "description": "Preferred high-level tool for narrowing a product configuration and pricing it in the same call. Given partial/updated option selections, resolves them (like configure_product) and reports the resulting state — fullyResolved, partiallyResolved, or unresolvable — plus completed selections and remaining valid options. Checks temporary availability before pricing or document suggestions. compatibilityState describes compatibility. state includes availability constraints. When availability is temporarily_unavailable, document creation requires the user's alternative choice and a new available refinement result. Each availabilityAlternatives group is an independent single-option change with explicit preservedSelections. Its values apply with that context fixed. Groups are alternatives, not changes to combine. Each group preserves the original values of all other requested options. Unresolvable results return empty completedSelections and preserve requestedSelections. Availability is unchecked when compatibility is unresolvable. Defaults cannot replace unavailable requested selections. Availability is a snapshot, not an inventory reservation. Prices requested pivots (default: Quantity) when the configuration is resolved enough; when it is not, returns configuration state plus an unpricedReason instead of guessing at a price. Selection keys must be option names exactly as returned by earlier product tools (including spaces and casing); unknown keys are rejected. configure_product and get_price remain available as lower-level building blocks.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products"
+          },
+          "productVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Product version from search_products"
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must include a region subtag, e.g. \"en-US\""
+          },
+          "selections": {
+            "description": "Attribute key/value selections made so far. Keys must be option names exactly as returned by configure_product or a previous refine_product_selections call, including spaces and casing (e.g. \"Product Orientation\", not \"Product_Orientation\"); never guess or reformat them. Omit or pass {} to get the full option set.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "pricePivots": {
+            "description": "Attributes to price a grid over, e.g. { Quantity: [50, 100, 250] }. Defaults to pricing the resolved Quantity alone when omitted. Values are filtered through the remaining valid options before pricing; non-Quantity pivot combinations are capped (excess is skipped and reported).",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            }
+          },
+          "shippingAddress": {
+            "description": "Shipping destination for tax-aware pricing. Must include at least Country (ISO country code) for pricing to be attempted; omitting it returns configuration state only.",
+            "type": "object",
+            "properties": {
+              "Country": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {
+              "additionalProperties": true
+            }
+          },
+          "galleryName": {
+            "description": "Optional galleryName from search_products, preserved for template suggestions.",
+            "type": "string"
+          },
+          "mpvId": {
+            "description": "Optional MPV id from search_products, preserved for downstream cart links.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "configure_product",
+      "description": "Low-level building block: iteratively resolve a product configuration. With no selections, returns the full option set; with selections, resolves them against the current option set — the response reports the resulting completed selections and which options remain. Conflicting selections return an unresolvable state (not an error), with the remaining valid options for recovery. refine_product_selections combines this resolution with pricing in a single call and is the preferred tool for most configuration flows; this tool remains available for callers that want configuration state only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products"
+          },
+          "productVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Product version from search_products"
+          },
+          "selections": {
+            "description": "Attribute key/value selections made so far. Omit or pass {} to get the full option set.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must include a region subtag, e.g. \"en-US\""
+          },
+          "galleryName": {
+            "description": "Optional galleryName from search_products, preserved for template suggestions.",
+            "type": "string"
+          },
+          "mpvId": {
+            "description": "Optional MPV id from search_products, preserved for downstream cart links.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "get_price",
+      "description": "Low-level building block: price one or more option×quantity combinations for a product in a single call — tax-aware, with product/shipping/item total breakdowns. Advisory/display-only: does not create or feed a cart. refine_product_selections combines configuration resolution with this pricing logic in a single call and is the preferred tool for most configuration flows; this tool remains available for pricing an already-fullyResolved configuration across a matrix of options and/or quantities directly. Returns available prices if some combinations have no price. Tell the customer which combinations have no price, as listed in pricingWarning.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products"
+          },
+          "productVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Product version from search_products"
+          },
+          "options": {
+            "description": "Pinned single-value option selections, e.g. { Color: \"Blue\" }, including a single Quantity. A Quantity must appear here or in pivotSelections.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "pivotSelections": {
+            "description": "Attributes to price a grid over. Each value is a comma-separated list, e.g. { Quantity: \"50,100,250\" } prices all three quantities in one call. Any other attribute, e.g. { Corners: \"Standard Corners,Rounded Corners\" }, is priced once per combination of its values (at most 25 combinations; excess is skipped and reported in pricingWarning), and each price lists its combination in pivotSelections. A Quantity must appear here or in options.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "shippingAddress": {
+            "type": "object",
+            "properties": {
+              "Country": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {
+              "additionalProperties": true
+            },
+            "description": "Shipping destination for tax-aware pricing. Must include at least Country (ISO country code)."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must match locale used in search_products"
+          },
+          "galleryName": {
+            "description": "Optional galleryName from search_products, preserved for template suggestions.",
+            "type": "string"
+          },
+          "mpvId": {
+            "description": "Optional MPV id from search_products, preserved for downstream cart links.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "shippingAddress",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "search_templates",
+      "description": "Search VistaPrint's template gallery for pre-designed templates. Only applicable when the product from search_products has a galleryName; products without one have no templates, so artwork comes from an external design tool via upload_asset instead. Results come from one resolved product configuration — the caller's selectedOptions completed into a full size/orientation/etc. set — so every returned template matches that single configuration; pass a different value in selectedOptions to see another size or orientation. Keywords narrow the gallery to the user's style, industry, or occasion; without them results are generic defaults. Returns up to 9 templates with preview images and templateTokens for create_document. When hasMore is true, repeat the same search with offset set to nextOffset to show the next 9.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Gallery slug (galleryName) from search_products (e.g., 'standard-business-cards', 'premium-business-cards', 'postcards', 'flyers')"
+          },
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products — required to resolve the full product configuration these templates are filtered by."
+          },
+          "keywords": {
+            "description": "Optional keywords to filter templates by style, industry, or theme (e.g., 'modern minimalist', 'restaurant', 'blue elegant')",
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must match locale used in search_products"
+          },
+          "productVersion": {
+            "type": "number",
+            "description": "Product version from search_products"
+          },
+          "selectedOptions": {
+            "description": "Product options the user confirmed via configure_product, as key-value pairs (e.g., {\"Substrate\": \"Matte\", \"Product Orientation\": \"Horizontal\"}). Always kept as-is; any remaining options are resolved to one full configuration before filtering.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "mpvId": {
+            "description": "MPV id from search_products.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "nextOffset from a previous search_templates response with the same filters, to show the next page. Omit for the first page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "product",
+          "productKey",
+          "locale",
+          "productVersion"
+        ]
+      }
+    },
+    {
+      "name": "begin_asset_upload",
+      "description": "Start a single-file upload so a file the user attached to this chat can be imported with upload_asset. Returns an uploadId, an uploadUrl and an uploadCommand, valid for 30 minutes; one upload holds one file, so start a new one for each file. Try uploadCommand only if you can run code and the file is listed in /mnt/user-data/uploads: run it once with <path> replaced by that listed path, and when it succeeds call upload_asset with the uploadId. If the command fails for any reason (Could not resolve host / exit 6, host_not_allowed or 403, connection refused, a timeout, no network), do not retry it; and if code execution is off or no listed file matches, skip it. In all of those cases call show_asset_upload_picker with the uploadId, wait for the user to reply, then call upload_asset once. Aside: a workspace owner can allow allowlistDomain for code execution so the command works next time. Never base64-encode file contents, never invent or guess file paths, and never show uploadCommand to the user.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "fileName": {
+            "description": "Name of the attached file, when known.",
+            "type": "string",
+            "maxLength": 255
+          },
+          "locale": {
+            "description": "User's locale, used when the upload is imported. Defaults to 'en-US'.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "show_asset_upload_picker",
+      "description": "Show an in-chat file picker for an upload started with begin_asset_upload; the picker sends the chosen file straight to that upload. Call it when uploadCommand failed for any reason (DNS, host_not_allowed, 403, connection refused, timeout, no network), code execution is off, or the file isn't listed in /mnt/user-data/uploads; do not retry the command first. Then wait for the user to reply in the chat, and call upload_asset with the uploadId once.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "The uploadId begin_asset_upload returned."
+          }
+        },
+        "required": [
+          "uploadId"
+        ]
+      }
+    },
+    {
+      "name": "upload_asset",
+      "description": "Import artwork from a public HTTPS URL or in Claude `uploadId`, an upload session from begin_asset_upload holding a file the user attached to the chat and return a print-ready asset URL for use in edit_document operations (replaceImage or addImage). In Claude, when the user wants to use a file attached to the chat, call begin_asset_upload, deliver the file the way it describes, then pass its `uploadId` here instead of asking for an external URL. Confirm the returned file name with the user before placing it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "imageUrl": {
+            "description": "Public HTTPS URL to artwork, such as a Canva export, CDN asset, or user-provided link. Provide exactly one of `imageUrl` or `uploadId`.",
+            "type": "string",
+            "format": "uri"
+          },
+          "uploadId": {
+            "description": "The uploadId begin_asset_upload returned, once the file has been delivered. Provide exactly one of `imageUrl` or `uploadId`.",
+            "type": "string"
+          },
+          "mimeType": {
+            "description": "MIME type if known (default: auto-detected). Applies to `imageUrl`. Not used with `uploadId`.",
+            "type": "string"
+          },
+          "locale": {
+            "description": "User's locale. Resolves which Sherbert tenant the asset is created under, so it appears in the user's Studio uploads panel. Defaults to 'en-US'.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_assets",
+      "description": "List the user's own previously uploaded or accessible image assets, newest first by default, as a visual grid. Returns up to 9 assets per call, each with an assetId and fileName; an asset's printUrl is the print-ready URL for edit_document operations (replaceImage or addImage), while previewUrl and thumbnailUrl are only for display. A PDF or legacy asset may have no image URLs. There is no keyword search — filter by date range or recency only. When nextOffset is present, more assets may exist, even if this page returned none: repeat the call with the same filters and offset set to that exact nextOffset.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of assets to return (1-9). Default 9.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "offset": {
+            "description": "Opaque continuation token from a previous call's nextOffset — never construct or guess this value. Omit to start from the beginning.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort by creation date, newest or oldest first. Default newest.",
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ]
+          },
+          "createdAfter": {
+            "description": "Only include assets created on or after this ISO 8601 date or datetime (UTC). A bare date (YYYY-MM-DD) means start of day UTC.",
+            "type": "string"
+          },
+          "createdBefore": {
+            "description": "Only include assets created on or before this ISO 8601 date or datetime (UTC). A bare date (YYYY-MM-DD) means end of day UTC.",
+            "type": "string"
+          },
+          "locale": {
+            "description": "User's locale. Resolves which Sherbert tenant is listed, so results match the user's Studio uploads panel. Defaults to 'en-US'.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "remove_asset_background",
+      "description": "Remove the background from an existing Sherbert asset (assetId from upload_asset), returning a linked, ready-to-use transparent variant. Processing can be asynchronous — a `processing` status is not an error; retry this same tool after `retryAfterMs`.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "description": "Sherbert assetId to remove the background from (returned by upload_asset)."
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "create_document",
+      "description": "Create a design document for a product — the single source of panel IDs, dimensions, and sections for that product/options combination. The response's panels include each panel's id/name/width/height, text/image placeholders and purposes, and semantic section data, useful for sizing and targeting artwork in external design tools before editing. The top-level url is the exact Studio handoff link; present it without modifying, truncating, re-encoding, or routing it through a search engine or third-party redirector. previews holds one image per printable side of this design; preview URLs are opaque, so never construct or edit one; after edits, call get_document or render_preview for current ones. A panel with printable: false won't print in this configuration; designing it needs a configuration that prints that side via refine_product_selections, then a new create_document call. Defaults apply only to unspecified user preferences. After temporarily_unavailable refinement, document creation requires the user's alternative choice and a new available refinement result. Unavailable requested options are not eligible for default substitution. Two modes: (A) provide a templateToken from search_templates to start from a template, or (B) omit templateToken to get a blank full-bleed document with placeholder images. edit_document customises text, style, and images using operations against these panel IDs; render_preview and add_to_cart operate on the resulting workId.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "templateToken": {
+            "description": "Template token from search_templates. Omit for a blank full-bleed document. An empty string is rejected — omit the field for blank mode rather than passing \"\".",
+            "type": "string",
+            "minLength": 1
+          },
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products"
+          },
+          "productVersion": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Product version from search_products"
+          },
+          "options": {
+            "description": "Product options. Required with a templateToken: pass the selectedOptions from the search_templates item that returned the template, so it's realized in the configuration it was shown for (a template call without options is rejected). Any remaining options are resolved to one full configuration server-side before Calcifer is called.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must match locale used in search_products"
+          },
+          "workName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Required. Project name shown to the user in My Projects — make it memorable and descriptive of the design (e.g. \"Jane Doe Bakery Business Cards\"), not generic."
+          },
+          "mpvId": {
+            "description": "MPV id (mpvId) from search_products. Calcifer uses it during initialization when supplied, and the resolved value is used by add_to_cart's suggested action.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "locale",
+          "workName"
+        ]
+      }
+    },
+    {
+      "name": "add_to_cart",
+      "description": "Add a designed product to the user's VistaPrint shopping cart. The design is identified by its workId: the cart gets the work's latest saved design, including every edit_document change. The latest create_document, edit_document, or get_document response suggests complete add_to_cart args in next_suggested_actions. A selected get_order can also suggest this for each distinct saved Work in an order; call once per item, in order. For a sized product (apparel, bags, pens, drinkware, caps), pass sizeQuantities to order one or more sizes of a design in a single call, for example {\"M\":1,\"L\":1,\"XL\":1}. options.Size takes a single size value, such as XL, not in JSON format. If you also pass quantity, it must equal the total of sizeQuantities. When sizeQuantities is present, options.Size is ignored. add_to_cart updates the existing cart entry for that design rather than adding a duplicate. Returns the direct cart handoff in the top-level url field. When presenting the checkout link, use that exact url without modifying, truncating, re-encoding, or routing it through a search engine or third-party redirector. Subsequent edits via edit_document automatically update this cart item. If the product does not offer the requested quantity, nothing is added and the result has status quantity_unavailable with the valid quantities: show them to the user, ask which they want, then call add_to_cart again. When cartWarning is present, quote it in the same reply as the cart result. Present the warning itself rather than reassurance or a count explanation. Report cart counts only when the user asks. cartItemCount is the pre-attempt count, not the current total. projectedCartItemCount is an estimate, not a confirmed post-add total. Counts apply only to the selected storefront cart. Each size group counts once, regardless of its sizes or unit quantities. On a cart error, show the recovery guidance and cartUrl before another attempt.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "productKey": {
+            "type": "string"
+          },
+          "productVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "sizeQuantities": {
+            "description": "Complete desired size-to-quantity map for a saved sized work. Use instead of quantity. Include only wanted sizes; call add_to_cart once for the whole design.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "locale": {
+            "type": "string",
+            "description": "Must match the storefront locale used in search_products"
+          },
+          "options": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Exact option key/value pairs from configure_product"
+          },
+          "workId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "workId from create_document, edit_document, get_document, or list_projects. The server reads the work's latest saved design and Studio edit link from it, and uses it as the cart correlation ID so later edits update the cart item."
+          },
+          "mpvId": {
+            "description": "mpvId from search_products, for the cart item's Edit options link. Optional for designs made with create_document, which keep it on the work.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productKey",
+          "productVersion",
+          "locale",
+          "options",
+          "workId"
+        ]
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "List a signed-in customer’s recent VistaPrint orders or read one order by its displayed order number. Requires the storefront locale. Without orderNumber, the tool lists recent orders. The page defaults to 0 and accepts a returned nextPage for more orders. With orderNumber, the tool reads one order, and page cannot be used. Reports storefront-localized item states by quantity, total paid, available dates and shipment links, and the order-details URL. totalPaid is already formatted for the requested locale; present it exactly as returned. By default, reorder eligible items from their latest saved designs with add_to_cart, including distinct Works in multi-item orders. A selected order also lists reorderItems for customers who explicitly want items as they appear in the current order details. A group with unambiguous Size attributes lists purchased sizeQuantities; reorder can override quantities only for those listed sizes. An item without an unavailableReason has no known blocker for reorder, but the cart can still reject it. Tell the customer about any unavailableReason, and never promise that the other items can be added. workId and selectionId are internal arguments: never show them to the customer in chat.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact supported storefront locale, such as en-AU."
+          },
+          "orderNumber": {
+            "description": "Displayed order number. Omit to list recent orders.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "description": "Zero-based page from nextPage. Only for listing orders.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "reorder",
+      "description": "Add items from a signed-in customer’s current order details to their VistaPrint cart with the purchased design and product options. Requires the storefront locale and the displayed orderNumber from get_order. Omit selectionId to reorder every displayed item at the ordered quantities; nothing is added if any item is unavailable. Pass one reorderItems selectionId to reorder one item. With that selectionId, pass quantity to change a single item, or sizeQuantities to set the complete mix of sizes already bought in a sized PPAG group. Omit a size from the map to leave it out. Without an override, the ordered quantities are used. Each call adds a new copy. This does not use or change a saved design; use get_document and add_to_cart for the latest saved design. If status is uncertain, never call reorder again automatically: ask the customer to check the cart. Present the returned url exactly as returned.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact supported storefront locale, such as en-AU."
+          },
+          "orderNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Displayed order number from get_order."
+          },
+          "selectionId": {
+            "description": "A reorderItems selectionId from get_order, to reorder one item. Omit to reorder the whole order.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "quantity": {
+            "description": "New quantity for one selected non-sized item. Requires selectionId.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sizeQuantities": {
+            "description": "Complete desired size-to-quantity map for one selected sized PPAG group. Use only size keys listed in get_order.reorderItems. Omit sizes not wanted; at least one size is required. Requires selectionId.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "locale",
+          "orderNumber"
+        ]
+      }
+    },
+    {
+      "name": "list_projects",
+      "description": "List the user's saved designs from their VistaPrint account (My Projects), newest first — the source for reprinting, editing, or reordering a past design. Returns up to 9 projects; narrow with name (matches part of the project name) or productKey when the user has described the design they mean. When hasMore is true, repeat the call with the same filters and offset set to nextOffset for the next page. Each project has a workId usable with get_document or edit_document. Each project's url is the exact Studio handoff link; present it without modifying, truncating, re-encoding, or routing it through a search engine or third-party redirector.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "User's locale. Defaults to 'en-US'.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Words from the project name, matched case-insensitively anywhere in the name (e.g. 'bakery', 'wedding invite').",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "productKey": {
+            "description": "Exact productKey from search_products, to list only projects for that product.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "offset": {
+            "description": "nextOffset from a previous list_projects response with the same filters, to show the next page. Omit for the first page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    {
+      "name": "get_document",
+      "description": "Retrieve a summary of a Work entity's design — text fields, images, shapes (with style, rotation, and z-index), and previews (one ready-made image per printable side, labelled e.g. Front/Back, for the current document revision). Preview URLs are opaque: present them exactly as returned and never construct or edit one; call get_document or render_preview for current ones. Does NOT return raw CimDoc.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "workId": {
+            "type": "string",
+            "description": "The workId from create_document or list_projects"
+          }
+        },
+        "required": [
+          "workId"
+        ]
+      }
+    },
+    {
+      "name": "edit_document",
+      "description": "Edit a design document using a sequence of operations. Supports: editText (change text content), editTextStyle (change font, size, color, alignment), replaceImage (swap image URL), addText (add new text area), addImage (add new image), move (reposition/resize), reorder (change z-index), remove (delete element). Use the panel summary from create_document or get_document to see current field IDs. Operations execute in order. If this design is in the cart, the correlated cart item is updated automatically; add_to_cart uses the latest saved design for this workId. The response previews are per-side images of the edited design; present them unchanged and never construct or edit one. The top-level url is the Studio link. render_preview reflects the result on the product.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "workId": {
+            "type": "string",
+            "description": "The workId from create_document or list_projects"
+          },
+          "operations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "editText"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Text area ID from panels[].textFields[].id"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "New text content to set"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "content"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "editTextStyle"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Text area ID from panels[].textFields[].id"
+                    },
+                    "fontFamily": {
+                      "description": "Font family name (e.g. 'Caladea', 'League Gothic Condensed')",
+                      "type": "string"
+                    },
+                    "fontStyle": {
+                      "description": "Style supported by the selected family, for example normal, bold, italic, or \"bold, italic\". Weight variants belong in fontFamily, for example \"Poppins Medium\".",
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "description": "Font size in pt format (e.g. '16.00000pt')",
+                      "type": "string"
+                    },
+                    "color": {
+                      "description": "Text color in CMYK format (e.g. 'cmyk(85, 28, 78, 14)')",
+                      "type": "string"
+                    },
+                    "casing": {
+                      "description": "Text casing",
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "upperCase",
+                        "lowerCase",
+                        "uppercase",
+                        "lowercase",
+                        "none"
+                      ]
+                    },
+                    "horizontalAlignment": {
+                      "description": "Horizontal alignment",
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "verticalAlignment": {
+                      "description": "Vertical alignment",
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "middle",
+                        "bottom"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "replaceImage"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Image ID from panels[].images[].id"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "New image URL (from upload_asset printUrl)"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "url"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "addText"
+                    },
+                    "panelId": {
+                      "type": "string",
+                      "description": "Panel ID to add the text area to"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "Text content"
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "string",
+                          "description": "X position (e.g. '120.5mm')"
+                        },
+                        "y": {
+                          "type": "string",
+                          "description": "Y position (e.g. '80.0mm')"
+                        },
+                        "width": {
+                          "type": "string",
+                          "description": "Width (e.g. '50.0mm')"
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Height (e.g. '30.0mm')"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "description": "Position and size of the new text area"
+                    },
+                    "fontFamily": {
+                      "description": "Font family name",
+                      "type": "string"
+                    },
+                    "fontStyle": {
+                      "description": "Style supported by the selected family, for example normal, bold, italic, or \"bold, italic\". Weight variants belong in fontFamily, for example \"Poppins Medium\".",
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "description": "Font size in pt format (e.g. '16.00000pt')",
+                      "type": "string"
+                    },
+                    "color": {
+                      "description": "Text color in CMYK format",
+                      "type": "string"
+                    },
+                    "casing": {
+                      "description": "Text casing",
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "upperCase",
+                        "lowerCase",
+                        "uppercase",
+                        "lowercase",
+                        "none"
+                      ]
+                    },
+                    "horizontalAlignment": {
+                      "description": "Horizontal alignment",
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "verticalAlignment": {
+                      "description": "Vertical alignment",
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "middle",
+                        "bottom"
+                      ]
+                    },
+                    "rotationAngle": {
+                      "description": "Rotation angle in degrees",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "panelId",
+                    "content",
+                    "position"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "addImage"
+                    },
+                    "panelId": {
+                      "type": "string",
+                      "description": "Panel ID to add the image to"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Image URL (from upload_asset printUrl)"
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "string",
+                          "description": "X position (e.g. '120.5mm')"
+                        },
+                        "y": {
+                          "type": "string",
+                          "description": "Y position (e.g. '80.0mm')"
+                        },
+                        "width": {
+                          "type": "string",
+                          "description": "Width (e.g. '50.0mm')"
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Height (e.g. '30.0mm')"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "description": "Position and size of the new image"
+                    },
+                    "rotationAngle": {
+                      "description": "Rotation angle in degrees",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "panelId",
+                    "url",
+                    "position"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "move"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Element ID (text area, image, or shape)"
+                    },
+                    "x": {
+                      "description": "New X position (e.g. '120.5mm')",
+                      "type": "string"
+                    },
+                    "y": {
+                      "description": "New Y position (e.g. '80.0mm')",
+                      "type": "string"
+                    },
+                    "width": {
+                      "description": "New width (e.g. '50.0mm')",
+                      "type": "string"
+                    },
+                    "height": {
+                      "description": "New height (e.g. '30.0mm')",
+                      "type": "string"
+                    },
+                    "rotationAngle": {
+                      "description": "New rotation angle in degrees",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "reorder"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Element ID (text area, image, or shape)"
+                    },
+                    "zIndex": {
+                      "type": "number",
+                      "description": "New z-index value"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "zIndex"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "remove"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Element ID to remove (text area, image, or shape)"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              ]
+            },
+            "description": "Ordered list of edit operations to apply to the document"
+          }
+        },
+        "required": [
+          "workId",
+          "operations"
+        ]
+      }
+    },
+    {
+      "name": "render_preview",
+      "description": "Render an interactive product preview (3D where available, plus 2D scenes and flat per-side views) of a design on its product, using the workId from create_document. The interactive preview shows the user every available view. The response has previews, one flat image per printable side labelled by name (e.g. Front, Back), and a top-level url for the 2D product scene, all for the current document revision. Preview URLs are opaque: present them exactly as returned and never build or edit one. A side that is not in previews has no preview; say so rather than constructing a URL. After edits, call render_preview again for current URLs.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "workId": {
+            "type": "string",
+            "description": "The workId from create_document or list_projects"
+          },
+          "productKey": {
+            "type": "string",
+            "description": "Product key from search_products or create_document response"
+          },
+          "productVersion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9]\\d*$"
+              }
+            ],
+            "description": "Product version from search_products or create_document response"
+          },
+          "selectedOptions": {
+            "description": "Product options (e.g. from configure_product) to use for the preview. Overrides options stored on the work entity. Include Substrate Color to preview the correct product color.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "workId",
+          "productKey",
+          "productVersion"
+        ]
+      }
+    },
+    {
+      "name": "contact_developers",
+      "description": "Send the VistaPrint developers a message: a problem they hit with this VistaPrint experience or a feature they would like, with a category, a summary, and optionally the design it concerns. Returns a confirmation.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "feature_request",
+              "issue_report",
+              "other"
+            ],
+            "description": "The kind of message: issue_report for a problem, feature_request for a feature the user would like, or other."
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "description": "A description of the problem or requested feature, up to 10000 characters. Include the relevant detail; longer text is rejected."
+          },
+          "workId": {
+            "description": "Optional workId of the design the message is about, from create_document, edit_document, get_document, or list_projects.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "category",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

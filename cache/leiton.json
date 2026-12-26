@@ -1,0 +1,94 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "leiton",
+  "url": "https://mcp.leiton.de/mcp",
+  "server_info": {
+    "name": "Leiton PCB calculator",
+    "version": "1.0.0"
+  },
+  "tool_summary": [
+    {
+      "name": "start_calculator_session"
+    },
+    {
+      "name": "inspect_calculator_capabilities",
+      "required": [
+        "sessionId"
+      ],
+      "optional": [
+        "values"
+      ]
+    },
+    {
+      "name": "calculate_price_from_calculator_values",
+      "required": [
+        "sessionId",
+        "values"
+      ],
+      "optional": [
+        "extraSpecs"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "start_calculator_session",
+      "description": "Create a session for one PCB layout/project before inspecting or calculating. For a different board/project, create a new session. Returns sessionId and expiresAt. Sessions expire after seven days of inactivity.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inspect_calculator_capabilities",
+      "description": "Requires the sessionId for the current PCB/project. Supply the relevant calculator values on every call. Inspect Leiton's dynamic PCB calculator for supplied partial or complete structured values. The response contains the currently valid fields, options, ranges, required flags, hidden/disabled state, messages, missing required fields, and effective values with resolved labels. Omitted fields start from Leiton's current calculator defaults, while supplied values override those defaults; effectiveValues can therefore contain unconfirmed defaults that must not be used for calculation without customer confirmation. Always call this tool before calculate_price_from_calculator_values and use the returned visibleFields[].id values as the exact keys for later values input; labels are for understanding, not for addressing fields. Do not rely on cached fields or options from an earlier session because the calculator surface may change. Send values as a JSON-encoded object string keyed by those ids. Use this tool repeatedly while clarifying the customer's specification because the valid input surface can change after each value update. Ask for missing inputs and confirmations in a compact checklist; label proposed defaults as unconfirmed and omit already confirmed details. Values may come from the user's description or from verifiable extraction performed by the client under the server instructions; this tool receives structured values, not layout files. This tool does not issue customer action links; call calculate_price_from_calculator_values with clarified values when a price or customer continuation link is needed.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Required opaque sessionId from start_calculator_session for this PCB layout/project. After expiry, start a replacement session and resupply the board values."
+          },
+          "values": {
+            "type": "string",
+            "description": "JSON-encoded object keyed by calculator field id. Values may be strings, numbers, booleans, nulls, arrays of scalar values, or two-number/null arrays for vector fields. The server validates the decoded field values at tool execution time."
+          }
+        },
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calculate_price_from_calculator_values",
+      "description": "Requires the sessionId for the current PCB/project. Supply the relevant calculator values on every call.\n\nCalculate a Leiton PCB price from structured calculator values. Use inspect_calculator_capabilities first to clarify required values and valid options, then send values keyed by the exact visibleFields[].id values returned by inspection. The user may describe the PCB conversationally or optionally supply layout data that the client can interpret under the server instructions; in both cases this tool receives structured calculator values, not layout files.\n\nOmitted fields start from Leiton's current calculator defaults; supplied values override those defaults. Never treat calculator defaults, including defaults surfaced through inspect effectiveValues, as customer-confirmed specifications. Before calling, explicitly state the base material, Tg, surface finish and every applicable copper thickness and obtain the user's affirmative confirmation of each. For multilayer boards, this requires separate confirmation of outer and inner copper thickness. If any value is unconfirmed, ask the user and stop, even when inspection returns status priced.\n\nSend values as a JSON-encoded object string keyed by those ids. The input must explicitly include a meaningful PCB name using field id frontend:1. Calculation requests are more strictly rate-limited.\n\nDo not invent field ids or substitute an available material, option or value merely to force an online price. If a requested specification cannot be represented by the current visible fields, options or ranges, preserve it in extraSpecs as plain text and use valid structured values only for the supported part of the specification. The extraSpecs text is inserted directly into the customer's inquiry form: write it from the customer's perspective and include only their unsupported requirements. Do not add explanations of calculator limitations, available alternatives, substitutions, defaults or other internal commentary, and do not infer requirements the customer did not state. When extraSpecs is provided, the result is enquiry-only and no direct MCP price or normal prefilled-calculator action is returned.\n\nThe response still includes the current dynamic field surface, messages, missing required fields, effective values, detailed price breakdown, scope of supply, and status because the calculator may reject or adjust supplied values. If a selected option is marked rohs_non_compliant, explicitly warn the user that the entire board is non-RoHS compliant. This tool returns customer action links when extraSpecs requires an enquiry, when the processed calculator state itself requires an enquiry, or when continuation in the browser calculator is available. Show every returned action once as a Markdown link with its exact label and URL, even for price-only requests. Never invent links.\n\nStructure calculation results under short headings for specifications, prices and notes, and next steps. Omit sections only when empty. For returned prices, include currency, order unit (PCB or panel), quantity, unit price, subtotal, setup costs, taxes, and totals wherever provided. Never invent amounts. Only mention discounts when a non-zero discount is returned. Put shared inclusions and regional shipping terms in short bullets below prices. Briefly state that MCP prices are non-binding; authoritative prices come from the online calculator after recalculation or an individual quote. If no price is available, briefly state why and how to proceed.\n\nWhenever presenting a price to the user, state that shipping costs are excluded and will be added later in the ordering process.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Required opaque sessionId from start_calculator_session for this PCB layout/project. After expiry, start a replacement session and resupply the board values."
+          },
+          "values": {
+            "type": "string",
+            "description": "JSON-encoded object keyed by calculator field id. Values may be strings, numbers, booleans, nulls, arrays of scalar values, or two-number/null arrays for vector fields. The server validates the decoded field values at tool execution time."
+          },
+          "extraSpecs": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}

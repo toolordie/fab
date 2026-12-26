@@ -1,10 +1,12 @@
 id	name	category	type	processes	formats	ships_to	access	auth	ordering_status	endpoint
 fabworks	Fabworks	sheet-metal	direct	sheet-metal,tube-laser	STEP,DXF,BOM	US,CA	mcp-http	oauth	active	https://api.fabworks.com/mcp
 kerf-au	KERF	sheet-metal	direct	sheet-metal,waterjet	DXF,STEP	AU	mcp-http	oauth	active	https://kerf.au/mcp
+mvg-frankfurt	MVG Frankfurt	sheet-metal	direct	sheet-metal,raw-stock	DXF,STEP,spec-only	DE	mcp-http	none	active	https://mvg-frankfurt.de/mcp
 oshcut	OSH Cut	sheet-metal	direct	sheet-metal,tube-laser,tube-bending	STEP,IGES,DXF,SVG,AI,SLDPRT,spec-only	US,CA	mcp-http	none	active	https://app.oshcut.com/api/mcp
 rmfg	RMFG	sheet-metal	direct	sheet-metal,tube-laser	STEP	US	mcp-http	tiered	active	https://api.rmfg.com/mcp
 sendcutsend	SendCutSend	sheet-metal	direct	sheet-metal,waterjet,cnc-routing	DXF,STEP,AI,EPS	US,CA	web-quote	-	active	https://app.sendcutsend.com/
 kineticad	KinetiCAD	cnc	broker	cnc	CadQuery	US	mcp-http	none	active	https://get.kineticad.ai/mcp
+vormig	Vormig	cnc	direct	cnc-routing	DXF,SVG,spec-only	NL	mcp-http	none	active	https://vormig.nl/wp-json/vormig-editor/v1/mcp
 digital-metal	Digital Metal	casting	direct	investment-casting	STEP,IGES,STL,OBJ,3MF,PLY,GLB	US,CA,MX,GB,IE,DE,FR,NL,BE,LU,AT,CH,IT,ES,PT,DK,SE,NO,FI,PL,CZ,AU,NZ,JP,KR,SG,IL,AE,IN,BR	mcp-http	none	active	https://www.digitalmetal.io/api/v1/mcp
 phoenix-heat-treating	Phoenix Heat Treating	finishing-heat-treat	direct	heat-treating	spec-only	US	web-quote	-	active	https://phoenix-heat-treating.com/quote
 afn	Agentic Fabrication Network	multi-process	broker	cnc,sheet-metal,laser-cutting,fdm,sla,sls,dmls,elastomer-printing,stickers-labels	STEP,IGES,DXF,SVG,STL,OBJ,PLY,3MF,PDF,PNG	US	mcp-http	tiered	active	https://agenticfabricationnetwork.ai/mcp
@@ -25,7 +27,9 @@ xometry	Xometry	multi-process	broker	cnc,sheet-metal,waterjet,injection-molding,
 3dnow-uk	3DNow	3d-printing	direct	fdm	STL,3MF,OBJ	GB	mcp-http	oauth	active	https://3dnow.uk/mcp
 agent-print-desk	Agent Print Desk	3d-printing	broker	fdm,sla,sls,mjf,dmls	STL,3MF	US	mcp-http	tiered	active	https://agentprintdesk.com/mcp
 aiurion	Aiurion	3d-printing	direct	fdm	STL,OBJ,STEP,3MF,KiCad,spec-only	US	mcp-http	guest-token	active	https://aiurion.com/api/agent/v1/mcp
+assista-cnc	Assista CNC	3d-printing	direct	fdm	STL,3MF,STEP	US	mcp-http	none	active	https://assistacnc.com/mcp
 brallyworks	BrallyWorks	3d-printing	direct	fdm	STL,3MF,STEP,OBJ,OpenSCAD	US	mcp-http	none	active	https://www.brallyworks.com/mcp
+brylio	Brylio	3d-printing	direct	fdm	STL,3MF,spec-only	EU	mcp-http	none	quote-only	https://brylio.pl/api/mcp
 formada3d	Formada3D	3d-printing	direct	fdm,sla,sls,mjf,dmls	STL,3MF,OBJ,spec-only	GLOBAL	mcp-http	none	active	https://mcp.formada3d.com/
 formnord	FormNord	3d-printing	direct	fdm	STL,3MF,ZIP	NO	mcp-http	none	active	https://formnord.no/mcp
 foundri-labs	Foundri Labs	3d-printing	direct	fdm,sla	STL,OBJ,3MF,spec-only	US	mcp-http	none	active	https://www.foundrilabs.com/mcp
@@ -41,6 +45,7 @@ printlooper	Printlooper	3d-printing	broker	fdm,sla	STL,3MF	US	mcp-http	tiered	ac
 slant3d	Slant 3D	3d-printing	direct	fdm	STL	US	mcp-http	none	active	https://www.slant3d.com/mcp
 creative-parrot	The Creative Parrot	3d-printing	direct	fdm	STL,STEP,3MF	GB	mcp-http	none	active	https://www.thecreativeparrot.co.uk/mcp/
 x3d-studios	X3D Studios	3d-printing	direct	fdm,sla	STL,3MF,GLB	GLOBAL	mcp-http	tiered	active	https://x3dstudios.com/api/mcp
+yhouse-3dfarm	Y-HOUSE 3DFARM	3d-printing	direct	fdm	STL,3MF,OBJ	KR	mcp-http	none	active	https://mcp.3dfarm.co.kr/mcp
 craftcloud	Craftcloud	3d-printing	broker	fdm,sla,sls,mjf,dmls	STL,OBJ,STEP,3MF	GLOBAL	web-quote	-	active	https://craftcloud3d.com/
 jawstec	JawsTec	3d-printing	direct	mjf,sls,sla,dmls	STL,STEP,OBJ	US	web-quote	-	active	https://www.jawstec.com/3d-printing-quote/
 aisler	AISLER	pcb-electronics	broker	pcb,pcba	KiCad,ODB++,ZIP,BOM,CSV	GLOBAL	mcp-http	oauth	active	https://aisler.net/mcp
@@ -48,7 +53,9 @@ atlaspcb	AtlasPCB	pcb-electronics	broker	pcb,pcba	Gerber,ZIP,BOM	GLOBAL	mcp-stdi
 circuithub	CircuitHub	pcb-electronics	direct	pcba	KiCad,ODB++,IPC-2581,BOM	GLOBAL	mcp-http	oauth	active	https://mcp.circuithub.com/mcp
 circuitninja	CircuitNinja	pcb-electronics	direct	pcb	Gerber,ZIP	EU	mcp-http	oauth	active	https://circuitninja.com/mcp
 cu-circuits	Cu Circuits	pcb-electronics	direct	pcb,3d-printing	Gerber,ZIP,STL,3MF,STEP	?	mcp-http	tiered	active	https://cucircuits.com/mcp
+leiton	Leiton GmbH	pcb-electronics	direct	pcb,stencil	Gerber,spec-only	EU	mcp-http	none	active	https://mcp.leiton.de/mcp
 pcb-dog	pcb.dog	pcb-electronics	broker	pcb	Gerber,ZIP	US,EU	mcp-http	none	active	https://pcb.dog/mcp
+ulike-technology	Ulike Technology	pcb-electronics	direct	pcb,pcba	Gerber,KiCad,ZIP,BOM,CSV	GLOBAL	mcp-http	tiered	active	https://uliketechnology.com/api/mcp
 oshpark	OSH Park	pcb-electronics	direct	pcb	KiCad,Gerber,ZIP	GLOBAL	web-quote	-	active	https://oshpark.com/
 acorn-harness	Acorn Harness	wire-harness	direct	wire-harness	spec-only	US,CA,MX,EU,GB,CH,NO,IS,LI,AU,NZ,JP,KR,SG,HK,TW,IN,MY,PH,TH,IL,AE,QA,SA,TR,BR,CL,CO,CR,ZA	mcp-http	none	paused	https://acornharness.com/mcp
 loombotic	Loombotic	wire-harness	direct	wire-harness	PDF,spec-only	US	mcp-http	oauth	active	https://mcp.loombotic.com/mcp
@@ -71,5 +78,8 @@ packlane	Packlane	packaging	direct	custom-packaging	PDF,AI,PNG,JPG	US,CA	web-quo
 bottle-your-brand	Bottle Your Brand	stickers-labels	direct	stickers-labels	PNG,JPG,PDF,WebP	GLOBAL	mcp-http	none	active	https://mcp.bottleyourbrand.com/mcp
 printedsimply	PrintedSimply	stickers-labels	direct	stickers-labels,posters-magnets	PNG,JPG,PDF,SVG	US	mcp-http	tiered	active	https://printedsimply.com/api/mcp
 sticker-supply-co	Sticker Supply Co.	stickers-labels	direct	stickers-labels	PDF,PNG,JPG,WebP,GIF,AI,EPS,PSD,SVG	US	mcp-http	none	active	https://www.thestickersupply.com/api/mcp
+stickerapp	StickerApp	stickers-labels	direct	stickers-labels	PNG,JPG,PDF,SVG,AI,EPS	GLOBAL	mcp-http	oauth	active	https://stickerapp.com/mcp
 sticker-mule	Sticker Mule	stickers-labels	direct	stickers-labels	PDF,AI,EPS,SVG,PNG,JPG	GLOBAL	web-quote	-	active	https://www.stickermule.com/
+brand9-signs	Brand 9 Signs	commercial-print	direct	signage-banners	PDF,PNG,JPG,SVG,AI,EPS,spec-only	US,CA	mcp-http	none	active	https://brand9signs.com/shop/mcp/
 smartpress	Smartpress	commercial-print	direct	commercial-print,signage-banners,packaging-sleeves	PDF,PNG,JPG	US	mcp-http	tiered	active	https://mcp.smartpress.com/mcp
+vistaprint	VistaPrint	commercial-print	direct	commercial-print,stickers-labels,signage-banners	PDF,PNG,JPG,AI,EPS,SVG	GLOBAL	mcp-http	tiered	active	https://claude.mcp-pod.es.vpsvc.com/mcp
