@@ -200,7 +200,7 @@
     },
     {
       "name": "get_price",
-      "description": "Returns the exact price of one setup from the brand9signs.com price engine (the same engine the product page, cart and checkout use): price.text (the price as a complete sentence), line_cents (the product), ship_cents (shipping, null when it depends on a ZIP not given), total_cents, each_cents, price_card_url (opens the product page showing exactly this price) and designer_url (opens the designer at this setup). If the setup is not sold, ok is false with the reason and, when there is one, the nearest setup that is sold, with its own price. Prices are fixed and paid at checkout on brand9signs.com. With country (outside the US), delivery_to gives the price delivered to that country, duties and taxes paid by Brand 9 (international ordering opens January 1, 2027; Canada ships today).",
+      "description": "Returns the exact price of one setup from the brand9signs.com price engine (the same engine the product page, cart and checkout use): price.text (the price as a complete sentence), line_cents (the product), ship_cents (shipping, null when it depends on a ZIP not given), total_cents, each_cents, price_card_url (opens the product page showing exactly this price) and designer_url (opens the designer at this setup). If the setup is not sold, ok is false with the reason and, when there is one, the nearest setup that is sold, with its own price. Prices are fixed and paid at checkout on brand9signs.com. With country (outside the US), delivery_to gives the price delivered to that country (international ordering opens January 1, 2027; Canada ships today).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -258,7 +258,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
           }
         },
         "additionalProperties": false
@@ -324,7 +324,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
           }
         },
         "additionalProperties": false
@@ -390,7 +390,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there with import duties, taxes and customs fees paid by Brand 9 (Canada: its own shipping, duties billed on delivery), in US dollars. Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
           }
         },
         "additionalProperties": false
@@ -593,7 +593,7 @@
     },
     {
       "name": "create_order",
-      "description": "WRITE. Creates an order for one printed product (yard signs, banners, aluminum, ACM, PVC, foam board, acrylic and other print products from get_price) with the customer's artwork, ship-to address and email. Nothing is charged: the order is saved unpaid and the result shows the seller, the full price from the price engine (product, shipping, total, and that sales tax applies where required), delivery time and terms (all sales final). Show these to the customer, then call checkout_order to pay. Brand 9 builds the print file from the artwork link before production. Takes the same product, sku, width_in, height_in, quantity and options as get_price. Ship-to outside the US: ship_to.country (Canada today; the other international destinations from January 1, 2027, delivered with import duties and taxes paid by Brand 9).",
+      "description": "WRITE. Creates an order for one printed product (yard signs, banners, aluminum, ACM, PVC, foam board, acrylic and other print products from get_price) with the customer's artwork, ship-to address and email. Nothing is charged: the order is saved unpaid and the result shows the seller, the full price from the price engine (product, shipping, total, and that sales tax applies where required), delivery time and terms (all sales final). Show these to the customer, then call checkout_order to pay. Brand 9 builds the print file from the artwork link before production. Takes the same product, sku, width_in, height_in, quantity and options as get_price. Ship-to outside the US: ship_to.country (Canada today; the other international destinations from January 1, 2027).",
       "inputSchema": {
         "type": "object",
         "properties": {

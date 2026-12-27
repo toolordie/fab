@@ -2087,7 +2087,7 @@
               "silk",
               "textured"
             ],
-            "supplier_count": 12,
+            "supplier_count": 13,
             "color_count": 257
           },
           {
@@ -2097,7 +2097,7 @@
               "smooth",
               "textured"
             ],
-            "supplier_count": 12,
+            "supplier_count": 13,
             "color_count": 136
           },
           {
@@ -2321,7 +2321,7 @@
           "max_size_bytes": 52428800,
           "max_parts": 12
         },
-        "generated_at": "2026-12-24T22:21:26.131Z",
+        "generated_at": "2026-12-27T22:13:55.104Z",
         "colors_total": 460,
         "colors_note": "Colors are not listed without a filter. Pass material, finish or color_family to list them."
       }

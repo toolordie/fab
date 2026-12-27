@@ -578,7 +578,7 @@
       "structuredContent": {
         "name": "Mandarin 3D",
         "url": "https://mandarin3d.com",
-        "summary": "Mandarin 3D is an online, instant-quote custom 3D printing service that ships anywhere in the US. Upload an STL, 3MF, STEP or USDZ file, see your price in seconds without an account, pay online, and we print it in Jacksonville, Florida and ship it by USPS in 3-5 days.",
+        "summary": "Mandarin 3D is an online, instant-quote custom 3D printing service that ships anywhere in the US. Upload an STL, 3MF, STEP or USDZ file, see your price in seconds without an account, pay online, and we print it in Jacksonville, Florida and ship it by USPS in 3-5 days. It also does print and graphic design: business cards, stickers, flyers, banners and signs.",
         "ships_to": "Anywhere in the US (all 50 states) by USPS Ground Advantage",
         "turnaround": "3-5 days",
         "material": "PLA (default; indoor parts, softens around 55 °C) or PETG (tougher, softens around 70 °C)",
