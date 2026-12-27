@@ -5,7 +5,7 @@
   "server_info": {
     "name": "formada3d",
     "title": "Formada3D: 3D printed products, design studios, business parts, instant print quotes and order status",
-    "version": "2.9.12",
+    "version": "2.9.13",
     "websiteUrl": "https://formada3d.com/",
     "description": "Formada3D (Melbourne, Australia): shop, design studios, business parts, instant 3D print quotes from your own file and order status. The person reviews and pays on formada3d.com; the AI never pays.",
     "icons": [
@@ -461,13 +461,13 @@
     },
     {
       "name": "get_quote",
-      "description": "Instant price for printing a 3D file (STL, 3MF or OBJ, by public URL, base64, or the file the person attached in ChatGPT). Our live quote engine slices it server-side and returns price (AUD, no GST), grams, print time, size, printability checks (fits printer, watertight, thin walls) plus parts[].print_feedback (each check in plain words with a suggested fix) and parts[].printability (one verdict: ready, ready_with_notes or needs_change; advice only), bulk prices and a review_and_pay_url. Creates a saved quote. STEP/IGES files are quoted on the quote page. Files from any source are fine, including CAD, 3D scans and AI-generated models; every file gets a free printability check before printing. Materials: PLA, PETG, PLA Matte, PETG Matte, ASA Black and TPU 95A (black, white) in stock; other ASA and TPU colours, ABS, carbon/glass-fibre and 20+ more filaments ordered in (+1-2 days); SLA, SLS, MJF and metal as industrial processes (7-10 business days); live list in quote_options. Equivalent plain GET endpoint: https://formada3d.com/api/quote/v1/quote?file_url=<public STL link>&material=PLA&qty=1&format=text; estimate without a file: https://formada3d.com/api/quote/estimate?shape=box&x=40&y=30&z=20&material=PLA&qty=1&format=text",
+      "description": "Instant price for printing a 3D file (STL, 3MF, OBJ, GLB, PLY or FBX, by public URL, base64, or the file the person attached in ChatGPT). Our live quote engine slices it server-side and returns price (AUD, no GST), grams, print time, size, printability checks (fits printer, watertight, thin walls) plus parts[].print_feedback (each check in plain words with a suggested fix) and parts[].printability (one verdict: ready, ready_with_notes or needs_change; advice only), bulk prices and a review_and_pay_url. Creates a saved quote. STEP/IGES files are quoted on the quote page. Files from any source are fine, including CAD, 3D scans and AI-generated models; every file gets a free printability check before printing. Materials: PLA, PETG, PLA Matte, PETG Matte, ASA Black and TPU 95A (black, white) in stock; other ASA and TPU colours, ABS, carbon/glass-fibre and 20+ more filaments ordered in (+1-2 days); SLA, SLS, MJF and metal as industrial processes (7-10 business days); live list in quote_options. Equivalent plain GET endpoint: https://formada3d.com/api/quote/v1/quote?file_url=<public STL link>&material=PLA&qty=1&format=text; estimate without a file: https://formada3d.com/api/quote/estimate?shape=box&x=40&y=30&z=20&material=PLA&qty=1&format=text",
       "inputSchema": {
         "type": "object",
         "properties": {
           "file_url": {
             "type": "string",
-            "description": "Public http(s) URL of the 3D file (STL, 3MF or OBJ; up to 25 MB). STEP/IGES must be uploaded on the quote page (converted in the browser)."
+            "description": "Public http(s) URL of the 3D file (STL, 3MF, OBJ, GLB, PLY or FBX; up to 25 MB). STEP/IGES must be uploaded on the quote page (converted in the browser)."
           },
           "file_base64": {
             "type": "string",
@@ -479,7 +479,7 @@
           },
           "file": {
             "type": "object",
-            "description": "The person's attached 3D file as ChatGPT passes it ({ download_url, file_id, mime_type, file_name }); fetched once from download_url like file_url (STL, 3MF or OBJ, up to 25 MB). Give this, file_url or file_base64.",
+            "description": "The person's attached 3D file as ChatGPT passes it ({ download_url, file_id, mime_type, file_name }); fetched once from download_url like file_url (STL, 3MF, OBJ, GLB, PLY or FBX, up to 25 MB). Give this, file_url or file_base64.",
             "properties": {
               "download_url": {
                 "type": "string",
@@ -897,7 +897,7 @@
     },
     {
       "name": "find_or_design",
-      "description": "Start here for anything a person wants made, printed or designed in Australia: custom jigs and fixtures (drill guides, assembly/alignment jigs), electronics and sensor enclosures, replacement parts, prototypes and small batches, shop products or our online design studios. Returns best_match (the right service page or product and the next tool), then: (a) matching shop products with live prices, (b) our online design studios that make it (clay & craft cutters, stamps, NFC/pet tags, logo plaques, letters, slab/vinyl boxes, rollers, moulds, boxes, terrain) with a price when computable, (c) a custom-design path (we design it to measure; quoted by us). If the person already has a print-ready STL, 3MF or OBJ file, call get_quote instead. Examples: \"I need a drilling jig for my workshop\", \"an enclosure for my ESP32 sensor\", \"a jacket hook for a 4 mm nail, 2 kg load\".",
+      "description": "Start here for anything a person wants made, printed or designed in Australia: custom jigs and fixtures (drill guides, assembly/alignment jigs), electronics and sensor enclosures, replacement parts, prototypes and small batches, shop products or our online design studios. Returns best_match (the right service page or product and the next tool), then: (a) matching shop products with live prices, (b) our online design studios that make it (clay & craft cutters, stamps, NFC/pet tags, logo plaques, letters, slab/vinyl boxes, rollers, moulds, boxes, terrain) with a price when computable, (c) a custom-design path (we design it to measure; quoted by us). If the person already has a print-ready STL, 3MF, OBJ, GLB, PLY or FBX file, call get_quote instead. Examples: \"I need a drilling jig for my workshop\", \"an enclosure for my ESP32 sensor\", \"a jacket hook for a 4 mm nail, 2 kg load\".",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1107,7 +1107,7 @@
     },
     {
       "name": "price_packaging",
-      "description": "Price custom packaging made to fit an item, printed in Melbourne: box insert (flexible TPU lattice, base + lid, pocket shaped to the item), corner protectors or wrap band get an instant price; case with lid, tray and display stand are quoted by hand. Input: the item size in mm (length, width, height) or a 3D file of the item (STL, 3MF or OBJ by URL, base64 or attachment; its bounding box is used), plus quantity. Returns the price (AUD, no GST) for 1 fit sample delivered in Australia (A$10 tracked shipping included) and for the rest of the quantity after the fit is approved, dispatch time, and a link that opens the packaging tool with the item loaded, where the person checks the 3D preview and orders or requests it. Hand-quoted types return a request link. Same price as the tool page; nothing is ordered or stored. Plain GET equivalent: https://pack.formada3d.com/api/estimate?type=insert&l=120&w=80&h=40&qty=1&format=text",
+      "description": "Price custom packaging made to fit an item, printed in Melbourne: box insert (flexible TPU lattice, base + lid, pocket shaped to the item), corner protectors or wrap band get an instant price; case with lid, tray and display stand are quoted by hand. Input: the item size in mm (length, width, height) or a 3D file of the item (STL, 3MF, OBJ, GLB, PLY or FBX by URL, base64 or attachment; its bounding box is used), plus quantity. Returns the price (AUD, no GST) for 1 fit sample delivered in Australia (A$10 tracked shipping included) and for the rest of the quantity after the fit is approved, dispatch time, and a link that opens the packaging tool with the item loaded, where the person checks the 3D preview and orders or requests it. Hand-quoted types return a request link. Same price as the tool page; nothing is ordered or stored. Plain GET equivalent: https://pack.formada3d.com/api/estimate?type=insert&l=120&w=80&h=40&qty=1&format=text",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1137,7 +1137,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Instead of sizes: public http(s) URL of a 3D file of the item (STL, 3MF or OBJ, up to 25 MB). Its bounding box is used (the item lying on its flattest side)."
+            "description": "Instead of sizes: public http(s) URL of a 3D file of the item (STL, 3MF, OBJ, GLB, PLY or FBX, up to 25 MB). Its bounding box is used (the item lying on its flattest side)."
           },
           "file_base64": {
             "type": "string",
@@ -1655,7 +1655,10 @@
           "instant_here": [
             "stl",
             "3mf",
-            "obj"
+            "obj",
+            "glb",
+            "ply",
+            "fbx"
           ],
           "instant_on_quote_page": [
             "step",
@@ -1678,7 +1681,7 @@
         },
         "limits": {
           "here": "file_url or file (ChatGPT attachment) 25 MB, file_base64 8 MB, 5 parts per call",
-          "quote_page": "200 MB per file at https://formada3d.com/quote/"
+          "quote_page": "200 MB per file at https://formada3d.com/quote/?utm_source=ai-agent&utm_medium=mcp"
         },
         "pricing": {
           "per_gram": [
@@ -1748,72 +1751,72 @@
         "categories": [
           {
             "name": "Paint racks & storage",
-            "url": "https://formada3d.com/shop/paint-racks",
+            "url": "https://formada3d.com/shop/paint-racks?utm_source=ai-agent&utm_medium=mcp",
             "count": 30,
             "price_from": 12.99
           },
           {
             "name": "STL files (print-it-yourself)",
-            "url": "https://formada3d.com/shop/stl",
+            "url": "https://formada3d.com/shop/stl?utm_source=ai-agent&utm_medium=mcp",
             "count": 29,
             "price_from": 1.59
           },
           {
             "name": "Desk & home",
-            "url": "https://formada3d.com/shop/desk-home",
+            "url": "https://formada3d.com/shop/desk-home?utm_source=ai-agent&utm_medium=mcp",
             "count": 23,
             "price_from": 5.95
           },
           {
             "name": "Tabletop terrain (folding gothic ruins)",
-            "url": "https://formada3d.com/shop/terrain",
+            "url": "https://formada3d.com/shop/terrain?utm_source=ai-agent&utm_medium=mcp",
             "count": 12,
             "price_from": 5.49
           },
           {
             "name": "Licensed designs (Hive): Fidgets",
-            "url": "https://formada3d.com/shop/",
+            "url": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp",
             "count": 10,
             "price_from": 10.95
           },
           {
             "name": "Collectibles storage & display",
-            "url": "https://formada3d.com/shop/collectibles",
+            "url": "https://formada3d.com/shop/collectibles?utm_source=ai-agent&utm_medium=mcp",
             "count": 8,
             "price_from": 19.99
           },
           {
             "name": "Wall planters & vases",
-            "url": "https://formada3d.com/shop/planters",
+            "url": "https://formada3d.com/shop/planters?utm_source=ai-agent&utm_medium=mcp",
             "count": 7,
             "price_from": 21.99
           },
           {
             "name": "Licensed designs (Hive): Christmas Specials",
-            "url": "https://formada3d.com/shop/",
+            "url": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp",
             "count": 7,
             "price_from": 9.95
           },
           {
             "name": "Robotics parts (open-source robot arms)",
-            "url": "https://formada3d.com/shop/",
+            "url": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp",
             "count": 4,
             "price_from": 14.95
           },
           {
             "name": "Custom letters & signs",
-            "url": "https://formada3d.com/shop/letters",
+            "url": "https://formada3d.com/shop/letters?utm_source=ai-agent&utm_medium=mcp",
             "count": 2,
             "price_from": 2.5
           },
           {
             "name": "Clay & Craft Cutters",
-            "url": "https://formada3d.com/shop/clay-cutters",
+            "url": "https://formada3d.com/shop/clay-cutters?utm_source=ai-agent&utm_medium=mcp",
             "count": 1,
             "price_from": 7.99
           }
         ],
-        "shop": "https://formada3d.com/shop/"
+        "shop": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp"
       },
       "isError": false
     }

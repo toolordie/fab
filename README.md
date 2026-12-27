@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**84 instant-quote shops** (**69 with official MCP**, 61 HTTP online + 4 local/stdio; **15 web instant-quote**) across **15 categories**.
+**84 instant-quote shops** (**69 with official MCP**, 65 HTTP online + 4 local/stdio; **15 web instant-quote**) across **15 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -69,7 +69,7 @@ When invoked (`/fab`), your agent will:
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [KinetiCAD](https://kineticad.ai) | `kineticad` | `broker` | `human-quote` | `cnc` | `none` | ? / US | US | Online (4 tools) | `https://get.kineticad.ai/mcp` |
-| [Vormig](https://vormig.nl) | `vormig` | `direct` | `cart-url` | `cnc-routing` | `none` | NL / NL | NL | Offline | `https://vormig.nl/wp-json/vormig-editor/v1/mcp` |
+| [Vormig](https://vormig.nl) | `vormig` | `direct` | `cart-url` | `cnc-routing` | `none` | NL / NL | NL | Online (4 tools) | `https://vormig.nl/wp-json/vormig-editor/v1/mcp` |
 
 ### Metal Casting (1)
 
@@ -121,12 +121,12 @@ When invoked (`/fab`), your agent will:
 | [IDO 3D Printing](https://ido3dprint.com) | `ido-3d-printing` | `direct` | `cart-url` | `fdm` | `none` | ? / KR | KR | `stdio` | `npx -y ido3dprint-mcp` |
 | [Mandarin 3D](https://mandarin3d.com) | `mandarin3d` | `direct` | `cart-url` | `fdm` | `none` | ? / US | US | Online (7 tools) | `https://mandarin3d.com/mcp` |
 | [Mano detale](https://www.manodetale.lt) | `mano-detale` | `direct` | `catalog-only` | `fdm` | `none` | LT / LT | LT | Online (2 tools) (quote-only) | `https://www.manodetale.lt/api/mcp` |
-| [Phoenix Additive](https://phoenixadditive.co.uk) | `phoenix-additive` | `direct` | `cart-url` | `fdm` | `none` | GB / GB | GB | Offline | `https://phoenixadditive.co.uk/mcp/` |
+| [Phoenix Additive](https://phoenixadditive.co.uk) | `phoenix-additive` | `direct` | `cart-url` | `fdm` | `none` | GB / GB | GB | Online (4 tools) | `https://phoenixadditive.co.uk/mcp/` |
 | [PLAPANG](https://plapang.com) | `plapang` | `direct` | `cart-url` | `fdm` | `oauth` | KR / KR | KR | Online (auth) | `https://mcp.plapang.com` |
 | [ply 3D Printing](https://www.plyparts.com) | `ply` | `direct` | `cart-url` | `fdm`, `sla` | `none` | US / US | US | Online (9 tools) | `https://www.plyparts.com/mcp` |
 | [Printlooper](https://printlooper.com) | `printlooper` | `broker` | `cart-url` | `fdm`, `sla` | `tiered` | US / US | US | Online (45 tools) | `https://api.printlooper.com/mcp` |
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
-| [The Creative Parrot](https://www.thecreativeparrot.co.uk) | `creative-parrot` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Offline | `https://www.thecreativeparrot.co.uk/mcp/` |
+| [The Creative Parrot](https://www.thecreativeparrot.co.uk) | `creative-parrot` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Online (5 tools) | `https://www.thecreativeparrot.co.uk/mcp/` |
 | [X3D Studios](https://x3dstudios.com) | `x3d-studios` | `direct` | `direct-order` | `fdm`, `sla` | `tiered` | ? / US | GLOBAL | Online (45 tools) | `https://x3dstudios.com/api/mcp` |
 | [Y-HOUSE 3DFARM](https://3dfarm.co.kr) | `yhouse-3dfarm` | `direct` | `cart-url` | `fdm` | `none` | KR / KR | KR | Online (7 tools) | `https://mcp.3dfarm.co.kr/mcp` |
 | [Craftcloud](https://craftcloud3d.com) | `craftcloud` | `broker` | `web-quote` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | DE / ? | GLOBAL | Web quote | [Quote page](https://craftcloud3d.com/) |
@@ -208,7 +208,7 @@ When invoked (`/fab`), your agent will:
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
-| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Offline | `https://brand9signs.com/shop/mcp/` |
+| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Online (11 tools) | `https://brand9signs.com/shop/mcp/` |
 | [Smartpress](https://smartpress.com) | `smartpress` | `direct` | `cart-url` | `commercial-print`, `signage-banners`, `packaging-sleeves` | `tiered` | US / US | US | Online (31 tools) | `https://mcp.smartpress.com/mcp` |
 | [VistaPrint](https://www.vistaprint.com) | `vistaprint` | `direct` | `cart-url` | `commercial-print`, `stickers-labels`, `signage-banners` | `tiered` | IE / ? | GLOBAL | Online (21 tools) | `https://claude.mcp-pod.es.vpsvc.com/mcp` |
 <!-- SHOPS_TABLE:END -->
