@@ -398,7 +398,7 @@
     },
     {
       "name": "print_size_check",
-      "description": "For a customer's own picture or design (for example one made in ChatGPT, often 1024 x 1024, 1024 x 1536 or 1536 x 1024 pixels): the largest sizes it prints at for a product, from the same artwork grading the Brand 9 designer and order check use. Returns sizes_in.great (sharp up close), sizes_in.good (prints clean: the size to recommend) and sizes_in.soft (the largest before it prints visibly soft), in inches; with width_in and height_in, also the grade at that exact size. Vector files (PDF, SVG, EPS, AI) print sharp at any size. Brand 9's designers still check every file for bleed, holes and sharp print before production.",
+      "description": "For a customer's own picture or design (for example one made in ChatGPT, often 1024 x 1024, 1024 x 1536 or 1536 x 1024 pixels): the largest sizes it prints at for a product, from the same artwork grading the Brand 9 designer and order check use. Returns sizes_in.great (sharp up close), sizes_in.good (prints clean: the size to recommend) and sizes_in.soft (the largest before it prints visibly soft), in inches; with width_in and height_in, also the grade at that exact size. Vector files (PDF, SVG, EPS, AI) print sharp at any size. Brand 9's designers still check every file before production, free: sharp print, bleed, holes, fonts set as in the file, lettering clear of the other design elements, and every word and phone number.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -541,6 +541,9 @@
               "PA6_GF",
               "PET_CF",
               "PPS_CF",
+              "PPA_CF",
+              "ASA_CF",
+              "ABS_GF",
               "TPU75",
               "TPU85",
               "TPU90",
@@ -557,7 +560,7 @@
               "PA12_CF",
               "ABS_ESD"
             ],
-            "description": "Default PLA. Instant, in stock (1-2 business days, +1-2 for a large print over 12 h of print time, or express 48 h): PLA, PETG, TPU, PLA_MATTE, ASA, PETG_MATTE (ASA: Black in stock; TPU: 95A Black and White in stock; their other colours are ordered in). Ordered in for the job (instant price, +1-2 days; express ~4 business days): PLA_SILK, PLA_METAL, PLA_GALAXY, PETG_TRANS, ABS, PLA_CF, PETG_CF, PAHT, PLA_MARBLE, PLA_SPARKLE, PLA_GRADIENT, PLA_WOOD, PLA_GLOW, PLA_TRANS, PLA_TOUGH, PLA_PURE, PC, PC_FR, PA6_CF, PA6_GF, PET_CF, PPS_CF, TPU75, TPU85, TPU90. Industrial processes (instant price, ships in 7-10 business days, A$8 setup per order, colour fixed by the material): MJF_PA12, SLS_PA12, SLS_PA12GB, SLA_WHITE, SLA_GREY, SLA_BLACK, SS316L, TI64, PEEK, PEKK, PA12_CF, ABS_ESD."
+            "description": "Default PLA. Instant, in stock (1-2 business days, +1-2 for a large print over 12 h of print time, or express 48 h): PLA, PETG, TPU, PLA_MATTE, ASA, PETG_MATTE (ASA: Black in stock; TPU: 95A Black and White in stock; their other colours are ordered in). Ordered in for the job (instant price, +1-2 days; express ~4 business days): PLA_SILK, PLA_METAL, PLA_GALAXY, PETG_TRANS, ABS, PLA_CF, PETG_CF, PAHT, PLA_MARBLE, PLA_SPARKLE, PLA_GRADIENT, PLA_WOOD, PLA_GLOW, PLA_TRANS, PLA_TOUGH, PLA_PURE, PC, PC_FR, PA6_CF, PA6_GF, PET_CF, PPS_CF, PPA_CF, ASA_CF, ABS_GF, TPU75, TPU85, TPU90. Industrial processes (instant price, ships in 7-10 business days, A$8 setup per order, colour fixed by the material): MJF_PA12, SLS_PA12, SLS_PA12GB, SLA_WHITE, SLA_GREY, SLA_BLACK, SS316L, TI64, PEEK, PEKK, PA12_CF, ABS_ESD."
           },
           "colour": {
             "type": "string",
@@ -713,6 +716,9 @@
               "PA6_GF",
               "PET_CF",
               "PPS_CF",
+              "PPA_CF",
+              "ASA_CF",
+              "ABS_GF",
               "TPU75",
               "TPU85",
               "TPU90",
@@ -729,7 +735,7 @@
               "PA12_CF",
               "ABS_ESD"
             ],
-            "description": "Default PLA. Instant, in stock (1-2 business days, +1-2 for a large print over 12 h of print time, or express 48 h): PLA, PETG, TPU, PLA_MATTE, ASA, PETG_MATTE (ASA: Black in stock; TPU: 95A Black and White in stock; their other colours are ordered in). Ordered in for the job (instant price, +1-2 days; express ~4 business days): PLA_SILK, PLA_METAL, PLA_GALAXY, PETG_TRANS, ABS, PLA_CF, PETG_CF, PAHT, PLA_MARBLE, PLA_SPARKLE, PLA_GRADIENT, PLA_WOOD, PLA_GLOW, PLA_TRANS, PLA_TOUGH, PLA_PURE, PC, PC_FR, PA6_CF, PA6_GF, PET_CF, PPS_CF, TPU75, TPU85, TPU90. Industrial processes (instant price, ships in 7-10 business days, A$8 setup per order, colour fixed by the material): MJF_PA12, SLS_PA12, SLS_PA12GB, SLA_WHITE, SLA_GREY, SLA_BLACK, SS316L, TI64, PEEK, PEKK, PA12_CF, ABS_ESD."
+            "description": "Default PLA. Instant, in stock (1-2 business days, +1-2 for a large print over 12 h of print time, or express 48 h): PLA, PETG, TPU, PLA_MATTE, ASA, PETG_MATTE (ASA: Black in stock; TPU: 95A Black and White in stock; their other colours are ordered in). Ordered in for the job (instant price, +1-2 days; express ~4 business days): PLA_SILK, PLA_METAL, PLA_GALAXY, PETG_TRANS, ABS, PLA_CF, PETG_CF, PAHT, PLA_MARBLE, PLA_SPARKLE, PLA_GRADIENT, PLA_WOOD, PLA_GLOW, PLA_TRANS, PLA_TOUGH, PLA_PURE, PC, PC_FR, PA6_CF, PA6_GF, PET_CF, PPS_CF, PPA_CF, ASA_CF, ABS_GF, TPU75, TPU85, TPU90. Industrial processes (instant price, ships in 7-10 business days, A$8 setup per order, colour fixed by the material): MJF_PA12, SLS_PA12, SLS_PA12GB, SLA_WHITE, SLA_GREY, SLA_BLACK, SS316L, TI64, PEEK, PEKK, PA12_CF, ABS_ESD."
           },
           "colour": {
             "type": "string",
@@ -1505,6 +1511,9 @@
           "PA6_GF": "Nylon PA6-GF",
           "PET_CF": "PET-CF",
           "PPS_CF": "PPS-CF",
+          "PPA_CF": "PPA-CF (high-temp nylon)",
+          "ASA_CF": "ASA-CF",
+          "ABS_GF": "ABS-GF",
           "TPU75": "TPU 75A (extra soft)",
           "TPU85": "TPU 85A (soft)",
           "TPU90": "TPU 90A",
@@ -1764,7 +1773,7 @@
           {
             "name": "Desk & home",
             "url": "https://formada3d.com/shop/desk-home?utm_source=ai-agent&utm_medium=mcp",
-            "count": 23,
+            "count": 24,
             "price_from": 5.95
           },
           {
