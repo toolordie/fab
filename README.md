@@ -60,7 +60,7 @@ When invoked (`/fab`), your agent will:
 | [Fabworks](https://www.fabworks.com) | `fabworks` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `oauth` | US / US | US, CA | Online (auth) | `https://api.fabworks.com/mcp` |
 | [KERF](https://kerf.au) | `kerf-au` | `direct` | `cart-url` | `sheet-metal`, `waterjet` | `oauth` | AU / AU | AU | Online (auth) | `https://kerf.au/mcp` |
 | [MVG Frankfurt](https://mvg-frankfurt.de) | `mvg-frankfurt` | `direct` | `cart-url` | `sheet-metal`, `raw-stock` | `none` | DE / DE | DE | Online (27 tools) | `https://mvg-frankfurt.de/mcp` |
-| [OSH Cut](https://www.oshcut.com) | `oshcut` | `direct` | `cart-url` | `sheet-metal`, `tube-laser`, `tube-bending` | `none` | US / US | US, CA | Online (25 tools) | `https://app.oshcut.com/api/mcp` |
+| [OSH Cut](https://www.oshcut.com) | `oshcut` | `direct` | `cart-url` | `sheet-metal`, `tube-laser`, `tube-bending` | `none` | US / US | US, CA | Online (27 tools) | `https://app.oshcut.com/api/mcp` |
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
 | [SendCutSend](https://sendcutsend.com) | `sendcutsend` | `direct` | `web-quote` | `sheet-metal`, `waterjet`, `cnc-routing` | — | US / US | US, CA | Web quote ([`llms.txt`](https://sendcutsend.com/llm-search-specs/)) | [Quote page](https://app.sendcutsend.com/) |
 

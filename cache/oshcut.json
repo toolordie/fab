@@ -87,6 +87,15 @@
       ]
     },
     {
+      "name": "get_order_status",
+      "required": [
+        "order_guid"
+      ],
+      "optional": [
+        "jmespath"
+      ]
+    },
+    {
       "name": "get_part",
       "required": [
         "partId"
@@ -131,6 +140,15 @@
     {
       "name": "list_materials",
       "optional": [
+        "jmespath"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "optional": [
+        "carts",
+        "search",
+        "page",
         "jmespath"
       ]
     },
@@ -251,7 +269,7 @@
   "tools": [
     {
       "name": "add_parts_to_cart",
-      "description": "Uploads one or more CAD files into a cart and returns its `cart_url`: the cart named by `order_guid`, or a new one. Each part is processed, configured with the given options, and checked for manufacturability. Prices, lead times, and checkout are on the cart page, as are per-hole options (tapping, countersinking, hardware). Upload bent parts as 3D files (e.g. STEP); bends are detected automatically. Per-file failures are reported in the response's `parts` array rather than failing the whole request. Over MCP, stage each file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB.",
+      "description": "Uploads one or more CAD files into a cart and returns its `cart_url`: the cart named by `order_guid`, or a new one. Each part is processed, configured with the given options, and checked for manufacturability. Prices, lead times, and checkout are on the cart page, as are per-hole options (tapping, countersinking, hardware). Upload bent parts as 3D files (e.g. STEP); bends are detected automatically. Per-file failures are reported in the response's `parts` array rather than failing the whole request. Over MCP, stage each file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB. For a new design, prefer the Assembly Designer (get_tube_designer_guide) to modeling files for upload.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -396,7 +414,7 @@
     },
     {
       "name": "create_tube_design",
-      "description": "(Beta) Saves a new tube design. Returns its id and revision, a link that opens it in the editor for the person you are helping, and a summary of its review. Review the design first: one with errors is still saved.",
+      "description": "(Beta) Saves a new tube design. Returns its id and revision, a link that opens it in the editor for the person you are helping to review, edit and quote, and a summary of its review. Review the design first: one with errors is still saved.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -469,7 +487,7 @@
     },
     {
       "name": "get_cart",
-      "description": "Lists the parts in a cart (draft order) or order, with each one's part_id, name, and quantity. Use get_part for a part's material and holes, and each entry's `guid` with update_cart_part and remove_cart_parts.",
+      "description": "Lists the parts in a cart (draft order) or order, with each one's part_id, name, and quantity. Use get_part for a part's material and holes, and each entry's `guid` with update_cart_part and remove_cart_parts. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -488,8 +506,28 @@
       }
     },
     {
+      "name": "get_order_status",
+      "description": "Tells where an order is: its status (processing, ready_for_pickup, shipped), target ship date, the carrier and tracking number of each shipment, and how far along each part is. While an order is being made, a part's `production` has percent_complete, finished_qty, and `steps`: the steps the part goes through in order, such as Cutting and Bending, with how many pieces are at each one now. Pieces at Scheduled have not been started. Steps can add up to more than the part's qty, since spares are sometimes made. `production` is null for carts, shipped and cancelled orders, and for items OSH Cut does not make. Needs the customer's account API key. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_guid": {
+            "type": "string",
+            "description": "The order's order_guid, from list_orders"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "order_guid"
+        ]
+      }
+    },
+    {
       "name": "get_part",
-      "description": "Gets a part's processed geometry. With `summary`, returns what process_part can change: its material, size, the sheet thickness of its 3D model, finishing, powder, notes, and every contour with its id (round holes with their tapping, countersink, or hardware; bends with their angle; and other lines with their cutting method), in inches.",
+      "description": "Gets a part's processed geometry. With `summary`, returns what process_part can change: its material, size, the sheet thickness of its 3D model, finishing, powder, notes, and every contour with its id (round holes with their tapping, countersink, or hardware; bends with their angle; and other lines with their cutting method), in inches. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -499,7 +537,8 @@
           },
           "version": {
             "type": "string",
-            "description": "Which version to read: 'latest' for the current one"
+            "description": "Which version to read; 'latest' is the current one",
+            "default": "latest"
           },
           "summary": {
             "type": "boolean",
@@ -518,7 +557,7 @@
     },
     {
       "name": "get_tube_design",
-      "description": "(Beta) Reads a saved tube design, with its revision and editor link.",
+      "description": "(Beta) Reads a saved tube design, with its revision and editor link. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -562,7 +601,7 @@
     },
     {
       "name": "get_tube_designer_guide",
-      "description": "(Beta) Reads the Tube Assembly Designer guide. Call it with no arguments first: the quick start it returns is enough to design a welded tube frame (corners, copes, bends, feet), and it lists the topics that cover the rest (sheet metal parts, holes, bolting, components and more). Read a topic only when the design needs it.",
+      "description": "(Beta) Reads the Assembly Designer guide. Start here for a new design, rather than modeling parts yourself and uploading them. The designer makes tube assemblies with miters, copes and bends, sheet metal parts and assemblies, uploaded STEP models for reference, and joins between them, with tabs and slots generated for easy assembly. You describe the design in JSON and the server works out the geometry, so in many cases you need no geometric kernel, which is faster and takes fewer tokens. The person you are helping can review and edit the result in the browser. Call it with no arguments first: the quick start it returns is enough to design a welded tube frame (corners, copes, bends, feet), and it lists the topics that cover the rest (sheet metal parts, holes, bolting, components and more). Read a topic only when the design needs it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -600,6 +639,33 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        }
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "Lists the customer's placed orders, newest first, each with its status, dates and total, or with carts: true their open carts. Needs the customer's account API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "carts": {
+            "type": "boolean",
+            "description": "List open carts, saved carts and quotes instead of placed orders",
+            "default": false
+          },
+          "search": {
+            "type": "string",
+            "description": "Find orders by order number or by the customer's reference"
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page to return, of 20 orders each, from 1",
+            "default": 1
+          },
           "jmespath": {
             "type": "string",
             "description": "Optional JMESPath expression applied to the response, to return only part of it."
@@ -652,7 +718,7 @@
     },
     {
       "name": "process_part",
-      "description": "Changes a part in a cart by running a recipe, then saves it as the part's new latest version: its material, hole features (tapping, countersinking, PEM hardware), bends and other lines, finishing and powder coating, and notes. The recipes are listed under `recipe`. Run dfmChecks afterwards to see whether the part can still be made.",
+      "description": "Changes a part in a cart by running a recipe, then saves it as the part's new latest version: its material, hole features (tapping, countersinking, PEM hardware), bends and other lines, finishing and powder coating, and notes. The recipes are listed under `recipe`. Pass summary: true to see whether the part can still be made.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -666,7 +732,7 @@
           },
           "recipe": {
             "type": "object",
-            "description": "The change to make, as {\"name\": <recipe>, ...args}. contourIds come from get_part; lengths are in the part's own units unless noted (get_part's native_units_per_inch converts). Material: setMaterialComplete {materialId: material_sheet_id}. Holes: setHoleFeature {contourIds, holeType: HOLE_TYPE_TAP | HOLE_TYPE_COUNTERSINK | HOLE_TYPE_HARDWARE | HOLE_TYPE_STANDARD (removes the feature), hardwareId (from list_hardware, with HOLE_TYPE_HARDWARE)}, then setHoleProperty {contourIds, propertyName, propertyValue} for holeThread (a thread from list_taps), hardwareId, hardwareInsertionSide ('top' | 'bottom'), countersinkOutsideDiameter, countersinkAngle (degrees), or countersinkSide ('top' | 'bottom' | 'both'). Lines: setCuttingMethodComplete {contourIds, cuttingMethod: CUTTING_METHOD_CUT | CUTTING_METHOD_ENGRAVE | CUTTING_METHOD_IGNORE | CUTTING_METHOD_BEND | CUTTING_METHOD_STITCH}; setBendAngleComplete {contourIds, angle (degrees, negative to bend the other way)}; setStitchProperty {contourIds, propertyName: stitchTabLength | stitchPatternLength, propertyValue}; setBendDieIdSource {bendDieIdSource: 'auto' | 'manual'} and setBendDieIdManualValue {bendDieIdManualValue: a die_id from get_part's bend_die.options}. Finishing: setPartProperties {properties: {finishingOption: 'none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling' | 'powder', finishingUserSelected: true}}; for powder, also setPowder {powder: <a color object from list_powder_colors>, powderOptions: {zincPlated, clearCoat}}. setPartProperties also sets grainDirection ('horizontal' | 'vertical' | 'none'), finishGrainDirection (for brushed), and notes (to OSH Cut, max 200 characters). Tubes: setMaterialTube {materialTubeId}; setTubeCenterline {lra: [{length (inches), rotation, angle (degrees)}]} or {points: [{x, y, z} (inches)]} reshapes a round bent tube created from coordinates (not one from a 3D model, which keeps its cutouts), as in add_parts_to_cart; changing setPartProperties {properties: {bendRadius}} (inches) needs setTubeCenterline again to keep the shape. Part: setMirrorOption {mirrored} (cut upside down), setScaleComplete {scaleFactor}, setUnitsComplete {unit: 'in' | 'mm'}, setPartType {partType: 'sheetMetal' | 'tube'}, newPart {} (resets every change). Checks: dfmChecks {} returns the design-for-manufacturing findings; run it after changes."
+            "description": "The change to make, as {\"name\": <recipe>, ...args}. contourIds come from get_part; lengths are in the part's own units unless noted (get_part's native_units_per_inch converts). Material: setMaterialComplete {materialId: material_sheet_id}. Holes: setHoleFeature {contourIds, holeType: HOLE_TYPE_TAP | HOLE_TYPE_COUNTERSINK | HOLE_TYPE_HARDWARE | HOLE_TYPE_STANDARD (removes the feature), hardwareId (from list_hardware, with HOLE_TYPE_HARDWARE)}, then setHoleProperty {contourIds, propertyName, propertyValue} for holeThread (a thread from list_taps), hardwareId, hardwareInsertionSide ('top' | 'bottom'), countersinkOutsideDiameter, countersinkAngle (degrees), or countersinkSide ('top' | 'bottom' | 'both'). Lines: setCuttingMethodComplete {contourIds, cuttingMethod: CUTTING_METHOD_CUT | CUTTING_METHOD_ENGRAVE | CUTTING_METHOD_IGNORE | CUTTING_METHOD_BEND | CUTTING_METHOD_STITCH}; setBendAngleComplete {contourIds, angle (degrees, negative to bend the other way)}; setStitchProperty {contourIds, propertyName: stitchTabLength | stitchPatternLength, propertyValue}; setBendDieIdSource {bendDieIdSource: 'auto' | 'manual'} and setBendDieIdManualValue {bendDieIdManualValue: a die_id from get_part's bend_die.options}. Finishing: setPartProperties {properties: {finishingOption: 'none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling' | 'powder', finishingUserSelected: true}}; for powder, also setPowder {powder: <a color object from list_powder_colors>, powderOptions: {zincPlated, clearCoat}}. setPartProperties also sets grainDirection ('horizontal' | 'vertical' | 'none'), finishGrainDirection (for brushed), and notes (to OSH Cut, max 200 characters). Tubes: setMaterialTube {materialTubeId}; setTubeCenterline {lra: [{length (inches), rotation, angle (degrees)}]} or {points: [{x, y, z} (inches)]} reshapes a round bent tube created from coordinates (not one from a 3D model, which keeps its cutouts), as in add_parts_to_cart; changing setPartProperties {properties: {bendRadius}} (inches) needs setTubeCenterline again to keep the shape. Part: setMirrorOption {mirrored} (cut upside down), setScaleComplete {scaleFactor}, setUnitsComplete {unit: 'in' | 'mm'}, setPartType {partType: 'sheetMetal' | 'tube'}, newPart {} (resets every change). Checks: dfmChecks {} repeats the design-for-manufacturing checks, which every change already runs."
           },
           "description": {
             "type": "string",
@@ -674,7 +740,7 @@
           },
           "summary": {
             "type": "boolean",
-            "description": "Return the part's operation errors and design-for-manufacturing findings (with the website's wording) instead of the operation results. Findings come only from a recipe that runs them, such as dfmChecks.",
+            "description": "Return the part's operation errors and design-for-manufacturing findings (with the website's wording) instead of the operation results.",
             "default": false
           },
           "units": {
@@ -748,7 +814,7 @@
     },
     {
       "name": "review_saved_tube_design",
-      "description": "(Beta) Reviews a saved tube design, as review_tube_design does a draft.",
+      "description": "(Beta) Reviews a saved tube design, as review_tube_design does a draft. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -929,7 +995,7 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"company\":\"OSH Cut\",\"processes\":{\"sheet_laser_cutting\":true,\"tube_laser_cutting\":true,\"press_brake_bending\":true,\"tube_bending\":true,\"tapping\":true,\"countersinking\":true,\"hardware_insertion\":true,\"engraving\":true,\"finishing\":{\"deburring\":true,\"tumbling\":true,\"brushed\":true,\"bead_blasting\":true,\"powder_coating\":true}},\"accepted_file_types\":{\"flat\":[\".dxf\",\".svg\",\".ai\",\".oshtube\"],\"three_d\":[\".step\",\".stp\",\".sldprt\",\".catpart\",\".prt\",\".ipt\",\".f3d\",\".igs\",\".iges\",\".par\",\".psm\",\".3dm\",\".x_t\",\".x_b\",\".sat\",\".sab\"],\"note\":\"Upload bent sheet metal and tube parts as 3D files; bends and tube profiles are detected automatically. The tube laser cuts copes (fishmouths), notches, holes and slots before bending, so model them in the 3D file. A round bent tube with plain square ends and no cutouts can also be built from coordinates (add_parts_to_cart).\"},\"materials\":{\"sheet_material_families\":[\"Stainless Steel\",\"Brass and Bronze\",\"Steel\",\"Aluminum\",\"Copper\",\"Nickel\"],\"sheet_thickness_range_in\":[0.003,1],\"tube_shapes\":[\"Square\",\"Rectangular\",\"Round Tube\",\"Pipe\"],\"bendable_tube_shapes\":[\"Round Tube\"]},\"limits_in\":{\"max_sheet_part_size\":[119,59],\"max_tube_length\":235,\"max_part_size_with_hardware\":[36,48]}}"
+          "text": "{\"company\":\"OSH Cut\",\"processes\":{\"sheet_laser_cutting\":true,\"tube_laser_cutting\":true,\"press_brake_bending\":true,\"tube_bending\":true,\"tapping\":true,\"countersinking\":true,\"hardware_insertion\":true,\"engraving\":true,\"finishing\":{\"deburring\":true,\"tumbling\":true,\"brushed\":true,\"bead_blasting\":true,\"powder_coating\":true}},\"accepted_file_types\":{\"flat\":[\".dxf\",\".svg\",\".ai\",\".oshtube\"],\"three_d\":[\".step\",\".stp\",\".sldprt\",\".catpart\",\".prt\",\".ipt\",\".f3d\",\".igs\",\".iges\",\".par\",\".psm\",\".3dm\",\".x_t\",\".x_b\",\".sat\",\".sab\"],\"note\":\"Upload bent sheet metal and tube parts as 3D files; bends and tube profiles are detected automatically. The tube laser cuts copes (fishmouths), notches, holes and slots before bending, so model them in the 3D file. A round bent tube with plain square ends and no cutouts can also be built from coordinates (add_parts_to_cart). For a new design, prefer the Assembly Designer (get_tube_designer_guide) to modeling files for upload.\"},\"materials\":{\"sheet_material_families\":[\"Stainless Steel\",\"Brass and Bronze\",\"Steel\",\"Aluminum\",\"Copper\",\"Nickel\"],\"sheet_thickness_range_in\":[0.003,1],\"tube_shapes\":[\"Square\",\"Rectangular\",\"Round Tube\",\"Pipe\"],\"bendable_tube_shapes\":[\"Round Tube\"]},\"limits_in\":{\"max_sheet_part_size\":[119,59],\"max_tube_length\":235,\"max_part_size_with_hardware\":[36,48]}}"
         }
       ]
     },

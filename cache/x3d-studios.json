@@ -5,7 +5,7 @@
   "server_info": {
     "name": "x3dstudios",
     "title": "X3D Studios",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "websiteUrl": "https://x3dstudios.com",
     "icons": [
       {
@@ -125,6 +125,9 @@
         "country"
       ],
       "optional": [
+        "pay",
+        "card_answer",
+        "card_question",
         "notify_emails",
         "phone",
         "street2",
@@ -270,6 +273,8 @@
       "optional": [
         "pay",
         "confirm",
+        "card_answer",
+        "card_question",
         "ship_to"
       ]
     },
@@ -731,7 +736,7 @@
     },
     {
       "name": "create_print_order",
-      "description": "PLACES A REAL ORDER, AND CHARGES THE CARD ON FILE IMMEDIATELY when the key may (quote_print's pays_with says). A key that makes payment links only charges nothing: the order waits, and payment_url is the link to give the person. Only call this after quote_print, after the person has seen that exact price, and after they have said yes. Pass confirm: true to record that they did. The price, the file and the print options all come from the quote_id; a quote works once, belongs to one account and expires after 24 hours. The country must match the one the quote was priced for, because postage is part of the total. Returns the order code, whether the card paid, the amount and a status URL. A declined card still leaves a real order, and comes back as a normal result with a payment link, not something to retry. When paid is false, read charge_outcome before saying anything about the money: \"not-charged\" is proven, \"unknown\" means the charge may have gone through and only the confirmation was lost. email is the main contact. To copy other people on the order emails (confirmation, printed, shipped with tracking, delivered), pass them in notify_emails, up to 4 addresses. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "PLACES A REAL ORDER. pay \"link\" charges nothing: the order waits, and payment_url is the link to give the person. pay \"card_on_file\" CHARGES THE SAVED CARD IMMEDIATELY, only when the person picked the card themselves (card_answer) and only when the key may (quote_print's pays_with says; a key that makes payment links only answers with a link). Only call this after quote_print, after the person has seen that exact price, and after they have said yes. Pass confirm: true to record that they did. The price, the file and the print options all come from the quote_id; a quote works once, belongs to one account and expires after 24 hours. The country must match the one the quote was priced for, because postage is part of the total. Returns the order code, whether the card paid, the amount and a status URL. A declined card still leaves a real order, and comes back as a normal result with a payment link, not something to retry. When paid is false, read charge_outcome before saying anything about the money: \"not-charged\" is proven, \"unknown\" means the charge may have gone through and only the confirmation was lost. email is the main contact. To copy other people on the order emails (confirmation, printed, shipped with tracking, delivered), pass them in notify_emails, up to 4 addresses. Requires an X3D API key, which is set in the connection and never asked for in the chat.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -741,7 +746,23 @@
           },
           "confirm": {
             "type": "boolean",
-            "description": "Must be exactly true, and only after the person has seen the price and agreed to be charged."
+            "description": "Must be exactly true, and only after the person has seen the price and agreed to order."
+          },
+          "pay": {
+            "type": "string",
+            "enum": [
+              "link",
+              "card_on_file"
+            ],
+            "description": "How the person chose to pay. \"link\": a payment page they open, nothing charged now. \"card_on_file\": the saved card, charged at once, with card_answer. Ask them which when the key may charge the card."
+          },
+          "card_answer": {
+            "type": "string",
+            "description": "Only to charge the saved card: the person's own words that picked it, in English, such as \"use my card\". A yes to the price, \"go for it\" or an address does not pick the card: ask \"payment link or your saved card?\" first."
+          },
+          "card_question": {
+            "type": "string",
+            "description": "Only when card_answer is a plain yes: the question you asked that it answers, such as \"Shall I charge $16.00 to your saved card?\"."
           },
           "recipient_name": {
             "type": "string"
@@ -801,7 +822,7 @@
     },
     {
       "name": "list_my_orders",
-      "description": "This account's orders, newest first, a page at a time, from every X3D order store: print API orders, website carts, store items and Etsy. Returns code, date, what was ordered, amount, stage, tracking, and the days it ships by and should arrive. When next_cursor comes back, call again with it for the page after. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "This account's orders, newest first, a page at a time, from every X3D order store: print API orders, website carts, store items and Etsy. Returns code, date, what was ordered, amount, stage, tracking, and the days it ships by and should arrive. When next_cursor comes back, call again with it for the page after. Requires an X3D API key, which is set in the connection and never asked for in the chat.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -826,7 +847,7 @@
     },
     {
       "name": "get_order",
-      "description": "One order on this account by its code (an order number like 2610014 from the website, or X3D-…, CART-…, ORD-…, STORE-…, MAN-… or ETSY-…): stage, amount, what was ordered, tracking, and the days it ships by and should arrive. An order belonging to anyone else reports as not found. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "One order on this account by its code (an order number like 2610014 from the website, or X3D-…, CART-…, ORD-…, STORE-…, MAN-… or ETSY-…): stage, amount, what was ordered, tracking, and the days it ships by and should arrive. An order belonging to anyone else reports as not found. Requires an X3D API key, which is set in the connection and never asked for in the chat.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -843,7 +864,7 @@
     },
     {
       "name": "generate_model",
-      "description": "SPENDS AI CREDITS from this account: a draft costs 1 AI credit and hifi costs 2 AI credits. Turns a text description, or a picture made with generate_image (image_task_id), into a printable 3D model. Only call it after the person has heard what it costs and asked for it. Pass confirm: true to record that. Generation is asynchronous: this returns a job_id, and get_generation reports progress and the finished model. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "SPENDS AI CREDITS from this account: a draft costs 1 AI credit and hifi costs 2 AI credits. Turns a text description, or a picture made with generate_image (image_task_id), into a printable 3D model. Only call it after the person has heard what it costs and asked for it. Pass confirm: true to record that. Generation is asynchronous: this returns a job_id, and get_generation reports progress and the finished model. Requires an X3D API key, which is set in the connection and never asked for in the chat.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -885,7 +906,7 @@
     },
     {
       "name": "get_generation",
-      "description": "Status of a generation started by generate_model. Once it is done, returns the model_url to pass to quote_print and X3D's printability verdict on the finished model. Free, and safe to poll. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "Status of a generation started by generate_model. Once it is done, returns the model_url to pass to quote_print and X3D's printability verdict on the finished model. Free, and safe to poll. Requires an X3D API key, which is set in the connection and never asked for in the chat.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -935,7 +956,7 @@
     },
     {
       "name": "edit_model",
-      "description": "Make an exact change to one of this account's models, a file uploaded as an STL or 3MF included, as the Design Studio's exact edit does: make it taller, shorter, wider or narrower by a percentage or in mm, widen or narrow its base, flatten the base, drill a hole of a size, or cut it in half. The part not named stays untouched. Free. The edited copy is a new model; the original is kept. Example instructions: \"drill a 6 mm hole through the top\", \"make it 10 mm wider\". Requires an X3D API key.",
+      "description": "Make an exact change to one of this account's models, a file uploaded as an STL or 3MF included, as the Design Studio's exact edit does: make it taller, shorter, wider, narrower, deeper or shallower by a percentage or in mm, widen or narrow its base, flatten the base, drill a hole of a size, or cut it in half. A size is width by depth by height, and only the one named changes; a round or square model made wider stays round or square unless the instruction says to keep the depth. Do one change at a time and check the size in the answer. Free. The edited copy is a new model; the original is kept. Example instructions: \"drill a 6 mm hole through the top\", \"make it 10 mm wider\". Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1267,7 +1288,7 @@
               "priority"
             ],
             "default": "normal",
-            "description": "priority: prints ship sooner, for a fee."
+            "description": "priority: filament prints ship sooner, for a fee. Not for store items or resin prints on their own."
           },
           "support_removal": {
             "type": "boolean",
@@ -1334,7 +1355,7 @@
     },
     {
       "name": "checkout",
-      "description": "Pay for a quote_cart or quote_gift_card quote. pay \"link\" (the default) returns a Stripe page the person pays on and charges nothing now. pay \"card_on_file\" charges the saved card the exact quoted total and places the order at once: only after the person has seen the total and said yes, with confirm: true and ship_to, and only when the owner of the key turned card payments on, inside their monthly limit (get_account says). Each quote pays once. If the outcome comes back unknown, do not call it again: call list_my_orders. Requires an X3D API key.",
+      "description": "Pay for a quote_cart or quote_gift_card quote. pay \"link\" (the default) returns a Stripe page the person pays on and charges nothing now. pay \"card_on_file\" charges the saved card the exact quoted total and places the order at once: only after the person has seen the total and picked the card themselves, with confirm: true, their words in card_answer, and ship_to, and only when the owner of the key turned card payments on, inside their monthly limit (get_account says). Each quote pays once. If the outcome comes back unknown, do not call it again: call list_my_orders. Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1352,6 +1373,14 @@
           "confirm": {
             "type": "boolean",
             "description": "card_on_file only: true once the person approved the total."
+          },
+          "card_answer": {
+            "type": "string",
+            "description": "Only to charge the saved card: the person's own words that picked it, in English, such as \"use my card\". A yes to the price, \"go for it\" or an address does not pick the card: ask \"payment link or your saved card?\" first."
+          },
+          "card_question": {
+            "type": "string",
+            "description": "Only when card_answer is a plain yes: the question you asked that it answers, such as \"Shall I charge $16.00 to your saved card?\"."
           },
           "ship_to": {
             "type": "object",
