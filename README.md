@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**84 instant-quote shops** (**69 with official MCP**, 65 HTTP online + 4 local/stdio; **15 web instant-quote**) across **15 categories**.
+**88 instant-quote shops** (**70 with official MCP**, 66 HTTP online + 4 local/stdio; **18 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -76,6 +76,18 @@ When invoked (`/fab`), your agent will:
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [Digital Metal](https://www.digitalmetal.io) | `digital-metal` | `direct` | `cart-url` | `investment-casting` | `none` | US / US | US, CA, MX, GB, IE, DE, FR, NL, BE, LU, AT, CH, IT, ES, PT, DK, SE, NO, FI, PL, CZ, AU, NZ, JP, KR, SG, IL, AE, IN, BR | Online (29 tools) | `https://www.digitalmetal.io/api/v1/mcp` |
+
+### Composites & Carbon Fiber (1)
+
+| Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
+|---|---|---|---|---|---|---|---|---|---|
+| [TraceFrame](https://traceframe.ai) | `traceframe` | `direct` | `web-quote` | `composites` | — | US / US | US | Web quote | [Quote page](https://traceframe.ai/) |
+
+### Technical Ceramics (1)
+
+| Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
+|---|---|---|---|---|---|---|---|---|---|
+| [Polysynth](https://www.polysynth.io) | `polysynth` | `direct` | `web-quote` | `ceramics` | — | US / US | US | Web quote | [Quote page](https://www.polysynth.io/) |
 
 ### Finishing & Heat Treating (1)
 
@@ -127,12 +139,12 @@ When invoked (`/fab`), your agent will:
 | [Printlooper](https://printlooper.com) | `printlooper` | `broker` | `cart-url` | `fdm`, `sla` | `tiered` | US / US | US | Online (45 tools) | `https://api.printlooper.com/mcp` |
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
 | [The Creative Parrot](https://www.thecreativeparrot.co.uk) | `creative-parrot` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Online (5 tools) | `https://www.thecreativeparrot.co.uk/mcp/` |
-| [X3D Studios](https://x3dstudios.com) | `x3d-studios` | `direct` | `direct-order` | `fdm`, `sla` | `tiered` | ? / US | GLOBAL | Online (45 tools) | `https://x3dstudios.com/api/mcp` |
+| [X3D Studios](https://x3dstudios.com) | `x3d-studios` | `direct` | `direct-order` | `fdm`, `sla` | `tiered` | ? / US | GLOBAL | Online (46 tools) | `https://x3dstudios.com/api/mcp` |
 | [Y-HOUSE 3DFARM](https://3dfarm.co.kr) | `yhouse-3dfarm` | `direct` | `cart-url` | `fdm` | `none` | KR / KR | KR | Online (7 tools) | `https://mcp.3dfarm.co.kr/mcp` |
 | [Craftcloud](https://craftcloud3d.com) | `craftcloud` | `broker` | `web-quote` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | DE / ? | GLOBAL | Web quote | [Quote page](https://craftcloud3d.com/) |
 | [JawsTec](https://www.jawstec.com) | `jawstec` | `direct` | `web-quote` | `mjf`, `sls`, `sla`, `dmls` | — | US / US | US | Web quote | [Quote page](https://www.jawstec.com/3d-printing-quote/) |
 
-### PCB Fabrication & PCBA (9)
+### PCB Fabrication & PCBA (10)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -145,14 +157,16 @@ When invoked (`/fab`), your agent will:
 | [pcb.dog](https://pcb.dog) | `pcb-dog` | `broker` | `cart-url` | `pcb` | `none` | ? / ? | US, EU | Online (7 tools) | `https://pcb.dog/mcp` |
 | [Ulike Technology](https://uliketechnology.com) | `ulike-technology` | `direct` | `cart-url` | `pcb`, `pcba` | `tiered` | HK / CN | GLOBAL | Online (21 tools) | `https://uliketechnology.com/api/mcp` |
 | [OSH Park](https://oshpark.com) | `oshpark` | `direct` | `web-quote` | `pcb` | — | US / US | GLOBAL | Web quote | [Quote page](https://oshpark.com/) |
+| [Sierra Circuits](https://www.protoexpress.com) | `sierra-circuits` | `direct` | `web-quote` | `pcb`, `pcba` | — | US / US | US | Web quote | [Quote page](https://www.protoexpress.com/) |
 
-### Wire Harnesses & Cable Assemblies (3)
+### Wire Harnesses & Cable Assemblies (4)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [Acorn Harness](https://acornharness.com) | `acorn-harness` | `direct` | `cart-url` | `wire-harness` | `none` | US / US | US, CA, MX, EU, GB, CH, NO, IS, LI, AU, NZ, JP, KR, SG, HK, TW, IN, MY, PH, TH, IL, AE, QA, SA, TR, BR, CL, CO, CR, ZA | Online (4 tools) (ordering paused) | `https://acornharness.com/mcp` |
 | [Loombotic](https://loombotic.com) | `loombotic` | `direct` | `cart-url` | `wire-harness` | `oauth` | US / US | US | Online (auth) | `https://mcp.loombotic.com/mcp` |
 | [MiniProto](https://www.miniproto.com) | `miniproto` | `direct` | `cart-url` | `wire-harness` | `tiered` | US / US | US | Online (15 tools) | `https://www.miniproto.com/api/mcp` |
+| [RREV Labs](https://rrevlabs.com) | `rrev-labs` | `direct` | `cart-url` | `wire-harness` | `none` | US / US | US | Online (12 tools) | `https://rrevlabs.com/mcp` |
 
 ### Custom Enclosures & Front Panels (2)
 

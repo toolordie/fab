@@ -5,7 +5,7 @@
   "server_info": {
     "name": "x3dstudios",
     "title": "X3D Studios",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "websiteUrl": "https://x3dstudios.com",
     "icons": [
       {
@@ -38,6 +38,7 @@
         "quality",
         "nozzle",
         "quantity",
+        "infill",
         "color"
       ]
     },
@@ -55,6 +56,12 @@
       ]
     },
     {
+      "name": "get_return_policy",
+      "optional": [
+        "country"
+      ]
+    },
+    {
       "name": "track_order",
       "required": [
         "order_code",
@@ -66,6 +73,8 @@
       "optional": [
         "query",
         "category",
+        "max_price",
+        "min_price",
         "limit"
       ]
     },
@@ -388,7 +397,7 @@
   "tools": [
     {
       "name": "list_materials",
-      "description": "Everything needed to price a print at X3D Studios: each stock material with its all-in USD-per-gram rate, each material's own stock colours, what an off-palette colour or a named custom filament costs, the quality multipliers, the quantity discounts, the least a part costs, the website cart's small cart fee and bulk order discount, US and international postage with the free-postage thresholds, and the largest build plate in the fleet. Read live from the same tables that charge the card, so the figures are today's. Call this before quoting anything; never quote a rate from memory. These rates plus estimate_price get you a good arithmetic estimate with no account at all. A MEASURED quote of a real file, and anything that can be ordered, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
+      "description": "Everything needed to price a print at X3D Studios: each stock material with its all-in USD-per-gram rate, each material's own stock colours, what an off-palette colour or a named custom filament costs, the quality multipliers, the quantity discounts, the least a part costs, the small cart fee, the website cart's bulk order discount, US and international postage with the free-postage thresholds, and the largest build plate in the fleet. Read live from the same tables that charge the card, so the figures are today's. Call this before quoting anything; never quote a rate from memory. These rates plus estimate_price get you a good arithmetic estimate with no account at all. A MEASURED quote of a real file, and anything that can be ordered, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -397,7 +406,7 @@
     },
     {
       "name": "estimate_price",
-      "description": "Arithmetic on a weight YOU supply: grams per part, material, quality and quantity in, a full USD breakdown out. It is the price quote_print and create_print_order use for a print of that weight, postage to a US address included. The website's cart and quote_cart can come to a different total for the same print, because they add the small cart fee and take off any sale or discount: list_materials has those rules. It does NOT look at a model: it has no idea what your part weighs, and a weight guessed from a picture produces a confidently wrong price. Use this when the weight is already known (from a slicer, or from a previous quote) or to explore what a change of material or quantity would do. A REAL MEASURED QUOTE needs quote_print, which slices the actual file and requires a free X3D API key; the figure here is only as good as the weight you gave it, and it cannot be used to place an order. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
+      "description": "Arithmetic on a weight YOU supply: grams per part, material, quality and quantity in, a full USD breakdown out. It is the price quote_print and create_print_order use for a print of that weight, postage to a US address and the small cart fee included. A stronger print costs more: pass infill when the person wants more than 15%. The website's cart and quote_cart can come to less for the same print, because they take off any sale or discount: list_materials has those rules. It does NOT look at a model: it has no idea what your part weighs, and a weight guessed from a picture produces a confidently wrong price. Use this when the weight is already known (from a slicer, or from a previous quote) or to explore what a change of material or quantity would do. A REAL MEASURED QUOTE needs quote_print, which slices the actual file and requires a free X3D API key; the figure here is only as good as the weight you gave it, and it cannot be used to place an order. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -449,6 +458,12 @@
             "maximum": 10000,
             "default": 1
           },
+          "infill": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100,
+            "description": "Infill percent. grams is then read as the part's weight at 15% infill, the farm's normal print, and the price moves to the infill asked for as an order's does. Leave it out when grams already comes from a slice at the infill wanted."
+          },
           "color": {
             "type": "string",
             "description": "Colour name or hex. Any colour prints at the material's own rate; one we do not stock adds $20 once for its spool. An order needs one: quote_print requires it. Call list_materials for the shelf."
@@ -497,6 +512,26 @@
       }
     },
     {
+      "name": "get_return_policy",
+      "description": "The published rules for returning, refunding or cancelling an order, by country: how many days there are, who pays the postage back, what happens to a part that arrives wrong or damaged, and when an order can still be cancelled. Answer any question about returns or refunds from this, never from memory. To ask for one, open_ticket (with a key) or the page this returns.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "CA",
+              "IN"
+            ],
+            "default": "US",
+            "description": "Where the order is delivered: US, CA or IN."
+          }
+        }
+      }
+    },
+    {
       "name": "track_order",
       "description": "The stage an existing X3D order has reached, and its tracking number once there is one. Needs BOTH the order code and the email it was placed with (or one of the addresses the order copies on its emails): the code alone is not enough, and a code with the wrong email is indistinguishable from a code that does not exist. Returns the stage, a short description of what was ordered, tracking, and the days it ships by and should arrive, never an address or any other personal detail. Checks both order stores, so a code from the print API and one from the web checkout are equally findable.",
       "inputSchema": {
@@ -520,7 +555,7 @@
     },
     {
       "name": "search_store",
-      "description": "Search the X3D Studios store of printed products by the person's own words, with price, colours, options and how soon they ship. With no query it lists everything, and the sections that have something in them today. Needs no key. Buy one by adding it to quote_cart.",
+      "description": "Search the X3D Studios store of printed products by the person's own words, with price, colours, options and how soon they ship. With no query it lists everything, and the sections that have something in them today. When the person gave a budget, send it as max_price (or leave 'under $25' in the query): only products at that price or less come back, before shipping, and the answer says so when there are none. Needs no key. Buy one by adding it to quote_cart.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -531,6 +566,16 @@
           "category": {
             "type": "string",
             "description": "One section of the store, as this tool returns them in categories."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The most the person will pay for the product, in US dollars, before shipping."
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The least, in US dollars, for a gift of at least some value."
           },
           "limit": {
             "type": "integer",
@@ -544,7 +589,7 @@
     },
     {
       "name": "get_product",
-      "description": "One store product in full: description, every colour or set choice, options, size, weight and shipping time, with the exact cart line to buy it. Needs no key.",
+      "description": "One store product in full: description, every colour or set choice, options, size, weight, what a clock runs on and whether its battery is included, and shipping time, with the exact cart line to buy it. Needs no key.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -586,7 +631,7 @@
     },
     {
       "name": "quote_print",
-      "description": "Price one 3D print at X3D Studios, in one colour. Downloads the model, slices it for real on the farm's printer with supports on, prices that measured weight, and returns the weight, print time, dimensions, the full price breakdown and a quote_id. Free, and nothing is ordered or charged. The quote_id holds that price for 24 hours and is what create_print_order needs. Use this for one file on the card on file, and for several copies of it: the price per copy falls from 5 copies up. Use quote_cart instead for several items together, a payment link, a promo code or gift card, resin, or a model printed in its own colours; a cart also has the website's own fees and offers. Accepts a model_url X3D returned (get_generation, import_model, list_my_models or an upload), or a direct HTTPS link to an .stl, .3mf or .glb file on raw.githubusercontent.com (GitHub's raw file link) or storage.googleapis.com (Google Cloud Storage). A model on any other site is downloaded by the person and uploaded first. G-code is not accepted (.gcode, .gcode.3mf, or a .3mf holding a sliced plate): send the .3mf project file instead. A file on the person's own disk is uploaded first with POST https://x3dstudios.com/api/print/uploads (the same API key, multipart field file: STL or 3MF up to 30 MB), which returns that model_url. Pass the delivery country: the total includes postage, which differs by destination, and an order to a country the quote was not priced for is refused rather than charged at the wrong rate. Each call slices the model for real, so there is an hourly limit on quotes for each account: hold the quote_id rather than asking twice. Also gives the day it ships by and, in the US and Canada, the days it should arrive.",
+      "description": "Price one 3D print at X3D Studios, in one colour. Downloads the model, slices it for real on the farm's printer with supports on, prices that measured weight, and returns the weight, print time, dimensions, the full price breakdown and a quote_id. Free, and nothing is ordered or charged. The quote_id holds that price for 24 hours and is what create_print_order needs. Use this for one file, and for several copies of it: the price per copy falls from 5 copies up. Use quote_cart instead for several items together, a payment link, a promo code or gift card, resin, or a model printed in its own colours; a cart also has the website's sales and discounts. An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. A model our slicer cannot cut is refused here, as the cart refuses it. warnings holds anything to tell the person first, such as holes in the surface. Accepts a model_url X3D returned (get_generation, import_model, list_my_models or an upload), or a direct HTTPS link to an .stl, .3mf or .glb file on raw.githubusercontent.com (GitHub's raw file link) or storage.googleapis.com (Google Cloud Storage). A model on any other site is downloaded by the person and uploaded first. G-code is not accepted (.gcode, .gcode.3mf, or a .3mf holding a sliced plate): send the .3mf project file instead. A file on the person's own disk is uploaded first with POST https://x3dstudios.com/api/print/uploads (the same API key, multipart field file: STL or 3MF up to 30 MB), which returns that model_url. Pass the delivery country: the total includes postage, which differs by destination, and an order to a country the quote was not priced for is refused rather than charged at the wrong rate. Each call slices the model for real, so there is an hourly limit on quotes for each account: hold the quote_id rather than asking twice. Also gives the day it ships by and, in the US and Canada, the days it should arrive.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -686,7 +731,7 @@
     },
     {
       "name": "create_print_order",
-      "description": "PLACES A REAL ORDER AND CHARGES THE CARD ON FILE IMMEDIATELY. Only call this after quote_print, after the person has seen that exact price, and after they have said yes. Pass confirm: true to record that they did. The price, the file and the print options all come from the quote_id; a quote works once, belongs to one account and expires after 24 hours. The country must match the one the quote was priced for, because postage is part of the total. Returns the order code, whether the card paid, the amount and a status URL. A declined card still leaves a real order, and comes back as a normal result with a payment link, not something to retry. When paid is false, read charge_outcome before saying anything about the money: \"not-charged\" is proven, \"unknown\" means the charge may have gone through and only the confirmation was lost. email is the main contact. To copy other people on the order emails (confirmation, printed, shipped with tracking, delivered), pass them in notify_emails, up to 4 addresses. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
+      "description": "PLACES A REAL ORDER, AND CHARGES THE CARD ON FILE IMMEDIATELY when the key may (quote_print's pays_with says). A key that makes payment links only charges nothing: the order waits, and payment_url is the link to give the person. Only call this after quote_print, after the person has seen that exact price, and after they have said yes. Pass confirm: true to record that they did. The price, the file and the print options all come from the quote_id; a quote works once, belongs to one account and expires after 24 hours. The country must match the one the quote was priced for, because postage is part of the total. Returns the order code, whether the card paid, the amount and a status URL. A declined card still leaves a real order, and comes back as a normal result with a payment link, not something to retry. When paid is false, read charge_outcome before saying anything about the money: \"not-charged\" is proven, \"unknown\" means the charge may have gone through and only the confirmation was lost. email is the main contact. To copy other people on the order emails (confirmation, printed, shipped with tracking, delivered), pass them in notify_emails, up to 4 addresses. Requires an X3D API key: create one at https://x3dstudios.com/profile and send it as \"Authorization: Bearer x3d_live_...\".",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -890,13 +935,13 @@
     },
     {
       "name": "edit_model",
-      "description": "Make an exact change to one of this account's models, as the Design Studio's exact edit does: flatten the base, taper, scale one or more directions, drill a hole of a size, or cut it in half. The part not named stays untouched. Free. The edited copy is a new model; the original is kept. Example instruction: \"drill a 6 mm hole through the top\". Requires an X3D API key.",
+      "description": "Make an exact change to one of this account's models, a file uploaded as an STL or 3MF included, as the Design Studio's exact edit does: make it taller, shorter, wider or narrower by a percentage or in mm, widen or narrow its base, flatten the base, drill a hole of a size, or cut it in half. The part not named stays untouched. Free. The edited copy is a new model; the original is kept. Example instructions: \"drill a 6 mm hole through the top\", \"make it 10 mm wider\". Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "model_id": {
             "type": "string",
-            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+            "description": "The model's id: model_id from an upload or from list_my_models, or generation_id from get_generation. Not the folder name inside model_url."
           },
           "instruction": {
             "type": "string",
@@ -918,7 +963,7 @@
         "properties": {
           "model_id": {
             "type": "string",
-            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+            "description": "The model's id: model_id from an upload or from list_my_models, or generation_id from get_generation. Not the folder name inside model_url."
           }
         },
         "required": [
@@ -935,7 +980,7 @@
         "properties": {
           "model_id": {
             "type": "string",
-            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+            "description": "The model's id: model_id from an upload or from list_my_models, or generation_id from get_generation. Not the folder name inside model_url."
           },
           "prompt": {
             "type": "string",
@@ -1056,7 +1101,7 @@
         "properties": {
           "model_id": {
             "type": "string",
-            "description": "The model's id: model_id from list_my_models, or generation_id from get_generation."
+            "description": "The model's id: model_id from an upload or from list_my_models, or generation_id from get_generation. Not the folder name inside model_url."
           },
           "confirm": {
             "type": "boolean",
@@ -1072,7 +1117,7 @@
     },
     {
       "name": "quote_cart",
-      "description": "Price a cart of anything the site sells, exactly as the website's checkout does: store products, custom filament prints and resin prints (models on this account; resin has a $10 order minimum), with a promo code, a gift card, X3D credits, the bulk order discount, any sale running on the site, shipping speed, Priority print and every fee. An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. quote_print has none of the website's own fees and offers, so for one print in one colour the two totals can differ: quote both if the price matters, and say which one the person is agreeing to. Charges nothing and holds nothing. Returns the lines, the total and a quote_id for checkout. Requires an X3D API key.",
+      "description": "Price a cart of anything the site sells, exactly as the website's checkout does: store products, custom filament prints and resin prints (models on this account; resin has a $10 order minimum), with a promo code, a gift card, X3D credits, the bulk order discount, any sale running on the site, shipping speed, Priority print and every fee. An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. quote_print charges that fee too but takes no sale, code or bulk discount off, so for one print in one colour the two totals can differ: quote both if the price matters, and say which one the person is agreeing to. warnings holds anything to tell the person about their files first. Charges nothing and holds nothing. Returns the lines, the total and a quote_id for checkout. Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1289,7 +1334,7 @@
     },
     {
       "name": "checkout",
-      "description": "Pay for a quote_cart or quote_gift_card quote. pay \"link\" (the default) returns a Stripe page the person pays on and charges nothing now. pay \"card_on_file\" charges the saved card the exact quoted total and places the order at once: only after the person has seen the total and said yes, with confirm: true and ship_to. Each quote pays once. If the outcome comes back unknown, do not call it again: call list_my_orders. Requires an X3D API key.",
+      "description": "Pay for a quote_cart or quote_gift_card quote. pay \"link\" (the default) returns a Stripe page the person pays on and charges nothing now. pay \"card_on_file\" charges the saved card the exact quoted total and places the order at once: only after the person has seen the total and said yes, with confirm: true and ship_to, and only when the owner of the key turned card payments on, inside their monthly limit (get_account says). Each quote pays once. If the outcome comes back unknown, do not call it again: call list_my_orders. Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1609,7 +1654,7 @@
     },
     {
       "name": "get_account",
-      "description": "This account's name, username, email, plan, AI credits and plan print credit, as /profile shows them. Free. Requires an X3D API key.",
+      "description": "This account's name, username, email, plan, AI credits and plan print credit, as /profile shows them, and how this API key pays: payment links only, or the card on file up to a monthly limit (key_payments). Free. Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -1699,7 +1744,7 @@
     },
     {
       "name": "manage_billing",
-      "description": "A link to this account's Stripe billing page, to change or cancel the plan, update the card or see invoices, as /profile's Manage billing does. The person opens it. Free. Requires an X3D API key.",
+      "description": "A link to this account's Stripe billing page, to change or cancel the plan, update the card or see invoices, as /profile's Manage billing does. With no plan it is the page for the card on file. The person opens it. Free. Requires an X3D API key.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -1742,7 +1787,7 @@
       "content": [
         {
           "type": "text",
-          "text": "X3D Studios prints 5 stock materials, TPU in three hardnesses (ids tpu, tpu-85a, tpu-75a), priced all-in per gram (filament and machine time together): PLA $0.12/g, PETG $0.13/g, ABS $0.15/g, ASA $0.15/g, TPU 95A $0.25/g, TPU 85A $0.35/g, TPU 75A $0.50/g. Each plastic is kept in its own colours: PLA in White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG in White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS in White, Black, Red and Desert Sand CF; ASA in White, Black, Silver, Red, Yellow and Teal Green; TPU 95A in White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A in White and Black. Any other colour prints at the material's own rate, and a filament you name for us to buy in is $0.25/g; either adds $20 once for the spool we buy. A print in several colours costs more per gram: +$0.03/g at two colours, +$0.02/g for the third and the fourth and +$0.03/g for each colour from the fifth (PLA $0.15, $0.17 and $0.19 for two, three and four, $0.31 at eight). Layer height and nozzle multiply the rate together: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x. Quantity discounts: 5% from 5, 10% from 10. Minimum $1.00 per part. US postage goes by the order's weight (the items' own grams, every copy): Standard is $9 up to 500 g, $18 up to 1 kg and $25 up to 1.5 kg, then $7 for each 500 g or part over 1.5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $17, $34 or $49, then $15 for each 500 g or part over 1.5 kg, 2 to 3 business days; Overnight is $50, $100 or $150, then $50 for each 500 g or part over 1.5 kg, 1 to 2 business days; international is $30.00 to 23 countries. On the website a custom print ships in 4 to 5 business days, or 1 to 2 with Priority print ($15, or 10% of the items when that is more, at checkout; offered on orders that need up to 44 hours of printing in all); get_lead_time adds how busy the printers are now. The largest plate in the fleet is 340×320×340mm. quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours. The website's cart, and quote_cart, have rules of their own that quote_print and estimate_price do not: An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both. 5% off everything in your cart until December 31, on top of any other discount. These rates with estimate_price give an arithmetic estimate without an account; a measured quote of a real file, and anything orderable, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print."
+          "text": "X3D Studios prints 5 stock materials, TPU in three hardnesses (ids tpu, tpu-85a, tpu-75a), priced all-in per gram (filament and machine time together): PLA $0.12/g, PETG $0.13/g, ABS $0.15/g, ASA $0.15/g, TPU 95A $0.25/g, TPU 85A $0.35/g, TPU 75A $0.50/g. Each plastic is kept in its own colours: PLA in White, Black, Matte Black, Gray, Matte Dark Gray, Silver, Silk Silver, Red, Sunny Orange, Yellow, Lemon Yellow, Sakura Pink, Lavender, Blue, Cyan, Green, Mint Green, Teal Green, Olive Green, Beige, Oak, Wood, Coffee Brown, Chocolate Brown, Silk Gold, Silk Brass, Translucent Clear and Translucent Blue; PETG in White, Black, Black Carbon Fiber, Gray, Red, Orange, Translucent Orange, UV Reactive Orange, Lavender, Cyan, Translucent Neon Green and Beige; ABS in White, Black, Red and Desert Sand CF; ASA in White, Black, Silver, Red, Yellow and Teal Green; TPU 95A in White, Black, Gray, Silver, Red, Orange, Pink, Clear Yellow, Clear Purple, Blue, Cyan, Green and Olive Green; TPU 85A and 75A in White and Black. Any other colour prints at the material's own rate, and a filament you name for us to buy in is $0.25/g; either adds $20 once for the spool we buy. A print in several colours costs more per gram: +$0.03/g at two colours, +$0.02/g for the third and the fourth and +$0.03/g for each colour from the fifth (PLA $0.15, $0.17 and $0.19 for two, three and four, $0.31 at eight). Layer height and nozzle multiply the rate together: 0.2mm layers are 1x on the 0.4mm nozzle and 4.5x on the 0.2mm nozzle; 0.1mm layers are 1.8x and 5x. Quantity discounts: 5% from 5, 10% from 10. Minimum $1.00 per part. US postage goes by the order's weight (the items' own grams, every copy): Standard is $9 up to 500 g, $18 up to 1 kg and $25 up to 1.5 kg, then $7 for each 500 g or part over 1.5 kg, 4 to 5 business days, free on orders of $150 or more up to 2 kg; Express is $17, $34 or $49, then $15 for each 500 g or part over 1.5 kg, 2 to 3 business days; Overnight is $50, $100 or $150, then $50 for each 500 g or part over 1.5 kg, 1 to 2 business days; international is $30.00 to 23 countries. On the website a custom print ships in 4 to 5 business days, or 1 to 2 with Priority print ($15, or 10% of the items when that is more, at checkout; offered on orders that need up to 44 hours of printing in all); get_lead_time adds how busy the printers are now. The largest plate in the fleet is 340×320×340mm. quote_print prices a file in one colour. A Design Studio model of several colours, or a colour project uploaded as a 3MF, can be printed in its own colours through quote_cart with color multi-color, once model_colours says its colour price is ready. Do not promise any other file in several colours. An order with a print in it that comes to under $25 in items pays a $5 small cart fee, which comes off at $25 or more. An order brought up to the $10 resin minimum does not pay it. That is so however it is ordered, and quote_print, quote_cart and estimate_price all include it. Infill moves the price too: 15% infill is the weight's price, 10% takes a quarter of it off and each 5% above 15% adds a quarter, so 40% costs three times what 10% does. The website's cart, and quote_cart, also have offers that quote_print and estimate_price do not: Orders of $500 or more save 5%, up to 20% from $50,000. A print of 5 or more copies gets this or its copies discount, whichever is larger, never both. 5% off everything in your cart until December 31, on top of any other discount. These rates with estimate_price give an arithmetic estimate without an account; a measured quote of a real file, and anything orderable, needs quote_print and a free X3D API key. For someone in India, X3D Studios India prints in Bengaluru and sells in rupees, and these tools do not price or order from it: they order at https://x3dstudios.com/in/print."
         }
       ],
       "structuredContent": {

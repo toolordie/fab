@@ -5,7 +5,7 @@
   "server_info": {
     "name": "formada3d",
     "title": "Formada3D: 3D printed products, design studios, business parts, instant print quotes and order status",
-    "version": "2.9.13",
+    "version": "2.9.16",
     "websiteUrl": "https://formada3d.com/",
     "description": "Formada3D (Melbourne, Australia): shop, design studios, business parts, instant 3D print quotes from your own file and order status. The person reviews and pays on formada3d.com; the AI never pays.",
     "icons": [
@@ -63,7 +63,9 @@
       "optional": [
         "items",
         "quote_id",
-        "business"
+        "business",
+        "direct_checkout",
+        "country"
       ]
     },
     {
@@ -87,6 +89,7 @@
         "ship_method",
         "business",
         "notes",
+        "colours_by_height",
         "max_total"
       ]
     },
@@ -455,13 +458,21 @@
           "business": {
             "type": "boolean",
             "description": "With quote_id: open on business.formada3d.com (invoice/PO)."
+          },
+          "direct_checkout": {
+            "type": "boolean",
+            "description": "Shop items only: also return stripe_checkout_url, a ready Stripe Checkout page (valid 24 h) the person or their browser agent opens to enter shipping and pay. Prices are set by our checkout, not by this call."
+          },
+          "country": {
+            "type": "string",
+            "description": "With direct_checkout: ship-to ISO country code (default AU)."
           }
         }
       }
     },
     {
       "name": "get_quote",
-      "description": "Instant price for printing a 3D file (STL, 3MF, OBJ, GLB, PLY or FBX, by public URL, base64, or the file the person attached in ChatGPT). Our live quote engine slices it server-side and returns price (AUD, no GST), grams, print time, size, printability checks (fits printer, watertight, thin walls) plus parts[].print_feedback (each check in plain words with a suggested fix) and parts[].printability (one verdict: ready, ready_with_notes or needs_change; advice only), bulk prices and a review_and_pay_url. Creates a saved quote. STEP/IGES files are quoted on the quote page. Files from any source are fine, including CAD, 3D scans and AI-generated models; every file gets a free printability check before printing. Materials: PLA, PETG, PLA Matte, PETG Matte, ASA Black and TPU 95A (black, white) in stock; other ASA and TPU colours, ABS, carbon/glass-fibre and 20+ more filaments ordered in (+1-2 days); SLA, SLS, MJF and metal as industrial processes (7-10 business days); live list in quote_options. Equivalent plain GET endpoint: https://formada3d.com/api/quote/v1/quote?file_url=<public STL link>&material=PLA&qty=1&format=text; estimate without a file: https://formada3d.com/api/quote/estimate?shape=box&x=40&y=30&z=20&material=PLA&qty=1&format=text",
+      "description": "Instant price for printing a 3D file (STL, 3MF, OBJ, GLB, PLY or FBX, by public URL, base64, or the file the person attached in ChatGPT). Our live quote engine slices it server-side and returns price (AUD, no GST), grams, print time, size, printability checks (fits printer, watertight, thin walls) plus parts[].print_feedback (each check in plain words with a suggested fix) and parts[].printability (one verdict: ready, ready_with_notes or needs_change; advice only), bulk prices and a review_and_pay_url. Creates a saved quote. STEP/IGES files are quoted on the quote page. Files from any source are fine, including CAD, 3D scans and AI-generated models; every file gets a free printability check before printing, dispatched in 1–2 business days when the colour is in stock. Materials: PLA, PETG, PLA Matte, PETG Matte, ASA Black and TPU 95A (black, white) in stock; other ASA and TPU colours, ABS, carbon/glass-fibre and 20+ more filaments ordered in (+1-2 days); SLA, SLS, MJF and metal as industrial processes (7-10 business days); live list in quote_options. Equivalent plain GET endpoint: https://formada3d.com/api/quote/v1/quote?file_url=<public STL link>&material=PLA&qty=1&format=text; estimate without a file: https://formada3d.com/api/quote/estimate?shape=box&x=40&y=30&z=20&material=PLA&qty=1&format=text",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -646,6 +657,27 @@
           "notes": {
             "type": "string",
             "description": "Notes for us about the part (max 500 chars)."
+          },
+          "colours_by_height": {
+            "type": "array",
+            "maxItems": 12,
+            "description": "Optional, one part only: the colour changes at given heights (plain filament change at a layer, e.g. a raised map or a sign). List bottom to top, first from_mm 0, up to 6 different colours of the chosen material (colour = a colour name, e.g. \"Dark Blue\" or \"White\"). Printed in the uploaded orientation. Priced: A$2.50 per extra colour + machine time and filament for each change (+ spool handling over 4 colours); parts[].colours_by_height shows it. More colours: request_custom_quote.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_mm": {
+                  "type": "number",
+                  "description": "Height in mm where this colour starts (0 for the first band)."
+                },
+                "colour": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from_mm",
+                "colour"
+              ]
+            }
           },
           "max_total": {
             "type": "number",
@@ -903,7 +935,7 @@
     },
     {
       "name": "find_or_design",
-      "description": "Start here for anything a person wants made, printed or designed in Australia: custom jigs and fixtures (drill guides, assembly/alignment jigs), electronics and sensor enclosures, replacement parts, prototypes and small batches, shop products or our online design studios. Returns best_match (the right service page or product and the next tool), then: (a) matching shop products with live prices, (b) our online design studios that make it (clay & craft cutters, stamps, NFC/pet tags, logo plaques, letters, slab/vinyl boxes, rollers, moulds, boxes, terrain) with a price when computable, (c) a custom-design path (we design it to measure; quoted by us). If the person already has a print-ready STL, 3MF, OBJ, GLB, PLY or FBX file, call get_quote instead. Examples: \"I need a drilling jig for my workshop\", \"an enclosure for my ESP32 sensor\", \"a jacket hook for a 4 mm nail, 2 kg load\".",
+      "description": "Start here for anything a person wants made, printed or designed in Australia: custom jigs and fixtures (drill guides, assembly/alignment jigs), electronics and sensor enclosures, replacement parts, prototypes and small batches, shop products or our online design studios. Returns best_match (the right service page or product and the next tool), then: (a) matching shop products with live prices, (b) our online design studios that make it (clay & craft cutters, stamps, NFC/pet tags, logo plaques, letters, slab/vinyl boxes, rollers, moulds, boxes, terrain) with a price when computable, (c) a custom-design path (we design it to measure; quoted by us). If the person already has a print-ready STL, 3MF, OBJ, GLB, PLY or FBX file, call get_quote instead. We also print AI-generated designs: free file check, dispatched in 1–2 business days when the colour is in stock (use get_quote with the file). Examples: \"I need a drilling jig for my workshop\", \"an enclosure for my ESP32 sensor\", \"a jacket hook for a 4 mm nail, 2 kg load\".",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1773,7 +1805,7 @@
           {
             "name": "Desk & home",
             "url": "https://formada3d.com/shop/desk-home?utm_source=ai-agent&utm_medium=mcp",
-            "count": 24,
+            "count": 27,
             "price_from": 5.95
           },
           {

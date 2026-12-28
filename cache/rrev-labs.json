@@ -1,0 +1,625 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "rrev-labs",
+  "url": "https://rrevlabs.com/mcp",
+  "server_info": {
+    "name": "rrev-labs",
+    "title": "RREV Labs",
+    "version": "1.1.0",
+    "description": "Custom wire harnesses, cables and kits for robots and drones, priced and ordered online.",
+    "websiteUrl": "https://rrevlabs.com",
+    "icons": [
+      {
+        "src": "https://rrevlabs.com/img/icon.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      },
+      {
+        "src": "https://rrevlabs.com/favicon.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "192x192"
+        ]
+      }
+    ]
+  },
+  "tool_summary": [
+    {
+      "name": "size_wire",
+      "required": [
+        "amps",
+        "volts",
+        "length_ft"
+      ]
+    },
+    {
+      "name": "list_boards"
+    },
+    {
+      "name": "design_harness",
+      "required": [
+        "board",
+        "parts"
+      ]
+    },
+    {
+      "name": "list_connectors"
+    },
+    {
+      "name": "list_harnesses"
+    },
+    {
+      "name": "list_products",
+      "optional": [
+        "type"
+      ]
+    },
+    {
+      "name": "estimate_price",
+      "required": [
+        "harness",
+        "length_ft",
+        "quantity"
+      ],
+      "optional": [
+        "rush"
+      ]
+    },
+    {
+      "name": "estimate_custom",
+      "required": [
+        "wires",
+        "quantity"
+      ],
+      "optional": [
+        "connectors",
+        "rush"
+      ]
+    },
+    {
+      "name": "request_quote",
+      "required": [
+        "company",
+        "contact_name",
+        "email"
+      ],
+      "optional": [
+        "details",
+        "need_by",
+        "drawing_url",
+        "request_id",
+        "designed",
+        "wires",
+        "connectors",
+        "harness",
+        "length_ft",
+        "quantity",
+        "rush"
+      ]
+    },
+    {
+      "name": "get_request_status",
+      "required": [
+        "reference"
+      ]
+    },
+    {
+      "name": "accept_quote",
+      "required": [
+        "reference",
+        "total_usd",
+        "accepted_by"
+      ],
+      "optional": [
+        "po_number",
+        "ship_to"
+      ]
+    },
+    {
+      "name": "get_payment_link",
+      "required": [
+        "reference"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "size_wire",
+      "description": "Pick the wire gauge for a circuit from its current, voltage and one-way length.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amps": {
+            "type": "number"
+          },
+          "volts": {
+            "type": "number"
+          },
+          "length_ft": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "amps",
+          "volts",
+          "length_ft"
+        ]
+      }
+    },
+    {
+      "name": "list_boards",
+      "description": "List controller boards and parts the harness designer knows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "design_harness",
+      "description": "Design a harness when there is no pinout: give a known board and the parts that plug into it, and get every wire with pins, gauge and color, plus problems and safety notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "enum": [
+              "esp32",
+              "pi",
+              "pico",
+              "uno",
+              "pixhawk"
+            ]
+          },
+          "parts": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "enum": [
+                    "imu",
+                    "distance",
+                    "screen",
+                    "gps",
+                    "radio",
+                    "servo",
+                    "esc",
+                    "can",
+                    "stepper",
+                    "encoder",
+                    "led",
+                    "button"
+                  ]
+                },
+                "length_ft": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "part",
+                "length_ft"
+              ]
+            }
+          }
+        },
+        "required": [
+          "board",
+          "parts"
+        ]
+      }
+    },
+    {
+      "name": "list_connectors",
+      "description": "List stocked connectors with SKU, pin count and wire range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_harnesses",
+      "description": "List the example harnesses RREV Labs can price instantly, with wire, connectors and length limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_products",
+      "description": "Browse the RREV Labs store: harness kits, cables for DYNAMIXEL, moteus and Pixhawk, bench supplies in stock, and made-to-order test, power and electronics boxes. Returns live prices, wiring, stock, what each one fits and what to check before buying.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "kit",
+              "cable",
+              "bench supply"
+            ],
+            "description": "Optional. Leave out to see everything."
+          }
+        }
+      }
+    },
+    {
+      "name": "estimate_price",
+      "description": "Get a preliminary, non-binding price for an example harness or a store product from list_products.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "harness": {
+            "type": "string",
+            "enum": [
+              "joint",
+              "hand",
+              "battery",
+              "motors",
+              "drone",
+              "dxl-ttl",
+              "dxl-485",
+              "moteus-can",
+              "pixhawk-can",
+              "pixhawk-pi",
+              "moteus-kit",
+              "dxl-kit",
+              "pixhawk-kit",
+              "xt60-leads",
+              "xt30-leads",
+              "gh-kit"
+            ]
+          },
+          "length_ft": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "rush": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "harness",
+          "length_ft",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "estimate_custom",
+      "description": "Get a preliminary price and working days to ship for a custom harness from its pinout, one entry per wire. Returns warnings such as a pin used twice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wires": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "from_pin": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "to_pin": {
+                  "type": "string"
+                },
+                "awg": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "length_ft": {
+                  "type": "number"
+                },
+                "amps": {
+                  "type": "number",
+                  "description": "Current in the wire. With volts, the gauge is chosen for you when awg is left out, and checked when it is given."
+                },
+                "volts": {
+                  "type": "number"
+                },
+                "signal": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "from_pin",
+                "to",
+                "to_pin",
+                "length_ft"
+              ]
+            }
+          },
+          "connectors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional. Maps each connector name in the pinout to a SKU from list_connectors. When every connector is matched, the quote can be ready at once."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "rush": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "wires",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "request_quote",
+      "description": "Send a quote request to RREV Labs for a store product, an example harness or a fully custom harness. Specs with wires, a store product or an example harness come back with status quoted and a firm price at once. Text-only requests, drawings and very large orders are reviewed by a person. This does not place an order. Share contact details only with the approval of the person they belong to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "contact_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string",
+            "description": "Connectors, pinout, current and voltage per circuit, environment, quantity"
+          },
+          "need_by": {
+            "type": "string",
+            "description": "Date needed, YYYY-MM-DD"
+          },
+          "drawing_url": {
+            "type": "string",
+            "description": "https link to a drawing"
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Your own unique id. Sending it again returns the same request instead of a duplicate."
+          },
+          "designed": {
+            "type": "boolean",
+            "description": "True if the wires came from design_harness"
+          },
+          "wires": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "from_pin": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "to_pin": {
+                  "type": "string"
+                },
+                "awg": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "length_ft": {
+                  "type": "number"
+                },
+                "amps": {
+                  "type": "number",
+                  "description": "Current in the wire. With volts, the gauge is chosen for you when awg is left out, and checked when it is given."
+                },
+                "volts": {
+                  "type": "number"
+                },
+                "signal": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "from_pin",
+                "to",
+                "to_pin",
+                "length_ft"
+              ]
+            }
+          },
+          "connectors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional. Maps each connector name in the pinout to a SKU from list_connectors. When every connector is matched, the quote can be ready at once."
+          },
+          "harness": {
+            "type": "string",
+            "enum": [
+              "joint",
+              "hand",
+              "battery",
+              "motors",
+              "drone",
+              "dxl-ttl",
+              "dxl-485",
+              "moteus-can",
+              "pixhawk-can",
+              "pixhawk-pi",
+              "moteus-kit",
+              "dxl-kit",
+              "pixhawk-kit",
+              "xt60-leads",
+              "xt30-leads",
+              "gh-kit"
+            ]
+          },
+          "length_ft": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "rush": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "company",
+          "contact_name",
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "get_request_status",
+      "description": "Check a quote request by its reference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference"
+        ]
+      }
+    },
+    {
+      "name": "accept_quote",
+      "description": "Accept a written quote and place the order. This commits the company to pay and accepts the terms at https://rrevlabs.com/terms and https://rrevlabs.com/returns (custom built, so not returnable unless defective; bought-in bench supplies can be returned unused within 30 days). Call it only after a person with authority to buy has approved this exact total.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "total_usd": {
+            "type": "number",
+            "description": "Must equal quoted_total_usd from get_request_status"
+          },
+          "accepted_by": {
+            "type": "string",
+            "description": "Name of the person who approved the purchase"
+          },
+          "po_number": {
+            "type": "string"
+          },
+          "ship_to": {
+            "type": "string",
+            "description": "Shipping name and US address. If left out, the payment page asks for it."
+          }
+        },
+        "required": [
+          "reference",
+          "total_usd",
+          "accepted_by"
+        ]
+      }
+    },
+    {
+      "name": "get_payment_link",
+      "description": "Get a secure card payment page for an accepted order. Give the link to a person to complete. Never enter card details yourself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "list_connectors": {
+      "structuredContent": {
+        "connectors": []
+      }
+    },
+    "list_harnesses": {
+      "structuredContent": {
+        "harnesses": [
+          {
+            "harness": "joint",
+            "name": "Robot joint power and CAN harness",
+            "circuits": 4,
+            "wire": "16 AWG power, 24 AWG CAN",
+            "connectors": "Combined power and signal plug, both ends",
+            "min_length_ft": 1,
+            "max_length_ft": 6
+          },
+          {
+            "harness": "hand",
+            "name": "Robot hand sensor harness",
+            "circuits": 16,
+            "wire": "28 AWG",
+            "connectors": "16-pin header, 8 two-pin plugs",
+            "min_length_ft": 1,
+            "max_length_ft": 4
+          },
+          {
+            "harness": "battery",
+            "name": "Robot battery harness",
+            "circuits": 2,
+            "wire": "8 AWG",
+            "connectors": "XT90 plug, M8 ring lugs",
+            "min_length_ft": 1,
+            "max_length_ft": 6
+          },
+          {
+            "harness": "motors",
+            "name": "Drone motor power harness",
+            "circuits": 8,
+            "wire": "14 AWG",
+            "connectors": "XT60 input, 4 XT30 outputs",
+            "min_length_ft": 1,
+            "max_length_ft": 3
+          },
+          {
+            "harness": "drone",
+            "name": "Drone payload harness",
+            "circuits": 8,
+            "wire": "26 AWG",
+            "connectors": "8-pin plug to two 4-pin plugs",
+            "min_length_ft": 1,
+            "max_length_ft": 4
+          }
+        ],
+        "store": "Ready-made cables, kits and boxes: use list_products.",
+        "custom": "Anything else: use request_quote."
+      }
+    }
+  }
+}

@@ -68,6 +68,8 @@ CATEGORY_TITLES: dict[str, str] = {
     "sheet-metal": "Sheet Metal, Tube & Waterjet",
     "cnc": "CNC Machining",
     "casting": "Metal Casting",
+    "composites": "Composites & Carbon Fiber",
+    "ceramics": "Technical Ceramics",
     "finishing-heat-treat": "Finishing & Heat Treating",
     "multi-process": "Multi-Process Factories & Brokers",
     "3d-printing": "3D Printing Farms, Bureaus & Brokers",

@@ -1530,6 +1530,29 @@ shops:
         notes: Automated high-mix Austin, TX line built to IPC/WHMA-A-620 Class 2/3, no MOQ.
     notes: Edits and prices custom harnesses live in the Loombotic Harness Editor canvas via OAuth.
 
+  - id: rrev-labs
+    name: RREV Labs
+    website: https://rrevlabs.com
+    llms_txt: https://rrevlabs.com/llms.txt
+    official: true
+    type: direct
+    category: wire-harness
+    incorporated_in: US
+    manufactured_in:
+      wire-harness: [US]
+    ships_to: [US]
+    mcp:
+      url: https://rrevlabs.com/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_connectors, list_harnesses]
+    processes:
+      wire-harness:
+        file_formats: [spec-only]
+        notes: Custom wire harnesses, cables, and kits for robots and drones (wire sizing, board pinouts, firm quotes, and payment links).
+    notes: Built in USA with global parts; keyless MCP covering wire sizing, custom pinout estimates, firm quotes, and card payment links.
+
   # ===========================================================================
   # CUSTOM ENCLOSURES & FRONT PANELS
   # ===========================================================================
@@ -2350,3 +2373,61 @@ shops:
         file_formats: [PDF, AI, EPS, SVG, PNG, JPG]
         notes: Custom die-cut stickers, roll labels, poly mailers, and packing tape with instant pricing and online proofs.
     notes: Instant online quoting for stickers, labels, and custom packaging tape; US & EU fulfillment (no official MCP yet).
+
+  - id: sierra-circuits
+    name: Sierra Circuits
+    website: https://www.protoexpress.com
+    quote_url: https://www.protoexpress.com/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: US
+    manufactured_in:
+      pcb: [US]
+      pcba: [US]
+    locations: [US-CA]
+    ships_to: [US]
+    processes:
+      pcb:
+        file_formats: [Gerber, ODB++, IPC-2581, ZIP]
+        notes: US-manufactured quick-turn rigid PCBs (qty 1-1500) via One Flow instant quote and KiCad quote plugin.
+      pcba:
+        file_formats: [Gerber, ODB++, IPC-2581, BOM, ZIP]
+        notes: Consigned, partial-turnkey, and turnkey PCB assembly in Sunnyvale, CA.
+    notes: Sunnyvale, CA PCB/PCBA fab with One Flow automated web quoting (portal login required) and KiCad plugin (no official MCP yet).
+
+  - id: traceframe
+    name: TraceFrame
+    website: https://traceframe.ai
+    quote_url: https://traceframe.ai/
+    type: direct
+    category: composites
+    incorporated_in: US
+    manufactured_in:
+      composites: [US]
+    locations: [US-CA]
+    ships_to: [US]
+    processes:
+      composites:
+        file_formats: [STEP]
+        materials: [Carbon Fiber, Fiberglass]
+        notes: Custom carbon fiber and fiberglass composite layups from qty 1+.
+    notes: San Francisco Bay Area digital composites manufacturer with web quoting and ordering (no official MCP yet).
+
+  - id: polysynth
+    name: Polysynth
+    website: https://www.polysynth.io
+    quote_url: https://www.polysynth.io/
+    type: direct
+    category: ceramics
+    incorporated_in: US
+    manufactured_in:
+      ceramics: [US]
+    locations: [US-CA]
+    ships_to: [US]
+    processes:
+      ceramics:
+        file_formats: [STEP]
+        materials: [Zirconia (3Y-YSZ)]
+        tolerance_mm: 0.13
+        notes: Automated technical ceramic parts (3Y-YSZ zirconia) from STEP files with 5-day turnaround.
+    notes: San Francisco technical ceramics manufacturer with instant STEP web quoting and live production tracking (no official MCP yet).
