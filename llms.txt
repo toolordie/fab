@@ -1,12 +1,12 @@
 # Tool or Die (/fab) — Instant-Quote Manufacturing Directory
 
-> Agent-ready directory of 88 instant-quote physical manufacturing shops (70 official MCPs preferred; 18 web instant-quote engines).
+> Agent-ready directory of 89 instant-quote physical manufacturing shops (71 official MCPs preferred; 18 web instant-quote engines).
 > /fab is a discovery index, not the final source of truth — verify live specs, shipping, and ordering_status directly against the shop's MCP or quote page.
 
 ## Fast Entry Points (Read These First)
 - [Ultra-compact TSV pre-filter (~10 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/index.tsv): Fast shortlist across all categories — verify final specs, origin, and per-process `quote_url` in the matching category shard.
 - [Agent Skill instructions (`SKILL.md`)](https://raw.githubusercontent.com/toolordie/fab/main/SKILL.md): Required before live MCP calls (handshake headers, native MCP snippets, parallel fan-out, and safety guardrails).
-- [Full compact JSON directory (~70 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/directory.json): Complete specs across all 88 shops.
+- [Full compact JSON directory (~70 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/directory.json): Complete specs across all 89 shops.
 
 ## Core Rules
 - Ask the user before connecting to any remote MCP, uploading CAD files, or placing orders (stop at a verified quote/cart URL).
@@ -16,7 +16,7 @@
 ## Category Shards (Read Only the Slice You Need)
 *(Tip: also check `multi-process.json` for shops offering CNC, sheet metal, 3D printing, and PCBs alongside dedicated shops.)*
 - [Sheet Metal, Tube & Waterjet (6)](https://raw.githubusercontent.com/toolordie/fab/main/categories/sheet-metal.json)
-- [CNC Machining (2)](https://raw.githubusercontent.com/toolordie/fab/main/categories/cnc.json)
+- [CNC Machining (3)](https://raw.githubusercontent.com/toolordie/fab/main/categories/cnc.json)
 - [Metal Casting (1)](https://raw.githubusercontent.com/toolordie/fab/main/categories/casting.json)
 - [Composites & Carbon Fiber (1)](https://raw.githubusercontent.com/toolordie/fab/main/categories/composites.json)
 - [Technical Ceramics (1)](https://raw.githubusercontent.com/toolordie/fab/main/categories/ceramics.json)

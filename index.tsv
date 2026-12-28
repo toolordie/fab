@@ -6,6 +6,7 @@ oshcut	OSH Cut	sheet-metal	direct	sheet-metal,tube-laser,tube-bending	STEP,IGES,
 rmfg	RMFG	sheet-metal	direct	sheet-metal,tube-laser	STEP	US	mcp-http	tiered	active	https://api.rmfg.com/mcp
 sendcutsend	SendCutSend	sheet-metal	direct	sheet-metal,waterjet,cnc-routing	DXF,STEP,AI,EPS	US,CA	web-quote	-	active	https://app.sendcutsend.com/
 kineticad	KinetiCAD	cnc	broker	cnc	CadQuery	US	mcp-http	none	active	https://get.kineticad.ai/mcp
+standard-wood	Standard Wood Co.	cnc	direct	cnc-routing	STEP	US	mcp-http	none	active	https://standardwood.co/api/mcp
 vormig	Vormig	cnc	direct	cnc-routing	DXF,SVG,spec-only	NL	mcp-http	none	active	https://vormig.nl/wp-json/vormig-editor/v1/mcp
 digital-metal	Digital Metal	casting	direct	investment-casting	STEP,IGES,STL,OBJ,3MF,PLY,GLB	US,CA,MX,GB,IE,DE,FR,NL,BE,LU,AT,CH,IT,ES,PT,DK,SE,NO,FI,PL,CZ,AU,NZ,JP,KR,SG,IL,AE,IN,BR	mcp-http	none	active	https://www.digitalmetal.io/api/v1/mcp
 traceframe	TraceFrame	composites	direct	composites	STEP	US	web-quote	-	active	https://traceframe.ai/

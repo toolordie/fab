@@ -222,6 +222,36 @@ shops:
         notes: Custom CNC-milled wood sheet shapes, pockets, holes, and engraving.
     notes: Dutch CNC wood-routing workshop ('s-Hertogenbosch); binding instant workshop price, preview image, and direct cart URL.
 
+  - id: standard-wood
+    name: Standard Wood Co.
+    website: https://standardwood.co
+    quote_url: https://standardwood.co/quote
+    docs_url: https://standardwood.co/claude
+    llms_txt: https://standardwood.co/llms.txt
+    official: true
+    type: direct
+    category: cnc
+    incorporated_in: US
+    manufactured_in:
+      cnc-routing: [US]
+    locations: [US-TX]
+    ships_to: [US]
+    mcp:
+      url: https://standardwood.co/api/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [get_design_rules]
+    processes:
+      cnc-routing:
+        file_formats: [STEP]
+        materials: [Black Walnut, Soft Maple]
+        tolerance_mm: 0.25
+        max_build_mm: [318.2, 172.2, 18.5]
+        max_file_mb: 25
+        notes: 3-axis CNC solid hardwood routing (1- or 2-sided, up to 20 solids per STEP assembly, as machined).
+    notes: Austin, TX CNC hardwood shop with keyless MCP (get_design_rules, check_and_quote, create_quote_link) and headless /api/check endpoint.
+
   # ===========================================================================
   # METAL CASTING
   # ===========================================================================

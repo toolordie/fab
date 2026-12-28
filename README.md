@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**88 instant-quote shops** (**70 with official MCP**, 66 HTTP online + 4 local/stdio; **18 web instant-quote**) across **17 categories**.
+**89 instant-quote shops** (**71 with official MCP**, 67 HTTP online + 4 local/stdio; **18 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -64,11 +64,12 @@ When invoked (`/fab`), your agent will:
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
 | [SendCutSend](https://sendcutsend.com) | `sendcutsend` | `direct` | `web-quote` | `sheet-metal`, `waterjet`, `cnc-routing` | — | US / US | US, CA | Web quote ([`llms.txt`](https://sendcutsend.com/llm-search-specs/)) | [Quote page](https://app.sendcutsend.com/) |
 
-### CNC Machining (2)
+### CNC Machining (3)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [KinetiCAD](https://kineticad.ai) | `kineticad` | `broker` | `human-quote` | `cnc` | `none` | ? / US | US | Online (4 tools) | `https://get.kineticad.ai/mcp` |
+| [Standard Wood Co.](https://standardwood.co) | `standard-wood` | `direct` | `cart-url` | `cnc-routing` | `none` | US / US | US | Online (3 tools) | `https://standardwood.co/api/mcp` |
 | [Vormig](https://vormig.nl) | `vormig` | `direct` | `cart-url` | `cnc-routing` | `none` | NL / NL | NL | Online (4 tools) | `https://vormig.nl/wp-json/vormig-editor/v1/mcp` |
 
 ### Metal Casting (1)

@@ -1,0 +1,227 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "standard-wood",
+  "url": "https://standardwood.co/api/mcp",
+  "server_info": {
+    "name": "standard-wood",
+    "version": "0.2.0"
+  },
+  "tool_summary": [
+    {
+      "name": "get_design_rules"
+    },
+    {
+      "name": "check_and_quote",
+      "required": [
+        "content",
+        "encoding"
+      ],
+      "optional": [
+        "sha256",
+        "species",
+        "quantity",
+        "parts"
+      ]
+    },
+    {
+      "name": "create_quote_link",
+      "required": [
+        "content",
+        "encoding"
+      ],
+      "optional": [
+        "sha256",
+        "species",
+        "quantity",
+        "parts",
+        "name"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_design_rules",
+      "description": "Returns Standard Wood Co.'s current rules for parts it can cut from solid hardwood: woods, board thicknesses, largest part, wall, corner, hole and pocket limits. Use before modeling or changing a part to be cut in wood.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "check_and_quote",
+      "description": "Checks whether Standard Wood Co. can cut the parts in a STEP file from walnut or maple, and returns the price in US dollars, the ship date, and what to change on any part that can't be made. Saves nothing and orders nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000000,
+            "description": "The whole STEP file (AP214 or AP242, solids, up to 4 MB): gzipped then base64-encoded, or the plain STEP text. It can hold up to 20 separate parts."
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "gzip-base64",
+              "text"
+            ],
+            "description": "How content is encoded. gzip-base64 is about a quarter of the size."
+          },
+          "sha256": {
+            "description": "SHA-256 of the original STEP file. Required for text.",
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "species": {
+            "default": "walnut",
+            "description": "Wood for every part, unless parts says otherwise.",
+            "type": "string",
+            "enum": [
+              "walnut",
+              "maple"
+            ]
+          },
+          "quantity": {
+            "default": 1,
+            "description": "How many of everything in the file.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "parts": {
+            "description": "Different wood or quantity for single parts, by the index that check_and_quote returns.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 19
+                },
+                "species": {
+                  "type": "string",
+                  "enum": [
+                    "walnut",
+                    "maple"
+                  ]
+                },
+                "quantity": {
+                  "description": "Total to cut of this part, counting any identical copies in the file.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              },
+              "required": [
+                "index"
+              ]
+            }
+          }
+        },
+        "required": [
+          "content",
+          "encoding"
+        ]
+      }
+    },
+    {
+      "name": "create_quote_link",
+      "description": "Saves a STEP file and its quote with Standard Wood Co., and returns a private link where the customer can view the parts, change options and pay. Use when the customer wants to order or keep a quote. The file is stored by Standard Wood Co. Anyone with the link can open it, for 7 days. Nothing is ordered or charged. If a part can't be made, nothing is saved and the problems are returned.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000000,
+            "description": "The whole STEP file (AP214 or AP242, solids, up to 4 MB): gzipped then base64-encoded, or the plain STEP text. It can hold up to 20 separate parts."
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "gzip-base64",
+              "text"
+            ],
+            "description": "How content is encoded. gzip-base64 is about a quarter of the size."
+          },
+          "sha256": {
+            "description": "SHA-256 of the original STEP file. Required for text.",
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "species": {
+            "default": "walnut",
+            "description": "Wood for every part, unless parts says otherwise.",
+            "type": "string",
+            "enum": [
+              "walnut",
+              "maple"
+            ]
+          },
+          "quantity": {
+            "default": 1,
+            "description": "How many of everything in the file.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "parts": {
+            "description": "Different wood or quantity for single parts, by the index that check_and_quote returns.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 19
+                },
+                "species": {
+                  "type": "string",
+                  "enum": [
+                    "walnut",
+                    "maple"
+                  ]
+                },
+                "quantity": {
+                  "description": "Total to cut of this part, counting any identical copies in the file.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              },
+              "required": [
+                "index"
+              ]
+            }
+          },
+          "name": {
+            "description": "What to call the design, such as \"Desk toy\".",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "content",
+          "encoding"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_design_rules": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"units\":\"in (with mm equivalents)\",\"endpoints\":{\"check\":\"https://standardwood.co/api/check\",\"quote\":\"https://standardwood.co/quote\",\"llms\":\"https://standardwood.co/llms.txt\",\"skill\":\"https://standardwood.co/skill.md\"},\"process\":\"3-axis CNC router cutting solid hardwood from the top, and optionally from the bottom after flipping the blank onto alignment pins. No undercuts, side holes or enclosed cavities.\",\"materials\":[{\"id\":\"walnut\",\"name\":\"Black walnut\",\"seasonalMovementInPerInchAcrossGrain\":0.011,\"board\":{\"widthIn\":7.25,\"widthMm\":184.15,\"maxPart\":{\"lengthIn\":12.528,\"widthIn\":6.778,\"lengthMm\":318.2,\"widthMm\":172.15}}},{\"id\":\"maple\",\"name\":\"Soft maple\",\"seasonalMovementInPerInchAcrossGrain\":0.012,\"board\":{\"widthIn\":6,\"widthMm\":152.4,\"maxPart\":{\"lengthIn\":12.528,\"widthIn\":5.528,\"lengthMm\":318.2,\"widthMm\":140.4}}}],\"finish\":\"As machined: not sanded or finished. Curved top surfaces show fine tool lines.\",\"thickness\":{\"nominalIn\":[0.75],\"nominalMm\":[19.05],\"maxPartIn\":[0.7283464566929134],\"maxPartMm\":[18.5],\"plannedIn\":[],\"plannedMm\":[],\"actualIn\":[0.75],\"actualMm\":[19.05],\"minIn\":0.094,\"minMm\":2.38,\"maxIn\":0.7283464566929134,\"maxMm\":18.5,\"maxWithGlueSeamIn\":null,\"maxWithGlueSeamMm\":null,\"glueSeam\":null,\"advice\":\"The top of every board is faced flat, so the 3/4\\\" board makes parts up to 23/32\\\" (18.5 mm) thick. Model the part 23/32\\\" (18.5 mm) thick when you can. Thinner parts take extra facing.\"},\"board\":{\"widthIn\":8,\"lengthIn\":13,\"widthMm\":203.2,\"lengthMm\":330.2},\"maxPartSize\":[{\"blank\":\"Board\",\"lengthIn\":12.528,\"widthIn\":7.528,\"lengthMm\":318.2,\"widthMm\":191.2}],\"grain\":\"Grain runs along the part's long side unless the customer picks another angle on the quote. Other angles can need a bigger board.\",\"insideCorners\":{\"minRadiusIn\":0.063,\"minRadiusMm\":1.59,\"recommendedRadiusIn\":0.125,\"recommendedRadiusMm\":3.18,\"smallToolMaxDepthIn\":0.5,\"smallToolMaxDepthMm\":12.7,\"note\":\"Inside corners under 1/8\\\" radius need the 1/8\\\" end mill, which reaches only 1/2\\\" (12.7 mm) deep. Sharper corners come out rounded to the minimum radius.\",\"outsideCorners\":\"Outside corners can be sharp.\"},\"slots\":{\"minWidthIn\":0.125,\"minWidthMm\":3.18},\"holes\":{\"minMilledDiameterIn\":0.125,\"minMilledDiameterMm\":3.18,\"smaller\":\"Holes smaller than the minimum get only a shallow cone-shaped center mark from a V-bit, for drilling yourself.\"},\"walls\":{\"alongGrainMinIn\":0.063,\"alongGrainMinMm\":1.59,\"alongGrainRecommendedIn\":0.094,\"alongGrainRecommendedMm\":2.38,\"acrossGrainMinIn\":0.063,\"acrossGrainMinMm\":1.59,\"acrossGrainRecommendedIn\":0.094,\"acrossGrainRecommendedMm\":2.38,\"pocketWallMinIn\":0.031,\"pocketWallMinMm\":0.79,\"pocketWallRecommendedIn\":0.094,\"pocketWallRecommendedMm\":2.38,\"pocketFloorMinIn\":0.031,\"pocketFloorMinMm\":0.79,\"pocketFloorRecommendedIn\":0.063,\"pocketFloorRecommendedMm\":1.59,\"note\":\"Thinner than the minimum is refused; in between, the shop checks it before cutting.\"},\"curvedSurfaces\":\"Allowed on the top and bottom. Cut with a 1/4\\\" ball nose, so the smallest concave radius is 1/8\\\" (3.18 mm).\",\"curvedSurfacesMinConcaveRadiusMm\":3.18,\"chamfers\":{\"angleDeg\":45,\"angleToleranceDeg\":1,\"maxDepthIn\":0.2,\"maxDepthMm\":5.08,\"tipOffsetMm\":0.35,\"tool\":\"T3\",\"note\":\"True 45° chamfers up to 0.2\\\" (5.08 mm) deep with clear adjacent walls cut cleanly on a 2D contour pass with the 90° V-bit, faster and without ball-nose tool lines. Deeper, non-45°, or obstructed chamfers fall back to the ball nose.\"},\"twoSided\":\"Features on the bottom face are allowed. They add machine time, with no extra charge for the flip. A flat bottom is cheapest.\",\"minFootprintIn\":0.394,\"minFootprintMm\":10,\"tolerance\":\"±0.010\\\" (0.25 mm)\",\"files\":{\"formats\":[\".step\",\".stp\"],\"preferred\":\"STEP AP214 or AP242 with solids (.step or .stp), the only format accepted. STEP carries its units, so it arrives at the right size.\",\"maxBytes\":26214400,\"checkApiMaxBytes\":4194304,\"maxPartsPerFile\":20,\"modelAtFinalSize\":\"No stock, tabs, fixtures or alignment holes. The shop adds those.\"},\"contact\":\"hello@standardwood.co\"}"
+        }
+      ]
+    }
+  }
+}
