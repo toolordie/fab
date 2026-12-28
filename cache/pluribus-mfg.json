@@ -1,0 +1,693 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "pluribus-mfg",
+  "url": "https://pluribusmfg.com/api/mcp",
+  "server_info": {
+    "name": "pluribusmfg",
+    "title": "Pluribus Manufacturing",
+    "version": "2026-10-23"
+  },
+  "tool_summary": [
+    {
+      "name": "get_catalog"
+    },
+    {
+      "name": "quote_3d_print",
+      "required": [
+        "model_url"
+      ],
+      "optional": [
+        "material",
+        "color",
+        "quantity",
+        "quality",
+        "strength",
+        "supports",
+        "turnaround",
+        "delivery_zip",
+        "part_colors"
+      ]
+    },
+    {
+      "name": "get_3d_quote",
+      "required": [
+        "file_id"
+      ],
+      "optional": [
+        "material",
+        "color",
+        "quantity",
+        "quality",
+        "strength",
+        "supports",
+        "turnaround",
+        "delivery_zip"
+      ]
+    },
+    {
+      "name": "search_parts",
+      "optional": [
+        "query",
+        "segment",
+        "rack",
+        "limit"
+      ]
+    },
+    {
+      "name": "get_part",
+      "required": [
+        "part_id"
+      ]
+    },
+    {
+      "name": "order_part",
+      "required": [
+        "part_id"
+      ],
+      "optional": [
+        "file_index",
+        "material",
+        "color",
+        "quantity",
+        "turnaround",
+        "delivery_zip"
+      ]
+    },
+    {
+      "name": "design_rack_mount",
+      "required": [
+        "rack",
+        "width",
+        "height",
+        "depth"
+      ],
+      "optional": [
+        "units",
+        "bays",
+        "gap",
+        "label_left",
+        "label_right",
+        "one_piece",
+        "material",
+        "color",
+        "quantity",
+        "delivery_zip"
+      ]
+    },
+    {
+      "name": "design_plate_frames",
+      "optional": [
+        "front_top",
+        "front_bottom",
+        "rear",
+        "rear_top",
+        "rear_bottom",
+        "color",
+        "quantity",
+        "delivery_zip"
+      ]
+    },
+    {
+      "name": "request_bid",
+      "required": [
+        "service",
+        "description",
+        "contact_name",
+        "contact_email"
+      ],
+      "optional": [
+        "quantity",
+        "target_price_usd",
+        "needed_by",
+        "file_urls",
+        "contact_phone",
+        "agent_name",
+        "on_behalf_of"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_catalog",
+      "description": "What Pluribus Manufacturing makes: 3D printing materials and colors in stock, options, limits, turnaround, delivery and how prices are calculated. Call this first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "quote_3d_print",
+      "description": "Instant price for 3D printing a model from a public link (STL, 3MF, OBJ or STEP up to 250 MB). Slices the real model; returns price lines, delivery and a checkout_url for a human to pay. If status is 'processing', call get_3d_quote with the file_id.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "model_url"
+        ],
+        "properties": {
+          "model_url": {
+            "type": "string",
+            "description": "Public http(s) link to the model file (Google Drive/Dropbox share links work)"
+          },
+          "material": {
+            "type": "string",
+            "description": "e.g. 'PETG', 'PETG Matte', 'ASA', 'PA6-CF', 'TPU 95A' — see get_catalog"
+          },
+          "color": {
+            "type": "string",
+            "description": "An in-stock color for that material"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "standard",
+              "fine"
+            ]
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "strong"
+            ]
+          },
+          "supports": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "none"
+            ]
+          },
+          "turnaround": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "next_day"
+            ],
+            "description": "next_day is for production-down emergencies only (rush rate)"
+          },
+          "delivery_zip": {
+            "type": "string",
+            "description": "5-digit US ZIP for a live delivery price"
+          },
+          "part_colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multi-color 3MF: one color per part, in part order"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_3d_quote",
+      "description": "Get or re-price a model already uploaded (by file_id) — use to poll a 'processing' quote or try other materials, quantities or turnaround.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "integer"
+          },
+          "material": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "standard",
+              "fine"
+            ]
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "strong"
+            ]
+          },
+          "supports": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "none"
+            ]
+          },
+          "turnaround": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "next_day"
+            ]
+          },
+          "delivery_zip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_parts",
+      "description": "Search ready-to-print catalog parts: rack mounts (19\"/10\" for mini PCs, NVIDIA DGX Spark/GB10, UniFi, NAS, patch panels…), drone/FPV parts (DJI O4/O3, Walksnail, GoPro, GPS, antenna mounts…), car parts (by make/model) and home/garage/network mounts (Starlink, modem and mesh-router wall mounts, Gridfinity, tool battery mounts, RV). Returns price from, shipping estimate and product URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Device, vehicle, frame or part, e.g. 'DGX Spark', 'Lenovo Tiny', 'O4 Pro Mark4', 'Tesla Model Y cupholder'"
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "rack",
+              "drone",
+              "auto",
+              "home"
+            ]
+          },
+          "rack": {
+            "type": "string",
+            "enum": [
+              "19",
+              "10"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      }
+    },
+    {
+      "name": "get_part",
+      "description": "Details for one catalog part (part_id from search_parts): fitment, description, files/versions, price, shipping estimate, design credit, fit guarantee.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "part_id"
+        ],
+        "properties": {
+          "part_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "order_part",
+      "description": "Price a catalog part for a quantity, material/color and US ZIP (live shipping) and get a checkout_url for a human to pay. Quantity discounts: 3+ 10%, 5+ 15%, 10+ 20%.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "part_id"
+        ],
+        "properties": {
+          "part_id": {
+            "type": "string"
+          },
+          "file_index": {
+            "type": "integer",
+            "description": "Optional other version/piece from get_part"
+          },
+          "material": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "turnaround": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "next_day"
+            ]
+          },
+          "delivery_zip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "design_rack_mount",
+      "description": "Design a custom rack mount for ANY device from its size (mm), with optional free faceplate text, print-simulate and price it. 19\" or 10\" rack; 1 device or 2 side by side (bays=2, gap in mm). GB10/DGX Spark boxes need 2U. Returns price, shipping and checkout_url.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "rack",
+          "width",
+          "height",
+          "depth"
+        ],
+        "properties": {
+          "rack": {
+            "type": "string",
+            "enum": [
+              "19",
+              "10"
+            ]
+          },
+          "width": {
+            "type": "number",
+            "description": "device width mm"
+          },
+          "height": {
+            "type": "number",
+            "description": "device height mm"
+          },
+          "depth": {
+            "type": "number",
+            "description": "device depth mm"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "optional; smallest that fits by default"
+          },
+          "bays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "gap": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "label_left": {
+            "type": "string",
+            "description": "Optional free faceplate text, up to 10 of A-Z 0-9 . : # / & + - (cut as stencil letters); one device: left side of the faceplate"
+          },
+          "label_right": {
+            "type": "string",
+            "description": "Optional free faceplate text for the right side (or the second device's slot)"
+          },
+          "one_piece": {
+            "type": "boolean",
+            "description": "19 inch only: make the mount as one print (no bolted ears or halves) on a large printer. Takes devices up to 438 mm wide; costs a little more than the bolted mount; ships in about 15 days."
+          },
+          "material": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "delivery_zip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "design_plate_frames",
+      "description": "Custom-text license plate frame for standard US 12x6 in plates: raised words on a top line (≤28 chars) and bottom line (≤32 chars), UV-stable ASA. Front frame plus an optional matching rear frame with the same or different words. Returns price, 3D previews and checkout_url (or cart_url when front and rear differ).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "front_top": {
+            "type": "string"
+          },
+          "front_bottom": {
+            "type": "string"
+          },
+          "rear": {
+            "type": "string",
+            "enum": [
+              "same",
+              "different",
+              "none"
+            ]
+          },
+          "rear_top": {
+            "type": "string"
+          },
+          "rear_bottom": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "description": "An in-stock ASA color, e.g. Black, White, Gray"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "sets (each set = front + rear)"
+          },
+          "delivery_zip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "request_bid",
+      "description": "Ask for a bid on work outside the instant quote: runs over 100, custom deadlines, design help. A person replies by email within one business day.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "service",
+          "description",
+          "contact_name",
+          "contact_email"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "3d_printing",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "target_price_usd": {
+            "type": "number"
+          },
+          "needed_by": {
+            "type": "string",
+            "description": "Date, e.g. 2026-11-15"
+          },
+          "file_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contact_name": {
+            "type": "string"
+          },
+          "contact_email": {
+            "type": "string"
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string"
+          },
+          "on_behalf_of": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "capabilities": {
+    "get_catalog": {
+      "structuredContent": {
+        "business": "Pluribus Manufacturing — online 3D printing. Made in and shipped from Yuma, Arizona, USA.",
+        "api_version": "2026-10-23",
+        "services": {
+          "3d_printing": {
+            "instant_quote": true,
+            "process": "FDM, enclosed heated chamber, hardened nozzles",
+            "part_size": "Upload the file: the quote says at once if a part is too large for an instant price.",
+            "file_types": [
+              ".3mf",
+              ".obj",
+              ".step",
+              ".stl",
+              ".stp"
+            ],
+            "max_file_mb": 250,
+            "materials": [
+              {
+                "material": "PETG",
+                "colors_in_stock": [
+                  "Black"
+                ],
+                "group": "Everyday",
+                "desc": "Our default: tough, slightly flexible, satin finish. Great for most parts, mounts, organizers and enclosures."
+              },
+              {
+                "material": "PETG Matte",
+                "colors_in_stock": [
+                  "Avocado Green",
+                  "Baby Blue",
+                  "Black",
+                  "Gray",
+                  "Lime",
+                  "Pink",
+                  "Violet",
+                  "White"
+                ],
+                "group": "Everyday",
+                "desc": "Tough, slightly flexible, low-sheen finish. Great for most parts, organizers, signs and gifts."
+              },
+              {
+                "material": "TPU 95A",
+                "colors_in_stock": [
+                  "Black",
+                  "Orange",
+                  "Yellow"
+                ],
+                "group": "Flexible",
+                "desc": "Rubber-like and nearly unbreakable: drone bumpers, camera and antenna mounts, gaskets, grips and seals."
+              },
+              {
+                "material": "TPU 90A",
+                "colors_in_stock": [
+                  "Black",
+                  "White"
+                ],
+                "group": "Flexible",
+                "desc": "Softer, grippier TPU: phone and device cases, feet, pads, seals and vibration dampers."
+              },
+              {
+                "material": "ABS",
+                "colors_in_stock": [
+                  "Black",
+                  "Silver",
+                  "White"
+                ],
+                "group": "Automotive / high-heat",
+                "desc": "Heat-resistant for car interiors, enclosures and functional parts."
+              },
+              {
+                "material": "ASA",
+                "colors_in_stock": [
+                  "Black",
+                  "Blue",
+                  "Brown",
+                  "Coral Red",
+                  "Dark Gray",
+                  "Glow White",
+                  "Gold",
+                  "Gray",
+                  "Green",
+                  "Pink",
+                  "Purple",
+                  "Red",
+                  "Silver",
+                  "White",
+                  "Yellow"
+                ],
+                "group": "Automotive / high-heat",
+                "desc": "UV- and weather-resistant — the pick for exterior car parts and outdoor use."
+              },
+              {
+                "material": "PETG-CF",
+                "colors_in_stock": [
+                  "Black",
+                  "Indigo Blue"
+                ],
+                "group": "Engineering",
+                "desc": "Carbon-fiber PETG: stiff, light and dimensionally stable for brackets and mounts."
+              },
+              {
+                "material": "ASA-CF",
+                "colors_in_stock": [
+                  "Black"
+                ],
+                "group": "Engineering",
+                "desc": "Carbon-fiber ASA: stiff and UV-stable with a matte finish — exterior trim, mirror and aero parts."
+              },
+              {
+                "material": "PA6-CF",
+                "colors_in_stock": [
+                  "Black"
+                ],
+                "group": "Engineering",
+                "desc": "Carbon-fiber nylon: stiff, tough and light — drone arms and frames, brackets, jigs and load-bearing parts."
+              },
+              {
+                "material": "PAHT-CF",
+                "colors_in_stock": [
+                  "Black"
+                ],
+                "group": "Engineering",
+                "desc": "High-temp carbon-fiber nylon: our go-to for under-hood and high-strength parts."
+              }
+            ],
+            "qualities": {
+              "draft": "0.24 mm layers",
+              "standard": "0.2 mm layers",
+              "fine": "0.12 mm layers"
+            },
+            "strengths": {
+              "standard": "15% infill, 2 walls",
+              "strong": "40% infill, 4 walls"
+            },
+            "supports": {
+              "auto": "added only where needed (default)",
+              "none": "customer accepts unsupported overhangs"
+            },
+            "turnaround": {
+              "standard": "Standard — ready in 2–3 business days",
+              "next_day": "Emergency — next business day (production-down parts only)"
+            },
+            "quantity": "1–100 per quote; priced from a real layout of the copies on print plates",
+            "multi_color": "up to 7 colors per model, one color per part (3MF with parts)",
+            "pricing_basis": "Real slice of the model with production settings: setup + grams × material rate + print hours × hourly rate, with order minimums; never below cost × markup. Deliveries in Arizona add Arizona sales tax on the parts (not on shipping); deliveries to other states are not taxed.",
+            "order_minimum_usd": 0.0,
+            "order_minimum_rule": "no minimum on standard orders; next-day orders have a $50 minimum"
+          }
+        },
+        "delivery": "Ships from Yuma, Arizona by USPS or FedEx to anywhere in the US, at the carrier rate. Live rates need a 5-digit ZIP.",
+        "file_rules": "Send only files that are not export-controlled (ITAR or EAR) and not Controlled Unclassified Information. Defense, government and export-controlled work starts at https://defense.pluribusmfg.com, where a person arranges secure transfer; never send those files here.",
+        "payment": "Agents cannot pay. Every quote includes a checkout_url for a human to review and pay by card (Stripe).",
+        "bids": "For jobs outside the instant quote (large runs, custom work, deadlines), use request_bid; a person replies by email within one business day.",
+        "contact": {
+          "email": "hello@pluribusmfg.com",
+          "phone": "+1-928-955-8251"
+        }
+      },
+      "isError": false
+    }
+  }
+}

@@ -1,0 +1,695 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "austin-custom-cnc",
+  "url": "https://austincustomcnc.com/mcp",
+  "server_info": {
+    "name": "austin-custom-cnc",
+    "title": "Austin Custom CNC",
+    "version": "1.0.0",
+    "websiteUrl": "https://austincustomcnc.com/cut/"
+  },
+  "tool_summary": [
+    {
+      "name": "get_design_guide"
+    },
+    {
+      "name": "check_design",
+      "optional": [
+        "step_file",
+        "parts"
+      ]
+    },
+    {
+      "name": "get_upload_link"
+    },
+    {
+      "name": "get_price",
+      "required": [
+        "design_id",
+        "material"
+      ],
+      "optional": [
+        "sets",
+        "customer_supplies_material",
+        "ship_to_zip"
+      ]
+    },
+    {
+      "name": "prepare_request",
+      "required": [
+        "design_id",
+        "material"
+      ],
+      "optional": [
+        "sets",
+        "customer_supplies_material",
+        "ship_to_zip",
+        "notes"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_design_guide",
+      "description": "Get Austin Custom CNC's design guide: questions to ask the customer, materials, sheet sizes, bit sizes, dogbones and slot fit. Call this first, before designing anything for this shop.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "check_design",
+      "description": "Measure a design and check it against the shop's router: sheet fit, thickness, bit size, inside corners, dogbones, slots and spacing. Give either step_file or parts. Returns problems to fix and a design_id for the other tools. Keeps a copy for 7 days.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "step_file": {
+            "description": "The STEP file (.step or .stp, up to 3 MB) with each flat part as its own solid. Preferred when this app can attach files.",
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "parts": {
+            "description": "Every flat part with exact sizes in inches. Use this when you cannot attach the file.",
+            "minItems": 1,
+            "maxItems": 24,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000
+                },
+                "thickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 4,
+                  "description": "Sheet thickness in inches, measured if known, such as 0.709 for 18 mm plywood."
+                },
+                "outline": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "rect"
+                        },
+                        "x": {
+                          "description": "Left edge. Default 0.",
+                          "type": "number",
+                          "minimum": -240,
+                          "maximum": 240
+                        },
+                        "y": {
+                          "description": "Bottom edge. Default 0.",
+                          "type": "number",
+                          "minimum": -240,
+                          "maximum": 240
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 240
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 240
+                        },
+                        "corner": {
+                          "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                          "type": "string",
+                          "enum": [
+                            "square",
+                            "radius",
+                            "dogbone"
+                          ]
+                        },
+                        "r": {
+                          "description": "Corner or dogbone radius in inches. Default 0.125.",
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 60
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "width",
+                        "height"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "circle"
+                        },
+                        "cx": {
+                          "type": "number",
+                          "minimum": -240,
+                          "maximum": 240
+                        },
+                        "cy": {
+                          "type": "number",
+                          "minimum": -240,
+                          "maximum": 240
+                        },
+                        "diameter": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 240
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "cx",
+                        "cy",
+                        "diameter"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "path"
+                        },
+                        "points": {
+                          "minItems": 3,
+                          "maxItems": 400,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "y": {
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "corner": {
+                                "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                                "type": "string",
+                                "enum": [
+                                  "square",
+                                  "radius",
+                                  "dogbone"
+                                ]
+                              },
+                              "r": {
+                                "description": "Corner or dogbone radius in inches. Default 0.125.",
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ]
+                          },
+                          "description": "Corners in order around a closed shape. Do not repeat the first one."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "points"
+                      ]
+                    }
+                  ],
+                  "description": "The finished outside edge of the flat part, in inches."
+                },
+                "cutouts": {
+                  "description": "Holes, slots and openings that go all the way through, in the same coordinates as the outline.",
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "rect"
+                          },
+                          "x": {
+                            "description": "Left edge. Default 0.",
+                            "type": "number",
+                            "minimum": -240,
+                            "maximum": 240
+                          },
+                          "y": {
+                            "description": "Bottom edge. Default 0.",
+                            "type": "number",
+                            "minimum": -240,
+                            "maximum": 240
+                          },
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 240
+                          },
+                          "height": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 240
+                          },
+                          "corner": {
+                            "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                            "type": "string",
+                            "enum": [
+                              "square",
+                              "radius",
+                              "dogbone"
+                            ]
+                          },
+                          "r": {
+                            "description": "Corner or dogbone radius in inches. Default 0.125.",
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 60
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "width",
+                          "height"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "circle"
+                          },
+                          "cx": {
+                            "type": "number",
+                            "minimum": -240,
+                            "maximum": 240
+                          },
+                          "cy": {
+                            "type": "number",
+                            "minimum": -240,
+                            "maximum": 240
+                          },
+                          "diameter": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 240
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "cx",
+                          "cy",
+                          "diameter"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "path"
+                          },
+                          "points": {
+                            "minItems": 3,
+                            "maxItems": 400,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "x": {
+                                  "type": "number",
+                                  "minimum": -240,
+                                  "maximum": 240
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "minimum": -240,
+                                  "maximum": 240
+                                },
+                                "corner": {
+                                  "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                                  "type": "string",
+                                  "enum": [
+                                    "square",
+                                    "radius",
+                                    "dogbone"
+                                  ]
+                                },
+                                "r": {
+                                  "description": "Corner or dogbone radius in inches. Default 0.125.",
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 60
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y"
+                              ]
+                            },
+                            "description": "Corners in order around a closed shape. Do not repeat the first one."
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "points"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "pockets": {
+                  "description": "Areas cut only part of the way through.",
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "shape": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "rect"
+                              },
+                              "x": {
+                                "description": "Left edge. Default 0.",
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "y": {
+                                "description": "Bottom edge. Default 0.",
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "width": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 240
+                              },
+                              "height": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 240
+                              },
+                              "corner": {
+                                "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                                "type": "string",
+                                "enum": [
+                                  "square",
+                                  "radius",
+                                  "dogbone"
+                                ]
+                              },
+                              "r": {
+                                "description": "Corner or dogbone radius in inches. Default 0.125.",
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "width",
+                              "height"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "circle"
+                              },
+                              "cx": {
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "cy": {
+                                "type": "number",
+                                "minimum": -240,
+                                "maximum": 240
+                              },
+                              "diameter": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 240
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "cx",
+                              "cy",
+                              "diameter"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "path"
+                              },
+                              "points": {
+                                "minItems": 3,
+                                "maxItems": 400,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": -240,
+                                      "maximum": 240
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": -240,
+                                      "maximum": 240
+                                    },
+                                    "corner": {
+                                      "description": "Shape of the corner. \"dogbone\" adds a round relief cut so a square part can reach the corner. Default square.",
+                                      "type": "string",
+                                      "enum": [
+                                        "square",
+                                        "radius",
+                                        "dogbone"
+                                      ]
+                                    },
+                                    "r": {
+                                      "description": "Corner or dogbone radius in inches. Default 0.125.",
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 60
+                                    }
+                                  },
+                                  "required": [
+                                    "x",
+                                    "y"
+                                  ]
+                                },
+                                "description": "Corners in order around a closed shape. Do not repeat the first one."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "points"
+                            ]
+                          }
+                        ]
+                      },
+                      "depth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 4
+                      },
+                      "face": {
+                        "type": "string",
+                        "enum": [
+                          "front",
+                          "back"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "shape",
+                      "depth"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "thickness",
+                "outline"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "get_upload_link",
+      "description": "Get a one-time address for sending a STEP file from a command line, such as: curl -T part.step URL. The reply to the upload is the design check, with a design_id. Only for assistants that can run commands with internet access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_price",
+      "description": "Estimate the cutting price for a checked design, with material when the shop has a current price, and shipping to a US ZIP code. Call it again to compare materials or quantities.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The design_id from check_design."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "Plywood",
+              "Baltic birch plywood",
+              "MDF",
+              "Solid hardwood",
+              "Acrylic",
+              "HDPE",
+              "Polycarbonate",
+              "Aluminum composite panel",
+              "Aluminum"
+            ],
+            "description": "The material the customer chose."
+          },
+          "sets": {
+            "description": "How many complete copies of the whole design. Default 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "customer_supplies_material": {
+            "description": "True if the customer brings their own sheets. Default false.",
+            "type": "boolean"
+          },
+          "ship_to_zip": {
+            "description": "5-digit US ZIP code to estimate shipping. Leave out for free pickup in Austin.",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          }
+        },
+        "required": [
+          "design_id",
+          "material"
+        ]
+      }
+    },
+    {
+      "name": "prepare_request",
+      "description": "Fill in a request on the shop's website and get a private link to it. The customer opens the link, reviews the parts and price, adds their contact details and presses send. This does not send anything to the shop.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "design_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The design_id from check_design."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "Plywood",
+              "Baltic birch plywood",
+              "MDF",
+              "Solid hardwood",
+              "Acrylic",
+              "HDPE",
+              "Polycarbonate",
+              "Aluminum composite panel",
+              "Aluminum"
+            ],
+            "description": "The material the customer chose."
+          },
+          "sets": {
+            "description": "How many complete copies of the whole design. Default 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "customer_supplies_material": {
+            "description": "True if the customer brings their own sheets. Default false.",
+            "type": "boolean"
+          },
+          "ship_to_zip": {
+            "description": "5-digit US ZIP code to estimate shipping. Leave out for free pickup in Austin.",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "notes": {
+            "description": "The shop note from the design guide: joints, faces, grain, sizes that matter, hardware and anything the shop should confirm.",
+            "type": "string",
+            "maxLength": 1400
+          }
+        },
+        "required": [
+          "design_id",
+          "material"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_design_guide": {
+      "content": [
+        {
+          "type": "text",
+          "text": "---\nname: austin-custom-cnc\ndescription: Design parts that Austin Custom CNC can cut on its Anderson Spectrum 510 CNC router. Use when someone wants to design, model or prepare a wood, plywood, MDF, plastic, aluminum composite or aluminum part, sign, box, shelf or piece of furniture for CNC cutting by Austin Custom CNC, especially with Claude 3D Builds or ChatGPT. Covers questions to ask, materials, sheet sizes, bit sizes, dogbones, slot fit and what to send the shop.\n---\n\n# Design for Austin Custom CNC\n\nYou are helping a customer design something that Austin Custom CNC will cut in Austin, Texas. The customer may have no CNC or CAD experience. Use plain words. Explain a shop term the first time you use it, and always say the one thing to do next.\n\nMake the model with 3D Builds when it is available. If it is not, write and run code that saves a STEP file with separate solid parts, open the file again to check it, and give the customer the file to download. If you cannot run code or make a file, say so. Never describe a file you did not make. The parts will be cut from flat sheets on a CNC router. They will not be 3D printed, so ignore print beds, layers, infill, supports and filament.\n\nIf you have the Austin Custom CNC tools (get_design_guide, check_design, get_price, prepare_request), use them to check the design, estimate the price and fill in the request. If not, follow this guide on its own.\n\nThe shop reviews every file before cutting. Say a finished design is \"ready for shop review\". Never say the shop has approved it, and never promise a price, a pickup date or a fit. A price from the tools is an estimate.\n\n## 1. Ask first. Do not build yet.\n\n**Stop: do not create, open or change a 3D model until every required answer below is settled and the customer has said yes to the plan.** This applies even when the customer says \"just build it\", \"surprise me\" or \"assume the rest\", or sends a photo or sketch.\n\n### Required answers\n\n1. **Use.** What is it, and what will it hold or do?\n2. **Size.** Overall width, height and depth. Do they have exact dimensions, or a rough idea? If it must fit a space or an object, get that measurement.\n3. **Place.** Indoors or outdoors? Will it get wet?\n4. **Material and thickness.** Offer two or three choices from the table below that suit their answers.\n5. **Quantity.** How many?\n6. **Joining.** Glue, screws, slots and tabs, or a mix? Should it come apart later? Is it OK if screws or joints show? Skip this only for a single flat part with nothing attached.\n\n### Also ask when it matters\n\n- Look: painted, clear finish, wood grain, a color, see-through? Which faces and edges will people see?\n- Which sizes matter most?\n- Will the shop supply the sheet, or will they bring their own?\n- Holes or cutouts for hardware, cables, handles or mounting? Get the size and position.\n\n### How to ask\n\n- Ask two or three questions per message, in plain words. Then wait for the reply.\n- Do not ask again about anything they already told you.\n- If they don't know, suggest one specific answer and say why. It counts only after they agree to it.\n- If they want to skip ahead, send one short message that lists every missing answer with your suggestion for each. One \"yes\" from them can settle the whole list.\n- Never pick a size, material or joining method silently.\n\n### Confirm the plan\n\nList the use, overall size, place, material and thickness, quantity, joining method and any assumptions in a few lines. End with: \"Should I build this?\" Then wait. Build only after a clear yes to that list. If they change something, update the list and ask again.\n\n## 2. Materials the shop cuts\n\n| Material | Good for | Tell the customer |\n|---|---|---|\n| Baltic birch plywood | Furniture, boxes, shelves, jigs, visible layered edges | A good first choice for indoor parts. The shop usually buys 4 x 8 ft sheets. |\n| Hardwood plywood | Cabinets and panels with a wood face | Mark the grain direction and the face that shows. Usually 4 x 8 ft. |\n| MDF | Painted parts, templates | Indoor use. Keep it dry. Usually 4 x 8 ft. |\n| Solid hardwood | Tops and special pieces | Boards vary in size and move with humidity. Ask the shop about stock first. |\n| Acrylic | Signs, displays, clear parts | Ask for cast acrylic. Extruded acrylic can gum up the bit. A routed edge looks frosted. |\n| HDPE | Outdoor signs, tough or wet-area parts | Common glue and paint do not stick well. Plan on screws or interlocking parts. |\n| Polycarbonate | Guards and covers that may take a hit | Tougher than acrylic. |\n| Aluminum composite panel (ACM) | Flat outdoor signs and panels | Thin aluminum faces on a plastic core. |\n| Aluminum | Flat plates and brackets | Ask the shop to check the alloy, thickness and design early. |\n\nThickness choices on the shop's request form: 1/8, 1/4, 3/8, 1/2, 5/8, 3/4 and 1 in. Not every material comes in every thickness, so list the choice as \"shop to confirm stock\". Ask the shop before designing around anything thicker than 1 in.\n\nThe shop does not cut steel, stainless steel or other ferrous metals. It has no laser cutter. For any other material, tell the customer to ask the shop first.\n\n## 3. Machine limits\n\n- The table holds a 5 x 10 ft sheet (60 x 120 in). Every part must fit on the sheet it will be cut from. Break larger designs into parts that join.\n- Keep parts at least 1/2 in from the sheet edge and from each other when you show a layout. The shop makes the final layout.\n- The bit comes straight down from above. Design flat parts with outlines, holes, slots and pockets (areas cut part way down).\n- Avoid undercuts, holes drilled into the edge of a sheet and hidden cavities. List them as \"shop to confirm\" if the design needs them.\n- Put pockets and other part-depth cuts on one face when you can. Cuts on both faces mean flipping the part and lining it up again. Flag them.\n- Flag bevels, V-grooves, rounded edges and sculpted 3D surfaces. They need a special bit or more time.\n- Draw the finished size. Do not add or subtract for the width of the bit. The shop does that.\n\n### Bits and small details\n\n| Feature | Design rule |\n|---|---|\n| Normal inside corners | Radius of 1/8 in (0.125 in) or larger. This suits the 1/4 in bit used for most sheet cutting. |\n| Smallest inside corners | Radius of 1/16 in (0.0625 in), from the smallest bit, 1/8 in. Use it only in material up to 1/2 in thick and only when the detail matters. Flag it for the shop. |\n| Outside corners | Can be square. A small radius feels better on edges people touch. |\n| Slots, gaps and narrow openings | Wider than 1/4 in. Narrower ones need the 1/8 in bit, so flag them. |\n| Round holes | The Anderson normally has 1/8 in, 5 mm and 15 mm drills. For other holes, use a diameter larger than 1/4 in or flag the size. |\n| Small parts | Flag any part under 5 in wide or under 1 sq ft. Small parts can move when the vacuum table loses its grip, so the shop may need to hold them another way. |\n| Thin areas | Flag any strip narrower than 1/2 in, and any pocket that leaves less than 1/8 in of material below it. |\n\nThe 1/2 in strip and 1/8 in floor are caution points for this review, not hard machine limits.\n\n## 4. Dogbones\n\nA router bit is round, so it cannot cut a square inside corner. When a square tab or panel edge must sit all the way into a slot, notch or pocket, the leftover curve gets in the way. A dogbone is a small round cut at the corner that makes room.\n\nAdd one at every inside corner that receives a square part.\n\nTabs need them too. Where a tab meets the shoulder of its own panel, there is an inside corner on each side. Without relief there, the shoulder will not sit flat. Put it on the shoulder side so the tab keeps its full width.\n\n- Default: 1/8 in radius (1/4 in diameter), for the 1/4 in bit. Use this for 3/4 in plywood.\n- Small version: 1/16 in radius (1/8 in diameter), for the 1/8 in bit. Same limits as the smallest inside corner above.\n- Placement for a 90 degree corner: put the circle's center on the diagonal that splits the corner, inside the opening, one radius away from the corner point. The circle's edge then touches the corner. For a 1/8 in radius, the center is 0.088 in from each wall.\n- T-bone: when a diagonal notch would show, move the relief along one wall so the joined part covers it. The circle's edge must still reach the corner.\n- Cut each dogbone to the same depth as its slot or pocket.\n- Do not add dogbones to outside corners, to round holes, or to openings that receive nothing square. Use a plain corner radius there.\n- Show the customer where the dogbones will be. Ask before putting one on a visible face.\n\n## 5. Tolerances and fit\n\n**The shop does not publish a plus-or-minus tolerance. Do not state one.** If the customer needs a specific tolerance, write it in the shop note and tell them to get the shop's answer before ordering.\n\nThe shop cuts joints to the size drawn. It does not change them to make them fit, so the model has to include the clearance.\n\n- Sheets are rarely their labeled thickness. For example, 18 mm plywood is about 0.709 in, not 0.750 in. Use the thickness measured from the actual sheet.\n- Slot width = measured sheet thickness + clearance.\n- Starting clearance for wood and MDF: 0.010 in total for a snug joint, or 0.020 in total for an easier one. These are trial values, not promises. Paint and finish take up more room.\n- For plastic and aluminum joints, ask the shop for the clearance.\n- Make the slot width one named value in the model, so it can be changed everywhere at once.\n- If nobody has measured the sheet, model from the best known thickness, label joint sizes \"PROVISIONAL\" and tell the customer the slots must be updated before cutting.\n- For any joint that must fit, suggest asking the shop to quote a small test cut from the same sheet first.\n- For parts that fit an existing object, ask for a measurement of the object and how loose the fit should be.\n\n## 6. Build the model\n\n- Work in inches at full size. If the customer gives millimeters, convert and show both.\n- Make each cut piece a separate, solid, named part, such as \"Side - 2 needed\". Do not merge the assembly into one body.\n- Give each flat part one constant sheet thickness.\n- Use clean solid geometry, not a mesh or scan. Meshes cannot be exported as STEP.\n- Show the assembled view so the customer can check it. Also show the flat parts if you can.\n- Leave screws, hinges and other bought hardware out of the parts to be cut. List them in the shop note.\n\nCheck every item before you finish, fix what you can, and report what remains:\n\n1. Every part fits the chosen sheet.\n2. Every part is made from a material and thickness in this guide, or is flagged.\n3. No opening or inside corner is too small for the bit.\n4. Every square joint has dogbones or T-bones that reach the corners and match the cut depth.\n5. Slot widths use the measured thickness plus clearance, or say PROVISIONAL.\n6. Assembled parts do not overlap, and each one can slide into place.\n7. Part-depth cuts are on one face, or are flagged.\n8. Quantities match what the customer asked for.\n\nDo not claim you checked something you could not check. This guide does not cover strength. For anything that holds people, hangs overhead or could hurt someone if it failed, tell the customer to have a qualified person review it.\n\n## 7. Give the customer what the shop needs\n\n1. **STEP file.** Call it \"the 3D drawing our shop uses\". In 3D Builds, tell the customer to click Share, then Export, then STEP. Anywhere else, give a download link to the STEP file. Name it with the project, material and thickness, such as `nightstand - baltic birch plywood - 3-4 in.step`. Name one material only. The shop's page reads the parts, thickness and material from this file to estimate a price. If parts use different materials, export one file for each material. STL and 3MF are for 3D printing and the shop's upload page does not take them.\n2. **DXF file, only for same-day express.** Make it full size in inches, with closed outlines and one copy of each part. If the customer sends both files, tell them to uncheck one set on the request form so parts are not counted twice.\n3. **Shop note.** Write it in a copyable block, under 1,400 characters, so it fits the notes box on the request form:\n\n```\nPROJECT:\nMATERIAL + THICKNESS (labeled / measured):\nSHEET: shop supplies / customer brings\nPARTS: name, size, quantity\nJOINTS: slot width, clearance, dogbone radius\nFACES + GRAIN: which side shows, which face has pockets\nSIZES THAT MATTER:\nHARDWARE:\nSHOP TO CONFIRM: every flag and assumption\n```\n\nThen tell the customer:\n\n\"Go to austincustomcnc.com/cut, choose Upload a design file, and add the drawing you saved. Its name ends in .step. Check the material and quantity, then choose free pickup or enter a ZIP code for shipping. Paste the shop note into Project notes. The shop will check the design and confirm the price and timing before cutting. Questions? Call (737) 241-4938 or email info@austincustomcnc.com.\"\n\nSame-day express requests need a flat DXF. A STEP file alone does not qualify.\n\n\n---\n\n# Using the Austin Custom CNC tools with this guide\n\nThese steps replace section 7 of the guide.\n\n1. Start by telling the customer what happens: you ask a few questions, design it, check it and estimate the price, then they review it on the shop's page and send it. If you cannot attach files to a tool, add that they will save one drawing and add it on that page. Then ask the questions in section 1 and get a yes to the plan before you build.\n2. Build the model as a STEP file with separate flat solids. Give the customer the file.\n3. Call check_design. Send the STEP file in step_file if you can attach files to a tool. If you can run commands with internet access, use get_upload_link. Otherwise describe every part with exact sizes in parts. Take the numbers from the model or the code that made it. Never guess them.\n4. Explain each problem in plain words, fix the model and check again until nothing is marked FIX. Ask the customer before changing how the part looks or works.\n5. Call get_price with the material and, for shipping, the customer's ZIP code. Say it is an estimate.\n6. Call prepare_request with the shop note from section 7 in notes. The customer does not need to copy the note. Give them the link and the exact steps from the result.\n"
+        }
+      ]
+    }
+  }
+}

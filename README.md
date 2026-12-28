@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**89 instant-quote shops** (**71 with official MCP**, 67 HTTP online + 4 local/stdio; **18 web instant-quote**) across **17 categories**.
+**94 instant-quote shops** (**74 with official MCP**, 70 HTTP online + 4 local/stdio; **20 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -64,10 +64,11 @@ When invoked (`/fab`), your agent will:
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
 | [SendCutSend](https://sendcutsend.com) | `sendcutsend` | `direct` | `web-quote` | `sheet-metal`, `waterjet`, `cnc-routing` | — | US / US | US, CA | Web quote ([`llms.txt`](https://sendcutsend.com/llm-search-specs/)) | [Quote page](https://app.sendcutsend.com/) |
 
-### CNC Machining (3)
+### CNC Machining (4)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
+| [Austin Custom CNC](https://austincustomcnc.com/cut/) | `austin-custom-cnc` | `direct` | `human-quote` | `cnc-routing` | `none` | US / US | US | Online (5 tools) | `https://austincustomcnc.com/mcp` |
 | [KinetiCAD](https://kineticad.ai) | `kineticad` | `broker` | `human-quote` | `cnc` | `none` | ? / US | US | Online (4 tools) | `https://get.kineticad.ai/mcp` |
 | [Standard Wood Co.](https://standardwood.co) | `standard-wood` | `direct` | `cart-url` | `cnc-routing` | `none` | US / US | US | Online (3 tools) | `https://standardwood.co/api/mcp` |
 | [Vormig](https://vormig.nl) | `vormig` | `direct` | `cart-url` | `cnc-routing` | `none` | NL / NL | NL | Online (4 tools) | `https://vormig.nl/wp-json/vormig-editor/v1/mcp` |
@@ -112,7 +113,7 @@ When invoked (`/fab`), your agent will:
 | [Protolabs](https://www.protolabs.com) | `protolabs` | `direct` | `web-quote` | `cnc`, `injection-molding`, `sheet-metal`, `sla`, `sls`, `mjf`, `dmls` | — | US / DE, GB, US | GLOBAL | Web quote | [Quote page](https://www.protolabs.com/upload/) |
 | [Xometry](https://www.xometry.com) | `xometry` | `broker` | `web-quote` | `cnc`, `sheet-metal`, `waterjet`, `injection-molding`, `urethane-casting`, `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | US / ? | GLOBAL | Web quote | [Quote page](https://get.xometry.com/quote) |
 
-### 3D Printing Farms, Bureaus & Brokers (28)
+### 3D Printing Farms, Bureaus & Brokers (29)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -136,6 +137,7 @@ When invoked (`/fab`), your agent will:
 | [Mano detale](https://www.manodetale.lt) | `mano-detale` | `direct` | `catalog-only` | `fdm` | `none` | LT / LT | LT | Online (2 tools) (quote-only) | `https://www.manodetale.lt/api/mcp` |
 | [Phoenix Additive](https://phoenixadditive.co.uk) | `phoenix-additive` | `direct` | `cart-url` | `fdm` | `none` | GB / GB | GB | Online (4 tools) | `https://phoenixadditive.co.uk/mcp/` |
 | [PLAPANG](https://plapang.com) | `plapang` | `direct` | `cart-url` | `fdm` | `oauth` | KR / KR | KR | Online (auth) | `https://mcp.plapang.com` |
+| [Pluribus Manufacturing](https://pluribusmfg.com) | `pluribus-mfg` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (9 tools) | `https://pluribusmfg.com/api/mcp` |
 | [ply 3D Printing](https://www.plyparts.com) | `ply` | `direct` | `cart-url` | `fdm`, `sla` | `none` | US / US | US | Online (9 tools) | `https://www.plyparts.com/mcp` |
 | [Printlooper](https://printlooper.com) | `printlooper` | `broker` | `cart-url` | `fdm`, `sla` | `tiered` | US / US | US | Online (45 tools) | `https://api.printlooper.com/mcp` |
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
@@ -145,7 +147,7 @@ When invoked (`/fab`), your agent will:
 | [Craftcloud](https://craftcloud3d.com) | `craftcloud` | `broker` | `web-quote` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | DE / ? | GLOBAL | Web quote | [Quote page](https://craftcloud3d.com/) |
 | [JawsTec](https://www.jawstec.com) | `jawstec` | `direct` | `web-quote` | `mjf`, `sls`, `sla`, `dmls` | — | US / US | US | Web quote | [Quote page](https://www.jawstec.com/3d-printing-quote/) |
 
-### PCB Fabrication & PCBA (10)
+### PCB Fabrication & PCBA (12)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -157,7 +159,9 @@ When invoked (`/fab`), your agent will:
 | [Leiton GmbH](https://www.leiton.de) | `leiton` | `direct` | `cart-url` | `pcb`, `stencil` | `none` | DE / DE | EU | Online (3 tools) | `https://mcp.leiton.de/mcp` |
 | [pcb.dog](https://pcb.dog) | `pcb-dog` | `broker` | `cart-url` | `pcb` | `none` | ? / ? | US, EU | Online (7 tools) | `https://pcb.dog/mcp` |
 | [Ulike Technology](https://uliketechnology.com) | `ulike-technology` | `direct` | `cart-url` | `pcb`, `pcba` | `tiered` | HK / CN | GLOBAL | Online (21 tools) | `https://uliketechnology.com/api/mcp` |
+| [MacroFab](https://www.macrofab.com) | `macrofab` | `direct` | `web-quote` | `pcb`, `pcba` | — | US / MX, US | US, CA, MX | Web quote | [Quote page](https://www.macrofab.com/) |
 | [OSH Park](https://oshpark.com) | `oshpark` | `direct` | `web-quote` | `pcb` | — | US / US | GLOBAL | Web quote | [Quote page](https://oshpark.com/) |
+| [Pikkolo Assembly](https://www.pikkoloassembly.com) | `pikkolo-assembly` | `direct` | `web-quote` | `pcb`, `pcba` | — | US / US | US | Web quote ([`llms.txt`](https://www.pikkoloassembly.com/llms.txt)) | [Quote page](https://www.pikkoloassembly.com/) |
 | [Sierra Circuits](https://www.protoexpress.com) | `sierra-circuits` | `direct` | `web-quote` | `pcb`, `pcba` | — | US / US | US | Web quote | [Quote page](https://www.protoexpress.com/) |
 
 ### Wire Harnesses & Cable Assemblies (4)
@@ -183,10 +187,11 @@ When invoked (`/fab`), your agent will:
 | [FSH Labs](https://www.fshlabs.com) | `fsh-labs` | `direct` | `cart-url` | `laser-cutting`, `laser-marking` | `none` | ? / US | US | Online (16 tools) | `https://www.fshlabs.com/mcp` |
 | [Ponoko](https://www.ponoko.com) | `ponoko` | `broker` | `web-quote` | `laser-cutting` | — | US / ? | GLOBAL | Web quote | [Quote page](https://www.ponoko.com/) |
 
-### Raw Material Stock (Cut-to-Size) (1)
+### Raw Material Stock (Cut-to-Size) (2)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
+| [NOX Metals](https://noxmetals.com) | `nox-metals` | `distributor` | `catalog-only` | `raw-stock` | `none` | US / ? | US | Online (3 tools) | `https://api.noxmetals.co/api/mcp` |
 | [OnlineMetals](https://www.onlinemetals.com) | `onlinemetals` | `distributor` | `web-quote` | `raw-stock` | — | US / ? | US | Web quote | [Quote page](https://www.onlinemetals.com/) |
 
 ### COTS Hardware & Electronic Components (5)

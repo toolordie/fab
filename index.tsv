@@ -5,6 +5,7 @@ mvg-frankfurt	MVG Frankfurt	sheet-metal	direct	sheet-metal,raw-stock	DXF,STEP,sp
 oshcut	OSH Cut	sheet-metal	direct	sheet-metal,tube-laser,tube-bending	STEP,IGES,DXF,SVG,AI,SLDPRT,spec-only	US,CA	mcp-http	none	active	https://app.oshcut.com/api/mcp
 rmfg	RMFG	sheet-metal	direct	sheet-metal,tube-laser	STEP	US	mcp-http	tiered	active	https://api.rmfg.com/mcp
 sendcutsend	SendCutSend	sheet-metal	direct	sheet-metal,waterjet,cnc-routing	DXF,STEP,AI,EPS	US,CA	web-quote	-	active	https://app.sendcutsend.com/
+austin-custom-cnc	Austin Custom CNC	cnc	direct	cnc-routing	STEP,DXF	US	mcp-http	none	active	https://austincustomcnc.com/mcp
 kineticad	KinetiCAD	cnc	broker	cnc	CadQuery	US	mcp-http	none	active	https://get.kineticad.ai/mcp
 standard-wood	Standard Wood Co.	cnc	direct	cnc-routing	STEP	US	mcp-http	none	active	https://standardwood.co/api/mcp
 vormig	Vormig	cnc	direct	cnc-routing	DXF,SVG,spec-only	NL	mcp-http	none	active	https://vormig.nl/wp-json/vormig-editor/v1/mcp
@@ -43,6 +44,7 @@ mandarin3d	Mandarin 3D	3d-printing	direct	fdm	STL,3MF,STEP,USDZ,spec-only	US	mcp
 mano-detale	Mano detale	3d-printing	direct	fdm	STL,OBJ,3MF	LT	mcp-http	none	quote-only	https://www.manodetale.lt/api/mcp
 phoenix-additive	Phoenix Additive	3d-printing	direct	fdm	STL,STEP,3MF	GB	mcp-http	none	active	https://phoenixadditive.co.uk/mcp/
 plapang	PLAPANG	3d-printing	direct	fdm	STL,OBJ,3MF,STEP,OpenSCAD,GLB	KR	mcp-http	oauth	active	https://mcp.plapang.com
+pluribus-mfg	Pluribus Manufacturing	3d-printing	direct	fdm	STL,3MF,OBJ,STEP	US	mcp-http	none	active	https://pluribusmfg.com/api/mcp
 ply	ply 3D Printing	3d-printing	direct	fdm,sla	STL,STEP,OBJ,3MF,spec-only	US	mcp-http	none	active	https://www.plyparts.com/mcp
 printlooper	Printlooper	3d-printing	broker	fdm,sla	STL,3MF	US	mcp-http	tiered	active	https://api.printlooper.com/mcp
 slant3d	Slant 3D	3d-printing	direct	fdm	STL	US	mcp-http	none	active	https://www.slant3d.com/mcp
@@ -59,7 +61,9 @@ cu-circuits	Cu Circuits	pcb-electronics	direct	pcb,3d-printing	Gerber,ZIP,STL,3M
 leiton	Leiton GmbH	pcb-electronics	direct	pcb,stencil	Gerber,spec-only	EU	mcp-http	none	active	https://mcp.leiton.de/mcp
 pcb-dog	pcb.dog	pcb-electronics	broker	pcb	Gerber,ZIP	US,EU	mcp-http	none	active	https://pcb.dog/mcp
 ulike-technology	Ulike Technology	pcb-electronics	direct	pcb,pcba	Gerber,KiCad,ZIP,BOM,CSV	GLOBAL	mcp-http	tiered	active	https://uliketechnology.com/api/mcp
+macrofab	MacroFab	pcb-electronics	direct	pcb,pcba	Gerber,ODB++,ZIP,BOM,CSV	US,CA,MX	web-quote	-	active	https://www.macrofab.com/
 oshpark	OSH Park	pcb-electronics	direct	pcb	KiCad,Gerber,ZIP	GLOBAL	web-quote	-	active	https://oshpark.com/
+pikkolo-assembly	Pikkolo Assembly	pcb-electronics	direct	pcb,pcba	Gerber,ZIP,BOM,CSV	US	web-quote	-	active	https://www.pikkoloassembly.com/
 sierra-circuits	Sierra Circuits	pcb-electronics	direct	pcb,pcba	Gerber,ODB++,IPC-2581,ZIP,BOM	US	web-quote	-	active	https://www.protoexpress.com/
 acorn-harness	Acorn Harness	wire-harness	direct	wire-harness	spec-only	US,CA,MX,EU,GB,CH,NO,IS,LI,AU,NZ,JP,KR,SG,HK,TW,IN,MY,PH,TH,IL,AE,QA,SA,TR,BR,CL,CO,CR,ZA	mcp-http	none	paused	https://acornharness.com/mcp
 loombotic	Loombotic	wire-harness	direct	wire-harness	PDF,spec-only	US	mcp-http	oauth	active	https://mcp.loombotic.com/mcp
@@ -69,6 +73,7 @@ formlab-ru	Formlab	enclosures	broker	plastic-enclosures	spec-only	RU	mcp-http	no
 front-panel-express	Front Panel Express / Schaeffer AG	enclosures	direct	front-panels,enclosures	FPD,DXF	GLOBAL	mcp-local-app	none	active	Front Panel Designer v6.6.0+ (built-in local MCP)
 fsh-labs	FSH Labs	laser-nonmetal	direct	laser-cutting,laser-marking	DXF,SVG,spec-only,PNG	US	mcp-http	none	active	https://www.fshlabs.com/mcp
 ponoko	Ponoko	laser-nonmetal	broker	laser-cutting	SVG,DXF,AI,EPS	GLOBAL	web-quote	-	active	https://www.ponoko.com/
+nox-metals	NOX Metals	raw-stock	distributor	raw-stock	spec-only	US	mcp-http	none	active	https://api.noxmetals.co/api/mcp
 onlinemetals	OnlineMetals	raw-stock	distributor	raw-stock	spec-only	US	web-quote	-	active	https://www.onlinemetals.com/
 maglev	Maglev	cots-components	broker	mechanical-hardware	spec-only	US	mcp-http	tiered	active	https://trymaglev.com/mcp
 microchip	Microchip Technology	cots-components	direct	semiconductors	spec-only	GLOBAL	mcp-http	none	quote-only	https://api.microchip.com/mcp/resources

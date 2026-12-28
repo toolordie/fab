@@ -1,0 +1,240 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "nox-metals",
+  "url": "https://api.noxmetals.co/api/mcp",
+  "server_info": {
+    "name": "nox-drops",
+    "title": "NOX Drops Marketplace",
+    "version": "1.0.0"
+  },
+  "tool_summary": [
+    {
+      "name": "search_drops",
+      "optional": [
+        "alloy",
+        "category",
+        "shape",
+        "min_thickness_in",
+        "max_thickness_in",
+        "compliance",
+        "sort",
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "name": "find_drop_for_part",
+      "required": [
+        "alloy"
+      ],
+      "optional": [
+        "temper",
+        "spec",
+        "form",
+        "unit",
+        "thickness",
+        "width",
+        "length",
+        "diameter",
+        "compliance",
+        "fresh_cut_price_per_piece",
+        "max_results",
+        "max_oversize"
+      ]
+    },
+    {
+      "name": "get_drops",
+      "required": [
+        "drop_ids"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_drops",
+      "description": "Search NOX Metals’ live remnant (\"drop\") marketplace: discounted, ready-to-ship aluminum plate and bar offcuts. Use this for browsing or filtering inventory when the customer has not provided a finished part to fit. If the customer provides part dimensions, use find_drop_for_part directly instead; do not search first. Filter by alloy, category, shape, compliance, and plate thickness range. Physically identical drops are grouped into one entry with quantity_available (total pieces on the shelf) and their drop_ids. Use the returned facets to discover valid filter values before retrying a search that came back empty. Note: thickness filters match plate thickness only — bar drops are EXCLUDED from results whenever min/max_thickness_in is set (bars have no thickness; search bars without a thickness filter). Results are a live snapshot, not a hold: nothing is reserved by this tool, and prices/availability are final only at website checkout. Each drop is one physical remnant bought whole. Every result includes purchase_urls aligned with drop_ids; drop_ids are internal lookup keys for follow-up tool calls, not useful customer-facing labels. When answering a human, do not show raw drop IDs unless explicitly requested; present each concrete purchase URL as a clickable link labeled with useful product details such as alloy, temper, and dimensions. Dimensions are inches, weights lbs, prices USD.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "alloy": {
+            "description": "Alloy code, e.g. \"6061\", \"7075\", \"7050\". See facets.alloys for in-stock values.",
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "description": "Material category, e.g. \"Aluminum\". See facets.categories.",
+            "type": "string",
+            "minLength": 1
+          },
+          "shape": {
+            "description": "\"Plate\", \"Round\", or \"Square\". See facets.shapes.",
+            "type": "string",
+            "minLength": 1
+          },
+          "min_thickness_in": {
+            "description": "Minimum plate thickness, inches (excludes all bar).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_thickness_in": {
+            "description": "Maximum plate thickness, inches (excludes all bar).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "compliance": {
+            "description": "domestic = US-melt origins only; dfars = US melt plus DFARS-qualifying countries.",
+            "type": "string",
+            "enum": [
+              "domestic",
+              "dfars"
+            ]
+          },
+          "sort": {
+            "description": "Sort order for the size groups. Default: newest first.",
+            "type": "string",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "weight_asc",
+              "weight_desc",
+              "newest"
+            ]
+          },
+          "page": {
+            "description": "1-based page of size groups.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "description": "Size groups per page (default 20, max 50).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_drop_for_part",
+      "description": "Find in-stock drops that can yield ONE piece of the given material and size, ranked by fit (and savings when a fresh-cut price is provided). Use this directly when the customer provides finished-part dimensions; do not call search_drops first. This tool sizes exactly one piece per call — it never verifies multi-piece yield. Every match is ONE physical drop with its own drop_id and purchase_url; identical_pieces_available says how many interchangeable copies of it are on the shelf. Need several identical pieces? Raise max_results to get that many distinct drops, or call search_drops to list every copy. Results are a live snapshot, not a hold: nothing is reserved by this tool, and prices/availability are final only at website checkout. Each drop is one physical remnant bought whole. Every result includes purchase_urls aligned with drop_ids; drop_ids are internal lookup keys for follow-up tool calls, not useful customer-facing labels. When answering a human, do not show raw drop IDs unless explicitly requested; present each concrete purchase URL as a clickable link labeled with useful product details such as alloy, temper, and dimensions. Dimensions are inches, weights lbs, prices USD.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "alloy": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Alloy code, e.g. \"6061\", \"7075\"."
+          },
+          "temper": {
+            "description": "Heat-treat temper, e.g. \"T651\". Omit to accept any.",
+            "type": "string"
+          },
+          "spec": {
+            "description": "Material spec requirement, if any.",
+            "type": "string"
+          },
+          "form": {
+            "default": "plate",
+            "description": "Shape of stock the piece must come from.",
+            "type": "string",
+            "enum": [
+              "plate",
+              "round_bar",
+              "square_bar"
+            ]
+          },
+          "unit": {
+            "default": "in",
+            "description": "Unit for the dimensions below.",
+            "type": "string",
+            "enum": [
+              "in",
+              "mm"
+            ]
+          },
+          "thickness": {
+            "description": "Plate thickness (plate only).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "width": {
+            "description": "Piece width (plate / square bar).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "length": {
+            "description": "Piece length.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "diameter": {
+            "description": "Bar diameter (round bar only).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "compliance": {
+            "description": "Restrict to DFARS-qualifying or US-melt origins.",
+            "type": "string",
+            "enum": [
+              "dfars",
+              "domestic"
+            ]
+          },
+          "fresh_cut_price_per_piece": {
+            "description": "Your fresh-cut comparison price per piece, USD — enables savings ranking.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_results": {
+            "default": 3,
+            "description": "Max matches to return (1-5).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "max_oversize": {
+            "default": 2.5,
+            "description": "How much bigger than the piece a drop may be (weight and each face dimension, as a multiple). 1 = exact fit only; raise toward 4 to see every workable drop. fit_score shows the waste per match.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "alloy"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_drops",
+      "description": "Optional recheck for drops from an earlier recommendation: returns each drop’s current details and live price, or available: false when the id is not currently purchasable (sold, held, or unknown — treat all three identically and pick another drop). Use this only when the customer explicitly asks to recheck a previous result or returns to it later. Do not call it immediately after search_drops or find_drop_for_part; those tools already return current price, availability, and purchase links. The final reservation still happens at website checkout. Results are a live snapshot, not a hold: nothing is reserved by this tool, and prices/availability are final only at website checkout. Each drop is one physical remnant bought whole. Every result includes purchase_urls aligned with drop_ids; drop_ids are internal lookup keys for follow-up tool calls, not useful customer-facing labels. When answering a human, do not show raw drop IDs unless explicitly requested; present each concrete purchase URL as a clickable link labeled with useful product details such as alloy, temper, and dimensions. Dimensions are inches, weights lbs, prices USD.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "drop_ids": {
+            "minItems": 1,
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Drop inventory ids from search_drops / find_drop_for_part (max 25)."
+          }
+        },
+        "required": [
+          "drop_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {}
+}
