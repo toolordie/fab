@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T05:03:32Z",
+  "generated_at": "2026-12-29T07:00:42Z",
   "shops": {
     "oshcut": {
       "transport": "streamable-http",
@@ -9,7 +9,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 92.6,
+      "latency_ms": 84.5,
       "server_info": {
         "name": "oshcut",
         "title": "OSH Cut",
@@ -61,7 +61,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 53.1,
+      "latency_ms": 43.0,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -76,7 +76,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 63.7,
+      "latency_ms": 154.7,
       "server_info": {
         "name": "rmfg",
         "version": "0.2.0"
@@ -118,7 +118,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 260.4,
+      "latency_ms": 266.0,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -133,7 +133,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 836.7,
+      "latency_ms": 536.9,
       "server_info": {
         "name": "mvg-fertigung",
         "title": "MVG Metallverkaufsgesellschaft: Blech und Halbzeuge",
@@ -197,7 +197,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 72.7,
+      "latency_ms": 75.4,
       "server_info": {
         "name": "kineticad",
         "title": "KinetiCAD",
@@ -218,17 +218,28 @@
     "vormig": {
       "transport": "streamable-http",
       "url": "https://vormig.nl/wp-json/vormig-editor/v1/mcp",
-      "online": false,
-      "reachable": false,
+      "online": true,
+      "reachable": true,
       "auth_gated": false,
-      "http_status": 520,
-      "latency_ms": 562.4,
-      "server_info": null,
-      "tool_count": 0,
-      "tool_names": [],
-      "capability_keys": [],
+      "http_status": 200,
+      "latency_ms": 1192.2,
+      "server_info": {
+        "name": "vormig-editor",
+        "title": "Vormig",
+        "version": "0.2.32"
+      },
+      "tool_count": 4,
+      "tool_names": [
+        "list_materials",
+        "list_shapes",
+        "quote_shape",
+        "quote_design"
+      ],
+      "capability_keys": [
+        "list_materials"
+      ],
       "cache_file": "cache/vormig.json",
-      "error": "HTTP 520"
+      "error": null
     },
     "standard-wood": {
       "transport": "streamable-http",
@@ -237,7 +248,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 120.7,
+      "latency_ms": 493.5,
       "server_info": {
         "name": "standard-wood",
         "version": "0.2.0"
@@ -261,7 +272,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 426.6,
+      "latency_ms": 1394.8,
       "server_info": {
         "name": "austin-custom-cnc",
         "title": "Austin Custom CNC",
@@ -289,7 +300,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 230.6,
+      "latency_ms": 228.6,
       "server_info": {
         "name": "io.digitalmetal/casting",
         "title": "Digital Metal",
@@ -344,7 +355,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 151.0,
+      "latency_ms": 175.6,
       "server_info": {
         "name": "Make Parts Now",
         "version": "1.0"
@@ -383,7 +394,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 384.0,
+      "latency_ms": 469.5,
       "server_info": {
         "name": "maglev-parts",
         "version": "1.0.0"
@@ -417,7 +428,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 401.6,
+      "latency_ms": 549.2,
       "server_info": {
         "name": "Summonmade",
         "version": "1.0.0",
@@ -495,7 +506,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 218.4,
+      "latency_ms": 225.8,
       "server_info": {
         "name": "everymkr",
         "title": "EveryMkr \u2014 Custom Manufacturing Spec & Quote Hub",
@@ -522,7 +533,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 68.0,
+      "latency_ms": 60.8,
       "server_info": {
         "name": "partpacket",
         "version": "2.0.0"
@@ -549,7 +560,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 202.7,
+      "latency_ms": 145.7,
       "server_info": {
         "name": "ufp",
         "title": "FabNet.ai",
@@ -607,7 +618,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 637.0,
+      "latency_ms": 428.8,
       "server_info": {
         "name": "slant-3d-homepage",
         "version": "0.4.0",
@@ -640,7 +651,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 154.1,
+      "latency_ms": 468.4,
       "server_info": {
         "name": "ply 3D Printing",
         "version": "1.1.0",
@@ -678,7 +689,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 309.7,
+      "latency_ms": 352.2,
       "server_info": {
         "name": "3dservicesusa-quotes",
         "title": "3D Services USA quotes",
@@ -705,7 +716,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 77.1,
+      "latency_ms": 76.5,
       "server_info": {
         "name": "aiurion-agentic-3d-printing",
         "title": "AIURION 3D Printing",
@@ -752,7 +763,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 147.8,
+      "latency_ms": 226.5,
       "server_info": {
         "name": "foundri-labs",
         "title": "Foundri Labs \u2014 Physical 3D Printing MCP (California)",
@@ -778,7 +789,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 145.4,
+      "latency_ms": 179.3,
       "server_info": {
         "name": "com.brallyworks/print",
         "title": "BrallyWorks 3D printing",
@@ -819,7 +830,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 121.3,
+      "latency_ms": 147.1,
       "server_info": {
         "name": "HardCopy",
         "version": "1.0.0"
@@ -843,7 +854,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 182.9,
+      "latency_ms": 246.1,
       "server_info": {
         "name": "mandarin-3d",
         "title": "Mandarin 3D: custom 3D printing",
@@ -873,7 +884,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 162.5,
+      "latency_ms": 213.3,
       "server_info": {
         "name": "3d-printer-on-demand",
         "title": "3D Printer on Demand",
@@ -909,7 +920,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 174.5,
+      "latency_ms": 142.4,
       "server_info": {
         "name": "x3dstudios",
         "title": "X3D Studios",
@@ -994,7 +1005,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 176.6,
+      "latency_ms": 174.7,
       "server_info": {
         "name": "assista-cnc-3d-printing-quotes",
         "title": "Assista CNC: instant 3D printing quotes",
@@ -1029,7 +1040,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 236.1,
+      "latency_ms": 321.8,
       "server_info": {
         "name": "pluribusmfg",
         "title": "Pluribus Manufacturing",
@@ -1060,7 +1071,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 66.4,
+      "latency_ms": 59.2,
       "server_info": {
         "name": "formada3d",
         "title": "Formada3D: 3D printed products, design studios, business parts, instant print quotes and order status",
@@ -1136,7 +1147,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 529.1,
+      "latency_ms": 851.2,
       "server_info": {
         "name": "formnord-print",
         "title": "FormNord 3D-print",
@@ -1165,7 +1176,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 612.7,
+      "latency_ms": 588.2,
       "server_info": {
         "name": "3d-farmen-3d-printing",
         "title": "3D Farmen 3D printing",
@@ -1195,32 +1206,55 @@
     "phoenix-additive": {
       "transport": "streamable-http",
       "url": "https://phoenixadditive.co.uk/mcp/",
-      "online": false,
-      "reachable": false,
+      "online": true,
+      "reachable": true,
       "auth_gated": false,
-      "http_status": null,
-      "latency_ms": null,
-      "server_info": null,
-      "tool_count": 0,
-      "tool_names": [],
-      "capability_keys": [],
+      "http_status": 200,
+      "latency_ms": 429.1,
+      "server_info": {
+        "name": "phoenix-additive",
+        "version": "1.1.0"
+      },
+      "tool_count": 4,
+      "tool_names": [
+        "list_materials",
+        "quote_part",
+        "get_quote",
+        "get_service_info"
+      ],
+      "capability_keys": [
+        "get_service_info",
+        "list_materials"
+      ],
       "cache_file": "cache/phoenix-additive.json",
-      "error": "Network error: Remote end closed connection without response"
+      "error": null
     },
     "creative-parrot": {
       "transport": "streamable-http",
       "url": "https://www.thecreativeparrot.co.uk/mcp/",
-      "online": false,
-      "reachable": false,
+      "online": true,
+      "reachable": true,
       "auth_gated": false,
-      "http_status": null,
-      "latency_ms": null,
-      "server_info": null,
-      "tool_count": 0,
-      "tool_names": [],
-      "capability_keys": [],
+      "http_status": 200,
+      "latency_ms": 464.8,
+      "server_info": {
+        "name": "the-creative-parrot",
+        "version": "1.1.0"
+      },
+      "tool_count": 5,
+      "tool_names": [
+        "list_materials",
+        "quote_part",
+        "get_quote",
+        "get_service_info",
+        "quote_makerworld"
+      ],
+      "capability_keys": [
+        "get_service_info",
+        "list_materials"
+      ],
       "cache_file": "cache/creative-parrot.json",
-      "error": "Network error: Remote end closed connection without response"
+      "error": null
     },
     "3dnow-uk": {
       "transport": "streamable-http",
@@ -1229,7 +1263,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 374.5,
+      "latency_ms": 334.4,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1244,7 +1278,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 553.7,
+      "latency_ms": 507.7,
       "server_info": {
         "description": "UK 3D printing and mail-in electronics repair by Hark Tech, Basingstoke: price your own STL/3MF/STEP files and get a checkout link (Printables and Thingiverse models: download the file and upload it); find repair prices for consoles, controllers, handhelds, laptops and boards; check an order or repair's progress.",
         "name": "harktech",
@@ -1278,7 +1312,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 1917.0,
+      "latency_ms": 1735.0,
       "server_info": {
         "name": "3descu-quote",
         "title": "3Descu 3D Printing Quotes (EU)",
@@ -1305,7 +1339,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 224.6,
+      "latency_ms": 844.9,
       "server_info": {
         "name": "manodetale-pricing",
         "version": "1.0.0"
@@ -1343,7 +1377,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 936.9,
+      "latency_ms": 1223.2,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1358,7 +1392,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 136.7,
+      "latency_ms": 154.9,
       "server_info": {
         "name": "yhouse-3dfarm-intake",
         "title": "\uc640\uc774\ud558\uc6b0\uc2a4 3DFARM 3D\ud504\ub9b0\ud305 \uacac\uc801\u00b7\uc811\uc218",
@@ -1388,7 +1422,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 557.0,
+      "latency_ms": 442.4,
       "server_info": {
         "name": "brylio",
         "version": "1.1.0"
@@ -1408,7 +1442,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 303.3,
+      "latency_ms": 220.7,
       "server_info": {
         "name": "agent-print-desk",
         "version": "1.0.0"
@@ -1440,7 +1474,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 93.1,
+      "latency_ms": 128.7,
       "server_info": {
         "name": "printlooper",
         "title": "Printlooper",
@@ -1508,7 +1542,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 196.0,
+      "latency_ms": 253.8,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1523,7 +1557,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 388.2,
+      "latency_ms": 452.0,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1553,7 +1587,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 437.4,
+      "latency_ms": 503.3,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1568,7 +1602,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 765.2,
+      "latency_ms": 691.8,
       "server_info": {
         "name": "com.cucircuits/store",
         "title": "CU Circuits",
@@ -1611,7 +1645,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 567.3,
+      "latency_ms": 549.2,
       "server_info": {
         "name": "pcb-dog",
         "title": "pcb.dog PCB quoting and ordering",
@@ -1640,7 +1674,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 497.1,
+      "latency_ms": 528.1,
       "server_info": {
         "name": "Leiton PCB calculator",
         "version": "1.0.0"
@@ -1662,7 +1696,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 322.5,
+      "latency_ms": 333.2,
       "server_info": {
         "name": "ulike-technology",
         "title": "Ulike Technology: PCB fabrication and assembly",
@@ -1706,7 +1740,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 254.8,
+      "latency_ms": 307.0,
       "server_info": {
         "name": "miniproto",
         "title": "MiniProto Wire Harness Pricing",
@@ -1746,7 +1780,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 143.7,
+      "latency_ms": 197.6,
       "server_info": {
         "name": "acorn-harness",
         "title": "Acorn Harness",
@@ -1790,7 +1824,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 79.5,
+      "latency_ms": 166.7,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1805,7 +1839,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 70.7,
+      "latency_ms": 78.6,
       "server_info": {
         "name": "rrev-labs",
         "title": "RREV Labs",
@@ -1873,7 +1907,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 706.2,
+      "latency_ms": 1069.4,
       "server_info": {
         "name": "formlab-enclosure-estimate",
         "version": "1.0.0"
@@ -1893,7 +1927,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 276.0,
+      "latency_ms": 503.4,
       "server_info": {
         "name": "com.fshlabs/fsh-labs",
         "version": "1.1.0"
@@ -1930,7 +1964,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 188.0,
+      "latency_ms": 236.4,
       "server_info": {
         "name": "nox-drops",
         "title": "NOX Drops Marketplace",
@@ -1953,7 +1987,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 286.4,
+      "latency_ms": 102.6,
       "server_info": {
         "name": "ProductInfoMcpServer",
         "version": "1.0.0.0"
@@ -1978,7 +2012,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 435.5,
+      "latency_ms": 551.4,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -1993,7 +2027,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 227.9,
+      "latency_ms": 700.0,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -2008,7 +2042,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 583.8,
+      "latency_ms": 549.1,
       "server_info": {
         "name": "teal-packaging-commerce",
         "version": "1.1.0"
@@ -2035,7 +2069,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 631.7,
+      "latency_ms": 597.6,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -2050,7 +2084,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 65.0,
+      "latency_ms": 65.9,
       "server_info": {
         "name": "inkablelabel",
         "title": "Inkable Label",
@@ -2078,7 +2112,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 246.6,
+      "latency_ms": 425.8,
       "server_info": {
         "name": "Packrift MCP",
         "version": "2.2.0"
@@ -2110,7 +2144,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 167.2,
+      "latency_ms": 425.5,
       "server_info": {
         "name": "sticker-supply-co",
         "title": "Sticker Supply Co.",
@@ -2149,7 +2183,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 123.1,
+      "latency_ms": 159.9,
       "server_info": {
         "name": "bottle-your-brand",
         "title": "Print Shop by Bottle Your Brand",
@@ -2185,7 +2219,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 189.0,
+      "latency_ms": 119.6,
       "server_info": {
         "name": "printedsimply",
         "title": "PrintedSimply",
@@ -2233,7 +2267,7 @@
       "reachable": true,
       "auth_gated": true,
       "http_status": 401,
-      "latency_ms": 46.4,
+      "latency_ms": 87.4,
       "server_info": null,
       "tool_count": 0,
       "tool_names": [],
@@ -2248,7 +2282,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 190.3,
+      "latency_ms": 292.0,
       "server_info": {
         "name": "smartpress-mcp-server",
         "version": "0.1.0"
@@ -2294,17 +2328,34 @@
     "brand9-signs": {
       "transport": "streamable-http",
       "url": "https://brand9signs.com/shop/mcp/",
-      "online": false,
+      "online": true,
       "reachable": true,
       "auth_gated": false,
-      "http_status": 202,
-      "latency_ms": 199.1,
-      "server_info": null,
-      "tool_count": 0,
-      "tool_names": [],
+      "http_status": 200,
+      "latency_ms": 270.1,
+      "server_info": {
+        "name": "brand9-signs-shop",
+        "title": "Brand 9 Signs Shop",
+        "version": "1.3.0",
+        "websiteUrl": "https://brand9signs.com/shop/"
+      },
+      "tool_count": 11,
+      "tool_names": [
+        "find_products",
+        "get_options",
+        "get_price",
+        "open_designer",
+        "show_price_card",
+        "print_size_check",
+        "create_text_design",
+        "request_design",
+        "create_order",
+        "checkout_order",
+        "order_status"
+      ],
       "capability_keys": [],
       "cache_file": "cache/brand9-signs.json",
-      "error": "Unparseable MCP initialize response"
+      "error": null
     },
     "vistaprint": {
       "transport": "streamable-http",
@@ -2313,7 +2364,7 @@
       "reachable": true,
       "auth_gated": false,
       "http_status": 200,
-      "latency_ms": 271.0,
+      "latency_ms": 329.9,
       "server_info": {
         "name": "VistaPrint",
         "title": "VistaPrint",
