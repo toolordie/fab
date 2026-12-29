@@ -2586,3 +2586,20 @@ shops:
         file_formats: [Gerber, ODB++, BOM, CSV, ZIP]
         notes: Instant online turnkey PCB assembly quoting from prototype to production across North America.
     notes: Houston, TX electronics manufacturing platform with instant online PCB/PCBA quoting (no official MCP yet).
+
+  - id: dannys-dowel-factory
+    name: Danny's Dowel Factory
+    website: https://dannysdowelfactory.com
+    quote_url: https://dannysdowelfactory.com/
+    type: direct
+    category: cnc
+    incorporated_in: US
+    manufactured_in:
+      cnc: [US]
+    ships_to: [US]
+    processes:
+      cnc:
+        file_formats: [spec-only]
+        materials: [Stainless Steel, Aluminum, Brass, Titanium]
+        notes: Made-to-order precision turned dowel pins (standard, metric, stepped/shouldered, custom lengths) with no minimum order.
+    notes: Online configurator with live instant pricing for custom precision-turned metal dowel pins (no official MCP yet).

@@ -80,7 +80,7 @@
   "tools": [
     {
       "name": "quote_project",
-      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns comparison.mix, comparison.orderable (what PartPacket can order in one go) and comparison.byShop totals including known and estimated shipping. Prints in a total's orders are one Craftcloud order: show that order's price and shipping once, with its buy link. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Show each private buy.url and buy.instructions with the total and checks; keep projectAccessToken private.",
+      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL prints, DXF sheet metal, STEP), measures and checks each part, prices each with the shops that make it, and returns summary (a sentence for the person), quotePage (their private page with every part and price), comparison.mix, comparison.orderable (what PartPacket can order in one go) and comparison.byShop totals including known and estimated shipping. Prints in a total's orders are one Craftcloud order: show that order's price and shipping once, with its buy link. RMFG parts in a total's carts share one cart: give its buy link instead of theirs. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Start your answer with summary and the quotePage link. Keep projectAccessToken private.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -173,7 +173,7 @@
     },
     {
       "name": "create_quote",
-      "description": "Price one 3D-printed part from an STL file in millimeters. For circuit boards, sheet metal, STEP files or more than one part, use quote_project. The file goes to the print shops for pricing and is kept privately for seven days. Show comparison.mix and comparison.byShop, including unknown shipping. Give the person private buy links and setup instructions.",
+      "description": "Price one 3D-printed part from an STL file in millimeters. For circuit boards, sheet metal, STEP files or more than one part, use quote_project. The file goes to the print shops for pricing and is kept privately for seven days. Start your answer with summary and the quotePage link, their private page with every shop's price.",
       "inputSchema": {
         "type": "object",
         "properties": {
