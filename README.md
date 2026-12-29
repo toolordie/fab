@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**109 instant-quote shops** (**76 with official MCP**, 71 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**109 instant-quote shops** (**76 with official MCP**, 72 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -191,7 +191,7 @@ When invoked (`/fab`), your agent will:
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
-| [Formlab](https://formlab.ru) | `formlab-ru` | `broker` | `catalog-only` | `plastic-enclosures` | `none` | RU / RU | RU | Offline (quote-only) | `https://formlab.ru/mcp` |
+| [Formlab](https://formlab.ru) | `formlab-ru` | `broker` | `catalog-only` | `plastic-enclosures` | `none` | RU / RU | RU | Online (1 tool) (quote-only) | `https://formlab.ru/mcp` |
 | [Front Panel Express / Schaeffer AG](https://www.frontpanelexpress.com) | `front-panel-express` | `direct` | `direct-order` | `front-panels`, `enclosures` | `none` | US / DE, US | GLOBAL | `local-app` | `Front Panel Designer v6.6.0+ (built-in local MCP)` |
 
 ### Non-Metal Laser Cutting (2)
