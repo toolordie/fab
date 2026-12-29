@@ -34,6 +34,12 @@ Present the top **1–3 matching shops** concisely. **If 0 shops match all const
   - **Option A — Connect natively (best for repeat use):** share the setup snippet below.
   - **Option B — Query live now (no restart required):** for `streamable-http` shops with `auth: none` or `guest-token`, for `tiered` shops whose `mcp.auth_note` permits keyless quoting, or for any shop once the user provides an API key/Bearer token. When quoting 2–3 shops for comparison, **fan out one session per shop in parallel** (keeping Steps 1→2→3 sequential within each shop's session).
 
+### 4. Compare Quotes Clearly
+- When comparing multiple shops, a side-by-side table is usually easiest to scan: **Shop | Price (unit & total) | Shipping | Lead Time | CAD Deviations & DFM Notes | Checkout / Auth**.
+- Call out any shop-side adjustments to the original CAD or spec (bend radius, sheet gauge/thickness, material swap, drill size, assumed connectors) alongside DFM warnings so quotes stay apples-to-apples.
+- Before calling an `oauth` or `api-key` MCP, let the user know sign-in is required — if the shop also lists a `quote_url`, offer that as a guest web option when they don't have an account.
+- Check each tool's `inputSchema` units before calling (`shops.yaml` uses `mm`, while live MCPs vary across `mm`, inches, feet, and micrometers).
+
 ---
 
 ## Option A: Native MCP Setup Snippets

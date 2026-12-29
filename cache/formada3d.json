@@ -5,7 +5,7 @@
   "server_info": {
     "name": "formada3d",
     "title": "Formada3D: 3D printed products, design studios, business parts, instant print quotes and order status",
-    "version": "2.9.16",
+    "version": "2.9.17",
     "websiteUrl": "https://formada3d.com/",
     "description": "Formada3D (Melbourne, Australia): shop, design studios, business parts, instant 3D print quotes from your own file and order status. The person reviews and pays on formada3d.com; the AI never pays.",
     "icons": [
@@ -422,7 +422,7 @@
     },
     {
       "name": "start_order",
-      "description": "Returns the link where the person reviews and pays. Shop items: items[] with product id/sku, quantity and option text -> a formada3d.com cart link (pre-filled, live prices, Stripe checkout). Print quote: quote_id -> the quote page with that quote loaded. Design-studio items have their own studio links. This tool makes no payment and handles no card details.",
+      "description": "Returns the link where the person reviews and pays. Shop items: items[] with product id/sku, quantity and option text -> a formada3d.com cart link (pre-filled, live prices, Stripe checkout). Print quote: quote_id -> the quote page with that quote loaded. Design-studio items have their own studio links. This tool makes no payment and handles no card details. pay_with_usdc (x402, USDC on Base) is offered only for physical, non-personalised shop items; personalised or custom items (text, name, logo, engraving, made-to-fit) and digital files are paid by card via cart_url or stripe_checkout_url.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -478,7 +478,7 @@
         "properties": {
           "file_url": {
             "type": "string",
-            "description": "Public http(s) URL of the 3D file (STL, 3MF, OBJ, GLB, PLY or FBX; up to 25 MB). STEP/IGES must be uploaded on the quote page (converted in the browser)."
+            "description": "Public http(s) URL of the 3D file itself (STL, 3MF, OBJ, GLB, PLY or FBX; up to 25 MB): a direct download link, not a model listing page (on Thingiverse, Printables and similar sites use the file's download link). STEP/IGES must be uploaded on the quote page (converted in the browser)."
           },
           "file_base64": {
             "type": "string",
@@ -1791,6 +1791,12 @@
       "structuredContent": {
         "categories": [
           {
+            "name": "Desk & home",
+            "url": "https://formada3d.com/shop/desk-home?utm_source=ai-agent&utm_medium=mcp",
+            "count": 50,
+            "price_from": 5.95
+          },
+          {
             "name": "Paint racks & storage",
             "url": "https://formada3d.com/shop/paint-racks?utm_source=ai-agent&utm_medium=mcp",
             "count": 30,
@@ -1803,16 +1809,16 @@
             "price_from": 1.59
           },
           {
-            "name": "Desk & home",
-            "url": "https://formada3d.com/shop/desk-home?utm_source=ai-agent&utm_medium=mcp",
-            "count": 27,
-            "price_from": 5.95
-          },
-          {
             "name": "Tabletop terrain (folding gothic ruins)",
             "url": "https://formada3d.com/shop/terrain?utm_source=ai-agent&utm_medium=mcp",
-            "count": 12,
+            "count": 14,
             "price_from": 5.49
+          },
+          {
+            "name": "Wall planters & vases",
+            "url": "https://formada3d.com/shop/planters?utm_source=ai-agent&utm_medium=mcp",
+            "count": 13,
+            "price_from": 21.09
           },
           {
             "name": "Licensed designs (Hive): Fidgets",
@@ -1827,16 +1833,16 @@
             "price_from": 19.99
           },
           {
-            "name": "Wall planters & vases",
-            "url": "https://formada3d.com/shop/planters?utm_source=ai-agent&utm_medium=mcp",
-            "count": 7,
-            "price_from": 21.99
-          },
-          {
             "name": "Licensed designs (Hive): Christmas Specials",
             "url": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp",
             "count": 7,
             "price_from": 9.95
+          },
+          {
+            "name": "Clay & Craft Cutters",
+            "url": "https://formada3d.com/shop/clay-cutters?utm_source=ai-agent&utm_medium=mcp",
+            "count": 6,
+            "price_from": 7.99
           },
           {
             "name": "Robotics parts (open-source robot arms)",
@@ -1849,12 +1855,6 @@
             "url": "https://formada3d.com/shop/letters?utm_source=ai-agent&utm_medium=mcp",
             "count": 2,
             "price_from": 2.5
-          },
-          {
-            "name": "Clay & Craft Cutters",
-            "url": "https://formada3d.com/shop/clay-cutters?utm_source=ai-agent&utm_medium=mcp",
-            "count": 1,
-            "price_from": 7.99
           }
         ],
         "shop": "https://formada3d.com/shop/?utm_source=ai-agent&utm_medium=mcp"

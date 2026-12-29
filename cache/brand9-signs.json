@@ -258,7 +258,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products, and display items that ship in a measured box (the 7 ft feather flag kit and other flags, banner stands and table items)."
           }
         },
         "additionalProperties": false
@@ -324,7 +324,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products, and display items that ship in a measured box (the 7 ft feather flag kit and other flags, banner stands and table items)."
           }
         },
         "additionalProperties": false
@@ -390,7 +390,7 @@
           "country": {
             "type": "string",
             "maxLength": 60,
-            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products only."
+            "description": "Ship-to country outside the US: its 2-letter code (e.g. GB, IE, DE, FR, ES, IT, NL, AU, NZ, JP, MX, CA). The result adds delivery_to: the price delivered there, in US dollars (Canada: its own shipping, duties billed on delivery). Printed products, and display items that ship in a measured box (the 7 ft feather flag kit and other flags, banner stands and table items)."
           }
         },
         "additionalProperties": false

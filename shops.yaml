@@ -48,6 +48,7 @@ shops:
   - id: fabworks
     name: Fabworks
     website: https://www.fabworks.com
+    quote_url: https://www.fabworks.com/
     docs_url: https://www.fabworks.com/mcp
     official: true
     type: direct
@@ -114,6 +115,7 @@ shops:
   - id: kerf-au
     name: KERF
     website: https://kerf.au
+    quote_url: https://kerf.au/quote
     docs_url: https://kerf.au/guides/developers
     official: true
     type: direct
@@ -1046,6 +1048,7 @@ shops:
   - id: 3dnow-uk
     name: 3DNow
     website: https://3dnow.uk
+    quote_url: https://3dnow.uk/quote
     official: true
     type: direct
     category: 3d-printing
@@ -1171,6 +1174,7 @@ shops:
   - id: plapang
     name: PLAPANG
     website: https://plapang.com
+    quote_url: https://plapang.com/quote
     official: true
     type: direct
     category: 3d-printing
@@ -1589,6 +1593,7 @@ shops:
   - id: loombotic
     name: Loombotic
     website: https://loombotic.com
+    quote_url: https://loombotic.com/quote
     docs_url: https://loombotic.com
     official: true
     type: direct
@@ -1798,6 +1803,7 @@ shops:
   - id: source-parts
     name: Source Parts
     website: https://source.parts
+    quote_url: https://source.parts/quote
     docs_url: https://github.com/SourceParts/parts-mcp
     official: true
     type: broker
@@ -1849,6 +1855,7 @@ shops:
   - id: packpat
     name: Packpat
     website: https://packpat.com
+    quote_url: https://packpat.com/order
     official: true
     type: broker
     category: packaging

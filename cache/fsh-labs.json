@@ -1303,7 +1303,7 @@
     "get_catalog": {
       "structuredContent": {
         "shop": "FSH Labs",
-        "what_we_do": "Laser cutting in metro Atlanta, Georgia, USA. Send a DXF or SVG, get a price in one call, and hand the person a link to pay by card. No account, no API key.",
+        "what_we_do": "Laser cutting shipped anywhere in the US, from a shop in metro Atlanta, Georgia. Send a DXF or SVG, get a price in one call, and hand the person a link to pay by card. No account, no API key.",
         "materials": [
           {
             "slug": "acrylic-clear-063",
@@ -1402,6 +1402,14 @@
             "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-yellow-118"
           },
           {
+            "slug": "acrylic-gray-118",
+            "name": "Gray acrylic",
+            "family": "acrylic",
+            "thickness_in": 0.118,
+            "thickness_mm": 3,
+            "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=acrylic-gray-118"
+          },
+          {
             "slug": "acrylic-mirror-118",
             "name": "Mirror acrylic",
             "family": "acrylic",
@@ -1464,6 +1472,38 @@
             "thickness_in": 0.03,
             "thickness_mm": 0.76,
             "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=polypropylene-030"
+          },
+          {
+            "slug": "foam-xlpe-500",
+            "name": "Crosslinked foam",
+            "family": "foam",
+            "thickness_in": 0.5,
+            "thickness_mm": 12.7,
+            "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=foam-xlpe-500"
+          },
+          {
+            "slug": "foam-xlpe-1000",
+            "name": "Crosslinked foam",
+            "family": "foam",
+            "thickness_in": 1,
+            "thickness_mm": 25.4,
+            "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=foam-xlpe-1000"
+          },
+          {
+            "slug": "chipboard-030",
+            "name": "Chipboard",
+            "family": "thin",
+            "thickness_in": 0.03,
+            "thickness_mm": 0.76,
+            "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=chipboard-030"
+          },
+          {
+            "slug": "mylar-010",
+            "name": "Mylar (PET film)",
+            "family": "thin",
+            "thickness_in": 0.01,
+            "thickness_mm": 0.25,
+            "quote_url": "https://www.fshlabs.com/laser-cutting/online-quote?material=mylar-010"
           }
         ],
         "limits": {
@@ -1507,7 +1547,9 @@
           "sheet_thickness": {
             "acrylic": "Real sheets run about 10% over or under, so leave room in slots.",
             "wood": "Real sheets run a little over or under, so leave room in slots.",
-            "plastic": "Real sheets run a little over or under, so leave room in slots."
+            "plastic": "Real sheets run a little over or under, so leave room in slots.",
+            "foam": "Foam loses more to the beam than rigid sheet, so pockets come out larger than drawn. Leave at least 1/4 in between cuts.",
+            "thin": "Thin sheet bends, so tabs and slots won't hold it rigid."
           },
           "fits": "For press fits and tabs into slots, leave room for a thick sheet instead of drawing the slot at the listed thickness, and order one part to test before a batch.",
           "guide_url": "https://www.fshlabs.com/guidelines/laser-cutting"
