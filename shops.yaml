@@ -48,7 +48,7 @@ shops:
   - id: fabworks
     name: Fabworks
     website: https://www.fabworks.com
-    quote_url: https://www.fabworks.com/
+    quote_url: https://app.fabworks.com/
     docs_url: https://www.fabworks.com/mcp
     official: true
     type: direct
@@ -1593,7 +1593,7 @@ shops:
   - id: loombotic
     name: Loombotic
     website: https://loombotic.com
-    quote_url: https://loombotic.com/quote
+    quote_url: https://loombotic.com/app?section=new-quote
     docs_url: https://loombotic.com
     official: true
     type: direct
