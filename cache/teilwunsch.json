@@ -1,0 +1,803 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "teilwunsch",
+  "url": "https://teilwunsch.de/mcp",
+  "server_info": {
+    "name": "teilwunsch",
+    "title": "Teilwunsch 3D-Druck",
+    "version": "1.0.0",
+    "websiteUrl": "https://teilwunsch.de/konnektor-einrichten"
+  },
+  "tool_summary": [
+    {
+      "name": "printing_guide",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "start_project"
+    },
+    {
+      "name": "upload_part",
+      "required": [
+        "project",
+        "filename",
+        "content"
+      ]
+    },
+    {
+      "name": "list_parts",
+      "required": [
+        "project"
+      ]
+    },
+    {
+      "name": "get_price",
+      "required": [
+        "project"
+      ],
+      "optional": [
+        "part",
+        "material",
+        "color",
+        "colors",
+        "infill_percent",
+        "print_quality",
+        "quantity"
+      ]
+    },
+    {
+      "name": "compare_prices",
+      "required": [
+        "project",
+        "variants"
+      ],
+      "optional": [
+        "part"
+      ]
+    },
+    {
+      "name": "suggest_savings",
+      "required": [
+        "project"
+      ],
+      "optional": [
+        "part",
+        "material",
+        "color",
+        "colors",
+        "infill_percent",
+        "print_quality",
+        "quantity",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "cart_link",
+      "required": [
+        "project",
+        "items"
+      ]
+    },
+    {
+      "name": "delete_part",
+      "required": [
+        "project",
+        "part"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "printing_guide",
+      "description": "Bed size, which file format to choose, how to make a part in several colours, design rules for printable models, materials and colours, what is not printed. Call it before you model a part.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "description": "Answers with this material and its colours alone"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "start_project",
+      "description": "The way to get a 3D file to Teilwunsch for a price. Returns an upload address: send the file to it with curl, or give it to the user as a link to a page where they choose the file. A small file can go through upload_part instead. One project can hold several parts; upload them one after another to the same address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "upload_part",
+      "description": "Uploads a small STL, 3MF or STEP inside the call, for a sandbox whose network is blocked. A mistyped character is noticed and refused, never priced. A coarser mesh or STEP makes the text shorter. With a working network use curl and upload_url instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "With its ending, for example latch.stl"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 262144,
+            "description": "The file, gzip then base64: gzip -9 -c latch.stl | base64 | tr -d \"\\n\""
+          }
+        },
+        "required": [
+          "project",
+          "filename",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_parts",
+      "description": "The parts uploaded to the project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_price",
+      "description": "The price of an uploaded part from slicing the real file: the total with VAT and shipping, and what it is made of (plastic, supports, machine time, preparation). Can take up to 40 seconds after an upload.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "part": {
+            "type": "string",
+            "description": "The part id. May be left out when the project has one part."
+          },
+          "material": {
+            "type": "string",
+            "description": "Key or name from printing_guide, for example PLA, PETG, ASA. Default PLA."
+          },
+          "color": {
+            "type": "string",
+            "description": "German colour name from printing_guide, for example Schwarz. Default Schwarz."
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 48,
+            "items": {
+              "type": "string"
+            },
+            "description": "Instead of color, for a file of several bodies: one German colour name per body, in the order of `bodies` in the answer of get_price."
+          },
+          "infill_percent": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100,
+            "multipleOf": 5,
+            "description": "Infill, steps of 5. Default 15."
+          },
+          "print_quality": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "fine",
+              "finest"
+            ],
+            "description": "Layer height: standard 0.2 mm, fine 0.16 mm, finest 0.12 mm. Finer layers look smoother on slopes and curves and take longer. Default standard."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Pieces. Default 1."
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_prices",
+      "description": "Totals of up to 12 variants of one part (material, colour, infill, print quality, quantity) side by side.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "part": {
+            "type": "string",
+            "description": "The part id. May be left out when the project has one part."
+          },
+          "variants": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 12,
+            "description": "The variants to compare, for example three materials or the quantities 1, 5 and 20",
+            "items": {
+              "type": "object",
+              "properties": {
+                "material": {
+                  "type": "string",
+                  "description": "Key or name from printing_guide, for example PLA, PETG, ASA. Default PLA."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "German colour name from printing_guide, for example Schwarz. Default Schwarz."
+                },
+                "colors": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 48,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Instead of color, for a file of several bodies: one German colour name per body, in the order of `bodies` in the answer of get_price."
+                },
+                "infill_percent": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100,
+                  "multipleOf": 5,
+                  "description": "Infill, steps of 5. Default 15."
+                },
+                "print_quality": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fine",
+                    "finest"
+                  ],
+                  "description": "Layer height: standard 0.2 mm, fine 0.16 mm, finest 0.12 mm. Finer layers look smoother on slopes and curves and take longer. Default standard."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "Pieces. Default 1."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "project",
+          "variants"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "suggest_savings",
+      "description": "What would make this part cheaper and by how much, calculated for the uploaded file: settings, changes to the model (supports, volume, print time) and quantity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "part": {
+            "type": "string",
+            "description": "The part id. May be left out when the project has one part."
+          },
+          "material": {
+            "type": "string",
+            "description": "Key or name from printing_guide, for example PLA, PETG, ASA. Default PLA."
+          },
+          "color": {
+            "type": "string",
+            "description": "German colour name from printing_guide, for example Schwarz. Default Schwarz."
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 48,
+            "items": {
+              "type": "string"
+            },
+            "description": "Instead of color, for a file of several bodies: one German colour name per body, in the order of `bodies` in the answer of get_price."
+          },
+          "infill_percent": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100,
+            "multipleOf": 5,
+            "description": "Infill, steps of 5. Default 15."
+          },
+          "print_quality": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "fine",
+              "finest"
+            ],
+            "description": "Layer height: standard 0.2 mm, fine 0.16 mm, finest 0.12 mm. Finer layers look smoother on slopes and curves and take longer. Default standard."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Pieces. Default 1."
+          },
+          "outdoors": {
+            "type": "boolean",
+            "description": "true: the part stays outdoors or in heat, so PLA is not suggested"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cart_link",
+      "description": "Puts the parts into a cart and gives the user a link to it (valid for two hours). The user checks everything, orders and pays on the site. This tool orders nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "description": "What goes into the cart. It replaces what was in the cart of this project.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "description": "The part id"
+                },
+                "material": {
+                  "type": "string",
+                  "description": "Key or name from printing_guide, for example PLA, PETG, ASA. Default PLA."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "German colour name from printing_guide, for example Schwarz. Default Schwarz."
+                },
+                "colors": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 48,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Instead of color, for a file of several bodies: one German colour name per body, in the order of `bodies` in the answer of get_price."
+                },
+                "infill_percent": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100,
+                  "multipleOf": 5,
+                  "description": "Infill, steps of 5. Default 15."
+                },
+                "print_quality": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fine",
+                    "finest"
+                  ],
+                  "description": "Layer height: standard 0.2 mm, fine 0.16 mm, finest 0.12 mm. Finer layers look smoother on slopes and curves and take longer. Default standard."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "Pieces. Default 1."
+                }
+              },
+              "required": [
+                "part"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "project",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_part",
+      "description": "Deletes an uploaded part and its file from the project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "The project key from start_project (tw_…)"
+          },
+          "part": {
+            "type": "string",
+            "description": "The part id"
+          }
+        },
+        "required": [
+          "project",
+          "part"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {
+    "printing_guide": {
+      "structuredContent": {
+        "max_size_mm": {
+          "x": 230,
+          "y": 230,
+          "z": 250
+        },
+        "file_formats": {
+          "3MF": "Best for a part in several colours: it keeps bodies, their names and colours apart. From a project of Bambu Studio, OrcaSlicer or PrusaSlicer the infill is read too (infill_in_file).",
+          "STEP": "One part, exact curves, small file.",
+          "STL": "One part in one colour. No colours, no names.",
+          "not_read_from_a_file": "Material, layer height, number of walls, supports and other slicer settings. Name material, infill_percent and print_quality in the calls. Every part is printed with 2 walls; supports are planned by Teilwunsch."
+        },
+        "several_colors": [
+          "Make one 3MF: one object with a component (body) per colour, all in their final place, named by what they are (base, lettering). Bodies touch, they do not overlap.",
+          "Colours painted onto the faces of one body are not read: such a part has one colour.",
+          "get_price lists the bodies in order. The colour in the file is only a hint: choose a colour of the material for each body and pass them as colors.",
+          "The number of colours in one part is limited per material (colors_in_one_part). One part has one material.",
+          "Every colour change costs time and plastic. Cheapest: colours in few layers, for example flat lettering 0.6 mm high on top."
+        ],
+        "several_parts": "Upload each different part as a file of its own to the same project. Then every part has its own material, colour, infill and quantity in cart_link, and all go into one cart and one order. Do not put copies into the file: use quantity.",
+        "design_rules": [
+          "Units: millimetres. One closed (watertight) solid per part, no inner faces.",
+          "The part is sliced lying as in the file: put its largest flat face on z = 0. Turn it so that the load does not pull the layers apart.",
+          "Nozzle 0.4 mm, layer 0.2 mm (finer on request: print_quality). Walls at least 1.2 mm, better 2 mm for anything that carries load.",
+          "Overhangs up to about 45 degrees need no support. A chamfer under a ledge is cheaper than a support; short bridges between two walls are fine.",
+          "Holes print slightly small: add 0.2 to 0.3 mm to the diameter. Clearance between parts that move or plug together: 0.2 to 0.4 mm.",
+          "Round inner corners where the load goes through (fillet of 1 mm or more).",
+          "Raised or engraved text: strokes of at least 0.8 mm, 0.6 mm high or deep.",
+          "A thin large plate can warp: ribs help more than thickness."
+        ],
+        "materials": [
+          {
+            "key": "PLA",
+            "name": "PLA Basic",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Weiß",
+              "Hellgrau",
+              "Gelb",
+              "Dunkelgelb",
+              "Gold",
+              "Hellorange",
+              "Orange",
+              "Hellgrün",
+              "Grün",
+              "Dunkelgrün",
+              "Koralle",
+              "Pink",
+              "Magenta",
+              "Rot",
+              "Weinrot",
+              "Lila",
+              "Dunkellila",
+              "Türkis",
+              "Cyan",
+              "Blau",
+              "Dunkelblau",
+              "Rotbraun",
+              "Braun",
+              "Bronze",
+              "Grau",
+              "Silber",
+              "Blaugrau",
+              "Dunkelgrau",
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PLA-Matte",
+            "name": "PLA Matte",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Weiß",
+              "Sandgrau",
+              "Gelb",
+              "Hellorange",
+              "Flieder",
+              "Bordeaux",
+              "Rot",
+              "Dunkelrot",
+              "Hellgrün",
+              "Grün",
+              "Dunkelgrün",
+              "Pastellblau",
+              "Hellblau",
+              "Blau",
+              "Dunkelblau",
+              "Sand",
+              "Beige",
+              "Graubraun",
+              "Dunkelbraun",
+              "Hellgrau",
+              "Grau",
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PLA-Silk",
+            "name": "PLA Silk+",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Grau",
+              "Roségold",
+              "Hellblau",
+              "Champagner",
+              "Mint",
+              "Rot",
+              "Grün",
+              "Blau",
+              "Lila",
+              "Pink",
+              "Weiß",
+              "Silber",
+              "Gold"
+            ]
+          },
+          {
+            "key": "PLA-Translucent",
+            "name": "PLA Translucent",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Türkis",
+              "Blau",
+              "Lila",
+              "Orange",
+              "Rot",
+              "Hellgrün",
+              "Hellgelb",
+              "Rosa",
+              "Hellblau",
+              "Flieder"
+            ]
+          },
+          {
+            "key": "PLA-Tough",
+            "name": "PLA Tough+",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Gelb",
+              "Weiß",
+              "Orange",
+              "Grau",
+              "Silber",
+              "Cyan",
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PETG",
+            "name": "PETG Basic",
+            "colors_in_one_part": 4,
+            "good_for": "tough, copes with moisture; less stiff than PLA",
+            "colors": [
+              "Orange",
+              "Rot",
+              "Pink",
+              "Lila",
+              "Gelb",
+              "Dunkelgelb",
+              "Grün",
+              "Hellgrün",
+              "Blau",
+              "Dunkelblau",
+              "Dunkelbeige",
+              "Weiß",
+              "Schwarz",
+              "Dunkelbraun",
+              "Grau",
+              "Blaugrau",
+              "Dunkelgrün"
+            ]
+          },
+          {
+            "key": "PETG-Matte",
+            "name": "PETG Matte",
+            "colors_in_one_part": 4,
+            "good_for": "tough, copes with moisture; less stiff than PLA",
+            "colors": [
+              "Schwarz",
+              "Weiß",
+              "Grau",
+              "Pink",
+              "Violett",
+              "Hellblau",
+              "Hellgrün",
+              "Gelbgrün"
+            ]
+          },
+          {
+            "key": "PETG-Translucent",
+            "name": "PETG Translucent",
+            "colors_in_one_part": 4,
+            "good_for": "tough, copes with moisture; less stiff than PLA",
+            "colors": [
+              "Mint",
+              "Hellblau",
+              "Transparent",
+              "Pink",
+              "Olivgrün",
+              "Orange",
+              "Lila",
+              "Braun",
+              "Grau"
+            ]
+          },
+          {
+            "key": "ABS",
+            "name": "ABS",
+            "colors_in_one_part": 4,
+            "good_for": "tough, takes more heat than PLA; not for sunlight",
+            "colors": [
+              "Silber",
+              "Schwarz",
+              "Weiß",
+              "Rot",
+              "Grün",
+              "Orange",
+              "Dunkelblau",
+              "Gelb",
+              "Blau",
+              "Olivgrün",
+              "Hellblau"
+            ]
+          },
+          {
+            "key": "ASA",
+            "name": "ASA",
+            "colors_in_one_part": 4,
+            "good_for": "for permanent outdoor use, UV and weather resistant",
+            "colors": [
+              "Grün",
+              "Rot",
+              "Weiß"
+            ]
+          },
+          {
+            "key": "TPU",
+            "name": "TPU 90A",
+            "colors_in_one_part": 1,
+            "good_for": "flexible, rubber-like; not for parts that must stay stiff",
+            "colors": [
+              "Braun",
+              "Flieder"
+            ]
+          },
+          {
+            "key": "PLA-CF",
+            "name": "PLA-CF",
+            "colors_in_one_part": 4,
+            "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
+            "colors": [
+              "Grau",
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PETG-CF",
+            "name": "PETG-CF",
+            "colors_in_one_part": 4,
+            "good_for": "tough, copes with moisture; less stiff than PLA",
+            "colors": [
+              "Grün",
+              "Blau",
+              "Schwarz",
+              "Grau"
+            ]
+          },
+          {
+            "key": "ASA-CF",
+            "name": "ASA-CF",
+            "colors_in_one_part": 1,
+            "good_for": "for permanent outdoor use, UV and weather resistant",
+            "colors": [
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PA6-CF",
+            "name": "PA6-CF",
+            "colors_in_one_part": 1,
+            "good_for": "nylon with carbon fibre, stiff; takes up moisture",
+            "colors": [
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "TPU-95A-HF",
+            "name": "TPU 95A HF",
+            "colors_in_one_part": 1,
+            "good_for": "flexible, rubber-like; not for parts that must stay stiff",
+            "colors": [
+              "Gelb",
+              "Rot"
+            ]
+          },
+          {
+            "key": "TPU-AMS",
+            "name": "TPU for AMS",
+            "colors_in_one_part": 4,
+            "good_for": "flexible, rubber-like; not for parts that must stay stiff",
+            "colors": [
+              "Blau",
+              "Grau",
+              "Grün"
+            ]
+          }
+        ],
+        "colors_are": "In stock today. The list follows the stock, so a colour that is missing today can come back.",
+        "infill_percent": {
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "default": 15
+        },
+        "print_quality": [
+          {
+            "key": "standard",
+            "layer_mm": 0.2
+          },
+          {
+            "key": "fine",
+            "layer_mm": 0.16
+          },
+          {
+            "key": "finest",
+            "layer_mm": 0.12
+          }
+        ],
+        "not_printed": [
+          "toys and parts for children",
+          "parts that touch food or drink",
+          "parts whose failure can injure people (vehicle, bicycle, climbing or protective gear, gas, mains voltage, hot appliances)"
+        ]
+      }
+    }
+  }
+}

@@ -1590,11 +1590,12 @@
             "White"
           ],
           "PETG_MATTE": [
-            "Black"
+            "Black",
+            "White"
           ]
         },
         "colour_stock": {
-          "version": "data/colour_stock.json 2026-11-12.1742 + tpustock-1207 + asastock-1207",
+          "version": "data/colour_stock.json 2026-11-12.1742 + tpustock-1207 + asastock-1207 + pmw-1230",
           "by_material": {
             "ASA": [
               "Black"
@@ -1623,7 +1624,8 @@
               "White"
             ],
             "PETG_MATTE": [
-              "Black"
+              "Black",
+              "White"
             ]
           },
           "special_colour": {
@@ -1631,7 +1633,7 @@
             "fee_each_aud": 2.5,
             "free_over_g": 250,
             "extra_days": "+1-2 days",
-            "rule": "On our shelf now: ASA: Black; TPU 95A: Black, White; PLA Matte: Black, Grey, Red, White, Yellow; PLA: Beige, Black, Green, Grey, White; PETG: Black, Grey, White; PETG Matte: Black. Any other colour (or a colour in another in-house filament) is a special colour: ordered in for your order (allow +1-2 days), A$2.50 per distinct special colour + material, free when the order uses over 250 g of filament. The quote shows it as price.special_colour_fee."
+            "rule": "On our shelf now: ASA: Black; TPU 95A: Black, White; PLA Matte: Black, Grey, Red, White, Yellow; PLA: Beige, Black, Green, Grey, White; PETG: Black, Grey, White; PETG Matte: Black, White. Any other colour (or a colour in another in-house filament) is a special colour: ordered in for your order (allow +1-2 days), A$2.50 per distinct special colour + material, free when the order uses over 250 g of filament. The quote shows it as price.special_colour_fee."
           }
         },
         "colours": [

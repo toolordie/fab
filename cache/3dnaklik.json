@@ -1,0 +1,130 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "3dnaklik",
+  "url": "https://3dnaklik.si/mcp",
+  "server_info": {
+    "name": "3DnaKlik",
+    "title": "3DnaKlik",
+    "version": "2.3.0",
+    "websiteUrl": "https://3dnaklik.si/en/developers",
+    "description": "Prices for 3D printing an STL, 3MF or STEP model at 3dnaklik.si, with materials, shipping rates and an order link."
+  },
+  "tool_summary": [
+    {
+      "name": "create_quote",
+      "required": [
+        "material_id"
+      ],
+      "optional": [
+        "file",
+        "file_url",
+        "file_base64",
+        "filename",
+        "quality_id",
+        "quantity"
+      ]
+    },
+    {
+      "name": "list_materials"
+    },
+    {
+      "name": "get_service_info"
+    }
+  ],
+  "tools": [
+    {
+      "name": "create_quote",
+      "description": "Prices the 3D printing of one STL, 3MF, STEP or IGES model by slicing it. A STEP or IGES file is converted to a mesh first; the bodies of an assembly are priced as separate parts. The model comes from one of file (a chat attachment), file_url (public https URL, up to 50 MB) or file_base64 (up to about 3 MB). Returns the price in EUR for one piece and for the requested quantity, the weight, the print time, a print_check (size, supports, plates), warnings when the price is an estimate or covers one colour of a multi-colour file, and an order_url where the customer can review and place the order. A model larger than the printer is refused with the size limit. The model file is stored at 3DnaKlik so that the order link works. No order is placed and nothing is charged. Slicing usually takes 10 to 60 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "object",
+            "description": "Model file attached in the chat, in clients that pass attachments to tools.",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ]
+          },
+          "file_url": {
+            "type": "string",
+            "description": "Public https URL of the .stl, .3mf, .step or .iges model file, up to 50 MB."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "Base64-encoded content of the .stl, .3mf, .step or .iges file, up to about 3 MB."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original file name with its extension, e.g. \"bracket.stl\". Required with file_base64; otherwise read from the attachment or the URL."
+          },
+          "material_id": {
+            "type": "string",
+            "description": "Material id as listed by list_materials, e.g. \"pla_black\"."
+          },
+          "quality_id": {
+            "type": "string",
+            "description": "Quality preset id as listed by list_materials. Default \"standard\"."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Number of copies, 1 to 100. Default 1."
+          }
+        },
+        "required": [
+          "material_id"
+        ]
+      }
+    },
+    {
+      "name": "list_materials",
+      "description": "Lists the print materials currently offered (id, name, color, hex, price per kg in EUR) and the quality presets (id, name, layer height). The ids are the values create_quote accepts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_service_info",
+      "description": "Returns facts about the 3DnaKlik 3D printing service: largest part size, file formats, turnaround, the delivery rate and transit time for each of the 27 EU countries served, free pickup, payment methods and contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "capabilities": {
+    "list_materials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"materials\": [\n    {\n      \"id\": \"pla_black\",\n      \"name\": \"PLA\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_jade_white\",\n      \"name\": \"PLA\",\n      \"color\": \"Jade White\",\n      \"hex\": \"#F5F5F0\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_maroon_red\",\n      \"name\": \"PLA\",\n      \"color\": \"Maroon Red\",\n      \"hex\": \"#9D2235\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_bambu_green\",\n      \"name\": \"PLA\",\n      \"color\": \"Bambu Green\",\n      \"hex\": \"#00AE42\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_blue\",\n      \"name\": \"PLA\",\n      \"color\": \"Blue\",\n      \"hex\": \"#0A2989\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_gray\",\n      \"name\": \"PLA\",\n      \"color\": \"Gray\",\n      \"hex\": \"#8E8C8B\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_hot_pink\",\n      \"name\": \"PLA\",\n      \"color\": \"Hot Pink\",\n      \"hex\": \"#F55A74\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_mistletoe_green\",\n      \"name\": \"PLA\",\n      \"color\": \"Mistletoe Green\",\n      \"hex\": \"#3F8E43\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_yellow\",\n      \"name\": \"PLA\",\n      \"color\": \"Yellow\",\n      \"hex\": \"#F4EE2A\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"pla_silk_rose_gold\",\n      \"name\": \"PLA Silk+\",\n      \"color\": \"Rose Gold\",\n      \"hex\": \"#B76E79\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_silk_gold\",\n      \"name\": \"PLA Silk+\",\n      \"color\": \"Gold\",\n      \"hex\": \"#DCA256\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_silk_silver\",\n      \"name\": \"PLA Silk+\",\n      \"color\": \"Silver\",\n      \"hex\": \"#B9C0C4\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_matte_nardo_gray\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Nardo Gray\",\n      \"hex\": \"#757575\",\n      \"cost_per_kg\": 24\n    },\n    {\n      \"id\": \"pla_matte_dark_green\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Dark Green\",\n      \"hex\": \"#68724D\",\n      \"cost_per_kg\": 24\n    },\n    {\n      \"id\": \"pla_matte_charcoal\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Charcoal\",\n      \"hex\": \"#424344\",\n      \"cost_per_kg\": 24\n    },\n    {\n      \"id\": \"pla_tough_white\",\n      \"name\": \"PLA Tough+\",\n      \"color\": \"White\",\n      \"hex\": \"#F5F5F5\",\n      \"cost_per_kg\": 28\n    },\n    {\n      \"id\": \"pla_tough_gray\",\n      \"name\": \"PLA Tough+\",\n      \"color\": \"Gray\",\n      \"hex\": \"#808080\",\n      \"cost_per_kg\": 28\n    },\n    {\n      \"id\": \"pla_metal_iron_gray\",\n      \"name\": \"PLA Metal\",\n      \"color\": \"Iron Gray\",\n      \"hex\": \"#696969\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_metal_copper_brown\",\n      \"name\": \"PLA Metal\",\n      \"color\": \"Copper Brown\",\n      \"hex\": \"#B87333\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_galaxy_purple\",\n      \"name\": \"PLA Galaxy\",\n      \"color\": \"Purple\",\n      \"hex\": \"#5A4078\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_wood_black_walnut\",\n      \"name\": \"PLA Wood\",\n      \"color\": \"Black Walnut\",\n      \"hex\": \"#4A2C2A\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_silk_multi_midnight_blaze\",\n      \"name\": \"PLA Silk Multi-Color\",\n      \"color\": \"Midnight Blaze\",\n      \"hex\": \"#1F1F4D\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"petg_hf_black\",\n      \"name\": \"PETG HF\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"petg_basic_black\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"petg_basic_white\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"White\",\n      \"hex\": \"#F5F5F5\",\n      \"cost_per_kg\": 25.5\n    },\n    {\n      \"id\": \"petg_basic_yellow\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Yellow\",\n      \"hex\": \"#F4EE2A\",\n      \"cost_per_kg\": 26\n    },\n    {\n      \"id\": \"petg_cf_black\",\n      \"name\": \"PETG-CF\",\n      \"color\": \"Black\",\n      \"hex\": \"#1A1A1A\",\n      \"cost_per_kg\": 38\n    },\n    {\n      \"id\": \"asa_black\",\n      \"name\": \"ASA\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 38\n    },\n    {\n      \"id\": \"asa_white\",\n      \"name\": \"ASA\",\n      \"color\": \"White\",\n      \"hex\": \"#FFFAF2\",\n      \"cost_per_kg\": 30.64\n    },\n    {\n      \"id\": \"abs_gf_black\",\n      \"name\": \"ABS-GF\",\n      \"color\": \"Black\",\n      \"hex\": \"#1A1A1A\",\n      \"cost_per_kg\": 39.36\n    },\n    {\n      \"id\": \"pa6_gf_black\",\n      \"name\": \"PA6-GF\",\n      \"color\": \"Black\",\n      \"hex\": \"#1A1A1A\",\n      \"cost_per_kg\": 64.58\n    },\n    {\n      \"id\": \"pla_pure_milky_pink\",\n      \"name\": \"PLA Pure\",\n      \"color\": \"Milky Pink\",\n      \"hex\": \"#F3C6D2\",\n      \"cost_per_kg\": 28.7\n    },\n    {\n      \"id\": \"pla_matte_scarlet_red\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Scarlet Red\",\n      \"hex\": \"#DE4343\",\n      \"cost_per_kg\": 26.65\n    },\n    {\n      \"id\": \"pla_wood_ochre_yellow\",\n      \"name\": \"PLA Wood\",\n      \"color\": \"Ochre Yellow\",\n      \"hex\": \"#C9922E\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_wood_classic_birch\",\n      \"name\": \"PLA Wood\",\n      \"color\": \"Classic Birch\",\n      \"hex\": \"#D8C3A0\",\n      \"cost_per_kg\": 32\n    },\n    {\n      \"id\": \"pla_silk_multi_neon_city\",\n      \"name\": \"PLA Silk Multi-Color\",\n      \"color\": \"Neon City\",\n      \"hex\": \"#19A7B5\",\n      \"cost_per_kg\": 28\n    },\n    {\n      \"id\": \"pla_silk_multi_dawn_radiance\",\n      \"name\": \"PLA Silk Multi-Color\",\n      \"color\": \"Dawn Radiance\",\n      \"hex\": \"#E8A06A\",\n      \"cost_per_kg\": 28.7\n    },\n    {\n      \"id\": \"pla_silk_multi_aurora_purple\",\n      \"name\": \"PLA Silk Multi-Color\",\n      \"color\": \"Aurora Purple\",\n      \"hex\": \"#7A4FBF\",\n      \"cost_per_kg\": 28.7\n    },\n    {\n      \"id\": \"pla_silk_multi_south_beach\",\n      \"name\": \"PLA Silk Multi-Color\",\n      \"color\": \"South Beach\",\n      \"hex\": \"#2BB9C4\",\n      \"cost_per_kg\": 28.7\n    },\n    {\n      \"id\": \"petg_basic_red\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Red\",\n      \"hex\": \"#D6001C\",\n      \"cost_per_kg\": 26.65\n    },\n    {\n      \"id\": \"petg_basic_navy_blue\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Navy Blue\",\n      \"hex\": \"#1B2A56\",\n      \"cost_per_kg\": 28\n    },\n    {\n      \"id\": \"tpu_95a_hf_black\",\n      \"name\": \"TPU 95A HF\",\n      \"color\": \"Black\",\n      \"hex\": \"#1A1A1A\",\n      \"cost_per_kg\": 35.87\n    },\n    {\n      \"id\": \"petg_basic_reflex_blue\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Reflex Blue\",\n      \"hex\": \"#001489\",\n      \"cost_per_kg\": 22.39\n    },\n    {\n      \"id\": \"petg_basic_sky_blue\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Sky Blue\",\n      \"hex\": \"#346CE3\",\n      \"cost_per_kg\": 37.94\n    },\n    {\n      \"id\": \"petg_basic_anthracite_grey\",\n      \"name\": \"PETG Basic\",\n      \"color\": \"Anthracite Grey\",\n      \"hex\": \"#3F4646\",\n      \"cost_per_kg\": 37.94\n    },\n    {\n      \"id\": \"petg_hf_grey\",\n      \"name\": \"PETG HF\",\n      \"color\": \"Grey\",\n      \"hex\": \"#8F999F\",\n      \"cost_per_kg\": 18.29\n    },\n    {\n      \"id\": \"petg_hf_light_green\",\n      \"name\": \"PETG HF\",\n      \"color\": \"Light Green\",\n      \"hex\": \"#B7D9B1\",\n      \"cost_per_kg\": 21.74\n    },\n    {\n      \"id\": \"petg_matte_black\",\n      \"name\": \"PETG Matte\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 22.39\n    },\n    {\n      \"id\": \"petg_matte_white\",\n      \"name\": \"PETG Matte\",\n      \"color\": \"White\",\n      \"hex\": \"#F5F5F5\",\n      \"cost_per_kg\": 22.39\n    },\n    {\n      \"id\": \"pla_pure_baby_blue\",\n      \"name\": \"PLA Pure\",\n      \"color\": \"Baby Blue\",\n      \"hex\": \"#A4DBE8\",\n      \"cost_per_kg\": 25.92\n    },\n    {\n      \"id\": \"pla_matte_ivory_white\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Ivory White\",\n      \"hex\": \"#F3EFE2\",\n      \"cost_per_kg\": 20.03\n    },\n    {\n      \"id\": \"pla_matte_white\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"White\",\n      \"hex\": \"#F7F9EF\",\n      \"cost_per_kg\": 24.04\n    },\n    {\n      \"id\": \"pla_matte_black\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Black\",\n      \"hex\": \"#111111\",\n      \"cost_per_kg\": 24.04\n    },\n    {\n      \"id\": \"pla_matte_mist_grey\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Mist Grey\",\n      \"hex\": \"#555D61\",\n      \"cost_per_kg\": 24.04\n    },\n    {\n      \"id\": \"pla_matte_army_green\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Army Green\",\n      \"hex\": \"#4B573E\",\n      \"cost_per_kg\": 24.04\n    },\n    {\n      \"id\": \"pla_matte_rosy\",\n      \"name\": \"PLA Matte\",\n      \"color\": \"Rosy\",\n      \"hex\": \"#E1A6AD\",\n      \"cost_per_kg\": 24.04\n    },\n    {\n      \"id\": \"pla_orange\",\n      \"name\": \"PLA\",\n      \"color\": \"Orange\",\n      \"hex\": \"#F3752C\",\n      \"cost_per_kg\": 21.74\n    }\n  ],\n  \"quality_presets\": [\n    {\n      \"id\": \"extra_fine\",\n      \"name\": \"Extra Fine\",\n      \"layer_height_mm\": 0.08\n    },\n    {\n      \"id\": \"high_quality\",\n      \"name\": \"High Quality\",\n      \"layer_height_mm\": 0.12\n    },\n    {\n      \"id\": \"standard\",\n      \"name\": \"Standard\",\n      \"layer_height_mm\": 0.2\n    },\n    {\n      \"id\": \"draft\",\n      \"name\": \"Draft\",\n      \"layer_height_mm\": 0.28\n    },\n    {\n      \"id\": \"fine_detail\",\n      \"name\": \"Fine Detail (0.2 mm nozzle)\",\n      \"layer_height_mm\": 0.1,\n      \"nozzle_mm\": 0.2,\n      \"materials\": [\n        \"PLA\",\n        \"PLA Matte\",\n        \"PLA Silk+\",\n        \"PLA Tough+\",\n        \"PLA Metal\",\n        \"PLA Galaxy\",\n        \"PLA Pure\",\n        \"PLA Silk Multi-Color\",\n        \"PETG HF\",\n        \"PETG Basic\",\n        \"PETG Matte\",\n        \"ASA\"\n      ]\n    }\n  ],\n  \"note\": \"A preset with `materials` is offered only for materials whose `name` is in that list (the quote refuses any other). cost_per_kg is in EUR per kg of filament; a quote is calculated from the sliced weight and print time.\"\n}"
+        }
+      ]
+    },
+    "get_service_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"service\": \"3DnaKlik: custom 3D printing on demand (FDM, Bambu Lab H2C and P2S)\",\n  \"website\": \"https://3dnaklik.si\",\n  \"quote_page\": \"https://3dnaklik.si/en/quote\",\n  \"build_volume_mm\": {\n    \"x\": 325,\n    \"y\": 320,\n    \"z\": 320\n  },\n  \"formats\": [\n    \"STL\",\n    \"3MF\",\n    \"STEP\",\n    \"IGES\"\n  ],\n  \"model_studio\": \"11 free browser templates that create printable models (drawer organizers, name plates, 3D text, QR codes, business/event sets, lithophanes, GPX keepsakes) and hand them to the quote flow: https://3dnaklik.si/en/tools\",\n  \"ai_studio\": \"Turn a photo of an object or a short description into a printable 3D model in about a minute. Free sign-in includes 15 free credits (5 Standard models at 3 credits / €0.30 each; Premium 20 credits / €2.00). Download the files or send the model straight to the print quote: https://3dnaklik.si/en/ai-studio\",\n  \"pricing\": \"From €4 per model. Prices are final: no VAT is added (small business exemption).\",\n  \"turnaround\": \"Production 1 to 3 working days; door to door typically 2 to 5 working days in Slovenia.\",\n  \"shipping\": \"Slovenia €8.90 to the door or €6.90 to a GLS parcel locker (GLS, 1 to 2 working days) and 26 more EU countries from €13.90 (e.g. Croatia €13.90, Austria €17.40, Germany €17.40). Exact rate is computed at checkout by country and weight.\",\n  \"shipping_rates\": [\n    {\n      \"country\": \"Slovenia\",\n      \"code\": \"SI\",\n      \"rate_eur\": 8.9,\n      \"transit_working_days\": {\n        \"min\": 1,\n        \"max\": 2\n      }\n    },\n    {\n      \"country\": \"Austria\",\n      \"code\": \"AT\",\n      \"rate_eur\": 17.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Belgium\",\n      \"code\": \"BE\",\n      \"rate_eur\": 17.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Bulgaria\",\n      \"code\": \"BG\",\n      \"rate_eur\": 38.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Croatia\",\n      \"code\": \"HR\",\n      \"rate_eur\": 13.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Cyprus\",\n      \"code\": \"CY\",\n      \"rate_eur\": 19.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Czechia\",\n      \"code\": \"CZ\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Denmark\",\n      \"code\": \"DK\",\n      \"rate_eur\": 19.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Estonia\",\n      \"code\": \"EE\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Finland\",\n      \"code\": \"FI\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"France\",\n      \"code\": \"FR\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Germany\",\n      \"code\": \"DE\",\n      \"rate_eur\": 17.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Greece\",\n      \"code\": \"GR\",\n      \"rate_eur\": 37.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Hungary\",\n      \"code\": \"HU\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Ireland\",\n      \"code\": \"IE\",\n      \"rate_eur\": 37.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Italy\",\n      \"code\": \"IT\",\n      \"rate_eur\": 19.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Latvia\",\n      \"code\": \"LV\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Lithuania\",\n      \"code\": \"LT\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Luxembourg\",\n      \"code\": \"LU\",\n      \"rate_eur\": 17.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Malta\",\n      \"code\": \"MT\",\n      \"rate_eur\": 19.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Netherlands\",\n      \"code\": \"NL\",\n      \"rate_eur\": 17.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Poland\",\n      \"code\": \"PL\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Portugal\",\n      \"code\": \"PT\",\n      \"rate_eur\": 37.4,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Romania\",\n      \"code\": \"RO\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Slovakia\",\n      \"code\": \"SK\",\n      \"rate_eur\": 16.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Spain\",\n      \"code\": \"ES\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    },\n    {\n      \"country\": \"Sweden\",\n      \"code\": \"SE\",\n      \"rate_eur\": 29.9,\n      \"transit_working_days\": {\n        \"min\": 2,\n        \"max\": 5\n      }\n    }\n  ],\n  \"shipping_rates_note\": \"Home delivery of one parcel up to 2 kg. Heavier parcels outside Slovenia can cost more. Transit starts after production.\",\n  \"pickup\": \"Free personal pickup: Gorica pri Slivnici 28, 3263 Gorica pri Slivnici, Slovenia (near Celje).\",\n  \"payment\": [\n    \"Credit/debit card (Stripe)\",\n    \"Bank transfer (UPN)\",\n    \"Flik\"\n  ],\n  \"contact\": \"info@3dnaklik.si\",\n  \"api_docs\": \"https://3dnaklik.si/en/developers\"\n}"
+        }
+      ]
+    }
+  }
+}

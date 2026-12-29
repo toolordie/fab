@@ -122,7 +122,7 @@
           },
           "thickness": {
             "type": "string",
-            "description": "Default sheet-metal thickness with a unit, e.g. 0.063in or 1.6mm (default 0.063in). Set the sheet material per file in manifest, e.g. 5052, 6061, 304 stainless, A36 steel."
+            "description": "Default sheet-metal thickness with a unit, e.g. 0.063in or 1.6mm (default 0.063in, or the model's own for STEP). Set the sheet material per file in manifest, e.g. 5052, 6061, 304 stainless, 316 stainless, A36 steel, galvanized steel, brass."
           },
           "countryCode": {
             "type": "string",
@@ -130,7 +130,7 @@
           },
           "manifest": {
             "type": "object",
-            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A sheet-metal STEP needs its kind. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
+            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A sheet-metal STEP needs its kind. A DXF without units needs units: mm or in. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
           },
           "test": {
             "type": "boolean",

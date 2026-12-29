@@ -1251,6 +1251,56 @@ shops:
         notes: 0.2 mm layers / 15% infill FDM runs made in Warsaw and shipped across the EU.
     notes: Warsaw, Poland FDM print bureau; keyless gross PLN estimates with pre-filled calculator links.
 
+  - id: teilwunsch
+    name: Teilwunsch
+    website: https://teilwunsch.de
+    docs_url: https://teilwunsch.de/konnektor-einrichten
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: DE
+    manufactured_in:
+      fdm: [DE]
+    locations: [DE]
+    ships_to: [DE]
+    mcp:
+      url: https://teilwunsch.de/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [printing_guide]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, STEP]
+        materials: [PLA, PETG]
+        notes: Real-file slicing, price comparisons, cost-saving suggestions, and filled cart links.
+    notes: German FDM 3D printing shop shipping within Germany; keyless 9-tool MCP returning live sliced quotes and cart URLs.
+
+  - id: 3dnaklik
+    name: 3DnaKlik
+    website: https://3dnaklik.si
+    docs_url: https://3dnaklik.si/en/developers
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: SI
+    manufactured_in:
+      fdm: [SI]
+    locations: [SI]
+    ships_to: [EU]
+    mcp:
+      url: https://3dnaklik.si/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_materials, get_service_info]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, STEP, IGES]
+        materials: [PLA, PETG, PETG-CF, ASA, ABS-GF, PA6-GF, TPU]
+        notes: On-demand FDM and multi-color printing in Slovenia with heat-set inserts; ships to 27 EU countries.
+    notes: Slovenian 3D printing shop; keyless MCP slices STL/3MF/STEP/IGES and returns instant EUR prices with order_url.
+
   # ===========================================================================
   # 3D PRINTING — MARKETPLACES & BROKERS
   # ===========================================================================
@@ -2603,3 +2653,272 @@ shops:
         materials: [Stainless Steel, Aluminum, Brass, Titanium]
         notes: Made-to-order precision turned dowel pins (standard, metric, stepped/shouldered, custom lengths) with no minimum order.
     notes: Online configurator with live instant pricing for custom precision-turned metal dowel pins (no official MCP yet).
+
+  - id: osh-stencils
+    name: OSH Stencils
+    website: https://www.oshstencils.com
+    quote_url: https://www.oshstencils.com/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: US
+    manufactured_in:
+      stencil: [US]
+    locations: [US-UT]
+    ships_to: [GLOBAL]
+    processes:
+      stencil:
+        file_formats: [Gerber, KiCad, ZIP]
+        materials: [Polyimide, Stainless Steel]
+        notes: Instant-quote laser-cut Kapton (polyimide) and stainless-steel SMD solder paste stencils.
+    notes: Utah solder-paste stencil fabricator with instant Gerber/KiCad web quoting (no official MCP yet).
+
+  - id: laserboost
+    name: LaserBoost
+    website: https://www.laserboost.com
+    quote_url: https://www.laserboost.com/
+    type: direct
+    category: sheet-metal
+    incorporated_in: ES
+    manufactured_in:
+      sheet-metal: [ES]
+    locations: [ES]
+    ships_to: [EU, GB, CH, "NO"]
+    processes:
+      sheet-metal:
+        file_formats: [DXF, STEP]
+        materials: [Steel, Stainless Steel, Aluminum, Copper, Brass]
+        notes: Instant online laser cutting, sheet metal bending, countersinking, tapping, and finishes.
+    notes: Spanish instant-quote sheet-metal laser cutting and bending service across Europe (no official MCP yet).
+
+  - id: 247tailorsteel
+    name: 247TailorSteel
+    website: https://247tailorsteel.com
+    quote_url: https://247tailorsteel.com/
+    type: direct
+    category: sheet-metal
+    incorporated_in: NL
+    manufactured_in:
+      sheet-metal: [NL, DE, BE]
+      tube-laser: [NL, DE, BE]
+    locations: [NL, DE, BE]
+    ships_to: [EU]
+    processes:
+      sheet-metal:
+        file_formats: [STEP, DXF]
+        materials: [Steel, Stainless Steel, Aluminum]
+        notes: Automated 24/7 sheet laser cutting, bending, and edge rounding via Sophia portal.
+      tube-laser:
+        file_formats: [STEP]
+        materials: [Steel, Stainless Steel, Aluminum]
+    notes: Dutch/European automated sheet-metal and tube-laser fabricator with instant web quoting (no official MCP yet).
+
+  - id: weerg
+    name: Weerg
+    website: https://www.weerg.com
+    quote_url: https://www.weerg.com/
+    type: direct
+    category: multi-process
+    incorporated_in: IT
+    manufactured_in:
+      cnc: [IT]
+      mjf: [IT]
+      fdm: [IT]
+      sla: [IT]
+    locations: [IT]
+    ships_to: [EU, GB, CH, US]
+    processes:
+      cnc:
+        file_formats: [STEP, IGES]
+        materials: [Aluminum, Steel, Engineering Plastics]
+        notes: Automated 5-axis CNC milling and turning in Venice, Italy.
+      mjf:
+        file_formats: [STL, STEP, 3MF]
+        materials: [PA12, PA11, TPU]
+      fdm:
+        file_formats: [STL, STEP, 3MF]
+      sla:
+        file_formats: [STL, STEP, 3MF]
+    notes: Italian in-house digital factory with instant online quoting for 5-axis CNC and industrial 3D printing (no official MCP yet).
+
+  - id: spanflug
+    name: Spanflug
+    website: https://spanflug.de
+    quote_url: https://spanflug.de/
+    type: broker
+    category: cnc
+    incorporated_in: DE
+    manufactured_in:
+      cnc: [DE]
+    locations: [DE]
+    ships_to: [EU, CH]
+    processes:
+      cnc:
+        file_formats: [STEP]
+        materials: [Aluminum, Steel, Stainless Steel, Engineering Plastics]
+        notes: Automated CNC milling and turning instant quotes in seconds from STEP files.
+    notes: Munich instant-quote CNC turning and milling platform serving DACH and Europe (no official MCP yet).
+
+  - id: materialise-onsite
+    name: Materialise OnSite
+    website: https://www.materialise.com/en/industrial/3d-printing-services/online-3d-printing
+    quote_url: https://onsite.materialise.com/
+    type: direct
+    category: 3d-printing
+    incorporated_in: BE
+    manufactured_in:
+      sls: [BE]
+      sla: [BE]
+      mjf: [BE]
+      dmls: [BE]
+    locations: [BE]
+    ships_to: [EU, GB, CH, US]
+    processes:
+      sls:
+        file_formats: [STL, STEP, 3MF]
+        materials: [PA12, PA11, TPU]
+      mjf:
+        file_formats: [STL, STEP, 3MF]
+        materials: [PA12]
+      sla:
+        file_formats: [STL, STEP, 3MF]
+        materials: [Resin]
+      dmls:
+        file_formats: [STL, STEP]
+        materials: [Aluminum, Stainless Steel, Titanium]
+    notes: Belgian industrial additive manufacturing bureau with instant online 3D-printing quotes (no official MCP yet).
+
+  - id: sculpteo
+    name: Sculpteo
+    website: https://www.sculpteo.com/en/
+    quote_url: https://www.sculpteo.com/en/
+    type: direct
+    category: 3d-printing
+    incorporated_in: FR
+    manufactured_in:
+      sls: [FR]
+      mjf: [FR]
+      sla: [FR]
+      dmls: [FR]
+    locations: [FR]
+    ships_to: [GLOBAL]
+    processes:
+      sls:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12, PA11, TPU]
+      mjf:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [PA12]
+      sla:
+        file_formats: [STL, STEP, OBJ, 3MF]
+        materials: [Resin]
+      dmls:
+        file_formats: [STL, STEP]
+      laser-cutting:
+        file_formats: [DXF, SVG]
+    notes: French BASF-owned online 3D printing and laser-cutting bureau with instant web pricing (no official MCP yet).
+
+  - id: 3dprintuk
+    name: 3DPRINTUK
+    website: https://www.3dprint-uk.co.uk
+    quote_url: https://www.3dprint-uk.co.uk/
+    type: direct
+    category: 3d-printing
+    incorporated_in: GB
+    manufactured_in:
+      sls: [GB]
+      mjf: [GB]
+    locations: [GB]
+    ships_to: [GLOBAL]
+    processes:
+      sls:
+        file_formats: [STL, STEP, 3MF]
+        materials: [PA12, TPU]
+        notes: UK SLS/SAF powder-bed 3D printing with dyeing, vapour smoothing, and threaded inserts.
+      mjf:
+        file_formats: [STL, STEP, 3MF]
+        materials: [PA12]
+    notes: London industrial SLS and MJF 3D-printing bureau with instant online quoting (no official MCP yet).
+
+  - id: eurocircuits
+    name: Eurocircuits
+    website: https://www.eurocircuits.com
+    quote_url: https://www.eurocircuits.com/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: BE
+    manufactured_in:
+      pcb: [DE, HU]
+      pcba: [DE, HU]
+    locations: [BE, DE, HU]
+    ships_to: [EU, GB, CH, "NO"]
+    processes:
+      pcb:
+        file_formats: [Gerber, ODB++, KiCad, ZIP]
+        materials: [FR-4, Aluminum]
+        notes: European prototype and small-series PCB fabrication with live DFM visualizer.
+      pcba:
+        file_formats: [Gerber, ODB++, BOM, CSV, ZIP]
+        notes: European turnkey PCB assembly with component pre-ordering.
+    notes: Belgian/European PCB and PCBA manufacturer with instant online quoting and DFM checks (no official MCP yet).
+
+  - id: pcb-pool
+    name: Beta LAYOUT (PCB-POOL)
+    website: https://eu.beta-layout.com/
+    quote_url: https://eu.beta-layout.com/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: DE
+    manufactured_in:
+      pcb: [DE, IE]
+      pcba: [DE]
+      stencil: [DE]
+    locations: [DE, IE]
+    ships_to: [EU, GB, CH, "NO"]
+    processes:
+      pcb:
+        file_formats: [Gerber, KiCad, ZIP]
+        materials: [FR-4]
+        notes: German/Irish prototype and small-series pooled PCBs from qty 1.
+      pcba:
+        file_formats: [Gerber, BOM, CSV, ZIP]
+        notes: SMT/THT assembly from 1 piece.
+      stencil:
+        file_formats: [Gerber, ZIP]
+    notes: German PCB-POOL manufacturer offering instant web quotes for PCBs, assembly, and stencils (no official MCP yet).
+
+  - id: wedirekt
+    name: WEdirekt (Würth Elektronik)
+    website: https://www.wedirekt.com/en/
+    quote_url: https://www.wedirekt.com/en/
+    type: direct
+    category: pcb-electronics
+    incorporated_in: DE
+    manufactured_in:
+      pcb: [DE]
+      stencil: [DE]
+    locations: [DE]
+    ships_to: [EU, CH, GB]
+    processes:
+      pcb:
+        file_formats: [Gerber, ODB++, ZIP]
+        materials: [FR-4, Flex, Rigid-Flex]
+        notes: German-made rigid (up to 16-layer), HDI microvia, flex, and rigid-flex PCBs.
+      stencil:
+        file_formats: [Gerber, ZIP]
+    notes: Würth Elektronik online PCB shop with instant web pricing for German-manufactured boards and stencils (no official MCP yet).
+
+  - id: materials4me
+    name: materials4me (thyssenkrupp)
+    website: https://de.materials4me.com
+    quote_url: https://de.materials4me.com/
+    type: distributor
+    category: raw-stock
+    incorporated_in: DE
+    locations: [DE]
+    ships_to: [DE, AT, CH, EU]
+    processes:
+      raw-stock:
+        file_formats: [spec-only]
+        materials: [Steel, Stainless Steel, Aluminum, Copper, Brass]
+        notes: Cut-to-size metal profiles, bars, tubes, sheets, and perforated metal with instant online pricing.
+    notes: Thyssenkrupp online metal stockist with instant cut-to-size pricing across DACH/EU (no official MCP yet).
