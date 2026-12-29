@@ -1779,7 +1779,7 @@
           },
           "product_type": {
             "type": "string",
-            "description": "Used when sku is not sent: a SKU, graded at its print size, or a product type (sticker-die-cut, sticker-kiss-cut, sticker-bumper, sticker-sheet, sticker-sheet-pack, sticker-label-roll, sticker-uv-dtf, sticker-roll, decal-vinyl, decal-wall, magnet, poster), which names no print size, so its file's resolution is graded on the dpi you declare."
+            "description": "Used when sku is not sent: a SKU, graded at its print size, or a product type (sticker-die-cut, sticker-kiss-cut, sticker-bumper, sticker-sheet, sticker-sheet-contour, sticker-sheet-pack, sticker-label-roll, sticker-uv-dtf, sticker-roll, decal-vinyl, decal-wall, magnet, poster), which names no print size, so its file's resolution is graded on the dpi you declare."
           },
           "width_px": {
             "type": "integer",

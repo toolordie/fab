@@ -497,6 +497,7 @@
             "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
             "colors": [
               "Weiß",
+              "Beige",
               "Hellgrau",
               "Gelb",
               "Dunkelgelb",
@@ -534,7 +535,6 @@
             "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
             "colors": [
               "Weiß",
-              "Sandgrau",
               "Gelb",
               "Hellorange",
               "Flieder",
@@ -549,7 +549,6 @@
               "Blau",
               "Dunkelblau",
               "Sand",
-              "Beige",
               "Graubraun",
               "Dunkelbraun",
               "Hellgrau",
@@ -619,12 +618,10 @@
             "colors": [
               "Orange",
               "Rot",
-              "Pink",
               "Lila",
               "Gelb",
               "Dunkelgelb",
               "Grün",
-              "Hellgrün",
               "Blau",
               "Dunkelblau",
               "Dunkelbeige",
@@ -715,8 +712,13 @@
             "colors_in_one_part": 4,
             "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
             "colors": [
+              "Grün",
+              "Rot",
+              "Jeansblau",
               "Grau",
-              "Schwarz"
+              "Schwarz",
+              "Königsblau",
+              "Violett"
             ]
           },
           {
@@ -725,10 +727,12 @@
             "colors_in_one_part": 4,
             "good_for": "tough, copes with moisture; less stiff than PLA",
             "colors": [
+              "Violett",
               "Grün",
               "Blau",
               "Schwarz",
-              "Grau"
+              "Grau",
+              "Rot"
             ]
           },
           {
@@ -736,6 +740,14 @@
             "name": "ASA-CF",
             "colors_in_one_part": 1,
             "good_for": "for permanent outdoor use, UV and weather resistant",
+            "colors": [
+              "Schwarz"
+            ]
+          },
+          {
+            "key": "PET-CF",
+            "name": "PET-CF",
+            "colors_in_one_part": 1,
             "colors": [
               "Schwarz"
             ]
@@ -765,7 +777,6 @@
             "colors_in_one_part": 4,
             "good_for": "flexible, rubber-like; not for parts that must stay stiff",
             "colors": [
-              "Blau",
               "Grau",
               "Grün"
             ]
