@@ -221,7 +221,7 @@
     },
     {
       "name": "get_lead_times",
-      "description": "Get current MiniProto manufacturing lead-time tiers for wire harnesses and cable assemblies. No inputs required. Returns business-day ranges; shipping transit is separate. The pricing tool currently uses the default tier.",
+      "description": "Get current MiniProto manufacturing lead-time tiers for wire harnesses and cable assemblies. No inputs required. Returns business-day ranges; shipping transit is separate. price_harness prices the configured default tier and accepts no tier input; its continuation link offers the others.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -326,6 +326,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -346,6 +347,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -420,6 +422,7 @@
                         "wireFamily",
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
                     }
                   },
@@ -436,6 +439,7 @@
                   "connectors",
                   "wires"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
               },
               {
@@ -517,6 +521,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -537,6 +542,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -608,6 +614,7 @@
                       "required": [
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
                     }
                   },
@@ -627,6 +634,7 @@
                   "wires",
                   "wireProfile"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification opted into the standard automotive wire profile."
               }
             ]
@@ -635,6 +643,7 @@
         "required": [
           "spec"
         ],
+        "additionalProperties": false,
         "description": "POST /api/v1/validations request body."
       }
     },
@@ -727,6 +736,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -747,6 +757,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -821,6 +832,7 @@
                         "wireFamily",
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
                     }
                   },
@@ -837,6 +849,7 @@
                   "connectors",
                   "wires"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
               },
               {
@@ -918,6 +931,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -938,6 +952,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -1009,6 +1024,7 @@
                       "required": [
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
                     }
                   },
@@ -1028,6 +1044,7 @@
                   "wires",
                   "wireProfile"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification opted into the standard automotive wire profile."
               }
             ]
@@ -1036,6 +1053,7 @@
         "required": [
           "spec"
         ],
+        "additionalProperties": false,
         "description": "POST /api/v1/validations request body."
       }
     },
@@ -1128,6 +1146,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -1148,6 +1167,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -1222,6 +1242,7 @@
                         "wireFamily",
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
                     }
                   },
@@ -1238,6 +1259,7 @@
                   "connectors",
                   "wires"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
               },
               {
@@ -1319,6 +1341,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -1339,6 +1362,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -1410,6 +1434,7 @@
                       "required": [
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
                     }
                   },
@@ -1429,6 +1454,7 @@
                   "wires",
                   "wireProfile"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification opted into the standard automotive wire profile."
               }
             ]
@@ -1448,6 +1474,7 @@
         "required": [
           "spec"
         ],
+        "additionalProperties": false,
         "description": "POST /api/v1/price-snapshots request body."
       }
     },
@@ -1847,6 +1874,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -1867,6 +1895,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -1941,6 +1970,7 @@
                         "wireFamily",
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor with a fully explicit selection. Required on every wire unless the spec opts into a wire profile."
                     }
                   },
@@ -1957,6 +1987,7 @@
                   "connectors",
                   "wires"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification without a wire profile: every wire carries explicit wireFamily, gauge, and color."
               },
               {
@@ -2038,6 +2069,7 @@
                         "ref",
                         "side"
                       ],
+                      "additionalProperties": false,
                       "description": "One connector endpoint in the harness. Array order is the index used by wires.sourceConnector and wires.targetConnector."
                     },
                     "description": "Connector endpoints. Minimum 2, maximum 16. Index 0 is the first connector."
@@ -2058,6 +2090,7 @@
                           ]
                         }
                       },
+                      "additionalProperties": false,
                       "description": "One splice node. Wires reference it by zero-based index in spec.splices."
                     }
                   },
@@ -2129,6 +2162,7 @@
                       "required": [
                         "lengthMm"
                       ],
+                      "additionalProperties": false,
                       "description": "One discrete conductor between two connector pins or between a connector pin and a splice. Field names match the MiniProto CV2 spec used by the quoting agent."
                     }
                   },
@@ -2148,6 +2182,7 @@
                   "wires",
                   "wireProfile"
                 ],
+                "additionalProperties": false,
                 "description": "Harness specification opted into the standard automotive wire profile."
               }
             ]

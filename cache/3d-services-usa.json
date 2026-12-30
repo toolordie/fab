@@ -75,7 +75,7 @@
   "tools": [
     {
       "name": "list_printing_options",
-      "description": "The choices a quote is made from: FDM and SLA materials with their colors and what each is used for, the FDM infill choices and the three speeds. Use it to help the customer choose a material, color and infill before estimate_print_price; if they do not know which material, ask what the part is for and use suggest_materials.",
+      "description": "Lists the choices a quote is made from: FDM and SLA materials with their colors and what each is used for, the FDM infill choices and the three speeds. These are the names and values estimate_print_price takes.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -84,7 +84,7 @@
     },
     {
       "name": "explain_materials",
-      "description": "Explain one material, or compare up to six side by side: what each is, its strength, heat resistance, flexibility and chemical resistance, what it is used for, its colors and its page on our site. Use it when the customer asks about a material or is choosing between a few.",
+      "description": "Explains one material, or compares up to six side by side: what each is, its strength, heat resistance, flexibility and chemical resistance, what it is used for, its colors and its page on our site. For a question about a material, or a choice between a few.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -106,7 +106,7 @@
     },
     {
       "name": "suggest_materials",
-      "description": "Suggest the materials that fit what a part has to do, with the reasons each one fits. Use it when the customer does not know which material to choose: first ask what the part is for, where it lives (indoors or outdoors), how hot it gets, whether it must flex, carry load, take knocks or meet chemicals, and whether looks or fine detail matter. Pass what they tell you; leave out what they do not know.",
+      "description": "Suggests the materials that fit what a part has to do, with the reasons each one fits, for a customer who does not know which material to choose. Works from what the part is for, where it lives (indoors or outdoors), how hot it gets, whether it must flex, carry load, take knocks or meet chemicals, and whether looks or fine detail matter. Anything the customer does not know can be left out.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -191,17 +191,17 @@
     },
     {
       "name": "estimate_print_price",
-      "description": "A price needs the customer's name and email. If they already gave them, send them. If not, call without them: where the app can, we show the customer a form for them and for the code we email, and otherwise the answer tells you what to ask. We save these with the estimate so our team can help with the order, as on our website's quote form. Never make them up. If you are told a code was emailed, ask the customer for it, then call again with code and emailCheck. Keep emailCheck and send it with every later price for the same email, so they are asked only once. Estimate the price of 3D printing parts in the USA from their size. First ask the customer which material, color and (for FDM) infill they want; if they do not know the material, ask what the part is for and use suggest_materials. Give each part's bounding box in millimeters and, from the CAD tool if you can, its volume in mm³ and surface area in mm². Without a volume the answer is a range; without an infill it is priced solid (100%). Returns the Standard, Priority and Express prices with ship-by dates, plus the link where the customer uploads the file for the exact price they can pay. Excludes shipping and tax.",
+      "description": "Estimates the price of 3D printing parts in the USA from their size, in the material, color and (for FDM) infill the customer chose. Takes each part's bounding box in millimeters and, when a CAD tool can give them, its volume in mm³ and surface area in mm². Without a volume the answer is a range; without an infill the part is priced solid (100%). Returns the Standard, Priority and Express prices with ship-by dates, and a link where the customer uploads the file for the exact price they can pay. Shipping and tax are not included. On this server a price is given to a named customer: it needs their own name and email, confirmed once with a 6-digit code we email them. Called without them, it shows the customer a form where the app supports one, and otherwise returns what is still needed. The name, email and estimate are saved so our team can help with the order, as with the quote form on our website. The answer that asks for the code holds an emailCheck value; a call with it needs no new code for that email for 7 days.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "The customer's own name, if they gave it. Never make one up."
+            "description": "The customer's own name, as they gave it. Leave out when they have not given it."
           },
           "email": {
             "type": "string",
-            "description": "The customer's own email, if they gave it. Never make one up."
+            "description": "The customer's own email, as they gave it. Leave out when they have not given it."
           },
           "emailCheck": {
             "type": "string",
@@ -221,7 +221,7 @@
           },
           "material": {
             "type": "string",
-            "description": "A material name from list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
+            "description": "The material the customer chose, by its name in list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
           },
           "color": {
             "type": "string",
@@ -229,7 +229,7 @@
           },
           "infill": {
             "type": "integer",
-            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Ask them. Without it the part is priced solid (100)."
+            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Without it the part is priced solid (100)."
           },
           "parts": {
             "type": "array",
@@ -284,7 +284,7 @@
     },
     {
       "name": "email_quote",
-      "description": "Email an estimate to the customer and pass it to our team, who may reply about the part. Offer it after estimate_print_price, once the customer likes the price. Ask for their name and email (company and phone are optional) and call it only when they have asked for the email and agreed to share those details; then pass customerAgreed: true. Pass the same part details as the estimate; the price is worked out again here. The email holds the Standard, Priority and Express prices and the link to upload the file for the exact price.",
+      "description": "Emails an estimate to the customer and passes it to our team, who may reply about the part. It is for a customer who asked for the email and agreed to share their name and email (company and phone are optional), which customerAgreed: true states. Takes the same part details as estimate_print_price and works the price out again. The email holds the Standard, Priority and Express prices and the link to upload the file for the exact price.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -327,7 +327,7 @@
           },
           "material": {
             "type": "string",
-            "description": "A material name from list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
+            "description": "The material the customer chose, by its name in list_printing_options, e.g. PLA, PETG, ABS, PA6-CF, Standard Resin."
           },
           "color": {
             "type": "string",
@@ -335,7 +335,7 @@
           },
           "infill": {
             "type": "integer",
-            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Ask them. Without it the part is priced solid (100)."
+            "description": "Optional, FDM only. The customer's infill percent, one of the values list_printing_options gives. Without it the part is priced solid (100)."
           },
           "parts": {
             "type": "array",
