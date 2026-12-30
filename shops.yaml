@@ -930,6 +930,36 @@ shops:
         notes: Large-format and custom plastic 3D printing up to 100 parts via instant quote, plus parametric rack mounts.
     notes: Yuma, AZ additive manufacturing shop shipping to all 50 US states; keyless MCP slices real models and returns checkout links.
 
+  - id: st-johns-3d-printing
+    name: St. Johns 3D Printing
+    website: https://stjohns3d.com
+    quote_url: https://stjohns3d.com/quote
+    docs_url: https://stjohns3d.com/docs
+    llms_txt: https://stjohns3d.com/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: US
+    manufactured_in:
+      fdm: [US]
+    locations: [US-FL]
+    ships_to: [US]
+    mcp:
+      url: https://stjohns3d.com/mcp
+      transport: streamable-http
+      registry_id: com.stjohns3d/shop
+      auth: none
+      checkout: human-quote
+      poll_capability_tools: [get_shop_info]
+    processes:
+      fdm:
+        file_formats: [3MF, STL, STEP]
+        materials: [PLA]
+        max_build_mm: [256, 256, 256]
+        max_file_mb: 50
+        notes: Multicolor PLA printing with up to 4 colors; 3MF/STL get instant automated pricing while STEP files are priced manually.
+    notes: St. Augustine / St. Johns County, FL 3D printing shop; pickup, local delivery, and US shipping. $20 minimum; shop confirms each order by text/email before charging.
+
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
   # ===========================================================================

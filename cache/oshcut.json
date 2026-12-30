@@ -63,6 +63,18 @@
       ]
     },
     {
+      "name": "edit_tube_design",
+      "required": [
+        "id",
+        "baseRevision",
+        "operations"
+      ],
+      "optional": [
+        "dryRun",
+        "jmespath"
+      ]
+    },
+    {
       "name": "get_asset_upload",
       "required": [
         "uploadId"
@@ -269,13 +281,13 @@
   "tools": [
     {
       "name": "add_parts_to_cart",
-      "description": "Uploads one or more CAD files into a cart and returns its `cart_url`: the cart named by `order_guid`, or a new one. Each part is processed, configured with the given options, and checked for manufacturability. Prices, lead times, and checkout are on the cart page, as are per-hole options (tapping, countersinking, hardware). Upload bent parts as 3D files (e.g. STEP); bends are detected automatically. Per-file failures are reported in the response's `parts` array rather than failing the whole request. Over MCP, stage each file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB. For a new design, prefer the Assembly Designer (get_tube_designer_guide) to modeling files for upload.",
+      "description": "Uploads one or more CAD files into a cart and returns its `cart_url`: the cart named by `order_guid`, or a new one. Each part is processed, configured with the given options, and checked for manufacturability. Prices, lead times, and checkout are on the cart page, as are per-hole options (tapping, countersinking, hardware). Bent parts are read from 3D files (e.g. STEP), and their bends are detected automatically. Per-file failures are reported in the response's `parts` array rather than failing the whole request. Over MCP, each file is given either by the `upload_id` of a file staged with create_asset_upload, or as `content_base64`, which suits files of a few KB since every character costs output tokens. For a new design, the Assembly Designer (get_tube_designer_guide) allows creation of tube and sheet metal parts.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "parts": {
             "type": "string",
-            "description": "Optional JSON array of per-file options, matched by filename, e.g. [{\"file\": \"bracket.step\", \"qty\": 5, \"name\": \"Bracket\", \"material_sheet_id\": 47, \"finishing\": \"deburring\"}]. Tube parts take material_tube_id instead of material_sheet_id. Other options: part_type ('sheetMetal' | 'tube', a hint for ambiguous parts), units ('in' | 'mm', DXF only), finishing ('none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling'), finish_grain_direction ('vertical' | 'horizontal', for brushed), grain_direction ('vertical' | 'horizontal' | 'none', for materials with grain), and powder coating via powder_id (from list_powder_colors) with powder_zinc_plated / powder_clear_coat booleans, which excludes finishing. Upload tubes that join other tubes as 3D models with their copes modeled: the tube laser cuts copes, notches, holes and slots before bending. Only a round bent tube with plain square ends and no cutouts can be built from coordinates instead: give an entry a \"tube\" and a material_tube_id (round stock that can be bent), and upload no file for it: {\"file\": \"frame\", \"material_tube_id\": 12, \"tube\": {\"lra\": [{\"length\": 10, \"rotation\": 0, \"angle\": 90}, {\"length\": 6, \"rotation\": 0, \"angle\": 0}]}}. lra rows are each straight's length (inches), then the rotation of the next bend's plane and its bend angle (degrees), 0 on the last row. Or give \"points\": the centerline's start, the intersections of its straights, and its end, as {x, y, z} in inches. The bend radius comes from the material."
+            "description": "Optional JSON array of per-file options, matched by filename, e.g. [{\"file\": \"bracket.step\", \"qty\": 5, \"name\": \"Bracket\", \"material_sheet_id\": 47, \"finishing\": \"deburring\"}]. Tube parts take material_tube_id instead of material_sheet_id. Other options: part_type ('sheetMetal' | 'tube', a hint for ambiguous parts), units ('in' | 'mm', DXF only), finishing ('none' | 'deburring' | 'brushed' | 'bead_blasting' | 'tumbling'), finish_grain_direction ('vertical' | 'horizontal', for brushed), grain_direction ('vertical' | 'horizontal' | 'none', for materials with grain), and powder coating via powder_id (from list_powder_colors) with powder_zinc_plated / powder_clear_coat booleans, which excludes finishing. Tubes that join other tubes come from 3D models with their copes modeled: the tube laser cuts copes, notches, holes and slots before bending. Only a round bent tube with plain square ends and no cutouts can be built from coordinates instead: give an entry a \"tube\" and a material_tube_id (round stock that can be bent), and upload no file for it: {\"file\": \"frame\", \"material_tube_id\": 12, \"tube\": {\"lra\": [{\"length\": 10, \"rotation\": 0, \"angle\": 90}, {\"length\": 6, \"rotation\": 0, \"angle\": 0}]}}. lra rows are each straight's length (inches), then the rotation of the next bend's plane and its bend angle (degrees), 0 on the last row. Or give \"points\": the centerline's start, the intersections of its straights, and its end, as {x, y, z} in inches. The bend radius comes from the material."
           },
           "order_guid": {
             "type": "string",
@@ -292,17 +304,17 @@
                 },
                 "upload_id": {
                   "type": "string",
-                  "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Prefer this for any file over a few KB: the file never passes through you. A cart uses the upload up; a check does not"
+                  "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Its contents take no output tokens, whatever its size. A cart uses the upload up; a check does not"
                 },
                 "content_base64": {
                   "type": "string",
-                  "description": "The file contents, base64-encoded. Only for a file of a few KB, or when you cannot make HTTP requests: every character costs output tokens"
+                  "description": "The file contents, base64-encoded. Suits a file of a few KB, or a client that cannot make HTTP requests: every character costs output tokens"
                 }
               },
               "required": [
                 "filename"
               ],
-              "description": "Give exactly one of upload_id and content_base64"
+              "description": "Takes exactly one of upload_id and content_base64"
             },
             "description": "The CAD files, in any format get_capabilities lists"
           },
@@ -315,7 +327,7 @@
     },
     {
       "name": "check_manufacturability",
-      "description": "Runs OSH Cut's design-for-manufacturing checks on a sheet metal or tube CAD file (STEP, DXF, SolidWorks, Inventor, etc.) in a given material, without saving anything. Give exactly one of materialId, for a sheet metal part, and materialTubeId, for a tube. Errors must be fixed before the part can be ordered; warnings are advisory. Upload tubes and bent parts as 3D files. Over MCP, stage the file with create_asset_upload and give it by `upload_id` rather than as `content_base64`, unless it is a few KB. The check leaves the upload unused, so the same `upload_id` can be checked again in another material and then given to add_parts_to_cart.",
+      "description": "Runs OSH Cut's design-for-manufacturing checks on a sheet metal or tube CAD file (STEP, DXF, SolidWorks, Inventor, etc.) in a given material, without saving anything. Takes exactly one of materialId, for a sheet metal part, and materialTubeId, for a tube. A part with errors cannot be ordered; warnings are advisory. Tubes and bent parts are read from 3D files. Over MCP, the file is given either by the `upload_id` of a file staged with create_asset_upload, or as `content_base64`, which suits files of a few KB since every character costs output tokens. The check leaves the upload unused, so the same `upload_id` can be checked again in another material and then given to add_parts_to_cart.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -354,17 +366,17 @@
               },
               "upload_id": {
                 "type": "string",
-                "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Prefer this for any file over a few KB: the file never passes through you. A cart uses the upload up; a check does not"
+                "description": "The uploadId of a file staged with create_asset_upload and sent to its uploadUrl. Its contents take no output tokens, whatever its size. A cart uses the upload up; a check does not"
               },
               "content_base64": {
                 "type": "string",
-                "description": "The file contents, base64-encoded. Only for a file of a few KB, or when you cannot make HTTP requests: every character costs output tokens"
+                "description": "The file contents, base64-encoded. Suits a file of a few KB, or a client that cannot make HTTP requests: every character costs output tokens"
               }
             },
             "required": [
               "filename"
             ],
-            "description": "The CAD file. Give exactly one of upload_id and content_base64"
+            "description": "The CAD file. Takes exactly one of upload_id and content_base64"
           },
           "jmespath": {
             "type": "string",
@@ -378,7 +390,7 @@
     },
     {
       "name": "create_asset_upload",
-      "description": "Starts the upload of a file from disk, so its bytes never pass through you: use it for any file over a few KB, in place of base64, which costs output tokens for every character. Returns an `uploadId` and a one-time `uploadUrl`. Send the file with an HTTP PUT (the `curl` in the response does it), then name the file by its `uploadId`: as `upload_id` in check_manufacturability's `file` or add_parts_to_cart's `files`, or as a tube design context model's `uploadId`. The URL takes one file, within the hour; the file is then kept for a day, until a cart or a saved design takes it. At most 50 of your uploads can be waiting at once: a file that was only reviewed or checked still waits, so call delete_asset_upload when you are done with one.",
+      "description": "Starts the upload of a file from disk. The file goes straight to the server over HTTP, so none of its bytes pass through the conversation as base64, where every character costs output tokens. Returns an `uploadId` and a one-time `uploadUrl`, which takes the file by HTTP PUT (the `curl` in the response does it). The `uploadId` then stands for the file: as `upload_id` in check_manufacturability's `file` or add_parts_to_cart's `files`, or as a tube design context model's `uploadId`. The URL takes one file, within the hour; the file is then kept for a day, until a cart or a saved design takes it. At most 50 of a caller's uploads can be waiting at once. A file that was only reviewed or checked still counts as waiting until delete_asset_upload removes it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -414,7 +426,7 @@
     },
     {
       "name": "create_tube_design",
-      "description": "(Beta) Saves a new tube design. Returns its id and revision, a link that opens it in the editor for the person you are helping to review, edit and quote, and a summary of its review. Review the design first: one with errors is still saved.",
+      "description": "(Beta) Saves a new tube design. Returns its id and revision, a link that opens it in the editor, where a person can review, edit and quote it, and a summary of its review. A design with errors is still saved; review_tube_design finds them without saving.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -434,7 +446,7 @@
     },
     {
       "name": "delete_asset_upload",
-      "description": "Gives up an upload you are done with, so it stops counting toward the 50 you can have waiting: a file you only reviewed a design with or sent to check_manufacturability, or a URL you never used. Only the staged copy is deleted (`deleted: true`). A file that a cart, an order or a saved design has taken is not touched: they keep their own copy, the upload already counts as used, and the call answers `deleted: false`.",
+      "description": "Gives up an upload that is no longer needed, so it stops counting toward the 50 that can be waiting: a file that was only reviewed in a design or sent to check_manufacturability, or a URL that was never used. Only the staged copy is deleted (`deleted: true`). A file that a cart, an order or a saved design has taken is not touched: they keep their own copy, the upload already counts as used, and the call answers `deleted: false`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -453,8 +465,45 @@
       }
     },
     {
+      "name": "edit_tube_design",
+      "description": "(Beta) Changes parts of a saved tube design by id and saves the result as a new revision. Only the changes are sent, where update_tube_design takes the whole design. Does all of the operations or none. Returns what changed, what else moved or went with it, and only the review issues that are new, changed or cleared. Fails if someone saved the design since baseRevision, so that their changes are not overwritten. get_tube_design returns the current revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The design id from create_tube_design"
+          },
+          "baseRevision": {
+            "type": "integer",
+            "description": "The revision your change is based on"
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "What to do, each { op, kind, id, value }. op: \"add\", \"change\" or \"remove\". kind: joints, tubes, sheets, covers, contextModels, joins, components or instances. value, in shorthand: the whole new part for an add; only the fields that change for a change, with null to remove a field. { op: \"change\", kind: \"design\", value } changes the design's name, settings or mirror. The guide's `edits` topic has examples"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "Report what the edit would do, without saving it"
+          },
+          "jmespath": {
+            "type": "string",
+            "description": "Optional JMESPath expression applied to the response, to return only part of it."
+          }
+        },
+        "required": [
+          "id",
+          "baseRevision",
+          "operations"
+        ]
+      }
+    },
+    {
       "name": "get_asset_upload",
-      "description": "Reads the state of an upload from create_asset_upload: \"pending\" until its file has been received, then \"uploaded\" with the file's `sha256` and `size`, and \"consumed\" once a cart or a saved design has taken it. Use it to check that a PUT arrived when you no longer have its response.",
+      "description": "Reads the state of an upload from create_asset_upload: \"pending\" until its file has been received, then \"uploaded\" with the file's `sha256` and `size`, and \"consumed\" once a cart or a saved design has taken it. This shows whether a PUT arrived when its response was lost.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -487,7 +536,7 @@
     },
     {
       "name": "get_cart",
-      "description": "Lists the parts in a cart (draft order) or order, with each one's part_id, name, and quantity. Use get_part for a part's material and holes, and each entry's `guid` with update_cart_part and remove_cart_parts. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "description": "Lists the parts in a cart (draft order) or order, with each one's part_id, name, and quantity. A part's material and holes come from get_part, by its part_id. Each entry's `guid` identifies it to update_cart_part and remove_cart_parts. Read with an account API key, a cart, part or design that nobody owns yet becomes that account's, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -507,7 +556,7 @@
     },
     {
       "name": "get_order_status",
-      "description": "Tells where an order is: its status (processing, ready_for_pickup, shipped), target ship date, the carrier and tracking number of each shipment, and how far along each part is. While an order is being made, a part's `production` has percent_complete, finished_qty, and `steps`: the steps the part goes through in order, such as Cutting and Bending, with how many pieces are at each one now. Pieces at Scheduled have not been started. Steps can add up to more than the part's qty, since spares are sometimes made. `production` is null for carts, shipped and cancelled orders, and for items OSH Cut does not make. Needs the customer's account API key. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "description": "Tells where an order is: its status (processing, ready_for_pickup, shipped), target ship date, the carrier and tracking number of each shipment, and how far along each part is. While an order is being made, a part's `production` has percent_complete, finished_qty, and `steps`: the steps the part goes through in order, such as Cutting and Bending, with how many pieces are at each one now. Pieces at Scheduled have not been started. Steps can add up to more than the part's qty, since spares are sometimes made. `production` is null for carts, shipped and cancelled orders, and for items OSH Cut does not make. Needs the customer's account API key. Read with an account API key, a cart, part or design that nobody owns yet becomes that account's, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -527,7 +576,7 @@
     },
     {
       "name": "get_part",
-      "description": "Gets a part's processed geometry. With `summary`, returns what process_part can change: its material, size, the sheet thickness of its 3D model, finishing, powder, notes, and every contour with its id (round holes with their tapping, countersink, or hardware; bends with their angle; and other lines with their cutting method), in inches. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "description": "Gets a part's processed geometry. With `summary`, returns what process_part can change: its material, size, the sheet thickness of its 3D model, finishing, powder, notes, and every contour with its id (round holes with their tapping, countersink, or hardware; bends with their angle; and other lines with their cutting method), in inches. Read with an account API key, a cart, part or design that nobody owns yet becomes that account's, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -557,7 +606,7 @@
     },
     {
       "name": "get_tube_design",
-      "description": "(Beta) Reads a saved tube design, with its revision and editor link. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "description": "(Beta) Reads a saved tube design, with its revision and editor link. Read with an account API key, a cart, part or design that nobody owns yet becomes that account's, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -577,7 +626,7 @@
     },
     {
       "name": "get_tube_design_schema",
-      "description": "(Beta) Looks up part of the JSON Schema of a tube assembly design, to settle an exact field name or limit. The guide's topics describe the same fields with examples, and are enough to write a design. With no part it lists the parts of a design and the size of each.",
+      "description": "(Beta) Looks up part of the JSON Schema of a tube assembly design, which gives exact field names and limits. The guide's topics describe the same fields with examples. With no part it lists the parts of a design and the size of each.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -601,7 +650,7 @@
     },
     {
       "name": "get_tube_designer_guide",
-      "description": "(Beta) Reads the Assembly Designer guide. Start here for a new design, rather than modeling parts yourself and uploading them. The designer makes tube assemblies with miters, copes and bends, sheet metal parts and assemblies, uploaded STEP models for reference, and joins between them, with tabs and slots generated for easy assembly. You describe the design in JSON and the server works out the geometry, so in many cases you need no geometric kernel, which is faster and takes fewer tokens. The person you are helping can review and edit the result in the browser. Call it with no arguments first: the quick start it returns is enough to design a welded tube frame (corners, copes, bends, feet), and it lists the topics that cover the rest (sheet metal parts, holes, bolting, components and more). Read a topic only when the design needs it.",
+      "description": "(Beta) Reads the guide to the Assembly Designer, which makes new designs from a JSON description: tube assemblies with miters, copes and bends, sheet metal parts and assemblies, uploaded STEP models for reference, and joins between them, with tabs and slots generated for easy assembly. The server works out the geometry, so in many cases a design needs no geometric kernel or CAD file, which is faster and takes fewer tokens. The result can be reviewed and edited in the browser. With no arguments, returns the quick start, which covers a welded tube frame (corners, copes, bends, feet) and lists the topics that cover the rest (sheet metal parts, holes, bolting, components and more). With `topic`, returns those topics.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -618,7 +667,7 @@
     },
     {
       "name": "list_hardware",
-      "description": "Lists the PEM self-clinching hardware (nuts, studs, standoffs) that can be pressed into sheet parts, with the sheet thickness range, hole size, and edge distance each needs. Dimensions are in inches. Pass a material_sheet_id to list only the hardware that can be installed in that sheet.",
+      "description": "Lists the PEM self-clinching hardware (nuts, studs, standoffs) that can be pressed into sheet parts, with the sheet thickness range, hole size, and edge distance each needs. Dimensions are in inches. With a material_sheet_id, lists only the hardware that can be installed in that sheet.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -701,7 +750,7 @@
     },
     {
       "name": "list_tube_design_issue_codes",
-      "description": "(Beta) Explains the codes a tube design review can report: what each means and how to fix it. A review already gives the fix for each code it reports, so call this for the fuller meaning of a code. Always pass code: the whole list is about 10,000 tokens.",
+      "description": "(Beta) Explains the codes a tube design review can report: what each means and how to fix it. A review already gives the fix for each code it reports; this adds the fuller meaning. With `code`, returns only those codes. Without it, returns the whole list, about 10,000 tokens.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -718,7 +767,7 @@
     },
     {
       "name": "process_part",
-      "description": "Changes a part in a cart by running a recipe, then saves it as the part's new latest version: its material, hole features (tapping, countersinking, PEM hardware), bends and other lines, finishing and powder coating, and notes. The recipes are listed under `recipe`. Pass summary: true to see whether the part can still be made.",
+      "description": "Changes a part in a cart by running a recipe, then saves it as the part's new latest version: its material, hole features (tapping, countersinking, PEM hardware), bends and other lines, finishing and powder coating, and notes. The recipes are listed under `recipe`. With summary: true, the response says whether the part can still be made.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -766,7 +815,7 @@
     },
     {
       "name": "quote_cart",
-      "description": "Prices a whole cart: its total for every available lead time, with the ship date. Parts are priced only as an order, since they share material and setup. Every part needs a material first. Shipping, tax, and coupons are added at checkout on the cart page.",
+      "description": "Prices a whole cart: its total for every available lead time, with the ship date. Parts are priced only as an order, since they share material and setup. A cart can be priced once every part has a material. Shipping, tax, and coupons are added at checkout on the cart page.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -814,7 +863,7 @@
     },
     {
       "name": "review_saved_tube_design",
-      "description": "(Beta) Reviews a saved tube design, as review_tube_design does a draft. If you send an account API key, a cart, part or design that nobody owns yet becomes that account's when you read it, and stops opening for anyone else, including whoever made it.",
+      "description": "(Beta) Reviews a saved tube design, as review_tube_design does a draft. Read with an account API key, a cart, part or design that nobody owns yet becomes that account's, and stops opening for anyone else, including whoever made it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -838,7 +887,7 @@
     },
     {
       "name": "review_tube_design",
-      "description": "(Beta) Checks a tube design without saving it: solves every joint and reports what OSH Cut cannot make (each issue with a code, and the usual fix for it), where every joint ended up, parts, cut lengths and weights. Fills in left-out settings and says what it filled. Fast, and stores nothing: review after each change.",
+      "description": "(Beta) Checks a tube design without saving it: solves every joint and reports what OSH Cut cannot make (each issue with a code, and the usual fix for it), where every joint ended up, parts, cut lengths and weights. Fills in left-out settings and says what it filled. It is fast and stores nothing, so it can check a design after each change.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -866,7 +915,7 @@
     },
     {
       "name": "search_tube_designer_catalog",
-      "description": "(Beta) Searches the tube, sheet and tap stock a tube design can use, and with kind=hardware the hardware that can be pressed into sheet metal parts. With no arguments it returns a summary of what is stocked (shapes, sizes, materials, thicknesses) to choose filters from. Each filter narrows the result; give kind and at least one more, since a whole list is tens of thousands of tokens. A design names stock by its tubeId or sheetId.",
+      "description": "(Beta) Searches the tube, sheet and tap stock a tube design can use, and with kind=hardware the hardware that can be pressed into sheet metal parts. With no arguments it returns a summary of what is stocked (shapes, sizes, materials, thicknesses), which shows the values the filters take. Each filter narrows the result. A whole list, from kind alone, is tens of thousands of tokens. A design names stock by its tubeId or sheetId.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -933,7 +982,7 @@
     },
     {
       "name": "update_cart_part",
-      "description": "Changes a part's quantity or name in a cart. Leave out a field to keep it as is. Notes to OSH Cut are set on the part with process_part.",
+      "description": "Changes a part's quantity or name in a cart. A field that is left out stays as it is. Notes to OSH Cut belong to the part itself, and are set with process_part.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -961,7 +1010,7 @@
     },
     {
       "name": "update_tube_design",
-      "description": "(Beta) Replaces a saved tube design with a new revision. Fails if someone saved it since baseRevision: read it again with get_tube_design and reapply your change.",
+      "description": "(Beta) Replaces a saved tube design with a new revision. Fails if someone saved it since baseRevision, so that their changes are not overwritten. get_tube_design returns the current revision.",
       "inputSchema": {
         "type": "object",
         "properties": {

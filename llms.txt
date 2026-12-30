@@ -1,12 +1,12 @@
 # Tool or Die (/fab) — Instant-Quote Manufacturing Directory
 
-> Agent-ready directory of 110 instant-quote physical manufacturing shops (77 official MCPs preferred; 33 web instant-quote engines).
+> Agent-ready directory of 111 instant-quote physical manufacturing shops (78 official MCPs preferred; 33 web instant-quote engines).
 > /fab is a discovery index, not the final source of truth — verify live specs, shipping, and ordering_status directly against the shop's MCP or quote page.
 
 ## Fast Entry Points (Read These First)
 - [Ultra-compact TSV pre-filter (~10 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/index.tsv): Fast shortlist across all categories — verify final specs, origin, and per-process `quote_url` in the matching category shard.
 - [Agent Skill instructions (`SKILL.md`)](https://raw.githubusercontent.com/toolordie/fab/main/SKILL.md): Required before live MCP calls (handshake headers, native MCP snippets, parallel fan-out, and safety guardrails).
-- [Full compact JSON directory (~70 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/directory.json): Complete specs across all 110 shops.
+- [Full compact JSON directory (~70 KB, 1 line/shop)](https://raw.githubusercontent.com/toolordie/fab/main/directory.json): Complete specs across all 111 shops.
 
 ## Core Rules
 - Ask the user before connecting to any remote MCP, uploading CAD files, or placing orders (stop at a verified quote/cart URL).
@@ -22,7 +22,7 @@
 - [Technical Ceramics (1)](https://raw.githubusercontent.com/toolordie/fab/main/categories/ceramics.json)
 - [Finishing & Heat Treating (1)](https://raw.githubusercontent.com/toolordie/fab/main/categories/finishing-heat-treat.json)
 - [Multi-Process Factories & Brokers (12)](https://raw.githubusercontent.com/toolordie/fab/main/categories/multi-process.json)
-- [3D Printing Farms, Bureaus & Brokers (34)](https://raw.githubusercontent.com/toolordie/fab/main/categories/3d-printing.json)
+- [3D Printing Farms, Bureaus & Brokers (35)](https://raw.githubusercontent.com/toolordie/fab/main/categories/3d-printing.json)
 - [PCB Fabrication & PCBA (16)](https://raw.githubusercontent.com/toolordie/fab/main/categories/pcb-electronics.json)
 - [Wire Harnesses & Cable Assemblies (4)](https://raw.githubusercontent.com/toolordie/fab/main/categories/wire-harness.json)
 - [Custom Enclosures & Front Panels (2)](https://raw.githubusercontent.com/toolordie/fab/main/categories/enclosures.json)

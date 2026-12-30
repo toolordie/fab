@@ -535,20 +535,21 @@
             "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
             "colors": [
               "Weiß",
+              "Sandgrau",
               "Gelb",
               "Hellorange",
+              "Rosa",
               "Flieder",
-              "Bordeaux",
               "Rot",
               "Dunkelrot",
               "Hellgrün",
               "Grün",
               "Dunkelgrün",
               "Pastellblau",
-              "Hellblau",
               "Blau",
               "Dunkelblau",
               "Sand",
+              "Terrakotta",
               "Graubraun",
               "Dunkelbraun",
               "Hellgrau",
@@ -692,8 +693,7 @@
             "good_for": "for permanent outdoor use, UV and weather resistant",
             "colors": [
               "Grün",
-              "Rot",
-              "Weiß"
+              "Rot"
             ]
           },
           {
@@ -702,7 +702,6 @@
             "colors_in_one_part": 1,
             "good_for": "flexible, rubber-like; not for parts that must stay stiff",
             "colors": [
-              "Braun",
               "Flieder"
             ]
           },
@@ -727,7 +726,6 @@
             "colors_in_one_part": 4,
             "good_for": "tough, copes with moisture; less stiff than PLA",
             "colors": [
-              "Violett",
               "Grün",
               "Blau",
               "Schwarz",
@@ -767,8 +765,7 @@
             "colors_in_one_part": 1,
             "good_for": "flexible, rubber-like; not for parts that must stay stiff",
             "colors": [
-              "Gelb",
-              "Rot"
+              "Gelb"
             ]
           },
           {
@@ -777,7 +774,6 @@
             "colors_in_one_part": 4,
             "good_for": "flexible, rubber-like; not for parts that must stay stiff",
             "colors": [
-              "Grau",
               "Grün"
             ]
           }
