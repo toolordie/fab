@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**111 instant-quote shops** (**78 with official MCP**, 70 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**111 instant-quote shops** (**78 with official MCP**, 71 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -245,7 +245,7 @@ When invoked (`/fab`), your agent will:
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
-| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Offline | `https://brand9signs.com/shop/mcp/` |
+| [Brand 9 Signs](https://brand9signs.com) | `brand9-signs` | `direct` | `cart-url` | `signage-banners` | `none` | US / US | US, CA | Online (11 tools) | `https://brand9signs.com/shop/mcp/` |
 | [Smartpress](https://smartpress.com) | `smartpress` | `direct` | `cart-url` | `commercial-print`, `signage-banners`, `packaging-sleeves` | `tiered` | US / US | US | Online (31 tools) | `https://mcp.smartpress.com/mcp` |
 | [VistaPrint](https://www.vistaprint.com) | `vistaprint` | `direct` | `cart-url` | `commercial-print`, `stickers-labels`, `signage-banners` | `tiered` | IE / ? | GLOBAL | Online (21 tools) | `https://claude.mcp-pod.es.vpsvc.com/mcp` |
 <!-- SHOPS_TABLE:END -->
