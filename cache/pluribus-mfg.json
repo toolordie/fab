@@ -668,7 +668,7 @@
               "none": "customer accepts unsupported overhangs"
             },
             "turnaround": {
-              "standard": "Standard — ready in 2–3 business days",
+              "standard": "Standard — ready in 5–7 business days",
               "next_day": "Emergency — next business day (production-down parts only)"
             },
             "quantity": "1–100 per quote; priced from a real layout of the copies on print plates",
