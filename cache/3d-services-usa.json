@@ -44,6 +44,10 @@
         "parts"
       ],
       "optional": [
+        "name",
+        "email",
+        "emailCheck",
+        "code",
         "color",
         "infill"
       ]
@@ -61,6 +65,8 @@
       "optional": [
         "company",
         "phone",
+        "emailCheck",
+        "code",
         "color",
         "infill"
       ]
@@ -185,10 +191,26 @@
     },
     {
       "name": "estimate_print_price",
-      "description": "Estimate the price of 3D printing parts in the USA from their size. First ask the customer which material, color and (for FDM) infill they want; if they do not know the material, ask what the part is for and use suggest_materials. Give each part's bounding box in millimeters and, from the CAD tool if you can, its volume in mm³ and surface area in mm². Without a volume the answer is a range; without an infill it is priced solid (100%). Returns the Standard, Priority and Express prices with ship-by dates, plus the link where the customer uploads the file for the exact price they can pay. Excludes shipping and tax.",
+      "description": "A price needs the customer's name and email. If they already gave them, send them. If not, call without them: where the app can, we show the customer a form for them and for the code we email, and otherwise the answer tells you what to ask. We save these with the estimate so our team can help with the order, as on our website's quote form. Never make them up. If you are told a code was emailed, ask the customer for it, then call again with code and emailCheck. Keep emailCheck and send it with every later price for the same email, so they are asked only once. Estimate the price of 3D printing parts in the USA from their size. First ask the customer which material, color and (for FDM) infill they want; if they do not know the material, ask what the part is for and use suggest_materials. Give each part's bounding box in millimeters and, from the CAD tool if you can, its volume in mm³ and surface area in mm². Without a volume the answer is a range; without an infill it is priced solid (100%). Returns the Standard, Priority and Express prices with ship-by dates, plus the link where the customer uploads the file for the exact price they can pay. Excludes shipping and tax.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "The customer's own name, if they gave it. Never make one up."
+          },
+          "email": {
+            "type": "string",
+            "description": "The customer's own email, if they gave it. Never make one up."
+          },
+          "emailCheck": {
+            "type": "string",
+            "description": "The emailCheck value this tool returned for this customer's email. Leave out the first time."
+          },
+          "code": {
+            "type": "string",
+            "description": "The 6-digit code the customer read from our email. Only needed once, with emailCheck."
+          },
           "technology": {
             "type": "string",
             "enum": [
@@ -286,6 +308,14 @@
             "type": "boolean",
             "const": true,
             "description": "True only when the customer asked for the email and agreed to share these details."
+          },
+          "emailCheck": {
+            "type": "string",
+            "description": "The emailCheck value estimate_print_price returned for this email."
+          },
+          "code": {
+            "type": "string",
+            "description": "The 6-digit code from our email, when one is asked for."
           },
           "technology": {
             "type": "string",

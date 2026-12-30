@@ -2087,8 +2087,8 @@
               "silk",
               "textured"
             ],
-            "supplier_count": 13,
-            "color_count": 257
+            "supplier_count": 14,
+            "color_count": 369
           },
           {
             "type": "PETG",
@@ -2097,8 +2097,8 @@
               "smooth",
               "textured"
             ],
-            "supplier_count": 13,
-            "color_count": 136
+            "supplier_count": 14,
+            "color_count": 166
           },
           {
             "type": "ABS",
@@ -2116,8 +2116,8 @@
               "matte",
               "smooth"
             ],
-            "supplier_count": 4,
-            "color_count": 10
+            "supplier_count": 5,
+            "color_count": 17
           },
           {
             "type": "ASA",
@@ -2321,8 +2321,8 @@
           "max_size_bytes": 52428800,
           "max_parts": 12
         },
-        "generated_at": "2026-12-27T22:13:55.104Z",
-        "colors_total": 460,
+        "generated_at": "2026-12-30T02:23:52.399Z",
+        "colors_total": 609,
         "colors_note": "Colors are not listed without a filter. Pass material, finish or color_family to list them."
       }
     },

@@ -49,11 +49,11 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**109 instant-quote shops** (**76 with official MCP**, 72 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**110 instant-quote shops** (**77 with official MCP**, 73 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
-### Sheet Metal, Tube & Waterjet (8)
+### Sheet Metal, Tube & Waterjet (9)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -61,6 +61,7 @@ When invoked (`/fab`), your agent will:
 | [KERF](https://kerf.au) | `kerf-au` | `direct` | `cart-url` | `sheet-metal`, `waterjet` | `oauth` | AU / AU | AU | Online (auth) | `https://kerf.au/mcp` |
 | [MVG Frankfurt](https://mvg-frankfurt.de) | `mvg-frankfurt` | `direct` | `cart-url` | `sheet-metal`, `raw-stock` | `none` | DE / DE | DE | Online (27 tools) | `https://mvg-frankfurt.de/mcp` |
 | [OSH Cut](https://www.oshcut.com) | `oshcut` | `direct` | `cart-url` | `sheet-metal`, `tube-laser`, `tube-bending` | `none` | US / US | US, CA | Online (27 tools) | `https://app.oshcut.com/api/mcp` |
+| [PartFab](https://partfab.co.uk) | `partfab` | `broker` | `cart-url` | `sheet-metal` | `none` | GB / GB | GB | Online (15 tools) | `https://partfab.co.uk/mcp` |
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
 | [247TailorSteel](https://247tailorsteel.com) | `247tailorsteel` | `direct` | `web-quote` | `sheet-metal`, `tube-laser` | — | NL / BE, DE, NL | EU | Web quote | [Quote page](https://247tailorsteel.com/) |
 | [LaserBoost](https://www.laserboost.com) | `laserboost` | `direct` | `web-quote` | `sheet-metal` | — | ES / ES | EU, GB, CH, NO | Web quote | [Quote page](https://www.laserboost.com/) |

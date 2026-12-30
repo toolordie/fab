@@ -172,6 +172,36 @@ shops:
         notes: Over 1,000 cut-to-length semi-finished metal profiles and bars.
     notes: Frankfurt metal fabricator and stockist (est. 1876); instant workshop pricing, DFM checks, and guest checkout links.
 
+  - id: partfab
+    name: PartFab
+    website: https://partfab.co.uk
+    quote_url: https://partfab.co.uk/quote
+    docs_url: https://partfab.co.uk/developers
+    llms_txt: https://partfab.co.uk/llms.txt
+    official: true
+    type: broker
+    category: sheet-metal
+    incorporated_in: GB
+    manufactured_in:
+      sheet-metal: [GB]
+    ships_to: [GB]
+    mcp:
+      url: https://partfab.co.uk/mcp
+      transport: streamable-http
+      registry_id: uk.co.partfab/laser-cutting
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_materials, get_manufacturing_rules]
+    processes:
+      sheet-metal:
+        file_formats: [DXF, SVG, spec-only]
+        materials: [Mild Steel S275, Mild Steel S355, "304", Aluminum]
+        max_build_mm: [4000, 2000, 15]
+        max_thickness_mm: 15
+        max_file_mb: 45
+        notes: Flat laser cutting; also accepts DWG. Bent parts and STEP files require contacting PartFab.
+    notes: UK metal cutting for business customers only, with UK-only delivery; PartFab may use subcontractors and manually reviews each order.
+
   # ===========================================================================
   # CNC MACHINING
   # ===========================================================================

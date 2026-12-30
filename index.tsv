@@ -3,6 +3,7 @@ fabworks	Fabworks	sheet-metal	direct	sheet-metal,tube-laser	STEP,DXF,BOM	US,CA	m
 kerf-au	KERF	sheet-metal	direct	sheet-metal,waterjet	DXF,STEP	AU	mcp-http	oauth	active	https://kerf.au/mcp
 mvg-frankfurt	MVG Frankfurt	sheet-metal	direct	sheet-metal,raw-stock	DXF,STEP,spec-only	DE	mcp-http	none	active	https://mvg-frankfurt.de/mcp
 oshcut	OSH Cut	sheet-metal	direct	sheet-metal,tube-laser,tube-bending	STEP,IGES,DXF,SVG,AI,SLDPRT,spec-only	US,CA	mcp-http	none	active	https://app.oshcut.com/api/mcp
+partfab	PartFab	sheet-metal	broker	sheet-metal	DXF,SVG,spec-only	GB	mcp-http	none	active	https://partfab.co.uk/mcp
 rmfg	RMFG	sheet-metal	direct	sheet-metal,tube-laser	STEP	US	mcp-http	tiered	active	https://api.rmfg.com/mcp
 247tailorsteel	247TailorSteel	sheet-metal	direct	sheet-metal,tube-laser	STEP,DXF	EU	web-quote	-	active	https://247tailorsteel.com/
 laserboost	LaserBoost	sheet-metal	direct	sheet-metal	DXF,STEP	EU,GB,CH,NO	web-quote	-	active	https://www.laserboost.com/
