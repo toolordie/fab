@@ -988,6 +988,34 @@ shops:
         notes: In-house FDM printing; 13 standard parts can be configured without a CAD file. MCP file requests are limited to 4.5 MB.
     notes: San Jose, California shop printing functional prototypes and low-volume parts, shipping across the US. Minimum order is $50 of parts before shipping; an engineer reviews every job before printing.
 
+  - id: tavn-3d
+    name: Tavn 3D
+    website: https://tavn3d.com
+    quote_url: https://tavn3d.com/
+    llms_txt: https://tavn3d.com/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: US
+    manufactured_in:
+      fdm: [US]
+    locations: [US-CO]
+    ships_to: [US]
+    mcp:
+      url: https://tavn3d.com/mcp
+      transport: streamable-http
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_print_options]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF]
+        materials: [PLA, PETG, ASA, TPU]
+        max_build_mm: [256, 256, 256]
+        max_file_mb: 60
+        notes: Also accepts SolidCraft (.sc) and gzipped stl.gz via MCP; Bambu Studio / OrcaSlicer 3MF projects keep plate, color, and infill settings.
+    notes: Parker, CO print farm (HyperFocus LLC) shipping to US street addresses (1–1,000 copies). Keyless MCP uploads via presigned URL and returns Stripe checkout links; human review before card capture.
+
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
   # ===========================================================================

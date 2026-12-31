@@ -488,7 +488,7 @@
     },
     {
       "name": "list_catalog",
-      "description": "Ready-made parts customers can customize without a file: personalized name ornament, desk name plate, name keychain, place card holder, cable clips, headphone hooks, wall hook, shelf bracket, spacers, drawer bins, SD card and game card holders, phone and tablet stands, battery organizer, plant pot, key holder, D-shaft replacement knob, pegboard hooks. Each item lists its parameters (text, sizes in mm, choices) with defaults and ranges, the delivered price of the default and its page URL.",
+      "description": "Customizable parts customers can customize without a file: personalized name ornament, desk name plate, name keychain, place card holder, cable clips, headphone hooks, wall hook, shelf bracket, spacers, drawer bins, SD card and game card holders, phone and tablet stands, battery organizer, plant pot, key holder, D-shaft replacement knob, pegboard hooks. Each item lists its parameters (text, sizes in mm, choices) with defaults and ranges, the delivered price of the default and its page URL.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -578,7 +578,8 @@
       "structuredContent": {
         "name": "Mandarin 3D",
         "url": "https://mandarin3d.com",
-        "summary": "Mandarin 3D is an online, instant-quote custom 3D printing service that ships anywhere in the US. Upload an STL, 3MF, STEP or USDZ file, see your price in seconds without an account, pay online, and we print it in Jacksonville, Florida and ship it by USPS in 3-5 days. It also does print and graphic design: business cards, postcards, flyers, labels, boxes, banners and signs, printed in the US.",
+        "summary": "Mandarin 3D is an online print company for custom 3D printing and for print and design, shipping anywhere in the US. For 3D prints, upload an STL, 3MF, STEP or USDZ file for a price in seconds, no account needed. Parts are printed in Jacksonville, Florida and delivered by USPS in 3-5 days. For print and design, order business cards, postcards, flyers, labels, boxes, banners and signs with instant prices, printed in the US, or have us design your artwork.",
+        "print_and_design": "The details below are for 3D prints. Business cards, signs and other print have their own MCP server at https://print.mandarin3d.com/mcp.",
         "ships_to": "Anywhere in the US (all 50 states) by USPS Ground Advantage",
         "turnaround": "3-5 days",
         "material": "PLA (default; indoor parts, softens around 55 °C) or PETG (tougher, softens around 70 °C)",
@@ -748,7 +749,7 @@
           "for one model, give the customer its order_url; for several, use price_quote with items",
           "show the price and use create_checkout after the customer accepts the terms"
         ],
-        "no_file": "list_catalog and quote_catalog_item for ready-made parts (also at /catalog), or design_part / the AI designer at /design",
+        "no_file": "list_catalog and quote_catalog_item for customizable parts (also at /catalog), or design_part / the AI designer at /design",
         "contact": "orders@mandarin3d.com"
       },
       "isError": false

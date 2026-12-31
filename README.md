@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**112 instant-quote shops** (**79 with official MCP**, 75 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**113 instant-quote shops** (**80 with official MCP**, 76 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -119,7 +119,7 @@ When invoked (`/fab`), your agent will:
 | [Weerg](https://www.weerg.com) | `weerg` | `direct` | `web-quote` | `cnc`, `mjf`, `fdm`, `sla` | — | IT / IT | EU, GB, CH, US | Web quote | [Quote page](https://www.weerg.com/) |
 | [Xometry](https://www.xometry.com) | `xometry` | `broker` | `web-quote` | `cnc`, `sheet-metal`, `waterjet`, `injection-molding`, `urethane-casting`, `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | US / ? | GLOBAL | Web quote | [Quote page](https://get.xometry.com/quote) |
 
-### 3D Printing Farms, Bureaus & Brokers (36)
+### 3D Printing Farms, Bureaus & Brokers (37)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -150,6 +150,7 @@ When invoked (`/fab`), your agent will:
 | [Seabright Mechanical](https://seabrightmechanical.com) | `seabright-mechanical` | `direct` | `human-quote` | `fdm` | `none` | ? / US | US | Online (6 tools) | `https://seabrightmechanical.com/mcp` |
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
 | [St. Johns 3D Printing](https://stjohns3d.com) | `st-johns-3d-printing` | `direct` | `human-quote` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://stjohns3d.com/mcp` |
+| [Tavn 3D](https://tavn3d.com) | `tavn-3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (6 tools) | `https://tavn3d.com/mcp` |
 | [Teilwunsch](https://teilwunsch.de) | `teilwunsch` | `direct` | `cart-url` | `fdm` | `none` | DE / DE | DE | Online (9 tools) | `https://teilwunsch.de/mcp` |
 | [The Creative Parrot](https://www.thecreativeparrot.co.uk) | `creative-parrot` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Online (5 tools) | `https://www.thecreativeparrot.co.uk/mcp/` |
 | [X3D Studios](https://x3dstudios.com) | `x3d-studios` | `direct` | `direct-order` | `fdm`, `sla` | `tiered` | ? / US | GLOBAL | Online (46 tools) | `https://x3dstudios.com/api/mcp` |

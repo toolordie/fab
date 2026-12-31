@@ -1,0 +1,411 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "tavn-3d",
+  "url": "https://tavn3d.com/mcp",
+  "server_info": {
+    "name": "tavn-3d",
+    "title": "Tavn 3D quotes",
+    "version": "1.0.0"
+  },
+  "tool_summary": [
+    {
+      "name": "submit_feedback",
+      "required": [
+        "user_approved",
+        "tool",
+        "issue"
+      ],
+      "optional": [
+        "file_format"
+      ]
+    },
+    {
+      "name": "list_print_options"
+    },
+    {
+      "name": "create_upload",
+      "required": [
+        "format",
+        "bytes"
+      ]
+    },
+    {
+      "name": "finish_upload",
+      "required": [
+        "upload_id"
+      ]
+    },
+    {
+      "name": "get_quote",
+      "required": [
+        "part"
+      ],
+      "optional": [
+        "material",
+        "infill",
+        "quantity",
+        "color",
+        "swap"
+      ]
+    },
+    {
+      "name": "compare_quotes",
+      "required": [
+        "part"
+      ],
+      "optional": [
+        "materials",
+        "infills",
+        "quantities"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "submit_feedback",
+      "description": "Send one structured report after the user approves it. Never send private data or retry automatically. For details or a reply, use /support.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "user_approved": {
+            "type": "boolean",
+            "const": true,
+            "description": "Ask the user before submitting."
+          },
+          "tool": {
+            "type": "string",
+            "enum": [
+              "list_print_options",
+              "create_upload",
+              "finish_upload",
+              "get_quote",
+              "compare_quotes",
+              "quote_link",
+              "documentation"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "error",
+              "timeout",
+              "wrong_dimensions",
+              "wrong_price",
+              "wrong_material",
+              "missing_option",
+              "broken_link",
+              "unclear_instructions",
+              "feature_request",
+              "helpful"
+            ]
+          },
+          "file_format": {
+            "type": "string",
+            "enum": [
+              "stl",
+              "stl.gz",
+              "3mf",
+              "sc"
+            ]
+          }
+        },
+        "required": [
+          "user_approved",
+          "tool",
+          "issue"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_print_options",
+      "description": "Materials with prices and stocked colors, infill choices, fees, size and file limits. Call it when the user asks what is available or which material to use.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_upload",
+      "description": "Get a one-time URL to upload a model file. PUT the file there within 10 minutes, then call finish_upload. Anyone with the resulting quote link can download the model, so ask before uploading a private design.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "stl",
+              "stl.gz",
+              "3mf",
+              "sc"
+            ],
+            "description": "The file's format. Use stl.gz for a gzipped STL, which helps when the STL is over the size limit. sc is a SolidCraft file."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 62914560,
+            "description": "The exact size of the file you will send, in bytes. The upload fails if it differs."
+          }
+        },
+        "required": [
+          "format",
+          "bytes"
+        ]
+      }
+    },
+    {
+      "name": "finish_upload",
+      "description": "Check a file you uploaded and get its part_id, size in millimeters and any problems. Works once per upload_id. Keep the part_id: it can be quoted again without uploading.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The upload_id from create_upload."
+          }
+        },
+        "required": [
+          "upload_id"
+        ]
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Price a part before shipping and tax, with a link the user can open to review and order it. A 3MF slicer project uses its own material and infill, and can return status slicing: call again with the same arguments to get the price.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The part_id from finish_upload, or a Tavn 3D quote link."
+          },
+          "material": {
+            "default": "pla",
+            "description": "For STL, SolidCraft and geometry-only 3MF files.",
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "asa",
+              "tpu"
+            ]
+          },
+          "infill": {
+            "default": 15,
+            "description": "How much of the inside to fill, in percent.",
+            "type": "number",
+            "enum": [
+              15,
+              30,
+              60,
+              100
+            ]
+          },
+          "quantity": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "color": {
+            "description": "Stocked colors differ by material. See list_print_options.",
+            "type": "string",
+            "enum": [
+              "black",
+              "white",
+              "gray",
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "orange"
+            ]
+          },
+          "swap": {
+            "description": "Only for a 3MF project with filament we don't stock: the material to print it in instead.",
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "asa",
+              "tpu"
+            ]
+          }
+        },
+        "required": [
+          "part"
+        ]
+      }
+    },
+    {
+      "name": "compare_quotes",
+      "description": "Price one STL, SolidCraft or geometry-only 3MF part in several materials, infills and quantities at once, up to 60 combinations. Results are sorted by total.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The part_id from finish_upload, or a Tavn 3D quote link."
+          },
+          "materials": {
+            "default": [
+              "pla",
+              "petg",
+              "asa",
+              "tpu"
+            ],
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pla",
+                "petg",
+                "asa",
+                "tpu"
+              ]
+            }
+          },
+          "infills": {
+            "default": [
+              15
+            ],
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "enum": [
+                15,
+                30,
+                60,
+                100
+              ]
+            }
+          },
+          "quantities": {
+            "default": [
+              1
+            ],
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          }
+        },
+        "required": [
+          "part"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "list_print_options": {
+      "structuredContent": {
+        "materials": [
+          {
+            "id": "pla",
+            "name": "PLA",
+            "good_for": "Rigid. For flex, pick PETG or TPU",
+            "usd_per_gram": 0.03,
+            "colors": [
+              "black",
+              "white",
+              "gray",
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "orange"
+            ]
+          },
+          {
+            "id": "petg",
+            "name": "PETG",
+            "good_for": "Tough, slightly flexible",
+            "usd_per_gram": 0.03,
+            "colors": [
+              "black",
+              "white",
+              "gray",
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "orange"
+            ]
+          },
+          {
+            "id": "asa",
+            "name": "ASA",
+            "good_for": "UV-stable, outdoor use",
+            "usd_per_gram": 0.048,
+            "colors": [
+              "black",
+              "white"
+            ]
+          },
+          {
+            "id": "tpu",
+            "name": "TPU",
+            "good_for": "Rubbery, impact absorbing",
+            "usd_per_gram": 0.049,
+            "colors": [
+              "black",
+              "white"
+            ]
+          }
+        ],
+        "infill_percent": [
+          15,
+          30,
+          60,
+          100
+        ],
+        "quantity": {
+          "min": 1,
+          "max": 1000
+        },
+        "fees_usd": {
+          "order_once": 3.8,
+          "setup_once": 1.1,
+          "each_color_once": 0.7,
+          "clearing_per_physical_bed": 2,
+          "machine_per_print_hour": 0.2
+        },
+        "fee_basis": "Setup, colors and the order fee are charged once per order. Clearing applies per physical bed, and machine time covers the print hours of every bed. Use get_quote for totals.",
+        "max_size_mm": {
+          "x": 256,
+          "y": 256,
+          "z": 256
+        },
+        "files": {
+          "formats": [
+            "stl",
+            "3mf",
+            "sc"
+          ],
+          "max_upload_bytes": 62914560,
+          "units": "millimeters"
+        },
+        "ships_to": "United States street addresses",
+        "site": "https://tavn3d.com"
+      }
+    }
+  }
+}

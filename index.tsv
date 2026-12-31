@@ -57,6 +57,7 @@ printlooper	Printlooper	3d-printing	broker	fdm,sla	STL,3MF	US	mcp-http	tiered	ac
 seabright-mechanical	Seabright Mechanical	3d-printing	direct	fdm	STEP,STL,OBJ,3MF,spec-only	US	mcp-http	none	active	https://seabrightmechanical.com/mcp
 slant3d	Slant 3D	3d-printing	direct	fdm	STL	US	mcp-http	none	active	https://www.slant3d.com/mcp
 st-johns-3d-printing	St. Johns 3D Printing	3d-printing	direct	fdm	3MF,STL,STEP	US	mcp-http	none	active	https://stjohns3d.com/mcp
+tavn-3d	Tavn 3D	3d-printing	direct	fdm	STL,3MF	US	mcp-http	none	active	https://tavn3d.com/mcp
 teilwunsch	Teilwunsch	3d-printing	direct	fdm	STL,3MF,STEP	DE	mcp-http	none	active	https://teilwunsch.de/mcp
 creative-parrot	The Creative Parrot	3d-printing	direct	fdm	STL,STEP,3MF	GB	mcp-http	none	active	https://www.thecreativeparrot.co.uk/mcp/
 x3d-studios	X3D Studios	3d-printing	direct	fdm,sla	STL,3MF,GLB	GLOBAL	mcp-http	tiered	active	https://x3dstudios.com/api/mcp
