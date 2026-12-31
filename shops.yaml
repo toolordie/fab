@@ -960,6 +960,34 @@ shops:
         notes: Multicolor PLA printing with up to 4 colors; 3MF/STL get instant automated pricing while STEP files are priced manually.
     notes: St. Augustine / St. Johns County, FL 3D printing shop; pickup, local delivery, and US shipping. $20 minimum; shop confirms each order by text/email before charging.
 
+  - id: seabright-mechanical
+    name: Seabright Mechanical
+    website: https://seabrightmechanical.com
+    quote_url: https://seabrightmechanical.com/quote
+    docs_url: https://seabrightmechanical.com/api#mcp
+    llms_txt: https://seabrightmechanical.com/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    manufactured_in:
+      fdm: [US]
+    locations: [US-CA]
+    ships_to: [US]
+    mcp:
+      url: https://seabrightmechanical.com/mcp
+      transport: streamable-http
+      registry_id: com.seabrightmechanical/parts
+      auth: none
+      checkout: human-quote
+      poll_capability_tools: [list_standard_parts]
+    processes:
+      fdm:
+        file_formats: [STEP, STL, OBJ, 3MF, spec-only]
+        materials: [PETG, PETG ESD, PETG CF, PLA, ABS, Nylon (PA), Nylon CF (PA-CF), PPA-CF, PPS-CF, PC, ASA, TPU]
+        max_build_mm: [350, 320, 320]
+        notes: In-house FDM printing; 13 standard parts can be configured without a CAD file. MCP file requests are limited to 4.5 MB.
+    notes: San Jose, California shop printing functional prototypes and low-volume parts, shipping across the US. Minimum order is $50 of parts before shipping; an engineer reviews every job before printing.
+
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
   # ===========================================================================
