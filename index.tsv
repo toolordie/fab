@@ -5,6 +5,7 @@ mvg-frankfurt	MVG Frankfurt	sheet-metal	direct	sheet-metal,raw-stock	DXF,STEP,sp
 oshcut	OSH Cut	sheet-metal	direct	sheet-metal,tube-laser,tube-bending	STEP,IGES,DXF,SVG,AI,SLDPRT,spec-only	US,CA	mcp-http	none	active	https://app.oshcut.com/api/mcp
 partfab	PartFab	sheet-metal	broker	sheet-metal	DXF,SVG,spec-only	GB	mcp-http	none	active	https://partfab.co.uk/mcp
 rmfg	RMFG	sheet-metal	direct	sheet-metal,tube-laser	STEP	US	mcp-http	tiered	active	https://api.rmfg.com/mcp
+steady-steel	Steady Steel	sheet-metal	direct	sheet-metal	DXF,spec-only	CA-ON	mcp-http	none	active	https://www.steadysteel.org/mcp
 247tailorsteel	247TailorSteel	sheet-metal	direct	sheet-metal,tube-laser	STEP,DXF	EU	web-quote	-	active	https://247tailorsteel.com/
 laserboost	LaserBoost	sheet-metal	direct	sheet-metal	DXF,STEP	EU,GB,CH,NO	web-quote	-	active	https://www.laserboost.com/
 sendcutsend	SendCutSend	sheet-metal	direct	sheet-metal,waterjet,cnc-routing	DXF,STEP,AI,EPS	US,CA	web-quote	-	active	https://app.sendcutsend.com/
@@ -55,6 +56,7 @@ plapang	PLAPANG	3d-printing	direct	fdm	STL,OBJ,3MF,STEP,OpenSCAD,GLB	KR	mcp-http
 pluribus-mfg	Pluribus Manufacturing	3d-printing	direct	fdm	STL,3MF,OBJ,STEP	US	mcp-http	none	active	https://pluribusmfg.com/api/mcp
 ply	ply 3D Printing	3d-printing	direct	fdm,sla	STL,STEP,OBJ,3MF,spec-only	US	mcp-http	none	active	https://www.plyparts.com/mcp
 printlooper	Printlooper	3d-printing	broker	fdm,sla	STL,3MF	US	mcp-http	tiered	active	https://api.printlooper.com/mcp
+prototipo-ch	prototipo.ch	3d-printing	direct	fdm	STL,3MF,STEP,OBJ,PLY	CH	mcp-http	none	active	https://prototipo.ch/mcp
 seabright-mechanical	Seabright Mechanical	3d-printing	direct	fdm	STEP,STL,OBJ,3MF,spec-only	US	mcp-http	none	active	https://seabrightmechanical.com/mcp
 slant3d	Slant 3D	3d-printing	direct	fdm	STL	US	mcp-http	none	active	https://www.slant3d.com/mcp
 st-johns-3d-printing	St. Johns 3D Printing	3d-printing	direct	fdm	3MF,STL,STEP	US	mcp-http	none	active	https://stjohns3d.com/mcp
@@ -75,6 +77,8 @@ circuitninja	CircuitNinja	pcb-electronics	direct	pcb	Gerber,ZIP	EU	mcp-http	oaut
 cu-circuits	Cu Circuits	pcb-electronics	direct	pcb,3d-printing	Gerber,ZIP,STL,3MF,STEP	?	mcp-http	tiered	active	https://cucircuits.com/mcp
 leiton	Leiton GmbH	pcb-electronics	direct	pcb,stencil	Gerber,spec-only	EU	mcp-http	none	active	https://mcp.leiton.de/mcp
 pcb-dog	pcb.dog	pcb-electronics	broker	pcb	Gerber,ZIP	US,EU	mcp-http	none	active	https://pcb.dog/mcp
+shinepcb	ShinePCB	pcb-electronics	direct	pcb	spec-only,Gerber,ODB++	GLOBAL	mcp-http	none	quote-only	https://shinepcba.com/api/quote/mcp/
+tenet-industries	Tenet Industries	pcb-electronics	direct	pcba	Gerber,BOM	?	mcp-http	oauth	active	https://tenetindustries.com/mcp
 ulike-technology	Ulike Technology	pcb-electronics	direct	pcb,pcba	Gerber,KiCad,ZIP,BOM,CSV	GLOBAL	mcp-http	tiered	active	https://uliketechnology.com/api/mcp
 pcb-pool	Beta LAYOUT (PCB-POOL)	pcb-electronics	direct	pcb,pcba,stencil	Gerber,KiCad,ZIP,BOM,CSV	EU,GB,CH,NO	web-quote	-	active	https://eu.beta-layout.com/
 eurocircuits	Eurocircuits	pcb-electronics	direct	pcb,pcba	Gerber,ODB++,KiCad,ZIP,BOM,CSV	EU,GB,CH,NO	web-quote	-	active	https://www.eurocircuits.com/
@@ -101,6 +105,8 @@ next-everything	Next Everything	cots-components	broker	electronic-components	KiC
 source-parts	Source Parts	cots-components	broker	electronic-components	KiCad,BOM,CSV,spec-only	GLOBAL	mcp-http	oauth	active	https://mcp.source.parts/
 mcmaster-carr	McMaster-Carr	cots-components	distributor	mechanical-hardware	spec-only	US	web-quote	-	active	https://www.mcmaster.com/
 inkable-label	Inkable Label Co.	packaging	direct	labels-packaging	AI,EPS,PSD,PDF	GLOBAL	mcp-http	none	active	https://agents.inkablelabel.com/mcp
+jnbox	jnbox (전남포장)	packaging	direct	stock-packaging	spec-only	KR	mcp-http	none	active	https://jnbox.co.kr/api/mcp
+kartoniki-pl	Kartoniki.pl	packaging	direct	custom-packaging	spec-only	EU	mcp-http	none	active	https://kartoniki.pl/mcp
 packpat	Packpat	packaging	broker	custom-packaging	PDF,AI,PNG,JPG	US,CA,GB,EU,CH,NO,AU,NZ,JP,KR,SG,IL	mcp-http	oauth	active	https://packpat.com/mcp
 packrift	Packrift	packaging	distributor	stock-packaging	spec-only	US	mcp-http	none	active	https://mcp.packrift.com/mcp
 teal-packaging	Teal Packaging	packaging	direct	custom-packaging	PDF,AI,EPS,PSD,PNG,JPG,spec-only	US,CA,GB,AU,EU	mcp-http	none	quote-only	https://tealpackaging.com/mcp

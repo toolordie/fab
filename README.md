@@ -49,11 +49,11 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**114 instant-quote shops** (**81 with official MCP**, 77 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**120 instant-quote shops** (**87 with official MCP**, 83 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
-### Sheet Metal, Tube & Waterjet (9)
+### Sheet Metal, Tube & Waterjet (10)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -63,6 +63,7 @@ When invoked (`/fab`), your agent will:
 | [OSH Cut](https://www.oshcut.com) | `oshcut` | `direct` | `cart-url` | `sheet-metal`, `tube-laser`, `tube-bending` | `none` | US / US | US, CA | Online (28 tools) | `https://app.oshcut.com/api/mcp` |
 | [PartFab](https://partfab.co.uk) | `partfab` | `broker` | `cart-url` | `sheet-metal` | `none` | GB / GB | GB | Online (15 tools) | `https://partfab.co.uk/mcp` |
 | [RMFG](https://www.rmfg.com) | `rmfg` | `direct` | `cart-url` | `sheet-metal`, `tube-laser` | `tiered` | US / US | US | Online (21 tools) | `https://api.rmfg.com/mcp` |
+| [Steady Steel](https://www.steadysteel.org) | `steady-steel` | `direct` | `cart-url` | `sheet-metal` | `none` | CA / CA | CA-ON | Online (7 tools) | `https://www.steadysteel.org/mcp` |
 | [247TailorSteel](https://247tailorsteel.com) | `247tailorsteel` | `direct` | `web-quote` | `sheet-metal`, `tube-laser` | — | NL / BE, DE, NL | EU | Web quote | [Quote page](https://247tailorsteel.com/) |
 | [LaserBoost](https://www.laserboost.com) | `laserboost` | `direct` | `web-quote` | `sheet-metal` | — | ES / ES | EU, GB, CH, NO | Web quote | [Quote page](https://www.laserboost.com/) |
 | [SendCutSend](https://sendcutsend.com) | `sendcutsend` | `direct` | `web-quote` | `sheet-metal`, `waterjet`, `cnc-routing` | — | US / US | US, CA | Web quote ([`llms.txt`](https://sendcutsend.com/llm-search-specs/)) | [Quote page](https://app.sendcutsend.com/) |
@@ -119,7 +120,7 @@ When invoked (`/fab`), your agent will:
 | [Weerg](https://www.weerg.com) | `weerg` | `direct` | `web-quote` | `cnc`, `mjf`, `fdm`, `sla` | — | IT / IT | EU, GB, CH, US | Web quote | [Quote page](https://www.weerg.com/) |
 | [Xometry](https://www.xometry.com) | `xometry` | `broker` | `web-quote` | `cnc`, `sheet-metal`, `waterjet`, `injection-molding`, `urethane-casting`, `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | US / ? | GLOBAL | Web quote | [Quote page](https://get.xometry.com/quote) |
 
-### 3D Printing Farms, Bureaus & Brokers (38)
+### 3D Printing Farms, Bureaus & Brokers (39)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -148,6 +149,7 @@ When invoked (`/fab`), your agent will:
 | [Pluribus Manufacturing](https://pluribusmfg.com) | `pluribus-mfg` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (9 tools) | `https://pluribusmfg.com/api/mcp` |
 | [ply 3D Printing](https://www.plyparts.com) | `ply` | `direct` | `cart-url` | `fdm`, `sla` | `none` | US / US | US | Online (9 tools) | `https://www.plyparts.com/mcp` |
 | [Printlooper](https://printlooper.com) | `printlooper` | `broker` | `cart-url` | `fdm`, `sla` | `tiered` | US / US | US | Online (45 tools) | `https://api.printlooper.com/mcp` |
+| [prototipo.ch](https://prototipo.ch) | `prototipo-ch` | `direct` | `cart-url` | `fdm` | `none` | ? / CH | CH | Online (5 tools) | `https://prototipo.ch/mcp` |
 | [Seabright Mechanical](https://seabrightmechanical.com) | `seabright-mechanical` | `direct` | `human-quote` | `fdm` | `none` | ? / US | US | Online (6 tools) | `https://seabrightmechanical.com/mcp` |
 | [Slant 3D](https://www.slant3d.com) | `slant3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://www.slant3d.com/mcp` |
 | [St. Johns 3D Printing](https://stjohns3d.com) | `st-johns-3d-printing` | `direct` | `human-quote` | `fdm` | `none` | US / US | US | Online (10 tools) | `https://stjohns3d.com/mcp` |
@@ -162,7 +164,7 @@ When invoked (`/fab`), your agent will:
 | [Materialise OnSite](https://www.materialise.com/en/industrial/3d-printing-services/online-3d-printing) | `materialise-onsite` | `direct` | `web-quote` | `sls`, `mjf`, `sla`, `dmls` | — | BE / BE | EU, GB, CH, US | Web quote | [Quote page](https://onsite.materialise.com/) |
 | [Sculpteo](https://www.sculpteo.com/en/) | `sculpteo` | `direct` | `web-quote` | `sls`, `mjf`, `sla`, `dmls`, `laser-cutting` | — | FR / FR | GLOBAL | Web quote | [Quote page](https://www.sculpteo.com/en/) |
 
-### PCB Fabrication & PCBA (16)
+### PCB Fabrication & PCBA (18)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -173,6 +175,8 @@ When invoked (`/fab`), your agent will:
 | [Cu Circuits](https://cucircuits.com) | `cu-circuits` | `direct` | `cart-url` | `pcb`, `3d-printing` | `tiered` | IN / IN | ? | Online (23 tools) | `https://cucircuits.com/mcp` |
 | [Leiton GmbH](https://www.leiton.de) | `leiton` | `direct` | `cart-url` | `pcb`, `stencil` | `none` | DE / DE | EU | Online (3 tools) | `https://mcp.leiton.de/mcp` |
 | [pcb.dog](https://pcb.dog) | `pcb-dog` | `broker` | `cart-url` | `pcb` | `none` | ? / ? | US, EU | Online (7 tools) | `https://pcb.dog/mcp` |
+| [ShinePCB](https://shinepcba.com/en/) | `shinepcb` | `direct` | `human-quote` | `pcb` | `none` | ? / ? | GLOBAL | Online (7 tools) (quote-only) | `https://shinepcba.com/api/quote/mcp/` |
+| [Tenet Industries](https://tenetindustries.com) | `tenet-industries` | `direct` | `cart-url` | `pcba` | `oauth` | SE / DE | ? | Online (auth) | `https://tenetindustries.com/mcp` |
 | [Ulike Technology](https://uliketechnology.com) | `ulike-technology` | `direct` | `cart-url` | `pcb`, `pcba` | `tiered` | HK / CN | GLOBAL | Online (21 tools) | `https://uliketechnology.com/api/mcp` |
 | [Beta LAYOUT (PCB-POOL)](https://eu.beta-layout.com/) | `pcb-pool` | `direct` | `web-quote` | `pcb`, `pcba`, `stencil` | — | DE / DE, IE | EU, GB, CH, NO | Web quote | [Quote page](https://eu.beta-layout.com/) |
 | [Eurocircuits](https://www.eurocircuits.com) | `eurocircuits` | `direct` | `web-quote` | `pcb`, `pcba` | — | BE / DE, HU | EU, GB, CH, NO | Web quote | [Quote page](https://www.eurocircuits.com/) |
@@ -224,11 +228,13 @@ When invoked (`/fab`), your agent will:
 | [Source Parts](https://source.parts) | `source-parts` | `broker` | `rfq` | `electronic-components` | `oauth` | NL / ? | GLOBAL | Online (auth) | `https://mcp.source.parts/` |
 | [McMaster-Carr](https://www.mcmaster.com) | `mcmaster-carr` | `distributor` | `web-quote` | `mechanical-hardware` | — | US / ? | US | Web quote | [Quote page](https://www.mcmaster.com/) |
 
-### Custom Packaging & Stock Boxes (5)
+### Custom Packaging & Stock Boxes (7)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
 | [Inkable Label Co.](https://inkablelabel.com) | `inkable-label` | `direct` | `cart-url` | `labels-packaging` | `none` | TW / TW | GLOBAL | Online (4 tools) | `https://agents.inkablelabel.com/mcp` |
+| [jnbox (전남포장)](https://www.jnbox.co.kr) | `jnbox` | `direct` | `cart-url` | `stock-packaging` | `none` | KR / KR | KR | Online (2 tools) | `https://jnbox.co.kr/api/mcp` |
+| [Kartoniki.pl](https://kartoniki.pl) | `kartoniki-pl` | `direct` | `cart-url` | `custom-packaging` | `none` | PL / PL | EU | Online (1 tool) | `https://kartoniki.pl/mcp` |
 | [Packpat](https://packpat.com) | `packpat` | `broker` | `cart-url` | `custom-packaging` | `oauth` | JP / ? | US, CA, GB, EU, CH, NO, AU, NZ, JP, KR, SG, IL | Online (auth) | `https://packpat.com/mcp` |
 | [Packrift](https://packrift.com) | `packrift` | `distributor` | `cart-url` | `stock-packaging` | `none` | US / ? | US | Online (13 tools) | `https://mcp.packrift.com/mcp` |
 | [Teal Packaging](https://tealpackaging.com) | `teal-packaging` | `direct` | `human-quote` | `custom-packaging` | `none` | US / AE, CN, PK, US | US, CA, GB, AU, EU | Online (8 tools) (quote-only) | `https://tealpackaging.com/mcp` |

@@ -1,0 +1,252 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "shinepcb",
+  "url": "https://shinepcba.com/api/quote/mcp/",
+  "server_info": {
+    "name": "shinepcb-quote",
+    "version": "1.1.0"
+  },
+  "tool_summary": [
+    {
+      "name": "pcb_options"
+    },
+    {
+      "name": "pcb_quote",
+      "required": [
+        "spec"
+      ]
+    },
+    {
+      "name": "pcb_shipping",
+      "required": [
+        "country",
+        "weight"
+      ]
+    },
+    {
+      "name": "pcb_knowledge_search",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "lang",
+        "limit"
+      ]
+    },
+    {
+      "name": "pcb_knowledge_read",
+      "required": [
+        "slug"
+      ],
+      "optional": [
+        "lang"
+      ]
+    },
+    {
+      "name": "pcb_strategy_search",
+      "required": [
+        "query"
+      ],
+      "optional": [
+        "lang",
+        "limit"
+      ]
+    },
+    {
+      "name": "pcb_capabilities"
+    }
+  ],
+  "tools": [
+    {
+      "name": "pcb_options",
+      "description": "Public PCB form codes and example. Confirm requirements before quoting.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "pcb_quote",
+      "description": "Estimate a complete bare PCB spec in USD excluding freight.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "spec": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "spec"
+        ]
+      }
+    },
+    {
+      "name": "pcb_shipping",
+      "description": "Estimate international freight separately, using quote weight in kg.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}(-T)?$"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "country",
+          "weight"
+        ]
+      }
+    },
+    {
+      "name": "pcb_knowledge_search",
+      "description": "Find public PCB quoting, design and delivery documentation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es",
+              "fr",
+              "sv",
+              "th",
+              "ja",
+              "uk",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pcb_knowledge_read",
+      "description": "Read a public guide using the exact slug from search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es",
+              "fr",
+              "sv",
+              "th",
+              "ja",
+              "uk",
+              "zh"
+            ],
+            "default": "en"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pcb_strategy_search",
+      "description": "Search unrestricted production examples by application, material or process.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es",
+              "fr",
+              "sv",
+              "th",
+              "ja",
+              "uk",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pcb_capabilities",
+      "description": "List available calculator materials, finishes and tests. Subject to engineering confirmation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "capabilities": {
+    "pcb_options": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"countries\":[\"AD\",\"AE\",\"AG\",\"AI\",\"AL\",\"AO\",\"AR\",\"AS\",\"AT\",\"AU\",\"AW\",\"AZ\",\"BA\",\"BB\",\"BD\",\"BE\",\"BF\",\"BG\",\"BH\",\"BJ\",\"BL\",\"BM\",\"BN\",\"BO\",\"BQ\",\"BR\",\"BS\",\"BT\",\"BW\",\"BZ\",\"CA\",\"CH\",\"CI\",\"CK\",\"CL\",\"CM\",\"CO\",\"CR\",\"CV\",\"CW\",\"CY\",\"CZ\",\"DE\",\"DJ\",\"DK\",\"DM\",\"DO\",\"DZ\",\"EC\",\"EE\",\"EG\",\"ER\",\"ES\",\"ET\",\"FI\",\"FJ\",\"FK\",\"FM\",\"FO\",\"FR\",\"GA\",\"GB\",\"GD\",\"GE\",\"GF\",\"GG\",\"GH\",\"GI\",\"GL\",\"GM\",\"GN\",\"GP\",\"GQ\",\"GR\",\"GT\",\"GU\",\"GW\",\"GY\",\"HK\",\"HN\",\"HR\",\"HT\",\"HU\",\"IC\",\"ID\",\"IE\",\"IL\",\"IN\",\"IS\",\"IT\",\"JE\",\"JM\",\"JO\",\"JP\",\"KE\",\"KH\",\"KI\",\"KM\",\"KN\",\"KR\",\"KW\",\"KY\",\"LA\",\"LB\",\"LC\",\"LI\",\"LK\",\"LR\",\"LS\",\"LT\",\"LU\",\"LV\",\"MA\",\"MC\",\"MD\",\"ME\",\"MG\",\"MH\",\"MK\",\"ML\",\"MN\",\"MO\",\"MP\",\"MQ\",\"MR\",\"MS\",\"MT\",\"MU\",\"MV\",\"MW\",\"MX\",\"MY\",\"MZ\",\"NA\",\"NC\",\"NE\",\"NG\",\"NL\",\"NO\",\"NP\",\"NR\",\"NU\",\"NZ\",\"OM\",\"PA\",\"PE\",\"PF\",\"PF-T\",\"PG\",\"PH\",\"PK\",\"PL\",\"PR\",\"PS\",\"PT\",\"PW\",\"PY\",\"QA\",\"RE\",\"RO\",\"RS\",\"RW\",\"SA\",\"SB\",\"SC\",\"SE\",\"SG\",\"SH\",\"SI\",\"SK\",\"SL\",\"SM\",\"SN\",\"SR\",\"ST\",\"SV\",\"SX\",\"SZ\",\"TC\",\"TD\",\"TG\",\"TH\",\"TJ\",\"TL\",\"TN\",\"TO\",\"TR\",\"TT\",\"TV\",\"TW\",\"TZ\",\"UA\",\"UG\",\"US\",\"UY\",\"UZ\",\"VA\",\"VC\",\"VG\",\"VI\",\"VN\",\"VU\",\"WF\",\"WS\",\"XE\",\"XK\",\"XN\",\"YT\",\"ZA\",\"ZM\"],\"enums\":{\"SolderColor\":[[\"10\",\"绿色\"],[\"30\",\"白色\"],[\"20\",\"黑色\"],[\"60\",\"蓝色\"],[\"40\",\"黄色\"],[\"50\",\"红色\"],[\"70\",\"哑黑\"],[\"80\",\"哑绿\"],[\"90\",\"紫色\"],[\"100\",\"樱花粉\"],[\"110\",\"透明\"],[\"120\",\"工业灰\"],[\"1\",\"无\"]],\"FontColor\":[[\"30\",\"白色\"],[\"20\",\"黑色\"],[\"1\",\"无\"],[\"99\",\"单面字符（颜色待定）\"]],\"SolderCover\":[[\"10\",\"过孔盖油\"],[\"20\",\"过孔开窗\"],[\"30\",\"过孔塞油\"],[\"80\",\"铝片塞孔\"],[\"40\",\"树脂塞孔\"],[\"50\",\"树脂塞孔+孔口铺铜\"],[\"60\",\"铜浆塞孔\"],[\"70\",\"铜浆塞孔+孔口铺铜\"]],\"SurfaceFinish\":[[\"10\",\"无铅喷锡\"],[\"20\",\"有铅喷锡\"],[\"30\",\"沉金\"],[\"60\",\"沉锡\"],[\"40\",\"OSP\"],[\"50\",\"裸铜\"],[\"70\",\"镍钯金\"],[\"80\",\"无铅喷锡+选择性电金\"],[\"90\",\"沉金+选择性电金\"]],\"TestType\":[[\"10\",\"AOI+飞针全测\"],[\"20\",\"AOI+测试架\"],[\"31\",\"目测\"],[\"32\",\"AOI\"],[\"33\",\"AOI+目视\"]],\"VCut\":[[\"10\",\"无\"],[\"20\",\"V割\"],[\"30\",\"锣槽\"],[\"40\",\"V割+锣槽\"]],\"EdgeRail\":[[\"10\",\"无\"],[\"20\",\"上下\"],[\"30\",\"左右\"],[\"40\",\"四边\"]],\"BoardBrand\":[[\"10\",\"建滔A级\"],[\"20\",\"国纪\"],[\"30\",\"生益\"],[\"100\",\"不指定品牌\"]]},\"policy\":{\"customerOnly\":false,\"extendedTesting\":true},\"example\":{\"product\":\"常规多层板\",\"material\":\"FR-4\",\"supply\":\"我司供料\",\"stack\":\"常规\",\"layers\":\"2\",\"hole\":\"通孔\",\"width\":\"100\",\"length\":\"100\",\"qty\":\"10\",\"unit\":\"10\",\"kinds\":\"1\",\"brand\":\"100\",\"tg\":\"TG135\",\"thick\":\"1.6\",\"outer\":\"1\",\"line\":\"8\",\"drill\":\"0.3\",\"mask\":\"10\",\"silk\":\"30\",\"finish\":\"10\",\"cover\":\"10\",\"testType\":\"10\",\"order\":\"new\",\"rush\":\"\",\"process\":[],\"reports\":[],\"impedance\":[],\"workshop\":{\"channel\":\"auto\"}},\"materials\":{\"常规多层板\":[\"FR-4\",\"FR-4(无卤素)\",\"生益 S1000H\",\"生益 S1000-2M\",\"NP-175F\",\"南亚 NP40\",\"电路基片\",\"其他\"],\"高频射频板\":[\"RO4350B\",\"4350B\",\"ZYC8350P\",\"ZYC8350\",\"RO4003\",\"RT/duroid 5880\",\"F4BM(E)-220\",\"AeroWave360\",\"4350\",\"RO4450B\",\"其他\"],\"高速数字板\":[\"ISOLA/FR4\",\"I-Tera MT40\",\"TU-933\",\"EM-89K\",\"EM-890K\",\"Synamic-8GN\",\"其他\"],\"高温板\":[\"TG250\",\"TG200\",\"WL-CT350\"],\"HDI板\":[\"FR-4\",\"TU-933\",\"I-Tera MT40\",\"RO4350B\"],\"厚铜板\":[\"FR-4\"],\"金属基板\":[\"铝基板\"],\"软硬结合板\":[\"软硬结合板\"]},\"channels\":[[\"auto\",\"自动\"],[\"sample\",\"样板\"],[\"volume\",\"批量\"],[\"area\",\"按面积\"],[\"bundle\",\"整包\"]],\"scopes\":[[\"all\",\"全部材料\"],[\"cores\",\"全部芯板\"],[\"first\",\"第一芯板\"],[\"second\",\"第二芯板\"],[\"pp\",\"仅 PP\"]],\"finishes\":[[\"10\",\"无铅喷锡\"],[\"30\",\"沉金\"],[\"40\",\"OSP\"],[\"20\",\"有铅喷锡\"],[\"60\",\"沉锡\"],[\"50\",\"裸铜\"],[\"95\",\"电软金\"],[\"70\",\"镍钯金\"],[\"80\",\"无铅喷锡＋选择性电金\"],[\"90\",\"沉金＋选择性电金\"]],\"productionTests\":[[\"10\",\"飞针全测\"],[\"11\",\"飞针抽测\"],[\"12\",\"不测试\"],[\"20\",\"测试架\"],[\"32\",\"AOI\"],[\"33\",\"AOI + 目视\"],[\"31\",\"目视\"]],\"shipments\":[[\"10\",\"单片出货\"],[\"20\",\"整拼出货\"],[\"30\",\"我司代拼\"]],\"orders\":[[\"new\",\"新单\"],[\"repeat\",\"返单\"],[\"modified\",\"返单有修改\"]],\"covers\":[[\"30\",\"塞油\"],[\"20\",\"开窗\"],[\"10\",\"盖油\"],[\"40\",\"树脂塞孔\"],[\"50\",\"树脂塞孔 + 铺铜\"],[\"file\",\"按文件\"],[\"both\",\"开窗 + 塞油\"]],\"processes\":[[\"back\",\"背钻\"],[\"counter\",\"沉头孔\"],[\"stephole\",\"阶梯孔\"],[\"dense\",\"超孔\"],[\"step\",\"阶梯槽\"],[\"slots\",\"激光盲槽\"],[\"edge\",\"板边包铜\"],[\"half\",\"有铜半孔\"],[\"laser\",\"激光切割\"],[\"serial\",\"序列号\"],[\"pp\",\"指定 PP 张数\"],[\"cnc\",\"CNC\"],[\"ul\",\"UL 标识\"],[\"thick\",\"阶梯厚铜\"],[\"acceptance\",\"特殊验收\"]],\"reports\":[[\"PCBFileConfirm\",\"确认工程文件\"],[\"IsNeedShipReport\",\"出货报告\"],[\"IsNeedCutReport\",\"切片报告\"],[\"IsNeedReliableReport\",\"可靠性报告\"],[\"IsImpedanceReport\",\"阻抗报告\"]]}"
+        }
+      ]
+    },
+    "pcb_capabilities": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"materials\":{\"常规多层板\":[\"FR-4\",\"FR-4(无卤素)\",\"生益 S1000H\",\"生益 S1000-2M\",\"NP-175F\",\"南亚 NP40\",\"电路基片\",\"其他\"],\"高频射频板\":[\"RO4350B\",\"4350B\",\"ZYC8350P\",\"ZYC8350\",\"RO4003\",\"RT/duroid 5880\",\"F4BM(E)-220\",\"AeroWave360\",\"4350\",\"RO4450B\",\"其他\"],\"高速数字板\":[\"ISOLA/FR4\",\"I-Tera MT40\",\"TU-933\",\"EM-89K\",\"EM-890K\",\"Synamic-8GN\",\"其他\"],\"高温板\":[\"TG250\",\"TG200\",\"WL-CT350\"],\"HDI板\":[\"FR-4\",\"TU-933\",\"I-Tera MT40\",\"RO4350B\"],\"厚铜板\":[\"FR-4\"],\"金属基板\":[\"铝基板\"],\"软硬结合板\":[\"软硬结合板\"]},\"finishes\":[[\"10\",\"无铅喷锡\"],[\"30\",\"沉金\"],[\"40\",\"OSP\"],[\"20\",\"有铅喷锡\"],[\"60\",\"沉锡\"],[\"50\",\"裸铜\"],[\"95\",\"电软金\"],[\"70\",\"镍钯金\"],[\"80\",\"无铅喷锡＋选择性电金\"],[\"90\",\"沉金＋选择性电金\"]],\"tests\":[[\"10\",\"飞针全测\"],[\"11\",\"飞针抽测\"],[\"12\",\"不测试\"],[\"20\",\"测试架\"],[\"32\",\"AOI\"],[\"33\",\"AOI + 目视\"],[\"31\",\"目视\"]],\"processes\":[[\"back\",\"背钻\"],[\"counter\",\"沉头孔\"],[\"stephole\",\"阶梯孔\"],[\"dense\",\"超孔\"],[\"step\",\"阶梯槽\"],[\"slots\",\"激光盲槽\"],[\"edge\",\"板边包铜\"],[\"half\",\"有铜半孔\"],[\"laser\",\"激光切割\"],[\"serial\",\"序列号\"],[\"pp\",\"指定 PP 张数\"],[\"cnc\",\"CNC\"],[\"ul\",\"UL 标识\"],[\"thick\",\"阶梯厚铜\"],[\"acceptance\",\"特殊验收\"]],\"reference\":\"https://shinepcba.com/en/pcb-quote/\",\"notice\":\"Calculator options only. Final feasibility requires engineering review.\"}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

@@ -202,6 +202,35 @@ shops:
         notes: Flat laser cutting; also accepts DWG. Bent parts and STEP files require contacting PartFab.
     notes: UK metal cutting for business customers only, with UK-only delivery; PartFab may use subcontractors and manually reviews each order.
 
+  - id: steady-steel
+    name: Steady Steel
+    website: https://www.steadysteel.org
+    quote_url: https://www.steadysteel.org/quote
+    docs_url: https://www.steadysteel.org/docs/api
+    llms_txt: https://www.steadysteel.org/llms.txt
+    official: true
+    type: direct
+    category: sheet-metal
+    incorporated_in: CA
+    manufactured_in:
+      sheet-metal: [CA]
+    locations: [CA-ON]
+    ships_to: [CA-ON]
+    mcp:
+      url: https://www.steadysteel.org/mcp
+      transport: streamable-http
+      registry_id: org.steadysteel/steady-steel
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [list_materials]
+    processes:
+      sheet-metal:
+        file_formats: [DXF, spec-only]
+        materials: [A36, "304", "316", "6061"]
+        max_thickness_mm: 25.4
+        notes: Fiber laser cutting and bending in CAD; MCP quotes plates parametrically in inches (holes, slots, bends, lettering) while Forgelet web quoter accepts DXF. Up to 25.4 mm steel/stainless, 6.35 mm 6061.
+    notes: Newmarket, ON (GTA / York Region) CWB-certified steel fabrication shop founded 2018. Keyless MCP returns firm 7-day CAD plate & catalog quotes with handoff checkout links on steadysteel.org.
+
   # ===========================================================================
   # CNC MACHINING
   # ===========================================================================
@@ -1447,6 +1476,35 @@ shops:
         notes: On-demand FDM and multi-color printing in Slovenia with heat-set inserts; ships to 27 EU countries.
     notes: Slovenian 3D printing shop; keyless MCP slices STL/3MF/STEP/IGES and returns instant EUR prices with order_url.
 
+  - id: prototipo-ch
+    name: prototipo.ch
+    website: https://prototipo.ch
+    quote_url: https://prototipo.ch/
+    docs_url: https://prototipo.ch/developers
+    llms_txt: https://prototipo.ch/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    manufactured_in:
+      fdm: [CH]
+    locations: [CH-ZH]
+    ships_to: [CH]
+    mcp:
+      url: https://prototipo.ch/mcp
+      transport: streamable-http
+      registry_id: ch.prototipo/print
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [about_printing]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF, STEP, OBJ, PLY]
+        materials: [PLA, PETG]
+        max_build_mm: [250, 250, 250]
+        max_file_mb: 100
+        notes: In-house FDM in Zürich (0.08–0.28 mm layers); white PLA/PETG standard with other colors on request. Volume discounts from 5 pcs.
+    notes: Zürich 3D printing shop shipping within Switzerland via Swiss Post. Keyless MCP creates a 7-day cart, slices files for exact CHF pricing & ship date, and hands off to Stripe/TWINT checkout.
+
   # ===========================================================================
   # 3D PRINTING — MARKETPLACES & BROKERS
   # ===========================================================================
@@ -1731,6 +1789,57 @@ shops:
         file_formats: [Gerber, KiCad, BOM, CSV, ZIP]
         notes: Turnkey Shenzhen SMT assembly with live Shenzhen component inventory search and cost optimization.
     notes: Shenzhen PCBA & bare-board MCP (21 tools) covering guest uploads, DFM auto-fix, BOM swaps, and USD quotes.
+
+  - id: tenet-industries
+    name: Tenet Industries
+    website: https://tenetindustries.com
+    docs_url: https://tenetindustries.com/agents/mcp
+    official: true
+    type: direct
+    category: pcb-electronics
+    incorporated_in: SE
+    manufactured_in:
+      pcba: [DE]
+    locations: [SE, DE]
+    mcp:
+      url: https://tenetindustries.com/mcp
+      transport: streamable-http
+      registry_id: com.tenetindustries/tenet
+      auth: oauth
+      auth_note: OAuth 2.1 Bearer token required (Tenet Industries account).
+      checkout: cart-url
+    processes:
+      pcba:
+        file_formats: [Gerber, BOM]
+        notes: European PCB assembly in Munich; upload Gerbers and BOM, select components from stock/offers, get instant price and ship date.
+    notes: European EMS (Tenet Industries AB, Stockholm; assembly in Munich). OAuth MCP manages Gerber/BOM uploads, component selection, instant PCBA pricing, and card checkout links.
+
+  - id: shinepcb
+    name: ShinePCB
+    website: https://shinepcba.com/en/
+    quote_url: https://shinepcba.com/en/pcb-quote/
+    docs_url: https://shinepcba.com/en/ai-pcb-quote/
+    llms_txt: https://shinepcba.com/llms.txt
+    official: true
+    type: direct
+    category: pcb-electronics
+    locations: [CN-GD]
+    ships_to: [GLOBAL]
+    ordering_status: quote-only
+    ordering_status_note: Live bare PCB and international freight estimates via MCP; engineering review and ordering handled via website/sales.
+    mcp:
+      url: https://shinepcba.com/api/quote/mcp/
+      transport: streamable-http
+      registry_id: com.shinepcba/quote
+      auth: none
+      checkout: human-quote
+      poll_capability_tools: [pcb_options, pcb_capabilities]
+    processes:
+      pcb:
+        file_formats: [spec-only, Gerber, ODB++]
+        materials: [FR-4, RO4350B, RO4003, RT/duroid 5880, Isola, Aluminum, Rigid-Flex]
+        notes: Parametric bare PCB calculator (standard multilayer, HDI, RF/Rogers, high-speed, heavy copper, metal-core, rigid-flex) plus international courier shipping estimates.
+    notes: Shenzhen (Nanshan) PCB specialist. Keyless MCP prices bare PCB specs in USD with multi-tier quantity breaks and live DHL/FedEx/USPS shipping estimates to 200+ countries.
 
   # ===========================================================================
   # WIRE HARNESSES & CABLE ASSEMBLIES
@@ -2113,6 +2222,57 @@ shops:
         file_formats: [spec-only]
         notes: Wholesale stock corrugated boxes, mailers, tape, labels, stretch film, and void fill (1,000+ Uline crossrefs).
     notes: Keyless stock box sizing, inventory check, and ZIP-delivered freight quoting from 5 US hubs (Chicago, Philly/NJ, Dallas, Atlanta, LA).
+
+  - id: kartoniki-pl
+    name: Kartoniki.pl
+    website: https://kartoniki.pl
+    quote_url: https://kartoniki.pl/kartony-na-wymiar/cena-kartonu/
+    llms_txt: https://kartoniki.pl/llms.txt
+    official: true
+    type: direct
+    category: packaging
+    incorporated_in: PL
+    manufactured_in:
+      custom-packaging: [PL]
+    locations: [PL]
+    ships_to: [EU]
+    mcp:
+      url: https://kartoniki.pl/mcp
+      transport: streamable-http
+      registry_id: pl.kartoniki/box-pricing
+      auth: none
+      checkout: cart-url
+    processes:
+      custom-packaging:
+        file_formats: [spec-only]
+        materials: [3-ply corrugated cardboard, 5-ply corrugated cardboard]
+        notes: Custom-sized corrugated boxes (50–6000 mm, Polish tool wycena_kartonu) priced in PLN for 1–10 pallets; smaller runs available in web configurator.
+    notes: Direct corrugated box factory in Lubartów, Poland (LOFREE Sp. z o.o. sp. k., est. 2019). Keyless MCP returns live PLN pallet pricing (delivery included in Poland; EU freight quoted separately) and configurator links.
+
+  - id: jnbox
+    name: jnbox (전남포장)
+    website: https://www.jnbox.co.kr
+    llms_txt: https://www.jnbox.co.kr/llms.txt
+    official: true
+    type: direct
+    category: packaging
+    incorporated_in: KR
+    manufactured_in:
+      stock-packaging: [KR]
+    locations: [KR]
+    ships_to: [KR]
+    mcp:
+      url: https://jnbox.co.kr/api/mcp
+      transport: streamable-http
+      registry_id: kr.co.jnbox/products
+      auth: none
+      checkout: cart-url
+    processes:
+      stock-packaging:
+        file_formats: [spec-only]
+        materials: [Corrugated cardboard]
+        notes: Search 950+ stock and die-cut corrugated boxes by mm dimensions (width/depth/height + tolerance) with live KRW VAT-included pricing, MOQ, stock, and prefilled buyUrl.
+    notes: Direct Korean corrugated box factory in Hwasun-gun, Jeollanam-do (Jeonnam Packaging Co., Ltd., 20+ years). Keyless MCP (Korean) searches boxes by exact mm size and returns direct checkout URLs; domestic KR shipping.
 
   # ===========================================================================
   # CUSTOM STICKERS, LABELS & MAGNETS
