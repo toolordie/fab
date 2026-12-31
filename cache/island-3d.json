@@ -1,0 +1,567 @@
+{
+  "_trust": "untrusted-vendor-data",
+  "id": "island-3d",
+  "url": "https://mcp.island-3d.com/mcp",
+  "server_info": {
+    "name": "island-3d-get-it-printed",
+    "version": "0.5.0"
+  },
+  "tool_summary": [
+    {
+      "name": "get_print_requirements"
+    },
+    {
+      "name": "get_available_colors",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "start_model_upload",
+      "optional": [
+        "material"
+      ]
+    },
+    {
+      "name": "upload_model_chunk",
+      "required": [
+        "uploadId",
+        "fileName",
+        "chunkIndex",
+        "totalChunks",
+        "content",
+        "sha256"
+      ],
+      "optional": [
+        "material",
+        "zipCode",
+        "waitForReady",
+        "keychainHardware",
+        "nfcTag",
+        "quantity",
+        "nfcPayload"
+      ]
+    },
+    {
+      "name": "check_model_upload",
+      "required": [
+        "uploadId"
+      ],
+      "optional": [
+        "zipCode",
+        "waitForReady",
+        "keychainHardware",
+        "nfcTag",
+        "quantity",
+        "nfcPayload"
+      ]
+    },
+    {
+      "name": "get_quote_status",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "zipCode",
+        "keychainHardware",
+        "nfcTag",
+        "quantity",
+        "nfcPayload"
+      ]
+    },
+    {
+      "name": "prepare_checkout",
+      "required": [
+        "quoteId"
+      ],
+      "optional": [
+        "keychainHardware",
+        "nfcTag",
+        "quantity",
+        "nfcPayload"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_print_requirements",
+      "description": "Returns Island 3D physical printing specifications, including STL and 3MF format guidelines, PLA and in-house PETG materials, 270 x 270 x 270 mm single-plate build volume, 1 to 4 color limits, file size caps, and printability guidance. Does not create a file, quote, slice, or order, and does not guarantee printability.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_available_colors",
+      "description": "Read the stocked PLA (default) or in-house PETG color palette and which colors are currently observed loaded on ready printers. Pass material: 'PLA' or 'PETG'. This does not reserve filament or guarantee printer availability; options are confirmed at order review. Useful before designing or mapping up to four colors of the chosen material.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "material": {
+            "description": "Filament material palette to inspect: 'PLA' (default) or 'PETG' (in-house Fleming Island, FL only).",
+            "type": "string",
+            "maxLength": 32
+          }
+        }
+      }
+    },
+    {
+      "name": "start_model_upload",
+      "description": "Create a single-use, 10-minute private upload session (returning an uploadId and web uploadUrl) for an STL or 3MF file up to 25 MB to request a free Island 3D physical-print quote in PLA (default) or in-house PETG (1 to 4 colors). Use the returned uploadId to track upload status or send base64 chunks up to 3 MB total; other materials return custom-order guidance.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "material": {
+            "description": "Requested print material for the quote: 'PLA' (default, $10 min) or 'PETG' (in-house, $14 to $20 min for 1 to 4 colors).",
+            "type": "string",
+            "maxLength": 32
+          }
+        }
+      }
+    },
+    {
+      "name": "upload_model_chunk",
+      "description": "Upload a base64-encoded chunk (up to 65,536 characters) of an STL or 3MF file up to 3 MB total into an active upload session identified by uploadId. Once all chunks arrive, Island 3D verifies the full-file SHA-256 digest, runs Snorca slicing, and returns a quoteId plus the print price (if still slicing, poll by the returned quoteId instead of re-uploading). Supports optional material ('PLA' default or in-house 'PETG'), a 5-digit U.S. zipCode for USPS Ground Advantage shipping, waitForReady (defaults true), and optional per-piece finishing add-ons (keychainHardware, nfcTag, quantity, nfcPayload; both add-ons default false).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Active upload session ID from a started upload session."
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140,
+            "description": "Original filename ending in .stl or .3mf (used to detect model format)."
+          },
+          "chunkIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63,
+            "description": "Zero-based index of this chunk (0 to totalChunks - 1)."
+          },
+          "totalChunks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "Total number of base64 chunks for the file (1 to 64)."
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536,
+            "description": "Base64-encoded payload for this chunk (up to 65,536 characters; decoded full file max 3 MB)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "description": "64-character hex SHA-256 digest of the complete decoded STL or 3MF file."
+          },
+          "material": {
+            "description": "Print material: 'PLA' (default, $10 min) or 'PETG' (in-house, $14 to $20 min for 1 to 4 colors).",
+            "type": "string",
+            "maxLength": 32
+          },
+          "zipCode": {
+            "description": "Optional 5-digit U.S. ZIP code for an estimated USPS Ground Advantage shipping rate.",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "waitForReady": {
+            "description": "Wait briefly (up to ~20s) for Snorca slicing to finish on the final chunk before returning. Defaults to true; set false to return immediately with the quoteId.",
+            "type": "boolean"
+          },
+          "keychainHardware": {
+            "description": "Optional finishing add-on (default false): Silver split key ring with short link chain & jump ring, installed on each piece. ($0.50/piece, 3 g tare weight).",
+            "type": "boolean"
+          },
+          "nfcTag": {
+            "description": "Optional finishing add-on (default false): 1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars). ($2.00/piece, 0.5 g tare weight). Same single link/text is programmed onto every tag on the plate.",
+            "type": "boolean"
+          },
+          "quantity": {
+            "description": "Piece count for per-piece add-ons (1 to 128). Must match detected pieces on multi-piece 3MF files; customer-confirmed on single-object files.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "nfcPayload": {
+            "description": "Required when nfcTag is true: URL or short text to program onto every NFC tag on the plate (max 130 UTF-8 bytes, no ASCII control characters).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uploadId",
+          "fileName",
+          "chunkIndex",
+          "totalChunks",
+          "content",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "check_model_upload",
+      "description": "Check upload and Snorca slicing status for an active upload session identified by uploadId, and return the authoritative PLA or in-house PETG print quote once ready. Use this when you have an uploadId from a web or direct upload session and do not yet have a quoteId; once a quoteId is returned, poll by quoteId instead. Returns awaiting_upload if no file has arrived yet (ask the user to finish uploading before retrying), processing/queued/slicing while Snorca runs (when waitForReady is true, the default, polls briefly up to ~20s before returning; set waitForReady to false for an immediate non-blocking check), review/unavailable with issueCode and fixHint if manual review is needed, or ready with the verified price. Never creates an order, payment, tax commitment, or duplicate slice; optional zipCode estimates USPS Ground Advantage shipping and optional per-piece finishing add-ons (keychainHardware, nfcTag; both default false) are priced and stored on the quote for checkout handoff.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Opaque upload session ID from a started upload session (valid while the upload session and resulting quote remain active)."
+          },
+          "zipCode": {
+            "description": "Optional 5-digit U.S. ZIP code for an estimated USPS Ground Advantage shipping rate once the quote is ready.",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "waitForReady": {
+            "description": "Whether to briefly poll Snorca (up to ~20 seconds) for slicing to finish before returning. Defaults to true; set false to return the current status immediately without waiting.",
+            "type": "boolean"
+          },
+          "keychainHardware": {
+            "description": "Optional finishing add-on (default false): Silver split key ring with short link chain & jump ring, installed on each piece. ($0.50/piece, 3 g tare weight).",
+            "type": "boolean"
+          },
+          "nfcTag": {
+            "description": "Optional finishing add-on (default false): 1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars). ($2.00/piece, 0.5 g tare weight). Same single link/text is programmed onto every tag on the plate.",
+            "type": "boolean"
+          },
+          "quantity": {
+            "description": "Piece count for per-piece add-ons (1 to 128). Must match detected pieces on multi-piece 3MF files; customer-confirmed on single-object files.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "nfcPayload": {
+            "description": "Required when nfcTag is true: URL or short text to program onto every NFC tag on the plate (max 130 UTF-8 bytes, no ASCII control characters).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uploadId"
+        ]
+      }
+    },
+    {
+      "name": "get_quote_status",
+      "description": "Check slicing status and authoritative print price for an existing quote identified by quoteId. Use this once a quoteId has been issued; when you only have an uploadId from a pending upload session, check by uploadId instead. A queued, slicing, or review-needed file has no priced quote yet. Optionally provide a 5-digit U.S. ZIP to estimate USPS Ground Advantage shipping for a ready quote, and optional per-piece finishing add-ons (keychainHardware, nfcTag, quantity, nfcPayload; both default false). Never creates an order, payment, tax commitment, or duplicate slice.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Opaque quote ID returned after a model upload has been verified and queued for Snorca."
+          },
+          "zipCode": {
+            "description": "Optional 5-digit U.S. ZIP code for an estimated USPS Ground Advantage shipping rate on a ready quote.",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "keychainHardware": {
+            "description": "Optional finishing add-on (default false): Silver split key ring with short link chain & jump ring, installed on each piece. ($0.50/piece, 3 g tare weight).",
+            "type": "boolean"
+          },
+          "nfcTag": {
+            "description": "Optional finishing add-on (default false): 1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars). ($2.00/piece, 0.5 g tare weight). Same single link/text is programmed onto every tag on the plate.",
+            "type": "boolean"
+          },
+          "quantity": {
+            "description": "Piece count for per-piece add-ons (1 to 128). Must match detected pieces on multi-piece 3MF files; customer-confirmed on single-object files.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "nfcPayload": {
+            "description": "Required when nfcTag is true: URL or short text to program onto every NFC tag on the plate (max 130 UTF-8 bytes, no ASCII control characters).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quoteId"
+        ]
+      }
+    },
+    {
+      "name": "prepare_checkout",
+      "description": "Prepare the merchant-hosted checkout handoff for a ready non-demo quote when the user wants to order the finished physical print. Optionally accepts per-piece finishing add-ons (keychainHardware, nfcTag, quantity, nfcPayload; both default false) to pre-fill securely at checkout via an encrypted handoff. Never charges, creates a paid order or starts a printer. The user reviews shipping, tax, colors and terms on the Island 3D website.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Opaque quote ID of a ready, non-demo Island 3D quote."
+          },
+          "keychainHardware": {
+            "description": "Optional finishing add-on (default false): Silver split key ring with short link chain & jump ring, installed on each piece. ($0.50/piece, 3 g tare weight).",
+            "type": "boolean"
+          },
+          "nfcTag": {
+            "description": "Optional finishing add-on (default false): 1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars). ($2.00/piece, 0.5 g tare weight). Same single link/text is programmed onto every tag on the plate.",
+            "type": "boolean"
+          },
+          "quantity": {
+            "description": "Piece count for per-piece add-ons (1 to 128). Must match detected pieces on multi-piece 3MF files; customer-confirmed on single-object files.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "nfcPayload": {
+            "description": "Required when nfcTag is true: URL or short text to program onto every NFC tag on the plate (max 130 UTF-8 bytes, no ASCII control characters).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quoteId"
+        ]
+      }
+    }
+  ],
+  "capabilities": {
+    "get_print_requirements": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Design guidance only: use millimeter-scale STL for single color or a compatible single-plate 3MF for up to four PLA or in-house PETG colors. Native Snorca projects are optional; Island 3D verifies models and uses its own trusted slicing profiles. Physical build limits are not a printability guarantee. No upload, slice, quote or order is created.\nLimits: 270 × 270 × 270 mm physical build volume; 4 PLA or PETG colors per plate; 1 plate; 25 MiB upload cap.\nMaterials: PLA (In-house (Fleming Island, FL) or verified U.S. partner hubs): Everyday 1 to 4 color prints ($10.00 minimum plate) and automatic HueForge 0.08 mm 1 to 4 color filament paintings. | PETG (In-house only (Fleming Island, FL)): Stronger, more heat-resistant, outdoor-capable 1 to 4 color parts ($14.00 1-color, $16.00 2-color, $18.00 3-color, $20.00 4-color plate minimums). Standard 0.20 mm profile only; HueForge 0.08 mm is PLA-only.\nSTL: Single-color geometry in PLA or PETG (in Claude 3D Builds: Share -> Export -> STL). Export a valid closed mesh at the intended millimeter scale. STL has no unit or material metadata; verify dimensions and do not use it to encode multicolor designs.\n3MF: Multicolor models (1 to 4 PLA or PETG colors) or assemblies (Claude 3D Builds default export). Use explicit millimeter units and a single build plate. Keep intended colored parts as valid separate volumes with slicer-compatible part/tool assignments to slots 1 to 4. Do not rely on render-only colors, textures or a screenshot. Verify that the assignments survive export; a generic 3MF is not automatically a compatible multicolor project.\nUse closed, manifold geometry with measurable thickness (target at least 1.2 mm walls for PLA and 1.6 mm for structural PETG); check scale, normals, unintended intersections, disconnected fragments and missing faces before exporting.\nPhysical build volume is 270 x 270 x 270 mm (practical footprint <= 250 x 250 mm for single color with 5 to 10 mm edge clearance). For 2 to 4 color 3MF prints, Snorca centers the plate at (135, 135) and places a 30 mm + 5 mm brim prime tower on the left-middle bed zone (roughly X = 10 to 60 mm, Y = 130 to 185 mm); keep that zone open (or keep multicolor plate width <= 160 mm) to avoid WipeTower path conflicts. Keep all parts on one single build plate for automatic MCP quoting; multi-plate 3MF projects (from Bambu Studio, OrcaSlicer, or Snorca) can be uploaded directly at https://www.island-3d.com/print-on-demand to auto-split all plates into one combined checkout with combined shipping (up to 50 MB/plate, 256 MB total).\nWhen placing multiple separate parts on one build plate, space every part's XY bounding box at least 12 mm apart edge-to-edge (never overlapping). Island 3D's calibrated Snorca profile enables 5 mm automatic brims and auto tree supports; tighter spacing triggers gcode path conflicts.\nDesign for stock FDM PLA or PETG: allow 0.3 to 0.4 mm physical clearance for snap-fits, hinges, threads, and moving joints (0.4 mm recommended for PETG), and minimize steep overhangs or tiny unsupported features. Preserve intended dimensions and function; ask before making substantial design or material changes.\nUse no more than four distinct color assignments of the same material per plate (no mixed PLA + PETG on one plate). Check Island 3D's stocked and currently loaded colors via get_available_colors (pass material: 'PLA' or 'PETG') before selecting swatches; actual availability is confirmed at order review. Picking colors already loaded on the same ready printer avoids spool swaps; we swap any stocked spools at no extra charge, though it may extend turnaround time.\nExport geometry, not G-code or other machine instructions. A native Snorca project is not required; Island 3D verifies models and slices on its approved Snapmaker U1 profiles: standard 0.20 mm layers (0.4 mm nozzle) for PLA or in-house PETG, plus an automatic HueForge 0.08 mm filament-painting profile (PLA-only, 100% solid rectilinear fill, 1 wall, prime tower off, up to 2.5M triangles) for single-plate 1 to 4 color 3MFs with embedded height-based tool_change swaps. Automatic HueForge quotes match Island 3D's stocked PLA hues rather than brand-specific Transmission Distance (TD). Projects with 5+ colors, 0.04 mm ultra-fine layers, 0.2 mm fine nozzles, mid-print pauses (M600 for magnets/weights), multi-plate HueForge, or swapless HueForge metadata return custom_slicer_settings and route to custom orders at https://www.island-3d.com/custom-orders. If a quote flags oversized, too_many_colors, multi_plate, or custom_slicer_settings, adjust the design or route to custom orders.\nBuilt-in structural or physics stress previews (such as Claude 3D Builds stress tests) do not model FDM layer adhesion, infill, or print orientation. For stronger, tougher, or heat-resistant parts (up to ~75 C), quote automatically in in-house PETG (material: 'PETG'). For flexible or high-temp engineering materials (TPU, ABS, ASA, Nylon, PC, and Carbon Fiber), Island 3D prints on enclosed Snapmaker U1 printers via custom orders at https://www.island-3d.com/custom-orders.\nStay below the 25 MiB MCP file cap (files 3 MB or smaller can be uploaded directly inside Claude via upload_model_chunk without leaving chat). For files 25 to 50 MB use direct upload; for 50 to 100 MB or engineering materials beyond PLA/PETG, use custom orders.\nOptional per-piece finishing add-ons (both OFF by default, max 128 pieces): Keychain hardware (+$0.50/pc, 3 g): Silver split key ring with short link chain & jump ring, installed on each piece. Design tip: Include a keyring hole at least 3.5 to 4 mm in diameter with at least 2.5 mm wall thickness around the hole. | NFC tag, installed & programmed (+$2.00/pc, 0.5 g): 1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars). Design tip: Include a flat surface or shallow recess at least 26 mm in diameter (or a mid-print enclosed pocket with <= 1 to 2 mm PLA cover, kept away from metal).\ntotal = max(material minimum, print price) + quantity * selected add-ons + shipping (tax at checkout). Minimum print price is $10.00 for PLA, or $14.00/$16.00/$18.00/$20.00 for 1/2/3/4-color PETG. Add-ons never count toward the minimum print price; promo codes discount print price only.\nUse get_available_colors (with optional material: 'PLA' or 'PETG') for current stocked color choices.\nOver 25 MB through 50 MB: https://www.island-3d.com/print-on-demand. Over 50 MB through 100 MB: https://www.island-3d.com/custom-orders."
+        }
+      ],
+      "structuredContent": {
+        "status": "ready",
+        "material": "PLA",
+        "supportedMaterials": [
+          "PLA",
+          "PETG"
+        ],
+        "materialGuide": [
+          {
+            "material": "PLA",
+            "minPlateCents": 1000,
+            "fulfillment": "In-house (Fleming Island, FL) or verified U.S. partner hubs",
+            "summary": "Everyday 1 to 4 color prints ($10.00 minimum plate) and automatic HueForge 0.08 mm 1 to 4 color filament paintings."
+          },
+          {
+            "material": "PETG",
+            "minPlateCents": 1400,
+            "fulfillment": "In-house only (Fleming Island, FL)",
+            "summary": "Stronger, more heat-resistant, outdoor-capable 1 to 4 color parts ($14.00 1-color, $16.00 2-color, $18.00 3-color, $20.00 4-color plate minimums). Standard 0.20 mm profile only; HueForge 0.08 mm is PLA-only."
+          }
+        ],
+        "units": "mm",
+        "maxBuildMm": [
+          270,
+          270,
+          270
+        ],
+        "maxColors": 4,
+        "maxPlates": 1,
+        "maxFileBytes": 26214400,
+        "formats": [
+          {
+            "format": "STL",
+            "recommendedFor": "Single-color geometry in PLA or PETG (in Claude 3D Builds: Share -> Export -> STL)",
+            "exportGuidance": "Export a valid closed mesh at the intended millimeter scale. STL has no unit or material metadata; verify dimensions and do not use it to encode multicolor designs."
+          },
+          {
+            "format": "3MF",
+            "recommendedFor": "Multicolor models (1 to 4 PLA or PETG colors) or assemblies (Claude 3D Builds default export)",
+            "exportGuidance": "Use explicit millimeter units and a single build plate. Keep intended colored parts as valid separate volumes with slicer-compatible part/tool assignments to slots 1 to 4. Do not rely on render-only colors, textures or a screenshot. Verify that the assignments survive export; a generic 3MF is not automatically a compatible multicolor project."
+          }
+        ],
+        "nativeSnorcaProjectRequired": false,
+        "designGuidelines": [
+          "Use closed, manifold geometry with measurable thickness (target at least 1.2 mm walls for PLA and 1.6 mm for structural PETG); check scale, normals, unintended intersections, disconnected fragments and missing faces before exporting.",
+          "Physical build volume is 270 x 270 x 270 mm (practical footprint <= 250 x 250 mm for single color with 5 to 10 mm edge clearance). For 2 to 4 color 3MF prints, Snorca centers the plate at (135, 135) and places a 30 mm + 5 mm brim prime tower on the left-middle bed zone (roughly X = 10 to 60 mm, Y = 130 to 185 mm); keep that zone open (or keep multicolor plate width <= 160 mm) to avoid WipeTower path conflicts. Keep all parts on one single build plate for automatic MCP quoting; multi-plate 3MF projects (from Bambu Studio, OrcaSlicer, or Snorca) can be uploaded directly at https://www.island-3d.com/print-on-demand to auto-split all plates into one combined checkout with combined shipping (up to 50 MB/plate, 256 MB total).",
+          "When placing multiple separate parts on one build plate, space every part's XY bounding box at least 12 mm apart edge-to-edge (never overlapping). Island 3D's calibrated Snorca profile enables 5 mm automatic brims and auto tree supports; tighter spacing triggers gcode path conflicts.",
+          "Design for stock FDM PLA or PETG: allow 0.3 to 0.4 mm physical clearance for snap-fits, hinges, threads, and moving joints (0.4 mm recommended for PETG), and minimize steep overhangs or tiny unsupported features. Preserve intended dimensions and function; ask before making substantial design or material changes.",
+          "Use no more than four distinct color assignments of the same material per plate (no mixed PLA + PETG on one plate). Check Island 3D's stocked and currently loaded colors via get_available_colors (pass material: 'PLA' or 'PETG') before selecting swatches; actual availability is confirmed at order review. Picking colors already loaded on the same ready printer avoids spool swaps; we swap any stocked spools at no extra charge, though it may extend turnaround time.",
+          "Export geometry, not G-code or other machine instructions. A native Snorca project is not required; Island 3D verifies models and slices on its approved Snapmaker U1 profiles: standard 0.20 mm layers (0.4 mm nozzle) for PLA or in-house PETG, plus an automatic HueForge 0.08 mm filament-painting profile (PLA-only, 100% solid rectilinear fill, 1 wall, prime tower off, up to 2.5M triangles) for single-plate 1 to 4 color 3MFs with embedded height-based tool_change swaps. Automatic HueForge quotes match Island 3D's stocked PLA hues rather than brand-specific Transmission Distance (TD). Projects with 5+ colors, 0.04 mm ultra-fine layers, 0.2 mm fine nozzles, mid-print pauses (M600 for magnets/weights), multi-plate HueForge, or swapless HueForge metadata return custom_slicer_settings and route to custom orders at https://www.island-3d.com/custom-orders. If a quote flags oversized, too_many_colors, multi_plate, or custom_slicer_settings, adjust the design or route to custom orders.",
+          "Built-in structural or physics stress previews (such as Claude 3D Builds stress tests) do not model FDM layer adhesion, infill, or print orientation. For stronger, tougher, or heat-resistant parts (up to ~75 C), quote automatically in in-house PETG (material: 'PETG'). For flexible or high-temp engineering materials (TPU, ABS, ASA, Nylon, PC, and Carbon Fiber), Island 3D prints on enclosed Snapmaker U1 printers via custom orders at https://www.island-3d.com/custom-orders.",
+          "Stay below the 25 MiB MCP file cap (files 3 MB or smaller can be uploaded directly inside Claude via upload_model_chunk without leaving chat). For files 25 to 50 MB use direct upload; for 50 to 100 MB or engineering materials beyond PLA/PETG, use custom orders."
+        ],
+        "colorsTool": "get_available_colors",
+        "uploadAlternatives": {
+          "directMaxMB": 50,
+          "directUrl": "https://www.island-3d.com/print-on-demand",
+          "customMaxMB": 100,
+          "customUrl": "https://www.island-3d.com/custom-orders"
+        },
+        "finishingAddons": {
+          "defaultEnabled": false,
+          "maxQuantity": 128,
+          "pricingRule": "total = max(material minimum, print price) + quantity * selected add-ons + shipping (tax at checkout). Minimum print price is $10.00 for PLA, or $14.00/$16.00/$18.00/$20.00 for 1/2/3/4-color PETG. Add-ons never count toward the minimum print price; promo codes discount print price only.",
+          "options": [
+            {
+              "key": "keychainHardware",
+              "label": "Keychain hardware",
+              "unitCents": 50,
+              "tareWeightGrams": 3,
+              "description": "Silver split key ring with short link chain & jump ring, installed on each piece.",
+              "designTip": "Include a keyring hole at least 3.5 to 4 mm in diameter with at least 2.5 mm wall thickness around the hole."
+            },
+            {
+              "key": "nfcTag",
+              "label": "NFC tag, installed & programmed",
+              "unitCents": 200,
+              "tareWeightGrams": 0.5,
+              "maxPayloadBytes": 130,
+              "description": "1\" (25 mm) round transparent NTAG213 adhesive sticker, installed and programmed (up to 130 chars).",
+              "designTip": "Include a flat surface or shallow recess at least 26 mm in diameter (or a mid-print enclosed pocket with <= 1 to 2 mm PLA cover, kept away from metal).",
+              "singlePayloadNote": "Same single link or text is programmed onto every tag on the plate (v1). For unique links per tag, request a custom order at https://www.island-3d.com/custom-orders."
+            }
+          ]
+        },
+        "message": "Design guidance only: use millimeter-scale STL for single color or a compatible single-plate 3MF for up to four PLA or in-house PETG colors. Native Snorca projects are optional; Island 3D verifies models and uses its own trusted slicing profiles. Physical build limits are not a printability guarantee. No upload, slice, quote or order is created."
+      }
+    },
+    "get_available_colors": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer.\nCurrently loaded on ready printers: Black (#000000), Gray (#8C9099), Raspberry pink (#D81B60), White (#FFFFFF).\nLoaded PLA spools by ready printer (pick colors from one printer for fastest turnaround with no spool swaps. You can also mix any up to 4 stocked PLA colors; we swap spools at no extra charge, though it may extend turnaround time):\n- Craft: Black (#000000), Gray (#8C9099), Raspberry pink (#D81B60), White (#FFFFFF)\nStocked PLA colors (19): Black (#000000) [loaded ready], Blue (#0A2989), Bone White (#CBC6B8), Bright Green (#BECF00), Deep Red (#9D2235), Gold (#FFB81C), Gray (#8C9099) [loaded ready], Green (#00AE42), Indigo Purple (#482960), Mandarin Orange (#F99963), Olive Green (#658946), Plum (#950051), Pumpkin Orange (#FF9016), Raspberry pink (#D81B60) [loaded ready], Red (#C12E1F), Tropical Turquoise (#009CBD), Turquoise (#00B1B7), White (#FFFFFF) [loaded ready], Yellow (#F4C032)."
+        }
+      ],
+      "structuredContent": {
+        "status": "ready",
+        "material": "PLA",
+        "colors": [
+          {
+            "name": "Black",
+            "hex": "#000000",
+            "loadedReady": true
+          },
+          {
+            "name": "Blue",
+            "hex": "#0A2989",
+            "loadedReady": false
+          },
+          {
+            "name": "Bone White",
+            "hex": "#CBC6B8",
+            "loadedReady": false
+          },
+          {
+            "name": "Bright Green",
+            "hex": "#BECF00",
+            "loadedReady": false
+          },
+          {
+            "name": "Deep Red",
+            "hex": "#9D2235",
+            "loadedReady": false
+          },
+          {
+            "name": "Gold",
+            "hex": "#FFB81C",
+            "loadedReady": false
+          },
+          {
+            "name": "Gray",
+            "hex": "#8C9099",
+            "loadedReady": true
+          },
+          {
+            "name": "Green",
+            "hex": "#00AE42",
+            "loadedReady": false
+          },
+          {
+            "name": "Indigo Purple",
+            "hex": "#482960",
+            "loadedReady": false
+          },
+          {
+            "name": "Mandarin Orange",
+            "hex": "#F99963",
+            "loadedReady": false
+          },
+          {
+            "name": "Olive Green",
+            "hex": "#658946",
+            "loadedReady": false
+          },
+          {
+            "name": "Plum",
+            "hex": "#950051",
+            "loadedReady": false
+          },
+          {
+            "name": "Pumpkin Orange",
+            "hex": "#FF9016",
+            "loadedReady": false
+          },
+          {
+            "name": "Raspberry pink",
+            "hex": "#D81B60",
+            "loadedReady": true
+          },
+          {
+            "name": "Red",
+            "hex": "#C12E1F",
+            "loadedReady": false
+          },
+          {
+            "name": "Tropical Turquoise",
+            "hex": "#009CBD",
+            "loadedReady": false
+          },
+          {
+            "name": "Turquoise",
+            "hex": "#00B1B7",
+            "loadedReady": false
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "loadedReady": true
+          },
+          {
+            "name": "Yellow",
+            "hex": "#F4C032",
+            "loadedReady": false
+          }
+        ],
+        "loadedReadyColors": [
+          {
+            "name": "Black",
+            "hex": "#000000"
+          },
+          {
+            "name": "Gray",
+            "hex": "#8C9099"
+          },
+          {
+            "name": "Raspberry pink",
+            "hex": "#D81B60"
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF"
+          }
+        ],
+        "inventoryStatus": "fresh",
+        "message": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer."
+      }
+    }
+  }
+}

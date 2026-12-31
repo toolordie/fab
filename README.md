@@ -49,7 +49,7 @@ When invoked (`/fab`), your agent will:
 > Automatically synced from `shops.yaml` and `status.json`. Want to add a shop? See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 <!-- SHOPS_TABLE:START -->
-**113 instant-quote shops** (**80 with official MCP**, 76 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
+**114 instant-quote shops** (**81 with official MCP**, 77 HTTP online + 4 local/stdio; **33 web instant-quote**) across **17 categories**.
 
 *Legend: `?` = unverified (we never guess geography) · `direct` = in-house factory/OEM · `broker` = multi-shop network · `distributor` = COTS/stock supplier · `tiered` = open discovery/browsing, auth for quotes or orders · `ordering paused` / `quote-only` = live MCP quoting without active checkout.*
 
@@ -119,7 +119,7 @@ When invoked (`/fab`), your agent will:
 | [Weerg](https://www.weerg.com) | `weerg` | `direct` | `web-quote` | `cnc`, `mjf`, `fdm`, `sla` | — | IT / IT | EU, GB, CH, US | Web quote | [Quote page](https://www.weerg.com/) |
 | [Xometry](https://www.xometry.com) | `xometry` | `broker` | `web-quote` | `cnc`, `sheet-metal`, `waterjet`, `injection-molding`, `urethane-casting`, `fdm`, `sla`, `sls`, `mjf`, `dmls` | — | US / ? | GLOBAL | Web quote | [Quote page](https://get.xometry.com/quote) |
 
-### 3D Printing Farms, Bureaus & Brokers (37)
+### 3D Printing Farms, Bureaus & Brokers (38)
 
 | Shop | ID | Type | Checkout | Processes | Auth | HQ / Made In | Ships To | Status | MCP / Quote URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -140,6 +140,7 @@ When invoked (`/fab`), your agent will:
 | [HardCopy Labs](https://hardcopylabs.com) | `hardcopy-labs` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (5 tools) | `https://mcp.hardcopylabs.com/mcp` |
 | [Hark Tech 3D Printing](https://harktech.co.uk) | `hark-tech` | `direct` | `cart-url` | `fdm` | `none` | ? / GB | GB | Online (9 tools) | `https://harktech.co.uk/mcp` |
 | [IDO 3D Printing](https://ido3dprint.com) | `ido-3d-printing` | `direct` | `cart-url` | `fdm` | `none` | ? / KR | KR | `stdio` | `npx -y ido3dprint-mcp` |
+| [Island 3D](https://www.island-3d.com) | `island-3d` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (7 tools) | `https://mcp.island-3d.com/mcp` |
 | [Mandarin 3D](https://mandarin3d.com) | `mandarin3d` | `direct` | `cart-url` | `fdm` | `none` | ? / US | US | Online (7 tools) | `https://mandarin3d.com/mcp` |
 | [Mano detale](https://www.manodetale.lt) | `mano-detale` | `direct` | `catalog-only` | `fdm` | `none` | LT / LT | LT | Online (2 tools) (quote-only) | `https://www.manodetale.lt/api/mcp` |
 | [Phoenix Additive](https://phoenixadditive.co.uk) | `phoenix-additive` | `direct` | `cart-url` | `fdm` | `none` | GB / GB | GB | Online (4 tools) | `https://phoenixadditive.co.uk/mcp/` |

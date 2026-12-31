@@ -2107,8 +2107,8 @@
               "smooth",
               "glossy"
             ],
-            "supplier_count": 7,
-            "color_count": 35
+            "supplier_count": 8,
+            "color_count": 37
           },
           {
             "type": "TPU",
@@ -2321,8 +2321,8 @@
           "max_size_bytes": 52428800,
           "max_parts": 12
         },
-        "generated_at": "2026-12-31T06:14:05.195Z",
-        "colors_total": 646,
+        "generated_at": "2026-12-31T20:07:41.600Z",
+        "colors_total": 648,
         "colors_note": "Colors are not listed without a filter. Pass material, finish or color_family to list them."
       }
     },

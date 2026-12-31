@@ -47,6 +47,7 @@ foundri-labs	Foundri Labs	3d-printing	direct	fdm,sla	STL,OBJ,3MF,spec-only	US	mc
 hardcopy-labs	HardCopy Labs	3d-printing	direct	fdm	STL,OpenSCAD	US	mcp-http	none	active	https://mcp.hardcopylabs.com/mcp
 hark-tech	Hark Tech 3D Printing	3d-printing	direct	fdm	STL,3MF,STEP	GB	mcp-http	none	active	https://harktech.co.uk/mcp
 ido-3d-printing	IDO 3D Printing	3d-printing	direct	fdm	STL,OBJ,3MF,STEP,GLB,spec-only	KR	mcp-stdio	none	active	npx -y ido3dprint-mcp
+island-3d	Island 3D	3d-printing	direct	fdm	STL,3MF	US	mcp-http	none	active	https://mcp.island-3d.com/mcp
 mandarin3d	Mandarin 3D	3d-printing	direct	fdm	STL,3MF,STEP,USDZ,spec-only	US	mcp-http	none	active	https://mandarin3d.com/mcp
 mano-detale	Mano detale	3d-printing	direct	fdm	STL,OBJ,3MF	LT	mcp-http	none	quote-only	https://www.manodetale.lt/api/mcp
 phoenix-additive	Phoenix Additive	3d-printing	direct	fdm	STL,STEP,3MF	GB	mcp-http	none	active	https://phoenixadditive.co.uk/mcp/

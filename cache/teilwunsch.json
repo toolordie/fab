@@ -497,7 +497,6 @@
             "good_for": "stiff, fine details; softens in heat (car, sun), can break on impact",
             "colors": [
               "Weiß",
-              "Beige",
               "Hellgrau",
               "Gelb",
               "Dunkelgelb",
@@ -540,16 +539,18 @@
               "Hellorange",
               "Rosa",
               "Flieder",
+              "Bordeaux",
               "Rot",
               "Dunkelrot",
               "Hellgrün",
               "Grün",
               "Dunkelgrün",
               "Pastellblau",
+              "Hellblau",
               "Blau",
               "Dunkelblau",
               "Sand",
-              "Terrakotta",
+              "Beige",
               "Graubraun",
               "Dunkelbraun",
               "Hellgrau",
@@ -692,7 +693,6 @@
             "colors_in_one_part": 4,
             "good_for": "for permanent outdoor use, UV and weather resistant",
             "colors": [
-              "Grün",
               "Rot"
             ]
           },
@@ -716,7 +716,6 @@
               "Jeansblau",
               "Grau",
               "Schwarz",
-              "Königsblau",
               "Violett"
             ]
           },
@@ -729,8 +728,7 @@
               "Grün",
               "Blau",
               "Schwarz",
-              "Grau",
-              "Rot"
+              "Grau"
             ]
           },
           {
@@ -757,24 +755,6 @@
             "good_for": "nylon with carbon fibre, stiff; takes up moisture",
             "colors": [
               "Schwarz"
-            ]
-          },
-          {
-            "key": "TPU-95A-HF",
-            "name": "TPU 95A HF",
-            "colors_in_one_part": 1,
-            "good_for": "flexible, rubber-like; not for parts that must stay stiff",
-            "colors": [
-              "Gelb"
-            ]
-          },
-          {
-            "key": "TPU-AMS",
-            "name": "TPU for AMS",
-            "colors_in_one_part": 4,
-            "good_for": "flexible, rubber-like; not for parts that must stay stiff",
-            "colors": [
-              "Grün"
             ]
           }
         ],

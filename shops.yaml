@@ -1016,6 +1016,36 @@ shops:
         notes: Also accepts SolidCraft (.sc) and gzipped stl.gz via MCP; Bambu Studio / OrcaSlicer 3MF projects keep plate, color, and infill settings.
     notes: Parker, CO print farm (HyperFocus LLC) shipping to US street addresses (1–1,000 copies). Keyless MCP uploads via presigned URL and returns Stripe checkout links; human review before card capture.
 
+  - id: island-3d
+    name: Island 3D
+    website: https://www.island-3d.com
+    quote_url: https://www.island-3d.com/print-on-demand
+    docs_url: https://mcp.island-3d.com/
+    llms_txt: https://www.island-3d.com/llms.txt
+    official: true
+    type: direct
+    category: 3d-printing
+    incorporated_in: US
+    manufactured_in:
+      fdm: [US]
+    locations: [US-FL]
+    ships_to: [US]
+    mcp:
+      url: https://mcp.island-3d.com/mcp
+      transport: streamable-http
+      registry_id: com.island-3d.mcp/island-3d-printing
+      auth: none
+      checkout: cart-url
+      poll_capability_tools: [get_print_requirements, get_available_colors]
+    processes:
+      fdm:
+        file_formats: [STL, 3MF]
+        materials: [PLA, PETG]
+        max_build_mm: [270, 270, 270]
+        max_file_mb: 25
+        notes: MCP quotes single-plate prints with up to 4 colors, including PLA HueForge filament paintings. PLA may be printed in house or by US partners; PETG is printed in house only.
+    notes: Fleming Island, FL 3D printing shop shipping across the US, with local pickup by appointment. Automatic prints start at $10 for PLA and $14 for PETG; the buyer completes checkout on the website.
+
   # ===========================================================================
   # 3D PRINTING — INTERNATIONAL DIRECT BUREAUS & FARMS
   # ===========================================================================
