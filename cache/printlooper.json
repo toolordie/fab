@@ -2088,7 +2088,7 @@
               "textured"
             ],
             "supplier_count": 15,
-            "color_count": 397
+            "color_count": 399
           },
           {
             "type": "PETG",
@@ -2127,7 +2127,7 @@
               "glossy"
             ],
             "supplier_count": 7,
-            "color_count": 15
+            "color_count": 18
           },
           {
             "type": "RESIN",
@@ -2321,8 +2321,8 @@
           "max_size_bytes": 52428800,
           "max_parts": 12
         },
-        "generated_at": "2026-12-30T21:54:01.569Z",
-        "colors_total": 641,
+        "generated_at": "2026-12-31T06:14:05.195Z",
+        "colors_total": 646,
         "colors_note": "Colors are not listed without a filter. Pass material, finish or color_family to list them."
       }
     },
