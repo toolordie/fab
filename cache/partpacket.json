@@ -45,7 +45,8 @@
       ],
       "optional": [
         "color",
-        "countryCode"
+        "countryCode",
+        "test"
       ]
     },
     {
@@ -200,6 +201,10 @@
           "countryCode": {
             "type": "string",
             "description": "ISO two-letter country, default US. Craftcloud rates shipping by country."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "Made-up prices; no file reaches a shop."
           },
           "file_name": {
             "type": "string"
