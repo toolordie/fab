@@ -131,7 +131,7 @@
           },
           "manifest": {
             "type": "object",
-            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A sheet-metal STEP needs its kind. A DXF without units needs units: mm or in. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
+            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A sheet-metal STEP needs its kind, or a metal and a thickness. A STEP drawn at another thickness is priced as drawn, with a warning in checks: tell the person. A DXF without units needs units: mm or in. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
           },
           "test": {
             "type": "boolean",

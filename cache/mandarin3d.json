@@ -581,7 +581,16 @@
         "summary": "Mandarin 3D is an online print company for custom 3D printing and for print and design, shipping anywhere in the US. For 3D prints, upload an STL, 3MF, STEP or USDZ file for a price in seconds, no account needed. Parts are printed in Jacksonville, Florida and delivered by USPS in 3-5 days. For print and design, order business cards, postcards, flyers, labels, boxes, banners and signs with instant prices, printed in the US, or have us design your artwork.",
         "print_and_design": "The details below are for 3D prints. Business cards, signs and other print have their own MCP server at https://print.mandarin3d.com/mcp.",
         "ships_to": "Anywhere in the US (all 50 states) by USPS Ground Advantage",
-        "turnaround": "3-5 days",
+        "turnaround": "Printing resumes Sat, Jan 9; orders placed now arrive Wed, Jan 13 to Fri, Jan 15",
+        "order_hold": {
+          "printing_resumes": "2027-01-09",
+          "arrives_between": [
+            "Wed, Jan 13",
+            "Fri, Jan 15"
+          ],
+          "rush_available": false,
+          "note": "Order hold: printing resumes Sat, Jan 9. Orders placed now are printed starting Sat, Jan 9 and arrive Wed, Jan 13 to Fri, Jan 15 by USPS. Rush is not available until then."
+        },
         "material": "PLA (default; indoor parts, softens around 55 °C) or PETG (tougher, softens around 70 °C)",
         "materials": [
           {
@@ -735,7 +744,7 @@
           }
         ],
         "add_ons": {
-          "rush": "+50% of the print price, printed within 1 business day",
+          "rush": "Not available until printing resumes Sat, Jan 9",
           "file_check": "$5",
           "cleanup": "$5",
           "extra_color": "$3 each, up to 3",

@@ -135,7 +135,7 @@ When invoked (`/fab`), your agent will:
 | [Assista CNC](https://assistacnc.com) | `assista-cnc` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (6 tools) | `https://assistacnc.com/mcp` |
 | [BrallyWorks](https://brallyworks.com) | `brallyworks` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (7 tools) | `https://www.brallyworks.com/mcp` |
 | [Brylio](https://brylio.pl) | `brylio` | `direct` | `cart-url` | `fdm` | `none` | PL / PL | EU | Online (1 tool) (quote-only) | `https://brylio.pl/api/mcp` |
-| [Formada3D](https://formada3d.com) | `formada3d` | `direct` | `cart-url` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | `none` | AU / AU | GLOBAL | Online (35 tools) | `https://mcp.formada3d.com/` |
+| [Formada3D](https://formada3d.com) | `formada3d` | `direct` | `cart-url` | `fdm`, `sla`, `sls`, `mjf`, `dmls` | `none` | AU / AU | GLOBAL | Online (36 tools) | `https://mcp.formada3d.com/` |
 | [FormNord](https://formnord.no) | `formnord` | `direct` | `cart-url` | `fdm` | `none` | NO / NO | NO | Online (6 tools) | `https://formnord.no/mcp` |
 | [Foundri Labs](https://www.foundrilabs.com) | `foundri-labs` | `direct` | `cart-url` | `fdm`, `sla` | `none` | US / US | US | Online (3 tools) | `https://www.foundrilabs.com/mcp` |
 | [HardCopy Labs](https://hardcopylabs.com) | `hardcopy-labs` | `direct` | `cart-url` | `fdm` | `none` | US / US | US | Online (5 tools) | `https://mcp.hardcopylabs.com/mcp` |

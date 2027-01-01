@@ -5,7 +5,7 @@
   "server_info": {
     "name": "formada3d",
     "title": "Formada3D: 3D printed products, design studios, business parts, instant print quotes and order status",
-    "version": "2.9.17",
+    "version": "2.9.18",
     "websiteUrl": "https://formada3d.com/",
     "description": "Formada3D (Melbourne, Australia): shop, design studios, business parts, instant 3D print quotes from your own file and order status. The person reviews and pays on formada3d.com; the AI never pays.",
     "icons": [
@@ -239,6 +239,20 @@
         "file",
         "units",
         "quantity"
+      ]
+    },
+    {
+      "name": "make_multiplate_3mf",
+      "required": [
+        "files"
+      ],
+      "optional": [
+        "plate",
+        "plate_preset",
+        "spacing_mm",
+        "edge_margin_mm",
+        "separate",
+        "output"
       ]
     },
     {
@@ -1216,6 +1230,110 @@
           "quantity": {
             "type": "number",
             "description": "How many (1-5000, default 1). New designs start with 1 fit sample; the rest is made after the fit is approved."
+          }
+        }
+      }
+    },
+    {
+      "name": "make_multiplate_3mf",
+      "description": "Free: pack many STL or OBJ files onto the build plates of the person's own printer and get ONE 3MF with every plate (colour and material per part, gap check between parts), or a ZIP with one 3MF per plate. Input: files as public https URLs or base64, plus the plate size in mm or a plate_preset. Returns download_url (valid 24 hours), plates, a gap check per plate and parts that did not fit. Up to 100 files / 500 parts / 40 MB per job. Same engine as https://formada3d.com/tools/stl-to-3mf/. To have Formada3D print the parts instead, use get_quote.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "The 3D files: each {url} (public https link to an .stl or .obj) or {base64, name}. Optional per file: copies (1-200), colour (black, white, grey, red, orange, yellow, green, blue, purple, pink, brown, beige or #rrggbb), material (PLA, PETG, ABS, ASA, TPU).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "base64": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "copies": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "colour": {
+                  "type": "string"
+                },
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "PLA",
+                    "PETG",
+                    "ABS",
+                    "ASA",
+                    "TPU"
+                  ]
+                }
+              }
+            }
+          },
+          "plate": {
+            "type": "object",
+            "description": "Build plate of the person's printer in mm (or use plate_preset).",
+            "properties": {
+              "width_mm": {
+                "type": "number"
+              },
+              "depth_mm": {
+                "type": "number"
+              },
+              "height_mm": {
+                "type": "number"
+              }
+            }
+          },
+          "plate_preset": {
+            "type": "string",
+            "enum": [
+              "s180",
+              "s220",
+              "s235",
+              "s256",
+              "s256k",
+              "s300",
+              "s320",
+              "s350"
+            ],
+            "description": "s180 = 180x180x180 mm, s220 = 220x220x250, s235 = 235x235x250, s256 = 256x256x256, s256k = 256x256 with a back keep-out zone, s300 = 300x300x300, s320 = 320x320x325, s350 = 350x320x325. Default s256."
+          },
+          "spacing_mm": {
+            "type": "number",
+            "description": "Gap between parts, default 4 mm."
+          },
+          "edge_margin_mm": {
+            "type": "number",
+            "description": "Gap to the plate edge, default 5 mm."
+          },
+          "separate": {
+            "type": "string",
+            "enum": [
+              "colour",
+              "material",
+              "none"
+            ],
+            "description": "Which parts may not share a plate: colour (default: one colour per plate, works on any printer), material (mix colours, keep materials apart), none."
+          },
+          "output": {
+            "type": "string",
+            "enum": [
+              "project",
+              "plates"
+            ],
+            "description": "project (default) = ONE 3MF with every plate; plates = ZIP with one 3MF per plate."
           }
         }
       }
