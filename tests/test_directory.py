@@ -723,6 +723,90 @@ class TestPollerIntegration(unittest.TestCase):
             with self.assertRaises(ValueError):
                 poll.write_category_shards(cdir, bad_merged, force=False)
 
+    def test_offline_since_tracking_and_stale_detection(self) -> None:
+        base_online = {
+            "down-shop": {
+                "transport": "streamable-http",
+                "url": "https://down.example.com/mcp",
+                "online": True,
+                "reachable": True,
+                "auth_gated": False,
+                "http_status": 200,
+                "latency_ms": 50.0,
+                "server_info": {"name": "DownShop"},
+                "tools": [{"name": "quote"}],
+                "capabilities": {},
+                "error": None,
+            },
+            "stdio-shop": {
+                "transport": "stdio",
+                "url": None,
+                "online": None,
+                "reachable": None,
+                "auth_gated": False,
+                "http_status": None,
+                "latency_ms": None,
+                "server_info": None,
+                "tools": [],
+                "capabilities": {},
+                "error": "Skipped remote poll (transport=stdio)",
+            },
+        }
+        s0 = poll.build_lean_status(1, "2027-01-01T00:00:00Z", base_online)
+        self.assertIsNone(s0["shops"]["down-shop"]["offline_since"])
+        self.assertIsNone(s0["shops"]["stdio-shop"]["offline_since"])
+
+        # First failed poll stamps offline_since
+        down_res = json.loads(json.dumps(base_online))
+        down_res["down-shop"].update({"online": False, "reachable": False, "http_status": 503, "tools": [], "error": "HTTP 503"})
+        s1 = poll.build_lean_status(1, "2027-01-02T00:00:00Z", down_res, prev_status=s0)
+        self.assertEqual(s1["shops"]["down-shop"]["offline_since"], "2027-01-02T00:00:00Z")
+
+        # Subsequent failed poll preserves original offline_since and causes zero meaningful diff
+        s2 = poll.build_lean_status(1, "2027-01-05T06:00:00Z", down_res, prev_status=s1)
+        self.assertEqual(s2["shops"]["down-shop"]["offline_since"], "2027-01-02T00:00:00Z")
+        with tempfile.TemporaryDirectory() as tmp:
+            st_path = Path(tmp) / "status.json"
+            st_path.write_text(json.dumps(s1), encoding="utf-8")
+            self.assertFalse(poll.has_meaningful_change(st_path, s2))
+
+        # Threshold check: 6d 23h is not stale; 7d 0h is stale
+        self.assertEqual(poll.find_stale_offline_shops(s2, now_iso="2027-01-08T23:00:00Z", stale_days=7), [])
+        stale = poll.find_stale_offline_shops(s2, now_iso="2027-01-09T00:00:00Z", stale_days=7)
+        self.assertEqual(len(stale), 1)
+        self.assertEqual(stale[0]["id"], "down-shop")
+        self.assertEqual(stale[0]["offline_days"], 7)
+
+        body = poll.render_stale_issue_body(stale, stale_days=7)
+        self.assertIn("`down-shop`", body)
+        self.assertIn("2027-01-02T00:00:00Z", body)
+        self.assertIn("7d", body)
+
+        # Merged directory includes offline_since only when offline
+        shops_doc = {
+            "schema_version": 1,
+            "units": "mm",
+            "shops": [
+                {
+                    "id": "down-shop",
+                    "name": "Down Shop",
+                    "website": "https://down.example.com",
+                    "type": "direct",
+                    "category": "cnc",
+                    "mcp": {"url": "https://down.example.com/mcp", "transport": "streamable-http", "auth": "none", "checkout": "cart-url"},
+                    "processes": {"cnc": {"file_formats": ["STEP"]}},
+                }
+            ],
+        }
+        merged_down = poll.build_merged_directory(shops_doc, s2)
+        self.assertEqual(merged_down["shops"][0]["live"]["offline_since"], "2027-01-02T00:00:00Z")
+
+        # Recovery clears offline_since
+        s3 = poll.build_lean_status(1, "2027-01-10T00:00:00Z", base_online, prev_status=s2)
+        self.assertIsNone(s3["shops"]["down-shop"]["offline_since"])
+        merged_up = poll.build_merged_directory(shops_doc, s3)
+        self.assertNotIn("offline_since", merged_up["shops"][0]["live"])
+
 
 if __name__ == "__main__":
     unittest.main()

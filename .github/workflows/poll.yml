@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
 
@@ -62,3 +63,8 @@ jobs:
           git add status.json directory.json index.tsv llms.txt README.md categories cache
           git commit -m "chore: refresh live MCP status, tools, and cache"
           git push
+
+      - name: Sync stale offline MCP issue (7+ days)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_stale_issue.py

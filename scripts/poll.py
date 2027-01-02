@@ -26,7 +26,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -596,15 +596,19 @@ def build_lean_status(
     generated_at: str | None,
     full_results: dict[str, dict[str, Any]],
     cache_dir: Path | None = None,
+    prev_status: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build compact status.json for MCP-enabled shops only (web shops stay out of MCP liveness)."""
+    prev_shops = (prev_status or {}).get("shops") or {}
     lean_shops: dict[str, dict[str, Any]] = {}
     for sid, res in full_results.items():
         tools = res.get("tools") or []
         caps = res.get("capabilities") or {}
+        prev_entry = prev_shops.get(sid) if isinstance(prev_shops.get(sid), dict) else {}
+        is_offline_http = res.get("transport") == "streamable-http" and res.get("online") is False
+        offline_since = (prev_entry.get("offline_since") or generated_at) if is_offline_http else None
         preserved_on_outage = (
-            res.get("transport") == "streamable-http"
-            and not res.get("online")
+            is_offline_http
             and not res.get("auth_gated")
             and cache_dir is not None
             and (cache_dir / f"{sid}.json").exists()
@@ -623,6 +627,7 @@ def build_lean_status(
             "tool_names": [t["name"] for t in tools],
             "capability_keys": sorted(caps.keys()),
             "cache_file": f"cache/{sid}.json" if has_cache else None,
+            "offline_since": offline_since,
             "error": res.get("error"),
         }
     return {
@@ -630,6 +635,81 @@ def build_lean_status(
         "generated_at": generated_at,
         "shops": lean_shops,
     }
+
+
+def parse_iso_utc(ts: Any) -> datetime | None:
+    """Parse an ISO-8601 UTC timestamp string (ending in Z or offset) into an aware datetime."""
+    if not isinstance(ts, str) or not ts.strip():
+        return None
+    try:
+        raw = ts.strip()
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def find_stale_offline_shops(
+    status_doc: dict[str, Any],
+    now_iso: str | None = None,
+    stale_days: int = 7,
+) -> list[dict[str, Any]]:
+    """Return remote HTTP MCP shops continuously offline for at least stale_days."""
+    now_dt = parse_iso_utc(now_iso) if now_iso else datetime.now(timezone.utc)
+    if now_dt is None:
+        now_dt = datetime.now(timezone.utc)
+    threshold = timedelta(days=stale_days)
+    stale: list[dict[str, Any]] = []
+    for sid, entry in sorted((status_doc.get("shops") or {}).items()):
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("transport") != "streamable-http" or entry.get("online") is not False:
+            continue
+        since_dt = parse_iso_utc(entry.get("offline_since"))
+        if since_dt is None:
+            continue
+        elapsed = now_dt - since_dt
+        if elapsed >= threshold:
+            stale.append(
+                {
+                    "id": sid,
+                    "url": entry.get("url") or "",
+                    "offline_since": entry.get("offline_since"),
+                    "offline_days": elapsed.days,
+                    "error": entry.get("error") or "Offline",
+                }
+            )
+    return stale
+
+
+def render_stale_issue_body(stale_shops: list[dict[str, Any]], stale_days: int = 7) -> str:
+    """Render a compact Markdown issue body listing MCP endpoints offline for >= stale_days."""
+    lines = [
+        f"The following remote HTTP MCP endpoints have been continuously offline for **{stale_days}+ days** in `status.json`:",
+        "",
+        "| Shop ID | MCP URL | Offline Since | Days Offline | Last Error |",
+        "|---|---|---|---|---|",
+    ]
+    for item in stale_shops:
+        sid = escape_md(str(item["id"]))
+        url = escape_md(str(item.get("url") or ""))
+        since = escape_md(str(item.get("offline_since") or ""))
+        days = int(item.get("offline_days", stale_days))
+        err = escape_md(str(item.get("error") or ""))[:140]
+        lines.append(f"| `{sid}` | `{url}` | `{since}` | {days}d | {err} |")
+    lines.extend(
+        [
+            "",
+            "Review whether these endpoints moved, went offline permanently (move to `docs/deferred-shops.md`), or need a URL update in `shops.yaml`.",
+            "",
+            "_Auto-managed by `.github/workflows/poll.yml`: updates automatically on scheduled polls and closes itself once all endpoints recover or are removed._",
+        ]
+    )
+    return "\n".join(lines) + "\n"
 
 
 def build_meaningful_snapshot(status_doc: dict[str, Any]) -> dict[str, Any]:
@@ -644,6 +724,7 @@ def build_meaningful_snapshot(status_doc: dict[str, Any]) -> dict[str, Any]:
             "tool_count": entry.get("tool_count"),
             "tool_names": entry.get("tool_names"),
             "capability_keys": entry.get("capability_keys"),
+            "offline_since": entry.get("offline_since"),
             "error": entry.get("error"),
         }
     return {"schema_version": status_doc.get("schema_version"), "shops": stripped_shops}
@@ -859,6 +940,8 @@ def build_merged_directory(
             }
             if st.get("transport") != "streamable-http":
                 live_entry["unpolled_transport"] = st.get("transport")
+            if st.get("offline_since"):
+                live_entry["offline_since"] = st.get("offline_since")
             entry["live"] = live_entry
         merged_shops.append(entry)
     return {
@@ -1251,8 +1334,13 @@ def main() -> int:
             print(f"[WEB    ] {shop['id']:28s} quote_url={qurl}")
 
     now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    prev_status = load_json_or_default(args.status_out, {})
     lean_status_doc = build_lean_status(
-        shops_doc["schema_version"], now_iso, full_results, cache_dir=args.cache_dir
+        shops_doc["schema_version"],
+        now_iso,
+        full_results,
+        cache_dir=args.cache_dir,
+        prev_status=prev_status,
     )
 
     if args.write:
