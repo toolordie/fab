@@ -582,6 +582,17 @@
           "pla"
         ],
         "max_colors": 4,
+        "usual_colors": [
+          "Black",
+          "White",
+          "Gray",
+          "Red",
+          "Blue",
+          "Green",
+          "Yellow",
+          "Orange"
+        ],
+        "other_colors": "On request. The shop says whether it can get the color, and when, before it charges anything.",
         "max_size_mm": 256,
         "file_types": [
           ".3mf",

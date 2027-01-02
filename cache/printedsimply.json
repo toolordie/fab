@@ -54,6 +54,7 @@
         "items"
       ],
       "optional": [
+        "cut_path_proof",
         "shipping",
         "deadline",
         "deliver_by",
@@ -86,6 +87,7 @@
         "address_to"
       ],
       "optional": [
+        "cut_path_proof",
         "shipping",
         "quote_token",
         "reference",
@@ -103,6 +105,7 @@
         "order_id"
       ],
       "optional": [
+        "cut_path_proof",
         "items",
         "address_to",
         "address_from",
@@ -444,6 +447,10 @@
           "items"
         ],
         "properties": {
+          "cut_path_proof": {
+            "type": "boolean",
+            "description": "Request review of eligible die-cut paths before production. Use the same choice on the quote and order. Sheets are proofed by default; send false to skip the sheet proof and go straight to production after the automatic cut-line check. An order awaiting prepress can have no approval link yet."
+          },
           "items": {
             "type": "array",
             "minItems": 1,
@@ -462,6 +469,10 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10000
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "Production instructions. Repeat proof requests on quote and order."
                 },
                 "variable_data": {
                   "type": "object",
@@ -729,6 +740,10 @@
           "address_to"
         ],
         "properties": {
+          "cut_path_proof": {
+            "type": "boolean",
+            "description": "Request review of eligible die-cut paths before production. Use the same choice on the quote and order. Sheets are proofed by default; send false to skip the sheet proof and go straight to production after the automatic cut-line check. An order awaiting prepress can have no approval link yet."
+          },
           "items": {
             "type": "array",
             "minItems": 1,
@@ -755,6 +770,10 @@
                 "print_file": {
                   "type": "string",
                   "description": "Used when artwork_url is not set: an artwork URL, or the ast_… id of a file uploaded to this account on the dashboard. An id that is not this account's fails exactly as a missing one: 400."
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "Production instructions. Repeat proof requests on quote and order."
                 },
                 "variable_data": {
                   "type": "object",
@@ -1049,6 +1068,10 @@
           "order_id"
         ],
         "properties": {
+          "cut_path_proof": {
+            "type": "boolean",
+            "description": "Request review of eligible die-cut paths before production. Use the same choice on the quote and order. Sheets are proofed by default; send false to skip the sheet proof and go straight to production after the automatic cut-line check. An order awaiting prepress can have no approval link yet."
+          },
           "order_id": {
             "type": "string",
             "description": "The order to place again: its order_id or portal_order_id, as create_order or list_orders returned it."

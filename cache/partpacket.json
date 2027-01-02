@@ -9,10 +9,10 @@
   "tool_summary": [
     {
       "name": "quote_project",
-      "required": [
-        "files"
-      ],
       "optional": [
+        "email",
+        "exact",
+        "files",
         "quantity",
         "material",
         "color",
@@ -52,6 +52,8 @@
         "file_base64"
       ],
       "optional": [
+        "email",
+        "exact",
         "process",
         "material",
         "color",
@@ -78,7 +80,6 @@
         "projectAccessToken",
         "partId",
         "needBy",
-        "leaveOutDirect",
         "notes"
       ]
     },
@@ -93,14 +94,22 @@
   "tools": [
     {
       "name": "quote_project",
-      "description": "Price a whole hardware design in one call. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL, 3MF, OBJ or STEP prints, DXF or STEP sheet metal), measures and checks each part, prices each with the shops that make it, and returns words (the total and what to do next), quotePage (the person's private page, where they see every part and order), comparison.mix, comparison.orderable (what PartPacket can order in one go) and comparison.byShop totals including known and estimated shipping. Prints in a total's orders are one Craftcloud order: show that order's price and shipping once, with its buy link. RMFG parts in a total's carts share one cart: give its buy link instead of theirs. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (`partpacket quote ./folder`), which zips only design files. Here, send files as base64, at most 12 MiB in total. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. The result's first text is the answer: give it to the person word for word, link included. Keep projectAccessToken private.",
+      "description": "Price a whole hardware design in one call. Real prices take minutes, so they come by email: ask the person for their address, and never guess it. This returns at once. Its first text is the answer: give it to the person word for word, private link included. The link fills in as prices arrive, and get_project reads them. PartPacket splits the files into parts (circuit board Gerbers + drill files, STL, 3MF, OBJ or STEP prints, DXF or STEP sheet metal), measures and checks each part, prices each with the shops that make it. A finished project has words (the total and what to do next), quotePage (the person's private page, where they see every part and order), comparison.mix, comparison.orderable (what PartPacket can order in one go) and comparison.byShop totals including known and estimated shipping. Prints in a total's orders are one Craftcloud order: show that order's price and shipping once, with its buy link. RMFG parts in a total's carts share one cart: give its buy link instead of theirs. Flag unknownShippingParts and partial mixes. For a folder on disk prefer the partpacket CLI (partpacket quote ./folder), which zips only design files. Here, send files as base64, at most 12 MB in total. If they're bigger, or you can't read them, leave out files and email and send the settings. You get a link for the person, with those settings filled in, where they choose up to 500 MB themselves. If you can run code, you can also send big files in pieces: https://partpacket.com/docs#uploads. A .zip works too; for several boards, send one .zip per board. Set test=true (or use a pp_test_ key) for made-up prices while building. Keep projectAccessToken private.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "email": {
+            "type": "string",
+            "description": "The person's own email address. We send the prices there once, when they're ready. Required unless test is true or the API key belongs to an account."
+          },
+          "exact": {
+            "type": "boolean",
+            "description": "true if we asked \"Did you mean …?\" and the person says the address is right."
+          },
           "files": {
             "type": "array",
-            "minItems": 1,
-            "maxItems": 300,
+            "maxItems": 1000,
+            "description": "Leave out to get a link where the person chooses the files.",
             "items": {
               "type": "object",
               "properties": {
@@ -141,9 +150,11 @@
             "type": "string",
             "enum": [
               "mm",
+              "cm",
+              "m",
               "in"
             ],
-            "description": "What the files were drawn in, for a DXF without units or an STL or OBJ in inches (default mm)."
+            "description": "What the files were drawn in, for an STL or OBJ, or for a DXF without units, which takes only mm or in (default mm)."
           },
           "countryCode": {
             "type": "string",
@@ -151,22 +162,19 @@
           },
           "manifest": {
             "type": "object",
-            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A STEP needs its kind (sheet-metal or 3d-print), a print material, or a metal and a thickness. A STEP drawn at another thickness is priced as drawn, with a warning in checks: tell the person. A DXF without units needs units: mm or in. An STL or OBJ in inches needs units: in. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
+            "description": "Use countryCode, quantity or material by file path. Example: {\"files\": {\"case.stl\": {\"quantity\": 2, \"material\": \"PETG\"}, \"lid.step\": {\"kind\": \"sheet-metal\"}, \"plate.dxf\": {\"material\": \"6061\", \"thickness\": \"3mm\"}}}. A STEP is priced as sheet metal or a 3D print by its shape, unless you set its kind. A STEP drawn at another thickness is priced as drawn, with a warning in checks: tell the person. A DXF without units needs units: mm or in. An STL or OBJ in inches, centimeters or meters needs units: in, cm or m. kind: board, 3d-print, sheet-metal, cnc, needs-choice or skip."
           },
           "test": {
             "type": "boolean",
-            "description": "Made-up prices; no file reaches a shop."
+            "description": "Made-up prices, returned at once; no file reaches a shop and no email is sent."
           }
         },
-        "required": [
-          "files"
-        ],
         "additionalProperties": false
       }
     },
     {
       "name": "get_project",
-      "description": "Read a priced project again with its projectAccessToken (or with the API key that created it). It also says where an order stands.",
+      "description": "Read a project with its projectAccessToken (or with the API key that created it). A private link the person pastes holds both: partpacket.com/quote/#project/id/projectAccessToken. While it has progress, its parts are still being priced, and we email the person when they're done. It also says where an order stands.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -185,7 +193,7 @@
     },
     {
       "name": "estimate_parts",
-      "description": "PartPacket's own estimate from numbers you measured. You send no file. Use it when the person doesn't want to share files yet, or a model is too big to send. It covers bare circuit boards, flat parts cut from sheet metal, and closed 3D prints in PLA or PETG, up to 219 mm on any side, sent to the US. It is an estimate, never a shop's price, and nobody can order at it: use quote_project for that. Measure the real file, and never guess a number. If you can run commands, npx -y partpacket quote <file> --estimate --json measures STL and Gerber files and gives the same estimate. It can't estimate a DXF yet. To measure a flat DXF yourself: work in mm, skip text and dimensions, and join the lines, arcs and curves into closed loops. The one around the part is the outline, and each loop inside it is a hole. Measure arcs and curves along the curve. If the file has no $INSUNITS, check the size with the person, because some readers then assume meters. Don't send numbers for a drawing with bend lines, a gap in a loop, lines that cross or more than one part. If you can't measure it, the person can choose it at https://partpacket.com/compare/, which measures it in their browser and sends us only the numbers. For a board, we ask NextPCB its price for these numbers. For sheet metal, we ask OSH Cut its price for a plate we draw from them.",
+      "description": "PartPacket's own estimate from numbers you measured. You send no file. Use it when the person doesn't want to share files yet, or a model is too big to send. It covers bare circuit boards, flat parts cut from sheet metal, and closed 3D prints in PLA or PETG, up to 219 mm on any side, sent to the US. It is an estimate, never a shop's price, and nobody can order at it: use quote_project for that. Measure the real file, and never guess a number. If you can run commands, npx -y partpacket quote <file> --estimate --json measures STL, DXF and Gerber files and gives the same estimate. If you can't run commands, measure a flat DXF like this: work in mm, skip text and dimensions, and join the lines, arcs and curves into closed loops. The one around the part is the outline, and each loop inside it is a hole. Measure arcs and curves along the curve. If the file has no $INSUNITS, check the size with the person, because some readers then assume meters. Don't send numbers for a drawing with bend lines, a gap in a loop, lines that cross or more than one part. If you can't measure it, the person can choose it at https://partpacket.com/compare/, which measures it in their browser and sends us only the numbers. A board's price comes from OSH Park's published list. For sheet metal, we ask OSH Cut its price for a plate we draw from them.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -317,10 +325,18 @@
     },
     {
       "name": "create_quote",
-      "description": "Price one 3D-printed part from an STL file, in millimeters unless units is in. For circuit boards, sheet metal, 3MF, OBJ or STEP files or more than one part, use quote_project. The file goes to the print shops for pricing and is kept privately for seven days. The result's first text is the answer: give it to the person word for word, link included.",
+      "description": "Price one 3D-printed part from an STL file, in millimeters unless you set units. For circuit boards, sheet metal, 3MF, OBJ or STEP files or more than one part, use quote_project. Don't send a file over 12 MB: call quote_project with the settings and no files, and give the person the link it returns. The file goes to the print shops for pricing and is kept privately for seven days. Real prices take minutes, so they come by email: ask the person for their address, and never guess it. This returns at once. Its first text is the answer: give it to the person word for word, private link included. The link fills in as prices arrive, and get_project reads them.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "email": {
+            "type": "string",
+            "description": "The person's own email address. We send the prices there once, when they're ready. Required unless test is true or the API key belongs to an account."
+          },
+          "exact": {
+            "type": "boolean",
+            "description": "true if we asked \"Did you mean …?\" and the person says the address is right."
+          },
           "process": {
             "type": "string",
             "enum": [
@@ -351,20 +367,22 @@
             "type": "string",
             "enum": [
               "mm",
+              "cm",
+              "m",
               "in"
             ],
             "description": "What the model was drawn in (default mm)."
           },
           "test": {
             "type": "boolean",
-            "description": "Made-up prices; no file reaches a shop."
+            "description": "Made-up prices, returned at once; no file reaches a shop and no email is sent."
           },
           "file_name": {
             "type": "string"
           },
           "file_base64": {
             "type": "string",
-            "description": "Base64 STL bytes, at most 8 MiB decoded."
+            "description": "Base64 STL bytes, at most 12 MB decoded."
           }
         },
         "required": [
@@ -376,7 +394,7 @@
     },
     {
       "name": "request_order_review",
-      "description": "The person normally orders on their quotePage, so give them that link first. Use this only if they ask you to send the request for them, and only when words.next is ask. We email them the final price within one working day, with a link back to that same page to pay. Get explicit permission to share the person's email, country, postcode, optional deadline and optional note first. The buyer pays what the shops charge, plus the card fee. No markup. Nothing is ordered or paid yet. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (every part in comparison.orderable, or pass shopId from comparison.byShop for a complete supplier). We never order from NextPCB: boards come from OSH Park, and a board only NextPCB priced is left out and named in buyDirect, so give the person its buy link. Pass leaveOutDirect=true only if they'd rather buy the mix's NextPCB boards themselves. For one project option also send partId + quoteId.",
+      "description": "The person normally orders on their quotePage, so give them that link first. Use this only if they ask you to send the request for them, and only when words.next is ask. We email them the final price within one working day, with a link back to that same page to pay. Get explicit permission to share the person's email, country, postcode, optional deadline and optional note first. The buyer pays what the shops charge, plus the card fee. No markup. Nothing is ordered or paid yet. Send quoteRequestId + quoteId + quoteAccessToken, or projectId + projectAccessToken (every part in comparison.orderable, or pass shopId from comparison.byShop for a complete supplier). For one project option also send partId + quoteId.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -414,9 +432,6 @@
           "needBy": {
             "type": "string",
             "description": "Date they need it by, like 2027-01-31"
-          },
-          "leaveOutDirect": {
-            "type": "boolean"
           },
           "notes": {
             "type": "string",
@@ -476,7 +491,7 @@
               "PETG",
               "OPM"
             ],
-            "connection": "Public MCP",
+            "connection": "API, with its public MCP as the second way",
             "note": "Exact material and color required. Estimates exclude shipping and tax."
           },
           {
@@ -521,19 +536,6 @@
               "stp"
             ],
             "note": "Continental US only. Matching stock required. Rectangular DXF plates with optional round holes are converted to STEP. Check the draft cart and shipping at RMFG."
-          },
-          {
-            "id": "nextpcb",
-            "name": "NextPCB",
-            "status": "live",
-            "processes": [
-              "pcb"
-            ],
-            "fileFormats": [
-              "gerber",
-              "excellon"
-            ],
-            "note": "2 or 4-layer estimates from board specifications only. Upload at NextPCB to buy directly. Freight, tax and import duty excluded."
           },
           {
             "id": "oshpark",
@@ -625,7 +627,7 @@
             "note": "Guest pricing with up to three shops, exact color and the shop's plain finish. Minimum charges and country shipping are confirmed in the provider cart."
           }
         ],
-        "fileLimitBytes": 8388608,
+        "fileLimitBytes": 26214400,
         "projectLimitBytes": 26214400,
         "pricing": "USD, before shipping and tax",
         "ordering": "Buy directly at the shop. Give the person each private buy.url and its instructions. Never open links for them or share board files without their permission. Check shipping and tax at the shop."
