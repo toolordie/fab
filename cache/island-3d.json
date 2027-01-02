@@ -438,146 +438,102 @@
       "content": [
         {
           "type": "text",
-          "text": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer.\nCurrently loaded on ready printers: Black (#000000), Brown (#6F4C2F), Green (#00AE42), Purple (#8E24AA), Raspberry pink (#D81B60), Red (#C12E1F), White (#FFFFFF).\nLoaded PLA spools by ready printer (pick colors from one printer for fastest turnaround with no spool swaps. You can also mix any up to 4 stocked PLA colors; we swap spools at no extra charge, though it may extend turnaround time):\n- Craft: Purple (#8E24AA), Raspberry pink (#D81B60), White (#FFFFFF)\n- Spark: Black (#000000), Green (#00AE42), Red (#C12E1F), White (#FFFFFF)\n- Prism: Black (#000000), Brown (#6F4C2F)\nStocked PLA colors (20): Black (#000000) [loaded ready], Blue (#0A2989), Bone White (#CBC6B8), Bright Green (#BECF00), Brown (#6F4C2F) [loaded ready], Deep Red (#9D2235), Gold (#FFB81C), Green (#00AE42) [loaded ready], Indigo Purple (#482960), Mandarin Orange (#F99963), Olive Green (#658946), Plum (#950051), Pumpkin Orange (#FF9016), Purple (#8E24AA) [loaded ready], Raspberry pink (#D81B60) [loaded ready], Red (#C12E1F) [loaded ready], Tropical Turquoise (#009CBD), Turquoise (#00B1B7), White (#FFFFFF) [loaded ready], Yellow (#F4C032)."
+          "text": "Stocked PLA colors are available; current printer readiness could not be verified.\nStocked PLA colors (17): Black (#000000), Blue (#0A2989), Bone White (#CBC6B8), Bright Green (#BECF00), Deep Red (#9D2235), Gold (#FFB81C), Green (#00AE42), Indigo Purple (#482960), Mandarin Orange (#F99963), Olive Green (#658946), Plum (#950051), Pumpkin Orange (#FF9016), Red (#C12E1F), Tropical Turquoise (#009CBD), Turquoise (#00B1B7), White (#FFFFFF), Yellow (#F4C032)."
         }
       ],
       "structuredContent": {
-        "status": "ready",
+        "status": "partial",
         "material": "PLA",
         "colors": [
           {
             "name": "Black",
             "hex": "#000000",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Blue",
             "hex": "#0A2989",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Bone White",
             "hex": "#CBC6B8",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Bright Green",
             "hex": "#BECF00",
-            "loadedReady": false
-          },
-          {
-            "name": "Brown",
-            "hex": "#6F4C2F",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Deep Red",
             "hex": "#9D2235",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Gold",
             "hex": "#FFB81C",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Green",
             "hex": "#00AE42",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Indigo Purple",
             "hex": "#482960",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Mandarin Orange",
             "hex": "#F99963",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Olive Green",
             "hex": "#658946",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Plum",
             "hex": "#950051",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Pumpkin Orange",
             "hex": "#FF9016",
-            "loadedReady": false
-          },
-          {
-            "name": "Purple",
-            "hex": "#8E24AA",
-            "loadedReady": true
-          },
-          {
-            "name": "Raspberry pink",
-            "hex": "#D81B60",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Red",
             "hex": "#C12E1F",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Tropical Turquoise",
             "hex": "#009CBD",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "Turquoise",
             "hex": "#00B1B7",
-            "loadedReady": false
+            "loadedReady": null
           },
           {
             "name": "White",
             "hex": "#FFFFFF",
-            "loadedReady": true
+            "loadedReady": null
           },
           {
             "name": "Yellow",
             "hex": "#F4C032",
-            "loadedReady": false
+            "loadedReady": null
           }
         ],
-        "loadedReadyColors": [
-          {
-            "name": "Black",
-            "hex": "#000000"
-          },
-          {
-            "name": "Brown",
-            "hex": "#6F4C2F"
-          },
-          {
-            "name": "Green",
-            "hex": "#00AE42"
-          },
-          {
-            "name": "Purple",
-            "hex": "#8E24AA"
-          },
-          {
-            "name": "Raspberry pink",
-            "hex": "#D81B60"
-          },
-          {
-            "name": "Red",
-            "hex": "#C12E1F"
-          },
-          {
-            "name": "White",
-            "hex": "#FFFFFF"
-          }
-        ],
-        "inventoryStatus": "fresh",
-        "message": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer."
+        "loadedReadyColors": [],
+        "inventoryStatus": "unavailable",
+        "message": "Stocked PLA colors are available; current printer readiness could not be verified."
       }
     }
   }
