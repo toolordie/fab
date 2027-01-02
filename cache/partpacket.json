@@ -33,6 +33,16 @@
       ]
     },
     {
+      "name": "estimate_parts",
+      "required": [
+        "parts"
+      ],
+      "optional": [
+        "countryCode",
+        "more"
+      ]
+    },
+    {
       "name": "list_providers"
     },
     {
@@ -169,6 +179,129 @@
         },
         "required": [
           "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "estimate_parts",
+      "description": "PartPacket's own estimate from numbers you measured. You send no file. Use it when the person doesn't want to share files yet, or a model is too big to send. It covers bare circuit boards, flat parts cut from sheet metal, and closed 3D prints in PLA or PETG, up to 219 mm on any side, sent to the US. It is an estimate, never a shop's price, and nobody can order at it: use quote_project for that. Measure the real file, and never guess a number. If you can run commands, npx -y partpacket quote <file> --estimate --json measures STL and Gerber files and gives the same estimate. It can't estimate a DXF yet. To measure a flat DXF yourself: work in mm, skip text and dimensions, and join the lines, arcs and curves into closed loops. The one around the part is the outline, and each loop inside it is a hole. Measure arcs and curves along the curve. If the file has no $INSUNITS, check the size with the person, because some readers then assume meters. Don't send numbers for a drawing with bend lines, a gap in a loop, lines that cross or more than one part. If you can't measure it, the person can choose it at https://partpacket.com/compare/, which measures it in their browser and sends us only the numbers. For a board, we ask NextPCB its price for these numbers. For sheet metal, we ask OSH Cut its price for a plate we draw from them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Delivery country, e.g. US or Germany (default US)."
+          },
+          "more": {
+            "type": "boolean",
+            "description": "true when the design has other parts that aren't listed here, so the total says it isn't for the whole design."
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "description": "Prints need size, volumeCm3, areaCm2, overhangCm2, liftCm3 and triangles. Sheet parts need size, outlineMm, cutMm, holes and corners. Boards need size and layers. At most 20 boards and sheet parts.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "size": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Lengths in mm: x, y and z of a print as the file stands, or the two sides of a board or a flat part."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "description": "Default 1."
+                },
+                "material": {
+                  "type": "string",
+                  "description": "PLA or PETG for a print (default PLA). The metal for a sheet part (default 5052 aluminum). Leave it out for a standard FR-4 board."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Print color (default black)."
+                },
+                "volumeCm3": {
+                  "type": "number",
+                  "description": "Print: volume in cubic centimeters."
+                },
+                "areaCm2": {
+                  "type": "number",
+                  "description": "Print: whole surface in square centimeters."
+                },
+                "overhangCm2": {
+                  "type": "number",
+                  "description": "Print: surface facing down within 35 degrees of flat and over 0.3 mm above the lowest point, in square centimeters."
+                },
+                "liftCm3": {
+                  "type": "number",
+                  "description": "Print: that same surface seen from straight below, times its height above the lowest point, summed, in cubic centimeters."
+                },
+                "triangles": {
+                  "type": "integer",
+                  "description": "Print: how many triangles the model has."
+                },
+                "pieces": {
+                  "type": "integer",
+                  "description": "Print: loose pieces in the file (default 1)."
+                },
+                "bodies": {
+                  "type": "integer",
+                  "description": "Print: closed bodies the mesh is drawn as, before joining those that reach into each other (default the same as pieces)."
+                },
+                "open": {
+                  "type": "boolean",
+                  "description": "Print: true if the mesh isn't watertight."
+                },
+                "insideOut": {
+                  "type": "boolean",
+                  "description": "Print: true if the triangles face inwards, so the volume comes out negative."
+                },
+                "layers": {
+                  "type": "integer",
+                  "description": "Board: copper layers."
+                },
+                "smallestHoleMm": {
+                  "type": "number",
+                  "description": "Board: smallest drilled hole in mm."
+                },
+                "thickness": {
+                  "type": "string",
+                  "description": "Thickness of a board (default 1.6mm) or a sheet part (default 0.063in)."
+                },
+                "outlineMm": {
+                  "type": "number",
+                  "description": "Sheet: length of the closed line around the part, in mm."
+                },
+                "cutMm": {
+                  "type": "number",
+                  "description": "Sheet: the outline plus the edges of every hole, in mm."
+                },
+                "holes": {
+                  "type": "integer",
+                  "description": "Sheet: how many holes and cutouts are inside the outline."
+                },
+                "corners": {
+                  "type": "integer",
+                  "description": "Sheet: corners in the outline and the holes together, where the line turns by more than 25 degrees. A round hole has none."
+                }
+              },
+              "required": [
+                "size"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "parts"
         ],
         "additionalProperties": false
       }

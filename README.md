@@ -111,7 +111,7 @@ When invoked (`/fab`), your agent will:
 | [Cliff](https://api.cliff.ai) | `cliff` | `broker` | `cart-url` | `cnc`, `cots-bom` | `tiered` | ? / ? | ? | `stdio` | `npx -y @cliff-hq/mcp` |
 | [EveryMkr](https://everymkr.com) | `everymkr` | `broker` | `catalog-only` | `cnc`, `sheet-metal`, `3d-printing`, `custom-packaging`, `stickers-labels` | `none` | US / ? | ? | Online (7 tools) (quote-only) | `https://mcp.everymkr.com/mcp` |
 | [Make Parts Now](https://makepartsnow.com) | `makepartsnow` | `direct` | `direct-order` | `cnc`, `sls`, `fdm` | `tiered` | ? / US | US | Online (18 tools) | `https://makepartsnow.com/mcp` |
-| [PartPacket](https://partpacket.com) | `partpacket` | `broker` | `cart-url` | `fdm`, `sheet-metal`, `pcb` | `tiered` | SG / ? | ? | Online (6 tools) | `https://partpacket.com/mcp` |
+| [PartPacket](https://partpacket.com) | `partpacket` | `broker` | `cart-url` | `fdm`, `sheet-metal`, `pcb` | `tiered` | SG / ? | ? | Online (7 tools) | `https://partpacket.com/mcp` |
 | [Summonmade](https://summonmade.com) | `summonmade` | `broker` | `cart-url` | `pcb`, `pcba`, `stencil`, `flex-heater`, `cnc`, `sheet-metal`, `fdm`, `sls`, `mjf`, `sla`, `dmls`, `mechanical-hardware`, `electronic-components` | `tiered` | ? / ? | US, GB, EU | Online (48 tools) | `https://summonmade.com/mcp` |
 | [Fictiv](https://www.fictiv.com) | `fictiv` | `broker` | `web-quote` | `cnc`, `injection-molding`, `urethane-casting`, `sheet-metal`, `sla`, `sls`, `mjf` | — | US / ? | US | Web quote | [Quote page](https://app.fictiv.com/) |
 | [JLCPCB](https://jlcpcb.com) | `jlcpcb` | `direct` | `web-quote` | `pcb`, `pcba`, `cnc`, `sla`, `sls`, `mjf`, `dmls` | — | CN / CN | GLOBAL | Web quote | [Quote page](https://cart.jlcpcb.com/quote) |

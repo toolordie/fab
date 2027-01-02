@@ -660,7 +660,7 @@
               "line1": {
                 "type": "string",
                 "maxLength": 35,
-                "description": "Street address (no PO boxes)."
+                "description": "Street address (no PO boxes or General Delivery: FedEx cannot deliver to them)."
               },
               "line2": {
                 "type": "string",

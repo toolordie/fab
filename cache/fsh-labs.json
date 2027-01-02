@@ -1554,8 +1554,12 @@
           "fits": "For press fits and tabs into slots, leave room for a thick sheet instead of drawing the slot at the listed thickness, and order one part to test before a batch.",
           "guide_url": "https://www.fshlabs.com/guidelines/laser-cutting"
         },
-        "lead_time": "7 - 10 business days, every order. A personalized product whose colour is on back order takes 15 - 20 business days instead; its page says so before you pay. Some jobs can be rushed on request. Ask before you order with the date you need, and we'll tell you whether we can make it. If the sheet isn't on our shelf, ordering it can add time. We tell you before we start.",
+        "lead_time": "Laser cut parts are ready in 3 - 5 business days; engraving, marking, printing and personalized items in 7 - 10 business days. A personalized product whose colour is on back order takes 15 - 20 business days instead; its page says so before you pay. Some jobs can be rushed on request. Ask before you order with the date you need, and we'll tell you whether we can make it. If the sheet isn't on our shelf, ordering it can add time. We tell you before we start.",
         "lead_time_business_days": {
+          "min": 3,
+          "max": 5
+        },
+        "personalized_lead_time_business_days": {
           "min": 7,
           "max": 10
         },

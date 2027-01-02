@@ -438,7 +438,7 @@
       "content": [
         {
           "type": "text",
-          "text": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer.\nCurrently loaded on ready printers: Black (#000000), Brown (#6F4C2F), Gray (#8C9099), Raspberry pink (#D81B60), White (#FFFFFF).\nLoaded PLA spools by ready printer (pick colors from one printer for fastest turnaround with no spool swaps. You can also mix any up to 4 stocked PLA colors; we swap spools at no extra charge, though it may extend turnaround time):\n- Craft: Black (#000000), Gray (#8C9099), Raspberry pink (#D81B60), White (#FFFFFF)\n- Spark: Black (#000000), Brown (#6F4C2F), Gray (#8C9099), White (#FFFFFF)\n- Prism: Gray (#8C9099)\nStocked PLA colors (20): Black (#000000) [loaded ready], Blue (#0A2989), Bone White (#CBC6B8), Bright Green (#BECF00), Brown (#6F4C2F) [loaded ready], Deep Red (#9D2235), Gold (#FFB81C), Gray (#8C9099) [loaded ready], Green (#00AE42), Indigo Purple (#482960), Mandarin Orange (#F99963), Olive Green (#658946), Plum (#950051), Pumpkin Orange (#FF9016), Raspberry pink (#D81B60) [loaded ready], Red (#C12E1F), Tropical Turquoise (#009CBD), Turquoise (#00B1B7), White (#FFFFFF) [loaded ready], Yellow (#F4C032)."
+          "text": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer.\nCurrently loaded on ready printers: none observed right now.\nStocked PLA colors (17): Black (#000000), Blue (#0A2989), Bone White (#CBC6B8), Bright Green (#BECF00), Deep Red (#9D2235), Gold (#FFB81C), Green (#00AE42), Indigo Purple (#482960), Mandarin Orange (#F99963), Olive Green (#658946), Plum (#950051), Pumpkin Orange (#FF9016), Red (#C12E1F), Tropical Turquoise (#009CBD), Turquoise (#00B1B7), White (#FFFFFF), Yellow (#F4C032)."
         }
       ],
       "structuredContent": {
@@ -448,7 +448,7 @@
           {
             "name": "Black",
             "hex": "#000000",
-            "loadedReady": true
+            "loadedReady": false
           },
           {
             "name": "Blue",
@@ -466,11 +466,6 @@
             "loadedReady": false
           },
           {
-            "name": "Brown",
-            "hex": "#6F4C2F",
-            "loadedReady": true
-          },
-          {
             "name": "Deep Red",
             "hex": "#9D2235",
             "loadedReady": false
@@ -479,11 +474,6 @@
             "name": "Gold",
             "hex": "#FFB81C",
             "loadedReady": false
-          },
-          {
-            "name": "Gray",
-            "hex": "#8C9099",
-            "loadedReady": true
           },
           {
             "name": "Green",
@@ -516,11 +506,6 @@
             "loadedReady": false
           },
           {
-            "name": "Raspberry pink",
-            "hex": "#D81B60",
-            "loadedReady": true
-          },
-          {
             "name": "Red",
             "hex": "#C12E1F",
             "loadedReady": false
@@ -538,7 +523,7 @@
           {
             "name": "White",
             "hex": "#FFFFFF",
-            "loadedReady": true
+            "loadedReady": false
           },
           {
             "name": "Yellow",
@@ -546,28 +531,7 @@
             "loadedReady": false
           }
         ],
-        "loadedReadyColors": [
-          {
-            "name": "Black",
-            "hex": "#000000"
-          },
-          {
-            "name": "Brown",
-            "hex": "#6F4C2F"
-          },
-          {
-            "name": "Gray",
-            "hex": "#8C9099"
-          },
-          {
-            "name": "Raspberry pink",
-            "hex": "#D81B60"
-          },
-          {
-            "name": "White",
-            "hex": "#FFFFFF"
-          }
-        ],
+        "loadedReadyColors": [],
         "inventoryStatus": "fresh",
         "message": "Stocked PLA colors and observed loaded colors on ready printers. Readiness is not a reservation; false means not observed on a ready printer."
       }
